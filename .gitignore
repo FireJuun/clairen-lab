@@ -28,3 +28,6 @@ pnpm-debug.log*
 # Test & TS cache
 coverage/
 *.tsbuildinfo
+
+# Firebase cache
+.firebase/
