@@ -1,0 +1,361 @@
+{
+  "id": "gouie",
+  "code": "GO",
+  "name": "Gouie",
+  "elem": "Water",
+  "mu": "+1",
+  "wt": 68,
+  "fall": 15.5,
+  "ff": 17.5,
+  "run": 13,
+  "bigPhysics": {
+    "wt": 105,
+    "fall": 24,
+    "ff": 28,
+    "run": 13.9
+  },
+  "phoneCard": {
+    "n": "Wall out his stubby range & Run 13 with spaced tippers; do not static-shield N-Special Inhale (grabs shield cleanly), and Parry The Mire (unblockable!).",
+    "k": "Pummel Big Gouie to revert him 105 -> 68 weight! Count his 5 jumps + 1 U-Spec + 1 F-Spec and abuse delayed 1.7.5 aerial ledge-grab frames.",
+    "s": "Mix throw DI unpredictably (1.7.5 nerfed F/U-Throw air accel 2.2 -> 1.5); use Out or Neutral DI to break offstage Wall of Pain."
+  },
+  "specials": {
+    "ns": "N-Spec (Inhale / Spit): Enters Big Mode (Wt 105 / Fall 24 / Air 9.6 vs Small Wt 68 / Fall 15.5 / Air Accel 2.2). Grabs shield cleanly—stuff with disjoints! Reverts Big -> Small on Spit, Spec Pummel, OR getting Pummelled by Clairen!",
+    "fs": "F-Spec: 1 F-Spec 1 per offstage recovery. Patch 1.8.0 buffed Big F-Special Lv3 knockback (sweet 7.4+0.85 -> 8+0.95, sour 7.4+0.75 -> 8+0.85).",
+    "us": "U-Spec & 1.7.5 Ledge Delay: Count 5 air jumps + 1 U-Spec + 1 airdodge + 1 F-Spec 1. All 5 aerial ledge-grab windows delayed in 1.7.5 (N-Air 25, F-Air 18, B-Air 28, U-Air 28, D-Air 25).",
+    "ds": "D-Spec (The Mire): Ground puddle is unblockable (MUST Parry or avoid!) and cuts escape KB. Jump-cancelable (1.8.0 fixed AirGrab/AirParry Special-bind cancels). 1.7.5 enlarged Big Gouie U-Strong lower hitbox & grab."
+  },
+  "stages": [
+    {
+      "id": "af",
+      "score": 8,
+      "ban": false,
+      "cl": "Low ceiling deletes Small Gouie (Wt 68) early with tipper U-Air and U-Strong.",
+      "opp": "Watch high-% U-Throw kills off the low ceiling."
+    },
+    {
+      "id": "gd",
+      "score": 9,
+      "ban": false,
+      "cl": "Low ceiling deletes Small Gouie early while clean center walls out Run 13.",
+      "opp": "Watch high-% U-Throw near top platform."
+    },
+    {
+      "id": "hd",
+      "score": 7,
+      "ban": false,
+      "cl": "Compact stage lets sword pokes keep Run 13 pinned down.",
+      "opp": "Triplats can help Gouie cross up with hitfall D-Air."
+    },
+    {
+      "id": "jv",
+      "score": 8,
+      "ban": false,
+      "cl": "Low ceiling and flat center maximize tipper walling against stubby aerial drift.",
+      "opp": "Clean floor still lets Gouie set The Mire if you give up space."
+    },
+    {
+      "id": "mr",
+      "score": 9,
+      "ban": false,
+      "cl": "Low ceiling deletes Small Gouie early and long floor punishes his Run 13.",
+      "opp": "Watch high-% U-Throw if you drop neutral."
+    },
+    {
+      "id": "fc",
+      "score": 4,
+      "ban": true,
+      "cl": "Only effective if you cleanly revert Big Gouie via Pummel.",
+      "opp": "Avoid: Fire Capital favors Gouie Mire setups and low-plat cross-up D-Air traps."
+    },
+    {
+      "id": "hh",
+      "score": 6,
+      "ban": false,
+      "cl": "Wide room to space around stubby aerials and The Mire.",
+      "opp": "Unchanged wide side BZ extends Small Gouie horizontal survival."
+    },
+    {
+      "id": "mp",
+      "score": 7,
+      "ban": false,
+      "cl": "Short side BZ deletes Small Gouie off Tipper F-Strong/B-Air early.",
+      "opp": "Short offstage distance makes Gouie Wall of Pain deadlier."
+    },
+    {
+      "id": "rw",
+      "score": 6,
+      "ban": false,
+      "cl": "Clean open floor lets F-Air, B-Air, U-Tilt, and D-Tilt wall out Run 13.",
+      "opp": "Higher ceiling slows vertical kills on Wt 68."
+    },
+    {
+      "id": "tp",
+      "score": 5,
+      "ban": false,
+      "cl": "Disjoints still control approach lanes cleanly.",
+      "opp": "High ceiling and wide BZ prolong Small Gouie stocks."
+    }
+  ],
+  "neutral": {
+    "plan": "Disciplined F-Air, B-Air, U-Tilt, and D-Tilt wall out his stubby aerial drift and Run 13. Stuff N-Special Inhale with disjoints instead of static shield; Parry The Mire (unblockable!); True CC interrupts Jab 1/2 cancels (Jab 3 is -29 to -24 on shield).",
+    "nfz": "Parry The Mire (unblockable ground puddle that cuts escape KB) and never static-shield against N-Special Inhale.",
+    "avoidApp": [
+      "Chasing Small Gouie recklessly offstage against his 5 jumps.",
+      "Disrespecting buffed 1.8.0 Big F-Special Lv3 knockback or enlarged Big Gouie grab."
+    ],
+    "avoidDef": [
+      "Standing beneath cross-up D-Air (hitfalls into enlarged 1.7.5 Big Gouie U-Strong).",
+      "Static-shielding N-Special Inhale or trying to block unblockable The Mire."
+    ],
+    "tools": [
+      "F-Air",
+      "B-Air",
+      "U-Tilt",
+      "D-Tilt",
+      "Parry",
+      "Pummel"
+    ],
+    "oos": [
+      {
+        "move": "Jab",
+        "safety": "-29 to -24",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "Dragdown Jab 3 is -29 to -24 on shield -> All 4 WD punishes."
+      }
+    ]
+  },
+  "advantage": {
+    "plan": "Dual-Stance Cash-Out: Kill Small Gouie (Wt 68) early with Tipper F-Strong/U-Strong/U-Air/B-Air. Juggle Big Gouie (Wt 105) and Pummel during Grabs to immediately revert him to 68 weight!",
+    "edgeguard": "Count his 5 air jumps + 1 U-Spec + 1 airdodge + 1 F-Spec 1 offstage and punish delayed 1.7.5 aerial ledge-grab frames (N-Air 25, F-Air 18, B-Air 28, U-Air 28, D-Air 25).",
+    "throws": {
+      "uthrow": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      },
+      "bthrow": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      },
+      "fthrow": {
+        "noDi": [],
+        "in": [
+          {
+            "move": "NS1",
+            "pct": "0–20%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "U-Tilt",
+            "pct": "30–180%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "B-Air",
+            "pct": "0–230%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "F-Air",
+            "pct": "0–300%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "U-Air",
+            "pct": "55–290%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "D-Air",
+            "pct": "120–200%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "F-Strong",
+            "pct": "0–140%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "D-Strong",
+            "pct": "0–75%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "D-Atk",
+            "pct": "85–130%",
+            "note": "DA Tipper % window"
+          },
+          {
+            "move": "U-Strong",
+            "pct": "100–185%",
+            "note": "Tipper % window"
+          }
+        ],
+        "out": [
+          {
+            "move": "NS1",
+            "pct": "0–20%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "D-Atk",
+            "pct": "85–100%",
+            "note": "Dash Attack Tipper % window"
+          }
+        ]
+      },
+      "spummel": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      }
+    },
+    "routes": [
+      {
+        "title": "Big -> Small Revert & Cash-Out (105 -> 68 Wt)",
+        "seq": [
+          "Grab",
+          "Pummel",
+          "F-Throw",
+          "Tipper F-Strong"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "Tipper F-Strong",
+              "Tipper U-Strong"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "D-Atk",
+              "NS1"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "Pummel"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Disjoint Wall-Out Confirm",
+        "seq": [
+          "D-Tilt",
+          "Tipper U-Tilt",
+          "Tipper U-Air"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "Tipper U-Strong"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "Tipper F-Air",
+              "Tipper B-Air"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "F-Throw"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "disadvantage": [
+    {
+      "threat": "F-Throw / U-Throw / D-Throw",
+      "chain": [
+        "Grab",
+        "F-Throw",
+        "U-Throw",
+        "D-Throw"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Mix Unpredictably",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Mix Unpredictably (In/Out/Neutral) · R: Watch Big N-Spec — 1.7.5 nerfed throw accel 2.2 -> 1.5; unpredictable DI stops free confirms."
+        }
+      ]
+    },
+    {
+      "threat": "Offstage Wall of Pain (F-Air/B-Air)",
+      "chain": [
+        "F-Air",
+        "B-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Out DI (Break Chain)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out or Neutral DI · R: Save DJ / Mix Drift — Break his slow vertical carry at key chain points to exhaust his 5 jumps."
+        },
+        {
+          "pct": "Neutral DI (Mix)",
+          "l": "neutral",
+          "r": "neutral",
+          "rule": "L: Out or Neutral DI · R: Save DJ / Mix Drift — Alternate Neutral DI to throw off his jump spacing and save double jump."
+        }
+      ]
+    },
+    {
+      "threat": "Hitfall D-Air -> U-Strong / Big F-Spec Lv3",
+      "chain": [
+        "D-Air",
+        "U-Strong",
+        "F-Spec"
+      ],
+      "windows": [
+        {
+          "pct": "Hitfall D-Air (Out)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out · R: Do Not Sit Underneath — Enlarged Big Gouie U-Strong hits grounded targets consistently; get out on D-Air."
+        },
+        {
+          "pct": "Big F-Spec Lv3 (Survival)",
+          "l": "up-in",
+          "r": "neutral",
+          "rule": "L: Up & In (Lv3) · R: Neutral — Respect buffed 1.8.0 Big F-Spec Lv3 knockback (sweet 8+0.95 / sour 8+0.85)."
+        }
+      ]
+    },
+    {
+      "threat": "The Mire (D-Special Puddle)",
+      "chain": [
+        "D-Spec"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Parry",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Space Around · R: Parry Mire — Unblockable Mire cuts escape KB; always Parry or stay clear."
+        }
+      ]
+    }
+  ]
+}

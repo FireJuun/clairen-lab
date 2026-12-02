@@ -1,0 +1,335 @@
+{
+  "id": "orcane",
+  "code": "OR",
+  "name": "Orcane",
+  "elem": "Water",
+  "mu": "-1",
+  "wt": 95,
+  "fall": 25,
+  "ff": 28.9,
+  "run": 19.8,
+  "phoneCard": {
+    "n": "Space tippers outside close-range sweetspots; Parry N-Special Droplet, drop NFZ (wipes Droplet & Bubbles!), and punish blocked D-Tilt (x0.5 pushback!).",
+    "k": "ALWAYS Pummel Orcane to destroy Puddle! Stand between Puddle & ledge; swing straight through hitbox-less Orcahop (which now deletes his Puddle!).",
+    "s": "Hold DI + ASDI Out of Bubbles (SSDI mult 0, untechable, 10f Parry lockout); do NOT floorhug inner D-Tilt; mix D-Throw techs."
+  },
+  "specials": {
+    "ns": "N-Spec (Droplet / Puddle): Parry Droplet and drop NFZ (deletes Droplet AND Bubbles!). Pummeling Orcane destroys Puddle!",
+    "fs": "F-Spec (Swipe): Bait and punish reworked F-Special swipe endlag offstage and in midrange.",
+    "us": "U-Spec (Puddle Teleport / Orcahop): Holding Shield on U-Special (Orcahop) has NO hitbox and destroys Puddle (1.7.3)—swing straight through it! Puddle Teleport is -41 to -28 on shield.",
+    "ds": "D-Spec (Bubbles) & 1.7.5: Bubbles have 0 SSDI (hold pure Left-Stick DI + ASDI Out, do NOT mash SDI), cannot be teched, lock Parry 10f, and vanish if Orcane is hit. 1.7.5: D-Tilt shield pushback halved (x0.5); standing grab buffed."
+  },
+  "stages": [
+    {
+      "id": "af",
+      "score": 8,
+      "ban": false,
+      "cl": "Top pick: simpler layout limits 0.44 friction slideoffs and Orcaboost setups.",
+      "opp": "Puddle under side plats still needs Pummel clears."
+    },
+    {
+      "id": "gd",
+      "score": 9,
+      "ban": false,
+      "cl": "Top pick: simpler layout limits 0.44 friction slideoffs and gives clean open-air juggles.",
+      "opp": "Wide floor lets Orcane threaten Hydroplane Empowered Strongs if Puddle lives."
+    },
+    {
+      "id": "hd",
+      "score": 4,
+      "ban": true,
+      "cl": "Tight side BZs can score early corner tippers.",
+      "opp": "Avoid: Hodojo favors 0.44 friction platform slideoffs and Orcaboost."
+    },
+    {
+      "id": "jv",
+      "score": 7,
+      "ban": false,
+      "cl": "Open center helps keep Orcane off platforms during juggles.",
+      "opp": "Flat ground gives clean Hydroplane Strong runways."
+    },
+    {
+      "id": "mr",
+      "score": 7,
+      "ban": false,
+      "cl": "Open-air U-Tilt/U-Air juggles avoid platform slideoffs cleanly.",
+      "opp": "Long floor aids Puddle camping if you give up space."
+    },
+    {
+      "id": "fc",
+      "score": 5,
+      "ban": false,
+      "cl": "Shrunk side BZ helps corner kills.",
+      "opp": "Low platforms feed 0.44 friction slideoff escapes."
+    },
+    {
+      "id": "hh",
+      "score": 6,
+      "ban": false,
+      "cl": "Wide room to avoid active Puddle.",
+      "opp": "Unchanged wide side BZ extends Orcane survival."
+    },
+    {
+      "id": "mp",
+      "score": 3,
+      "ban": true,
+      "cl": "Short offstage distance for edgeguards.",
+      "opp": "Avoid: Merchant Port favors Orcane slideoffs, Orcaboost, and tight Bubble traps."
+    },
+    {
+      "id": "rw",
+      "score": 7,
+      "ban": false,
+      "cl": "Zero low platforms removes 0.44 friction slideoffs completely.",
+      "opp": "Open floor supports Hydroplane bursts across Puddle."
+    },
+    {
+      "id": "tp",
+      "score": 6,
+      "ban": false,
+      "cl": "High open airspace helps avoid Bubble walls.",
+      "opp": "Wide layout lets Orcane reset Puddle safely."
+    }
+  ],
+  "neutral": {
+    "plan": "Choke out point-blank range (inner D-Tilt, U-Tilt, N-Air, buffed 1.7.5 Grab) with spaced tippers, Parry N-Special Droplet, and punish blocked D-Tilt (1.7.5 x0.5 shield pushback!) and lean-forward F-Tilt (shield-grab cleanly).",
+    "nfz": "NFZ deletes BOTH Droplet AND Bubbles! Combine NFZ with mandatory Pummels on every Grab to keep Puddle permanently off the stage.",
+    "avoidApp": [
+      "Running across active Puddle (feeds Hydroplane Empowered Strongs and Bubble Pop).",
+      "Disrespecting 0.44 friction Hydroplane bursts."
+    ],
+    "avoidDef": [
+      "Mashing Parry or SDI after hitting a Bubble (SSDI mult = 0, untechable, 10f Parry lockout—hold clean DI + ASDI Out instead).",
+      "Floorhugging inner D-Tilt sweetspot (tumbles super early—block & punish OoS)."
+    ],
+    "tools": [
+      "Tipper F-Tilt",
+      "Parry",
+      "D-Spec",
+      "Pummel",
+      "Shield Grab",
+      "WD OoS"
+    ],
+    "oos": [
+      {
+        "move": "D-Atk",
+        "safety": "-25 to -16",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "All 4 (early -25 to -23, late -23 to -16)."
+      },
+      {
+        "move": "F-Strong",
+        "safety": "-26 to -23",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "Full punish."
+      },
+      {
+        "move": "U-Strong",
+        "safety": "-26 to -21",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "All 4 (early -26 to -24, late -25 to -21)."
+      },
+      {
+        "move": "D-Strong",
+        "safety": "-38 to -35",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "All 4."
+      },
+      {
+        "move": "U-Spec",
+        "safety": "-41 to -28",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "Puddle Teleport — All 4."
+      }
+    ]
+  },
+  "advantage": {
+    "plan": "Keep Him Off Platforms (Wt 95 / Fall 25): Open-air U-Tilt/U-Air juggles avoid 0.44 friction platform slideoffs. ALWAYS Pummel before throwing offstage to wipe Puddle!",
+    "edgeguard": "Stand between Puddle & ledge, swing straight through hitbox-less Orcahop (which now destroys his Puddle in 1.7.3!), and bait/punish reworked F-Special swipe endlag.",
+    "throws": {
+      "uthrow": {
+        "noDi": [],
+        "in": [],
+        "out": [
+          {
+            "move": "F-Air",
+            "pct": "10–15%",
+            "note": "U-Throw DI Out (10–34%)"
+          },
+          {
+            "move": "NS1",
+            "pct": "15–34%",
+            "note": "sh NS1 neutral 15–34%"
+          }
+        ]
+      },
+      "bthrow": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      },
+      "fthrow": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      },
+      "spummel": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      }
+    },
+    "routes": [
+      {
+        "title": "Puddle-Wipe Grab & Open-Air Juggle (Wt 95 / Fall 25)",
+        "seq": [
+          "Grab",
+          "Pummel",
+          "U-Throw",
+          "F-Air",
+          "NS1"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "U-Tilt",
+              "Tipper U-Air"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "F-Air",
+              "NS1"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "Pummel"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "disadvantage": [
+    {
+      "threat": "Bubbles (D-Spec / U-Throw / F-Air)",
+      "chain": [
+        "D-Spec",
+        "U-Throw",
+        "F-Air"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Hold DI + ASDI Out",
+          "l": "up-out",
+          "r": "out",
+          "rule": "L: Hold DI Out / Up-Out · R: Hold ASDI Out (SSDI = 0) — Untechable & locks Parry 10f; hold clean DI + ASDI Out instead of mashing SDI/Parry."
+        }
+      ]
+    },
+    {
+      "threat": "D-Tilt Inner Sweetspot",
+      "chain": [
+        "D-Tilt",
+        "U-Air",
+        "B-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Mid / High % · No FH",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out (Mid/High %) · R: Do NOT FH Inner Hit — Tumbles super early; block & punish OoS (1.7.5 x0.5 shield pushback!)."
+        }
+      ]
+    },
+    {
+      "threat": "U-Tilt / F-Tilt DI Trap",
+      "chain": [
+        "U-Tilt",
+        "F-Tilt"
+      ],
+      "windows": [
+        {
+          "pct": "U-Tilt (DI Out)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out (U-Tilt) · R: Shield-Grab F-Tilt — DI Out escapes U-Tilt chains cleanly."
+        },
+        {
+          "pct": "F-Tilt (Up-In / Shield Grab)",
+          "l": "up-in",
+          "r": "neutral",
+          "rule": "L: Up-In (F-Tilt) · R: Shield-Grab F-Tilt — F-Tilt leans far forward; shield-grab cleanly on block."
+        }
+      ]
+    },
+    {
+      "threat": "D-Throw Tech Chase",
+      "chain": [
+        "Grab",
+        "D-Throw",
+        "D-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Mix Techs",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Mix Rolls / TIP · R: Vary Tech Timing — Do not autopilot one tech option into D-Strong or regrab."
+        }
+      ]
+    },
+    {
+      "threat": "B-Air & N-Air Bounce",
+      "chain": [
+        "N-Air",
+        "B-Air"
+      ],
+      "windows": [
+        {
+          "pct": "N-Air Bounce (Down-Out)",
+          "l": "down-out",
+          "r": "neutral",
+          "rule": "L: Down-Out (N-Air) · R: Save DJ vs. Weak B-Air — Escape N-Air bounce chains cleanly and never panic-burn DJ offstage on weak B-Air."
+        },
+        {
+          "pct": "Strong B-Air (Up-In)",
+          "l": "up-in",
+          "r": "neutral",
+          "rule": "L: Up-In (B-Air) · R: Save DJ vs. Weak B-Air — Strong B-Air breaks FH early; snap Up-In on kill hits."
+        }
+      ]
+    }
+  ]
+}

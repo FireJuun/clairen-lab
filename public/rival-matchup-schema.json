@@ -1,0 +1,306 @@
+{
+  "title": "RivalMatchupDossier",
+  "description": "Standardized data contract for a Rivals of Aether II matchup dossier against Clairen (Patch 1.8.0).",
+  "type": "object",
+  "required": [
+    "id",
+    "code",
+    "name",
+    "elem",
+    "mu",
+    "wt",
+    "fall",
+    "ff",
+    "run",
+    "phoneCard",
+    "specials",
+    "stages",
+    "neutral",
+    "advantage",
+    "disadvantage"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "elem": {
+      "type": "string",
+      "enum": [
+        "Air",
+        "Fire",
+        "Water",
+        "Earth"
+      ]
+    },
+    "mu": {
+      "type": "string",
+      "enum": [
+        "+2",
+        "+1",
+        "0",
+        "-1",
+        "-2",
+        "TBD"
+      ]
+    },
+    "wt": {
+      "type": "number"
+    },
+    "fall": {
+      "type": "number"
+    },
+    "ff": {
+      "type": "number"
+    },
+    "run": {
+      "type": "number"
+    },
+    "bigPhysics": {
+      "type": "object",
+      "properties": {
+        "wt": {
+          "type": "number"
+        },
+        "fall": {
+          "type": "number"
+        },
+        "ff": {
+          "type": "number"
+        },
+        "run": {
+          "type": "number"
+        }
+      }
+    },
+    "phoneCard": {
+      "type": "object",
+      "required": [
+        "n",
+        "k",
+        "s"
+      ],
+      "properties": {
+        "n": {
+          "type": "string"
+        },
+        "k": {
+          "type": "string"
+        },
+        "s": {
+          "type": "string"
+        }
+      }
+    },
+    "specials": {
+      "type": "object",
+      "required": [
+        "ns",
+        "fs",
+        "us",
+        "ds"
+      ],
+      "properties": {
+        "ns": {
+          "type": "string"
+        },
+        "fs": {
+          "type": "string"
+        },
+        "us": {
+          "type": "string"
+        },
+        "ds": {
+          "type": "string"
+        }
+      }
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "score",
+          "ban",
+          "cl",
+          "opp"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "af",
+              "gd",
+              "hd",
+              "jv",
+              "mr",
+              "fc",
+              "hh",
+              "mp",
+              "rw",
+              "tp"
+            ]
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "ban": {
+            "type": "boolean"
+          },
+          "cl": {
+            "type": "string"
+          },
+          "opp": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "neutral": {
+      "type": "object",
+      "required": [
+        "plan",
+        "nfz",
+        "avoidApp",
+        "avoidDef",
+        "tools",
+        "oos"
+      ],
+      "properties": {
+        "plan": {
+          "type": "string"
+        },
+        "nfz": {
+          "type": "string"
+        },
+        "avoidApp": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "avoidDef": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "oos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "move",
+              "safety",
+              "punishes",
+              "note"
+            ],
+            "properties": {
+              "move": {
+                "type": "string"
+              },
+              "safety": {
+                "type": "string"
+              },
+              "punishes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "advantage": {
+      "type": "object",
+      "required": [
+        "plan",
+        "edgeguard",
+        "throws",
+        "routes"
+      ],
+      "properties": {
+        "plan": {
+          "type": "string"
+        },
+        "edgeguard": {
+          "type": "string"
+        },
+        "throws": {
+          "type": "object"
+        },
+        "routes": {
+          "type": "array"
+        }
+      }
+    },
+    "disadvantage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "threat",
+          "chain",
+          "windows"
+        ],
+        "properties": {
+          "threat": {
+            "type": "string"
+          },
+          "chain": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "windows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "pct",
+                "l",
+                "r",
+                "rule"
+              ],
+              "properties": {
+                "pct": {
+                  "type": "string"
+                },
+                "l": {
+                  "type": "string"
+                },
+                "r": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

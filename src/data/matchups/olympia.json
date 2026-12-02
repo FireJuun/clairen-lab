@@ -1,0 +1,529 @@
+{
+  "id": "olympia",
+  "code": "OL",
+  "name": "Olympia",
+  "elem": "Earth",
+  "mu": "+1",
+  "wt": 78,
+  "fall": 33.07,
+  "ff": 40,
+  "run": 16.4,
+  "phoneCard": {
+    "n": "Wall out her zero-disjoint kit at tipper length; break Gem (N-Special) with sword pokes to kill Crystal Field & Frame-7 ACID OoS (D-Special Gem Dash)!",
+    "k": "Break offstage Gem immediately, punish #1 fall speed (33.07) with tech-chases & D-Air, and ledgehog U-Special.",
+    "s": "Do NOT fish floorhug-techs on U-Strong/D-Strong 1 (untechable in 1.7.5!); hold shield through U-Special (+5 stun); mix DI hard on U-Throw/U-Air cross-ups."
+  },
+  "specials": {
+    "ns": "N-Spec (Crystal Field / Gem): Breaking Gem with sword pokes deletes Crystal Field & puts it on CD (also deletes Rat Trick offstage); parry long-range N-Special Gem Tosses.",
+    "fs": "F-Spec (Focus / FADC): Split F-Special grabboxes + better aerial recovery drift (1.7.3–1.7.5); avoid static shield vs. FADC landings and track F-Special drift offstage.",
+    "us": "U-Spec: Multihits gained +5 shield stun (hold shield through all hits!). Ledgehog U-Special offstage.",
+    "ds": "D-Spec (Gem Dash / ACID) & 1.7.3–1.7.5: ACID cancels startup of Jab/Tilts/Strongs/Grab/Specials into Gem Dash (f7 OoS burst; buffered in 1.7.3). U-Strong & D-Strong Hit 1 lost auto-FH AND are untechable (force knockdown into Hit 2); full-charge Strongs Crystallize; enlarged inner F-Air (30->40)."
+  },
+  "stages": [
+    {
+      "id": "af",
+      "score": 9,
+      "ban": false,
+      "cl": "Top pick: clean spacing walls out her zero-disjoint kit and melts Wt 78 / Fall 33.07.",
+      "opp": "Watch Gem placement under low platforms."
+    },
+    {
+      "id": "gd",
+      "score": 8,
+      "ban": false,
+      "cl": "Clean open floor maximizes tipper D-Tilt, B-Air, F-Air, and N-Air walling.",
+      "opp": "Top platform helps Olympia mix landings."
+    },
+    {
+      "id": "hd",
+      "score": 4,
+      "ban": true,
+      "cl": "Early side BZ kills vs Wt 78.",
+      "opp": "Avoid: Tight triplat geometry helps Olympia close distance and trap landings with Crystal Field."
+    },
+    {
+      "id": "jv",
+      "score": 4,
+      "ban": true,
+      "cl": "Flat center helps sword spacing when Gem is broken.",
+      "opp": "Avoid: Tight layout favors Olympia scrap ranges and Crystal Field control."
+    },
+    {
+      "id": "mr",
+      "score": 9,
+      "ban": false,
+      "cl": "Top pick: spacious floor forces Olympia to cross sword walls without free ACID scraps.",
+      "opp": "Only dangerous if Crystal Field is left unbroken."
+    },
+    {
+      "id": "fc",
+      "score": 6,
+      "ban": false,
+      "cl": "Early kills off 1.8.0 side BZ shrink on Wt 78.",
+      "opp": "Low platforms assist Crystal Field trap setups."
+    },
+    {
+      "id": "hh",
+      "score": 7,
+      "ban": false,
+      "cl": "Spacious neutral keeps zero-disjoint approaches walled out.",
+      "opp": "Wide unchanged side BZ slightly extends Wt 78 horizontal survival."
+    },
+    {
+      "id": "mp",
+      "score": 6,
+      "ban": false,
+      "cl": "Fast edgeguards once offstage Gem is broken.",
+      "opp": "Tight quarters compress spacing toward f3 Jab / f7 ACID OoS."
+    },
+    {
+      "id": "rw",
+      "score": 7,
+      "ban": false,
+      "cl": "Wide open floor favors sword walling and tech-chases.",
+      "opp": "High ceiling delays vertical U-Strong kills slightly."
+    },
+    {
+      "id": "tp",
+      "score": 9,
+      "ban": false,
+      "cl": "Top pick: spacious neutral neutralizes f7 ACID range and gives safe landing lanes.",
+      "opp": "High platforms allow occasional FADC recovery mixups."
+    }
+  ],
+  "neutral": {
+    "plan": "Space tipper D-Tilt, B-Air, F-Air, and N-Air outside her zero-disjoint scrap range and f7 ACID OoS. Break N-Special Crystal Field on sight with sword pokes (deletes Crystal Field and puts it on CD); parry long-range N-Special Gem Tosses.",
+    "nfz": "Break the Gem directly with sword pokes to delete Crystal Field and shut down f7 ACID Gem Dash OoS, and parry long-range Gem Tosses.",
+    "avoidApp": [
+      "Point-blank scraps into f3 Jab, N-Air, or D-Tilt.",
+      "Whiffing over an active Crystal Field."
+    ],
+    "avoidDef": [
+      "Static shielding against FADC landings or releasing shield early against U-Special (+5 shield stun).",
+      "Fishing floorhug-techs on U-Strong / D-Strong Hit 1 (untechable in 1.7.5—forces knockdown into Hit 2)."
+    ],
+    "tools": [
+      "Tipper D-Tilt",
+      "B-Air",
+      "F-Air",
+      "N-Air",
+      "Parry",
+      "WD OoS"
+    ],
+    "oos": [
+      {
+        "move": "D-Atk",
+        "safety": "-24 to -22",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "Full punish."
+      },
+      {
+        "move": "F-Strong",
+        "safety": "-24 to -21",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "All 4."
+      },
+      {
+        "move": "U-Strong",
+        "safety": "-33 to -28",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "All 4."
+      },
+      {
+        "move": "D-Strong",
+        "safety": "-31 to -26",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "All 4."
+      }
+    ]
+  },
+  "advantage": {
+    "plan": "Extreme Glass Cannon (Wt 78 / Fall 33.07 [#1] / FF 40 [#1] / Grav 1.85 [#1]): Explodes to D-Tilt/Grab tech-chases, U-Tilt/U-Air juggles, and tipper D-Air spikes.",
+    "edgeguard": "Offstage, break Gem immediately to delete Rat Trick, track improved F-Special aerial drift & FADC, and ledgehog U-Special.",
+    "throws": {
+      "uthrow": {
+        "noDi": [
+          {
+            "move": "U-Tilt",
+            "pct": "0–29%",
+            "note": "Babydash U-Tilt"
+          },
+          {
+            "move": "U-Tilt",
+            "pct": "30–85%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "U-Strong",
+            "pct": "43–90%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "B-Air",
+            "pct": "10–160%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "U-Air",
+            "pct": "70–170%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "D-Strong",
+            "pct": "0–50%",
+            "note": "Tipper % window"
+          }
+        ],
+        "in": [
+          {
+            "move": "U-Tilt",
+            "pct": "0–20%",
+            "note": "Babydash U-Tilt"
+          },
+          {
+            "move": "U-Tilt",
+            "pct": "20–85%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "U-Strong",
+            "pct": "50–90%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "B-Air",
+            "pct": "0–165%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "U-Air",
+            "pct": "70–175%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "D-Air",
+            "pct": "40–120%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "D-Strong",
+            "pct": "0–50%",
+            "note": "Tipper % window"
+          }
+        ],
+        "out": [
+          {
+            "move": "D-Tilt",
+            "pct": "0–17%",
+            "note": "Babydash D-Tilt (U-Throw DI Out 0–86%)"
+          },
+          {
+            "move": "NS1",
+            "pct": "22–71%",
+            "note": "Dash NS1"
+          },
+          {
+            "move": "F-Air",
+            "pct": "70%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "D-Atk",
+            "pct": "24–33%",
+            "note": "Sour DA"
+          },
+          {
+            "move": "Tipper D-Atk",
+            "pct": "34–86%",
+            "note": "Tipper DA"
+          },
+          {
+            "move": "F-Strong",
+            "pct": "30–79%",
+            "note": "Dash -> F-Strong"
+          }
+        ]
+      },
+      "bthrow": {
+        "noDi": [],
+        "in": [
+          {
+            "move": "NS1",
+            "pct": "65–275%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "B-Air",
+            "pct": "115–245%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "F-Air",
+            "pct": "0–270%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "U-Air",
+            "pct": "140–245%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "D-Air",
+            "pct": "85–220%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "F-Strong",
+            "pct": "50–200%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "D-Strong",
+            "pct": "50–165%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "U-Strong",
+            "pct": "175–215%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "D-Atk",
+            "pct": "100–195%",
+            "note": "DA Tipper % window"
+          }
+        ],
+        "out": []
+      },
+      "fthrow": {
+        "noDi": [],
+        "in": [
+          {
+            "move": "NS1",
+            "pct": "145–555%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "U-Tilt",
+            "pct": "165–415%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "B-Air",
+            "pct": "220–515%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "F-Air",
+            "pct": "0–505%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "U-Air",
+            "pct": "190–510%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "D-Air",
+            "pct": "125–495%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "F-Strong",
+            "pct": "100–405%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "D-Strong",
+            "pct": "90–375%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "D-Atk",
+            "pct": "230–365%",
+            "note": "DA Tipper % window"
+          }
+        ],
+        "out": []
+      },
+      "spummel": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      }
+    },
+    "routes": [
+      {
+        "title": "Extreme Glass Cannon Pillar (Wt 78 / Fall 33.07)",
+        "seq": [
+          "Grab",
+          "U-Throw",
+          "U-Tilt",
+          "Tipper U-Air",
+          "Tipper D-Air"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "Tipper U-Strong",
+              "Tipper D-Air"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "NS1",
+              "F-Strong"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "U-Throw"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gem Break -> D-Tilt Tech-Chase Explode",
+        "seq": [
+          "Tipper D-Tilt",
+          "Grab",
+          "B-Throw",
+          "Tipper F-Strong"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "Tipper F-Strong",
+              "Tipper U-Strong"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "Tipper F-Air",
+              "Tipper D-Atk"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "U-Throw"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "disadvantage": [
+    {
+      "threat": "U-Strong / D-Strong Hit 1",
+      "chain": [
+        "U-Strong",
+        "D-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Untechable 1.7.5",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Shield / Space · R: Do NOT FH-Tech — Untechable in 1.7.5; block/space instead of floorhugging into Hit 2."
+        }
+      ]
+    },
+    {
+      "threat": "Low–Mid % Jab / D-Tilt Scraps",
+      "chain": [
+        "Jab",
+        "D-Tilt"
+      ],
+      "windows": [
+        {
+          "pct": "Low–Mid % · True CC / FH",
+          "l": "down",
+          "r": "down",
+          "rule": "L: Down (True CC) · R: Floorhug — Reverse lazy Jab/D-Tilt chains early (respect Grab & Strongs)."
+        }
+      ]
+    },
+    {
+      "threat": "Crystallized State (Pop)",
+      "chain": [
+        "N-Spec",
+        "U-Spec",
+        "F-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Pop Window · DI / ASDI Away",
+          "l": "out",
+          "r": "out",
+          "rule": "L: Optimal Pop DI · R: ASDI / SDI Pop — Triggers a 2nd pop when hitstun ends/lands; DI/ASDI away from U-Spec/F-Air lines."
+        }
+      ]
+    },
+    {
+      "threat": "U-Throw -> U-Air / B-Air Cross-Ups",
+      "chain": [
+        "Grab",
+        "U-Throw",
+        "U-Air",
+        "B-Air"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Mix DI Hard",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Mix DI Hard (Out vs. In) · R: Watch Reverse — Never autopilot one direction or reverse hits carry into U-Spec/F-Air kills."
+        }
+      ]
+    },
+    {
+      "threat": "U-Special on Shield & Finishers",
+      "chain": [
+        "U-Spec",
+        "F-Air"
+      ],
+      "windows": [
+        {
+          "pct": "U-Spec (Hold Shield / Out)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out (U-Spec) · R: Hold Shield — Hold shield through U-Special (+5 stun); snap perpendicular DI on kill hits."
+        },
+        {
+          "pct": "F-Air Finisher (Up & In)",
+          "l": "up-in",
+          "r": "neutral",
+          "rule": "L: Up & In (F-Air) · R: Neutral — Snap survival DI Up & In against enlarged inner F-Air (30->40) kill hits."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,520 @@
+{
+  "id": "clairen",
+  "code": "CL",
+  "name": "Clairen",
+  "elem": "Fire",
+  "mu": "0",
+  "wt": 87,
+  "fall": 28.35,
+  "ff": 32.3,
+  "run": 20.1,
+  "phoneCard": {
+    "n": "Dash-dance outside tipper F-Tilt range; whiff punish D-Tilt & sloppy landing F-Air with Grab or WD OoS.",
+    "k": "Tipper F-Throw/B-Throw 50-50s at 85%+; intercept linear U-Spec/F-Spec recovery with hanging B-Air or tipper D-Air.",
+    "s": "DI Out on sour combos & U-Throw mid-%; mix DI In/Out on B-Throw/F-Throw so opponent cannot auto-space tipper F-Strong."
+  },
+  "specials": {
+    "ns": "N-Spec (NS1/NS2): Uncharged NS1 combos on tipper; shield and WD punish (-22+ on close hit).",
+    "fs": "F-Spec: Burst recovery & horizontal mix; reactable startup, shield for guaranteed WD D-Strong / Grab.",
+    "us": "U-Spec: Two-hit vertical slash; punish sweetspot ledge snap or intercept startup below stage with D-Air.",
+    "ds": "D-Spec (Counter/NFZ): Zero projectiles in ditto; only fear counter on predictable multi-hit N-Air or recovery."
+  },
+  "stages": [
+    {
+      "id": "af",
+      "score": 7,
+      "ban": false,
+      "cl": "Low side platforms extend tipper U-Tilt & U-Air shark chains cleanly.",
+      "opp": "Opponent gets identical tech-chase extensions on slanted plats."
+    },
+    {
+      "id": "gd",
+      "score": 7,
+      "ban": false,
+      "cl": "Clean dash-dance floor with high top plat for safe landing mixups.",
+      "opp": "Wide enough for patient mirror dash-dancing; 1.8.0 side BZ helps early tipper F-Strong."
+    },
+    {
+      "id": "hd",
+      "score": 8,
+      "ban": false,
+      "cl": "Classic neutral spacing; tight 1.8.0 side blastzones reward corner tipper F-Strong & B-Air.",
+      "opp": "Compact tri-plat makes mirror juggles explosive off a single U-Throw."
+    },
+    {
+      "id": "jv",
+      "score": 8,
+      "ban": false,
+      "cl": "Bi-plat open center maximizes ground whiff-punishing and clean grab conversions.",
+      "opp": "No top platform means landing from U-Air chains requires crisp drift."
+    },
+    {
+      "id": "mr",
+      "score": 7,
+      "ban": false,
+      "cl": "Long neutral runway favors reactive footsies and corner carry.",
+      "opp": "Elevated outer platforms let opponent escape corner pressure safely."
+    },
+    {
+      "id": "fc",
+      "score": 6,
+      "ban": false,
+      "cl": "Low platforms offer instant tipper U-Tilt ladders and waveland grabs.",
+      "opp": "1.8.0 side BZ shrink makes stray corner tippers lethal for both sides."
+    },
+    {
+      "id": "hh",
+      "score": 5,
+      "ban": false,
+      "cl": "Extra room to reset neutral if you lead on footsies.",
+      "opp": "Wider unchanged side BZ drags out F-Strong & B-Air kill percents."
+    },
+    {
+      "id": "mp",
+      "score": 8,
+      "ban": false,
+      "cl": "Tightest horizontal kills on 1.8.0; dominant if you win scrambles & ledge traps.",
+      "opp": "High volatility—one tipper F-Tilt at ledge swings the stock."
+    },
+    {
+      "id": "rw",
+      "score": 6,
+      "ban": false,
+      "cl": "Open floor favors pure ground dash-dance and Grab whiff punishes.",
+      "opp": "Single high platform makes sharking predictable if opponent camps top."
+    },
+    {
+      "id": "tp",
+      "score": 5,
+      "ban": false,
+      "cl": "High platforms help recover safely against mirror edgeguards.",
+      "opp": "Unchanged wide side BZ dulls horizontal tipper confirms."
+    }
+  ],
+  "neutral": {
+    "plan": "The ditto is a razor-thin spacing war around tipper F-Tilt and D-Tilt range. Stay grounded, micro-dash in and out of sword tip range to bait whiffed pokes, and convert every close-range shield contact into WD OoS Grab or U-Tilt. Never jump mindlessly at mid-range where opponent F-Air and U-Air beat your rise.",
+    "nfz": "No projectiles exist in the mirror, so D-Spec only triggers NFZ on direct counter activations. Watch for defensive D-Spec when sharking with obvious U-Air strings or hitting opponent recovery—empty land into Grab blows up counter habits.",
+    "avoidApp": [
+      "Full-hop raw F-Air from neutral (loses to dash-back D-Tilt or instant U-Tilt anti-air).",
+      "Auto-piloting D-Atk on shield (easily WD Grabbed or WD D-Stronged).",
+      "Over-extending grounded F-Spec in neutral without hit confirm."
+    ],
+    "avoidDef": [
+      "Holding Shield too long at tipper spacing (invites tomahawk Grab and shield-poke D-Tilt).",
+      "Immediate double-jump out of sour hitstun (gets clipped by tipper U-Air or F-Air).",
+      "Recovering high with predictable F-Spec onto stage without mixing ledge snap."
+    ],
+    "tools": [
+      "D-Tilt",
+      "Tipper F-Tilt",
+      "N-Air",
+      "Grab",
+      "WD OoS",
+      "U-Tilt"
+    ],
+    "oos": [
+      {
+        "move": "D-Atk",
+        "safety": "-26",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "Explode on block every time; crossup goes straight into WD D-Strong."
+      },
+      {
+        "move": "F-Spec",
+        "safety": "-28",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "Massive endlag if clipped on shield—turn around WD F-Strong for stocks."
+      },
+      {
+        "move": "F-Strong",
+        "safety": "-25",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "At max tipper pushback (1.7.5), WD Grab/U-Tilt reaches cleanly; close hit gets F-Strong."
+      },
+      {
+        "move": "D-Strong",
+        "safety": "-22",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong"
+        ],
+        "note": "Wait for both front and back hits before releasing shield, then WD in."
+      },
+      {
+        "move": "N-Spec",
+        "safety": "-23",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong"
+        ],
+        "note": "Uncharged NS1 on close block is guaranteed WD U-Tilt or WD D-Strong."
+      },
+      {
+        "move": "F-Tilt",
+        "safety": "-17",
+        "punishes": [
+          "Shield Grab"
+        ],
+        "note": "Only Shield Grab if spaced poorly inside sword hilt; spaced tipper is safe vs WD."
+      },
+      {
+        "move": "U-Spec",
+        "safety": "-30",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "Landed on stage = full charge F-Strong punish."
+      }
+    ]
+  },
+  "advantage": {
+    "plan": "At Wt 87 and Fall 28.35, Clairen sits right in the sweetspot for tipper U-Tilt juggles, N-Air extensions, and tech-chase grabs. Prioritize keeping her above you without platforms or pinned at the corner where sour F-Air into tipper F-Strong ends stocks at 80–95% on 1.8.0 stages.",
+    "edgeguard": "Force low recovery by taking ledge or threatening hanging B-Air at horizontal F-Spec height. Against low U-Spec, drop-off tipper D-Air or ledge-drop B-Air intercepts the startup cleanly. If she burns double jump early, run-off F-Air seals the stock.",
+    "throws": {
+      "uthrow": {
+        "noDi": [
+          {
+            "move": "U-Tilt",
+            "pct": "0–45%",
+            "note": "Free sour or tipper juggle starter"
+          },
+          {
+            "move": "U-Air",
+            "pct": "40–95%",
+            "note": "Full-hop tipper U-Air chain"
+          },
+          {
+            "move": "Tipper F-Air",
+            "pct": "75–110%",
+            "note": "Leads to corner carry / edgeguard"
+          }
+        ],
+        "in": [
+          {
+            "move": "Tipper U-Tilt",
+            "pct": "0–55%",
+            "note": "Pivot U-Tilt hits tipper cleanly"
+          },
+          {
+            "move": "Tipper U-Air",
+            "pct": "50–105%",
+            "note": "Immediate jump catches DI In"
+          },
+          {
+            "move": "Tipper B-Air",
+            "pct": "85–120%",
+            "note": "RAR tipper kill near side BZ"
+          }
+        ],
+        "out": [
+          {
+            "move": "D-Tilt",
+            "pct": "0–35%",
+            "note": "Dash forward tipper D-Tilt extension"
+          },
+          {
+            "move": "F-Air",
+            "pct": "35–85%",
+            "note": "Dash jump catches drift away"
+          },
+          {
+            "move": "N-Air",
+            "pct": "20–70%",
+            "note": "Keeps corner pressure intact"
+          }
+        ]
+      },
+      "bthrow": {
+        "noDi": [
+          {
+            "move": "D-Atk",
+            "pct": "0–30%",
+            "note": "Tech chase setup on flat stage"
+          },
+          {
+            "move": "Tipper F-Tilt",
+            "pct": "55–95%",
+            "note": "Dash back-out spacing at ledge"
+          },
+          {
+            "move": "Tipper F-Strong",
+            "pct": "80–115%",
+            "note": "True punish if opponent misses DI"
+          }
+        ],
+        "in": [
+          {
+            "move": "U-Tilt",
+            "pct": "0–50%",
+            "note": "Turnaround U-Tilt catches DI In"
+          },
+          {
+            "move": "Tipper F-Strong",
+            "pct": "70–105%",
+            "note": "Step back + tipper F-Strong kills"
+          },
+          {
+            "move": "Tipper U-Strong",
+            "pct": "95–125%",
+            "note": "Clean anti-air kill read"
+          }
+        ],
+        "out": [
+          {
+            "move": "F-Spec",
+            "pct": "40–75%",
+            "note": "Burst chase into offstage position"
+          },
+          {
+            "move": "Tipper B-Air",
+            "pct": "75–110%",
+            "note": "Dash RAR catches away drift at ledge"
+          }
+        ]
+      },
+      "fthrow": {
+        "noDi": [
+          {
+            "move": "D-Tilt",
+            "pct": "0–35%",
+            "note": "Dash forward tech-chase starter"
+          },
+          {
+            "move": "Tipper F-Tilt",
+            "pct": "50–90%",
+            "note": "Sends straight offstage"
+          },
+          {
+            "move": "Tipper F-Strong",
+            "pct": "85–120%",
+            "note": "Punishes lazy neutral DI"
+          }
+        ],
+        "in": [
+          {
+            "move": "Tipper U-Tilt",
+            "pct": "0–50%",
+            "note": "Instant step-in tipper stun"
+          },
+          {
+            "move": "Tipper F-Strong",
+            "pct": "75–110%",
+            "note": "Micro-step back into tipper sweetspot"
+          }
+        ],
+        "out": [
+          {
+            "move": "F-Air",
+            "pct": "35–80%",
+            "note": "Dash jump F-Air pushes offstage"
+          },
+          {
+            "move": "Tipper D-Air",
+            "pct": "70–105%",
+            "note": "Offstage spike read at ledge"
+          }
+        ]
+      },
+      "spummel": {
+        "noDi": [
+          {
+            "move": "Tipper F-Strong",
+            "pct": "75–120%",
+            "note": "Raw tipper kill off special pummel break"
+          },
+          {
+            "move": "Tipper U-Tilt",
+            "pct": "0–65%",
+            "note": "Starts full pillar combo"
+          }
+        ],
+        "in": [
+          {
+            "move": "Tipper U-Strong",
+            "pct": "85–125%",
+            "note": "Instant vertical confirm"
+          },
+          {
+            "move": "Grab",
+            "pct": "0–45%",
+            "note": "Re-grab loop if they hold shield/in"
+          }
+        ],
+        "out": [
+          {
+            "move": "Tipper F-Tilt",
+            "pct": "45–95%",
+            "note": "Reaches drifting opponent cleanly"
+          },
+          {
+            "move": "F-Air",
+            "pct": "25–75%",
+            "note": "Follows drift into corner"
+          }
+        ]
+      }
+    },
+    "routes": [
+      {
+        "title": "Bread & Butter Tipper Pillar",
+        "seq": [
+          "D-Tilt",
+          "Tipper U-Tilt",
+          "N-Air",
+          "Tipper F-Air"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "Tipper U-Air",
+              "Tipper U-Strong"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "F-Air",
+              "Tipper B-Air"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "U-Throw"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sour Aerial Confirm (Kill Window 75–110%)",
+        "seq": [
+          "N-Air",
+          "Tipper F-Strong"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "Tipper U-Strong"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "Tipper F-Tilt",
+              "F-Spec"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "D-Tilt",
+              "Grab"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "disadvantage": [
+    {
+      "threat": "F-Throw / B-Throw Tipper F-Strong 50-50",
+      "chain": [
+        "Grab",
+        "F-Throw",
+        "Tipper F-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "0–50%",
+          "l": "out",
+          "r": "down",
+          "rule": "DI Out + ASDI Down to force tech-chase instead of direct U-Tilt juggle."
+        },
+        {
+          "pct": "50–85%",
+          "l": "down-out",
+          "r": "out",
+          "rule": "DI Down-Out + SSDI Out to slip past grounded tipper F-Tilt/F-Strong range."
+        },
+        {
+          "pct": "85%+",
+          "l": "up-in",
+          "r": "in",
+          "rule": "Survival DI Up-In on tipper F-Strong; mix throw DI so she whiffs the sweetspot."
+        }
+      ]
+    },
+    {
+      "threat": "Tipper U-Tilt -> U-Air / F-Strong Juggle",
+      "chain": [
+        "Tipper U-Tilt",
+        "U-Air",
+        "Tipper F-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "0–45%",
+          "l": "out",
+          "r": "down-out",
+          "rule": "DI Out + ASDI Down-Out to land fast and tech away from center."
+        },
+        {
+          "pct": "45–90%",
+          "l": "out",
+          "r": "out",
+          "rule": "Full DI Out to escape second tipper U-Air; save double jump until drift clears sword."
+        },
+        {
+          "pct": "90%+",
+          "l": "down-out",
+          "r": "out",
+          "rule": "DI Down-Out against horizontal finishers, or switch Up-In if she commits to U-Strong."
+        }
+      ]
+    },
+    {
+      "threat": "Ledge Tipper D-Air Spike / Edgeguard",
+      "chain": [
+        "F-Tilt",
+        "Tipper D-Air"
+      ],
+      "windows": [
+        {
+          "pct": "0–70%",
+          "l": "in",
+          "r": "in",
+          "rule": "DI In + ASDI In toward stage wall to tech walljump if clipped near ledge."
+        },
+        {
+          "pct": "70%+",
+          "l": "up-in",
+          "r": "in",
+          "rule": "Max Up-In to preserve U-Spec angle; avoid panicking F-Spec directly into her shield."
+        }
+      ]
+    }
+  ]
+}

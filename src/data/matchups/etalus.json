@@ -1,0 +1,343 @@
+{
+  "id": "etalus",
+  "code": "ET",
+  "name": "Etalus",
+  "elem": "Water",
+  "mu": "+1",
+  "wt": 106,
+  "fall": 27.6,
+  "ff": 37,
+  "run": 14.2,
+  "phoneCard": {
+    "n": "CC/Floorhug Dash Attack, Parry -2 F-Air, and drop NFZ (deletes BOTH Icicles & Ice!). Respect his near-largest cast grab and armored N-Special.",
+    "k": "Intercept his straight-up inactionable U-Special offstage with F-Air/B-Air/D-Air; Grab/Parry strips Ice Armor.",
+    "s": "Do NOT drop shield mid-F-Strong/U-Strong (1.7.3 shield-lock); when Frozen (94f), lock tech mixup before Frame 65."
+  },
+  "specials": {
+    "ns": "N-Spec (Hammer): Has 1 hit of Super Armor when Ice Armored (drops armor on recovery). Blocking N-Special stops shield regen until you hit, Pummel, or Parry him.",
+    "fs": "F-Spec (Icicles): Sets ice and controls space; Clairen NFZ deletes BOTH Icicles and Ice simultaneously!",
+    "us": "U-Spec: Launches straight up while inactionable offstage—meet him mid-rise with F-Air/B-Air/D-Air. Ice Armor U-Special super armor negates tipstun.",
+    "ds": "D-Spec (Freeze / Ice Armor): Iced D-Special freezes shield regen on block and freezes Clairen (94f; tech locks f65). Break Ice Armor via 30% damage, Grab, or Parry. Fully charged Strongs fire Ice Shards even WITHOUT Ice Armor (1.7.3)."
+  },
+  "stages": [
+    {
+      "id": "af",
+      "score": 9,
+      "ban": false,
+      "cl": "Compact clean layout denies long ice runways and accelerates offstage edgeguards.",
+      "opp": "Watch 0.43 friction platform slideoffs during vertical juggles."
+    },
+    {
+      "id": "gd",
+      "score": 9,
+      "ban": false,
+      "cl": "Clean layout denies long ice runways while giving crisp sword footsies.",
+      "opp": "High top plat gives occasional landing mixups."
+    },
+    {
+      "id": "hd",
+      "score": 8,
+      "ban": false,
+      "cl": "Compact tri-plat starves ice momentum and rewards fastfaller juggles.",
+      "opp": "Watch 0.43 friction platform slideoffs on low triplats."
+    },
+    {
+      "id": "jv",
+      "score": 7,
+      "ban": false,
+      "cl": "Clean flat mid-lane helps contest space before he sets ice.",
+      "opp": "Flat center gives Etalus room to slide if he wins neutral."
+    },
+    {
+      "id": "mr",
+      "score": 6,
+      "ban": false,
+      "cl": "Spacious neutral lets Clairen out-run his 14.2 base speed when ice-free.",
+      "opp": "Long floor becomes dangerous if Etalus establishes an ice runway."
+    },
+    {
+      "id": "fc",
+      "score": 3,
+      "ban": true,
+      "cl": "Only effective if NFZ keeps the floor permanently clear.",
+      "opp": "Avoid: Wide floor + low-plat slideoff geometry strongly favors Etalus ice runways and escapes."
+    },
+    {
+      "id": "hh",
+      "score": 6,
+      "ban": false,
+      "cl": "Offstage edgeguards remain strong if you force low U-Special.",
+      "opp": "Wide floor + unchanged side BZ helps heavy Wt 106 live longer."
+    },
+    {
+      "id": "mp",
+      "score": 8,
+      "ban": false,
+      "cl": "Compact floor starves ice setup space and leads straight into edgeguards.",
+      "opp": "Tight corners let his massive Grab and -2 F-Air trap shields."
+    },
+    {
+      "id": "rw",
+      "score": 7,
+      "ban": false,
+      "cl": "No low platforms for slideoff escapes on ground combos.",
+      "opp": "Open floor allows long ice slides if you give up space."
+    },
+    {
+      "id": "tp",
+      "score": 6,
+      "ban": false,
+      "cl": "High platforms help Clairen reset against ground ice.",
+      "opp": "Wide floor aids ice setup and extends heavy survival."
+    }
+  ],
+  "neutral": {
+    "plan": "Starve Ice & Punish Burst: Without ice, Etalus is sluggish (14.2 run). Contest space before he sets ice (F-Tilt, F-Special, U-Special waveland), and use NFZ to erase ice and icicles simultaneously. Blow Up Dash Attack & Parry F-Air: CC/Floorhug Dash Attack at low–mid % to stop jump/wavedash-cancel combos. Parry is the primary counter to -2 F-Air (also unfreezes shield and shatters Ice Armor!). Respect his near-largest cast grab (#2 largest in 1.7.3, increased again in 1.7.5).",
+    "nfz": "Clairen's No-Fun Zone deletes BOTH Icicles and Ice on the floor! Triggering NFZ strips Etalus's mobility engine, prevents Frozen Shield traps, and forces him into his sluggish 14.2 base run speed.",
+    "avoidApp": [
+      "Swinging lazily into armored N-Special or Ice-Armored Strongs/U-Special (super armor negates tipstun).",
+      "Running into anti-Floorhug D-Air."
+    ],
+    "avoidDef": [
+      "Sitting passively in shield on ice (feeds Freeze & his #2 largest standing Grab boosted in 1.7.3/1.7.5).",
+      "Dropping shield between Hit 1 and Hit 2 of F-Strong or U-Strong (1.7.3 +1 stun shield-lock)."
+    ],
+    "tools": [
+      "Floorhug",
+      "Parry",
+      "D-Spec",
+      "Grab",
+      "Tipper F-Tilt",
+      "WD OoS"
+    ],
+    "oos": [
+      {
+        "move": "F-Strong",
+        "safety": "-42 to -31",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "Hold through Hit 1 (1.7.3 shield-lock)."
+      },
+      {
+        "move": "U-Strong",
+        "safety": "-42 to -29",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "Hold through Hit 1 (1.7.3 shield-lock)."
+      },
+      {
+        "move": "D-Strong",
+        "safety": "-39 to -31",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "Full punish."
+      }
+    ]
+  },
+  "advantage": {
+    "plan": "Combo-Food Heavy (Weight 106 / Fall 27.6 / Grav 1.56): Juggle relentlessly with U-Tilt/U-Air/F-Air/N-Special; watch 0.43 friction platform slideoffs. Break Ice Armor via 30% damage, Grab, or Parry.",
+    "edgeguard": "#1 Win Condition: Etalus has no fast horizontal move to reach the wall—U-Special launches him straight up while inactionable. Meet him mid-rise with F-Air/B-Air/D-Air to strip his jump and repeat. Stay spaced from wall/ledge against Falling Beargrab (U-Air spike hitgrab) and wall-tech U-Air.",
+    "throws": {
+      "uthrow": {
+        "noDi": [],
+        "in": [],
+        "out": [
+          {
+            "move": "NS1",
+            "pct": "0–34%",
+            "note": "Dash NS1 (v1.6.0 Tipper range)"
+          },
+          {
+            "move": "F-Air",
+            "pct": "0–50%",
+            "note": "v1.6.0 Tipper range"
+          },
+          {
+            "move": "NS1",
+            "pct": "15–71%",
+            "note": "SH NS1 Neutral (v1.6.0 Tipper range)"
+          },
+          {
+            "move": "Tipper D-Atk",
+            "pct": "33–45%",
+            "note": "Tipper D-Attack (v1.6.0 Tipper range)"
+          },
+          {
+            "move": "F-Strong",
+            "pct": "23–40%",
+            "note": "Dash F-Strong (v1.6.0 Tipper range)"
+          }
+        ]
+      },
+      "bthrow": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      },
+      "fthrow": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      },
+      "spummel": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      }
+    },
+    "routes": [
+      {
+        "title": "Heavy Fastfaller Juggle -> Edgeguard Setup",
+        "seq": [
+          "Grab",
+          "U-Throw",
+          "NS1",
+          "F-Air",
+          "B-Air"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "U-Tilt",
+              "U-Air"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "NS1",
+              "F-Air"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "U-Throw"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Offstage U-Special Intercept Loop",
+        "seq": [
+          "F-Air",
+          "B-Air",
+          "D-Air"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "Tipper D-Air"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "Tipper B-Air"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "U-Throw"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "disadvantage": [
+    {
+      "threat": "Dash Attack (Low–Mid %)",
+      "chain": [
+        "D-Atk"
+      ],
+      "windows": [
+        {
+          "pct": "Low–Mid % · CC / FH",
+          "l": "down",
+          "r": "down",
+          "rule": "L: Down (CC) · R: Down (Floorhug) — CC/Floorhug early to shut down jump-cancel and wavedash-cancel starter routes."
+        }
+      ]
+    },
+    {
+      "threat": "F-Air Pressure (-2 on Shield)",
+      "chain": [
+        "F-Air",
+        "Grab"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Parry",
+          "l": "neutral",
+          "r": "neutral",
+          "rule": "L: Guard Grab · R: Parry — Normal OoS buttons lose/trade; Parry breaks pressure, unfreezes shield, and strips Ice Armor."
+        }
+      ]
+    },
+    {
+      "threat": "Frozen (D-Special / Spec Pummel)",
+      "chain": [
+        "D-Spec",
+        "S-Pummel",
+        "F-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "Lock < f65 / Tech f94",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Lock Tech Dir (< f65) · R: Auto-Tech f94 — Tech direction locks on Frame 65; mix Tech In Place vs. Rolls (F-Strong covers TIP + 1 roll; D-Strong covers both rolls)."
+        }
+      ]
+    },
+    {
+      "threat": "Multi-Hit Strongs & D-Air on Shield",
+      "chain": [
+        "F-Strong",
+        "U-Strong",
+        "D-Air"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Hold Shield",
+          "l": "neutral",
+          "r": "neutral",
+          "rule": "L: Hold Shield · R: Punish Endlag — Patch 1.7.3 prevents dropping shield between F-Strong/U-Strong hits; Patch 1.7.5 halved D-Air 1–2 pushback (x0.5) makes blocked D-Air punishable."
+        }
+      ]
+    },
+    {
+      "threat": "Offstage Beargrab (U-Air) & Icicles",
+      "chain": [
+        "F-Spec",
+        "U-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Offstage · Wall Tech",
+          "l": "in",
+          "r": "in",
+          "rule": "L: Mix Timing · R: Wall Tech — Save double jump/F-Special timing so Icicles do not strip resources into U-Air spikes."
+        }
+      ]
+    }
+  ]
+}

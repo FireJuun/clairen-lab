@@ -1,0 +1,357 @@
+{
+  "id": "wrastor",
+  "code": "WR",
+  "name": "Wrastor",
+  "elem": "Air",
+  "mu": "+2",
+  "wt": 71,
+  "fall": 22.6,
+  "ff": 28,
+  "run": 18.25,
+  "phoneCard": {
+    "n": "Own the air with disjoints (every trade wins vs. Wt 71!), Parry or hit Slipstream (parrying locks reactivation!), Parry fake D-Special, and Floorhug 0–20%.",
+    "k": "Cash out early (S-Pummel U-Throw DI Out -> U-Air purples at 66% Godai!); U-Special cannot sweetspot ledge (always pokes above—ledgehog/hit it!) and swat slow N-Special away from wall.",
+    "s": "Mix Slipstream carry DI hard (In early -> Down-Out to stage/plat); DI Out on D-Air (sends behind!) & U-Throw; ALWAYS tech D-Throw/D-Strong!"
+  },
+  "specials": {
+    "ns": "N-Spec (Tornado): Slow offstage recovery tool—swat slow N-Special away from wall cleanly with disjointed aerials.",
+    "fs": "F-Spec (Slipstream): Turns OFF if Wrastor or tornado is hit or parried (cannot reactivate if parried until re-thrown; do not waste NFZ). Tilts JC 12f early on hit (NOT on shield); 3 Double Jumps.",
+    "us": "U-Spec: Cannot sweetspot ledge (always pokes above—ledgehog or hit it!). Aerial-only Strongs (\"Claps\").",
+    "ds": "D-Spec & Patch 1.8.0: Parry fake D-Special into Tipper F/U-Strong (jumps back on shield at -18 -> punish with B-Air/F-Air OoS). 1.8.0: D-Strong grounded KB increased 6+0.6 -> 6+0.7 (bounces opponents higher, forcing Wrastor to chase higher for follow-ups)."
+  },
+  "stages": [
+    {
+      "id": "af",
+      "score": 9,
+      "ban": false,
+      "cl": "Compact kill-box deletes Wt 71 early off Tipper F-Strong, U-Strong, and U-Air.",
+      "opp": "Low platforms still allow occasional Slipstream extensions if you whiff."
+    },
+    {
+      "id": "gd",
+      "score": 9,
+      "ban": false,
+      "cl": "Compact kill-box—S-Pummel U-Throw DI Out -> Tipper U-Air purples at 66% on Godai ground!",
+      "opp": "Top platform helps Wrastor briefly reset jump landings."
+    },
+    {
+      "id": "hd",
+      "score": 4,
+      "ban": true,
+      "cl": "Tight side blastzones still reward stray tippers.",
+      "opp": "Avoid: Hodojo resets jump decay and aids Wrastor vertical platform combos."
+    },
+    {
+      "id": "jv",
+      "score": 9,
+      "ban": false,
+      "cl": "Compact kill-box with open center where sword disjoints own his airspace.",
+      "opp": "Side platforms still allow occasional Clap ladders."
+    },
+    {
+      "id": "mr",
+      "score": 8,
+      "ban": false,
+      "cl": "Compact ceiling/kill-box accelerates early tipper cash-outs vs Wt 71.",
+      "opp": "Long floor gives room to throw Slipstream if unpressured."
+    },
+    {
+      "id": "fc",
+      "score": 6,
+      "ban": false,
+      "cl": "Early side BZ kills vs Wt 71.",
+      "opp": "Low triplats can assist Slipstream carry resets."
+    },
+    {
+      "id": "hh",
+      "score": 6,
+      "ban": false,
+      "cl": "Disjoint trades still heavily favor Clairen.",
+      "opp": "Unchanged wide side BZ prolongs horizontal survival."
+    },
+    {
+      "id": "mp",
+      "score": 8,
+      "ban": false,
+      "cl": "Tight horizontal kill-box melts Wt 71 on any tipper B-Air/F-Strong.",
+      "opp": "Short corner increases volatility if caught in Slipstream carry."
+    },
+    {
+      "id": "rw",
+      "score": 7,
+      "ban": false,
+      "cl": "Clean open airspace lets U-Tilt, F-Air, and B-Air dominate.",
+      "opp": "Higher ceiling slows vertical U-Air/U-Strong kills slightly."
+    },
+    {
+      "id": "tp",
+      "score": 5,
+      "ban": false,
+      "cl": "Sword range still wins aerial trades.",
+      "opp": "High triplats and wide unchanged side BZ prolong stocks."
+    }
+  ],
+  "neutral": {
+    "plan": "Disjointed U-Tilt, F-Air, B-Air, and D-Tilt own his airspace and win every trade vs. Wt 71. Hit or Parry Slipstream (parrying locks reactivation until re-thrown), Parry D-Special into Tipper F/U-Strong, and Floorhug 0–20% (only Grab & U-Tilt spike beat FH early).",
+    "nfz": "Do not waste NFZ on Slipstream—simply hit or Parry Wrastor or the tornado to turn Slipstream OFF (parrying locks reactivation until re-thrown).",
+    "avoidApp": [
+      "Whiffing laggy midair swings into active Slipstream.",
+      "Swinging above him without counting his 3 Double Jumps."
+    ],
+    "avoidDef": [
+      "Static shield at 0%.",
+      "Holding pure Out during Slipstream carries, holding In/No DI on U-Throw, or missing mandatory D-Throw/D-Strong techs."
+    ],
+    "tools": [
+      "U-Tilt",
+      "F-Air",
+      "B-Air",
+      "D-Tilt",
+      "Parry",
+      "Floorhug"
+    ],
+    "oos": [
+      {
+        "move": "F-Tilt",
+        "safety": "-25 to -24",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "Full punish."
+      },
+      {
+        "move": "D-Tilt",
+        "safety": "-20 to -18",
+        "punishes": [
+          "WD D-Strong"
+        ],
+        "note": "WD D-Strong if hit by 1st active frame."
+      },
+      {
+        "move": "D-Atk",
+        "safety": "-28 to -20",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "All 4 (early -28 to -25, mid -25 to -22, late -23 to -20)."
+      },
+      {
+        "move": "F-Strong",
+        "safety": "-30 to -26",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "All 4."
+      },
+      {
+        "move": "U-Strong",
+        "safety": "-28 to -24",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "All 4 (rare level hit)."
+      },
+      {
+        "move": "D-Spec",
+        "safety": "-18",
+        "punishes": [
+          "B-Air",
+          "F-Air"
+        ],
+        "note": "Jumps back on shield—punish with B-Air / F-Air OoS."
+      }
+    ]
+  },
+  "advantage": {
+    "plan": "Ultra-Light Cash-Out (Wt 71 / Grav 1.10): Bait impatient Double Jumps with empty-hop/spaced U-Air and kill early with Tipper F-Strong/U-Strong/N-Air/B-Air.",
+    "edgeguard": "Offstage, U-Special cannot sweetspot ledge (always pokes above—easy ledgehog/intercept), swat slow N-Special away from wall, and space vs. wall-tech reversals.",
+    "throws": {
+      "uthrow": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      },
+      "bthrow": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      },
+      "fthrow": {
+        "noDi": [],
+        "in": [],
+        "out": [
+          {
+            "move": "Jab",
+            "pct": "0%",
+            "note": "Babydash Jab 0%."
+          }
+        ]
+      },
+      "spummel": {
+        "noDi": [],
+        "in": [],
+        "out": [
+          {
+            "move": "Tipper U-Air",
+            "pct": "0–~115%",
+            "note": "S-Pummel U-Throw DI Out (purples at 66% on Godai ground!)."
+          }
+        ]
+      }
+    },
+    "routes": [
+      {
+        "title": "Ultra-Light Early Cash-Out (Wt 71)",
+        "seq": [
+          "Grab",
+          "S-Pummel",
+          "U-Throw",
+          "Tipper U-Air"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "Tipper U-Strong",
+              "Tipper F-Strong"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "Tipper U-Air",
+              "Tipper B-Air"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "S-Pummel"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Parry D-Special / Slipstream Explode",
+        "seq": [
+          "Parry",
+          "Tipper F-Strong"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "Tipper U-Strong"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "Tipper F-Air",
+              "Tipper B-Air"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "U-Throw"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "disadvantage": [
+    {
+      "threat": "Slipstream Carry (N/F/U-Air -> Clap)",
+      "chain": [
+        "F-Spec",
+        "F-Air",
+        "U-Air",
+        "F-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "Early Carry (DI In)",
+          "l": "in",
+          "r": "neutral",
+          "rule": "L: Mix Hard! (In early -> Down-Out) · R: Never Pure Out — Holding In early breaks horizontal carry."
+        },
+        {
+          "pct": "Stage / Plat Tech (Down-Out)",
+          "l": "down-out",
+          "r": "down",
+          "rule": "L: Down-Out to Stage/Plat · R: Ready Tech — Switch Down-Out toward stage/platform to land and tech cleanly."
+        }
+      ]
+    },
+    {
+      "threat": "D-Air Cross-Up vs. Claps",
+      "chain": [
+        "D-Air",
+        "F-Strong",
+        "U-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "D-Air Hit (DI Out)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out on D-Air · R: Protect Closer BZ — D-Air sends BEHIND Wrastor; DI Out on D-Air itself drops the combo cleanly."
+        },
+        {
+          "pct": "Aerial Claps (Up & In)",
+          "l": "up-in",
+          "r": "neutral",
+          "rule": "L: Up & In vs. Claps · R: Protect Closer BZ — Snap survival DI Up & In on F-Strong/U-Strong Clap finishers."
+        }
+      ]
+    },
+    {
+      "threat": "U-Throw / B-Throw Mix",
+      "chain": [
+        "Grab",
+        "U-Throw",
+        "U-Air",
+        "U-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Out vs U-Throw",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out vs. U-Throw (mix B-Throw) · R: Never No/In DI — Never hold In/No DI on U-Throw (free U-Air -> U-Strong on Clairen's fall speed)."
+        }
+      ]
+    },
+    {
+      "threat": "D-Throw & D-Strong Spikes",
+      "chain": [
+        "D-Throw",
+        "D-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Always Tech",
+          "l": "down",
+          "r": "in",
+          "rule": "L: Ready Tech · R: Always Tech / Wall Tech — Mandatory tech check onstage/offstage (1.8.0 D-Strong bounces higher onstage: 6+0.6 -> 6+0.7)."
+        }
+      ]
+    }
+  ]
+}

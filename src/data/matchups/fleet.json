@@ -1,0 +1,317 @@
+{
+  "id": "fleet",
+  "code": "FL",
+  "name": "Fleet",
+  "elem": "Air",
+  "mu": "+1",
+  "wt": 85,
+  "fall": 20.6,
+  "ff": 24,
+  "run": 17,
+  "phoneCard": {
+    "n": "Sword cuts her bow/arrows, but do not auto-Counter F-Special—Parry delayed arrows/tornado and hit Fleet to pass Wind Chime back!",
+    "k": "Grab is your #1 kill opener past ~70% (mix Special Pummel + throw 50/50); track her 1 Slow Fall and hold ledge invincibly vs. U-Special.",
+    "s": "Fleet's advantage & edgeguards on Clairen are lethal—DI Out U-Tilt (~13%+), vary offstage drift (never autopilot full-in), and buffer Wall Tech vs. D-Air."
+  },
+  "specials": {
+    "ns": "N-Spec (Wind Chime): Empowered arrows attach a 3-second countdown explosion; hitting Fleet transfers Wind Chime back to her!",
+    "fs": "F-Spec (Jet Stream Tornado): NFZ deletes F-Special arrow/tornado instantly. Hit tornado during its 5f pre-active window or Parry so she cannot Slow-Fall bounce over shield.",
+    "us": "U-Spec: Hold ledge invincibly to force U-Special onstage into heavy landing lag (Tipper F-Strong / Grab). Count her single Slow Fall (ISF f6, up to 60f; ledge does NOT restore it).",
+    "ds": "D-Spec & NFZ: Parry stuns Fleet on D-Special. NFZ deletes F-Spec, Getup Special, and B-Throw arrow instantly (F/U-Strong, D-Air, D-Special vanish after 3f; Ledge Special after 2f). 1.7.5 increased Fleet's standing grab range."
+  },
+  "stages": [
+    {
+      "id": "af",
+      "score": 8,
+      "ban": false,
+      "cl": "Compact / low-ceiling layout rewards early Grab -> F-Strong kills and limits tornado zoning.",
+      "opp": "Platforms still let Fleet set up U-Tilt -> U-Air juggles."
+    },
+    {
+      "id": "gd",
+      "score": 9,
+      "ban": false,
+      "cl": "Compact / low-ceiling stage ideal for early Grab -> Tipper F-Strong kills.",
+      "opp": "Top platform helps Fleet occasionally reset Slow Fall landings."
+    },
+    {
+      "id": "hd",
+      "score": 7,
+      "ban": false,
+      "cl": "Compact tri-plat rewards crowding Fleet's 17 run speed.",
+      "opp": "Platforms aid Fleet's explosive vertical U-Air / U-Strong advantage."
+    },
+    {
+      "id": "jv",
+      "score": 8,
+      "ban": false,
+      "cl": "Low ceiling and flat center help Clairen's disjoints cut her bow/arrows.",
+      "opp": "No top platform makes escaping Fleet juggles require crisp DI Out."
+    },
+    {
+      "id": "mr",
+      "score": 8,
+      "ban": false,
+      "cl": "Low ceiling accelerates Grab -> F-Strong and tipper confirms.",
+      "opp": "Long floor gives Fleet space to fire F-Special if unpressured."
+    },
+    {
+      "id": "fc",
+      "score": 4,
+      "ban": true,
+      "cl": "Low platforms offer occasional tipper follow-ups.",
+      "opp": "Avoid: Wide stage aids tornado zoning and lets Fleet play delayed arrow traps."
+    },
+    {
+      "id": "hh",
+      "score": 6,
+      "ban": false,
+      "cl": "Bi-plat neutral stays clean if you cut arrows with sword pokes.",
+      "opp": "Unchanged wide side BZ delays horizontal F-Strong kill percents."
+    },
+    {
+      "id": "mp",
+      "score": 8,
+      "ban": false,
+      "cl": "Compact floor and tight side BZ make ledge Grab -> F-Strong lethal past ~70%.",
+      "opp": "Fleet edgeguards on Clairen hit hard near tight blastzones."
+    },
+    {
+      "id": "rw",
+      "score": 7,
+      "ban": false,
+      "cl": "Open floor favors Clairen's midrange disjoints over Fleet's modest 17 run.",
+      "opp": "High ceiling delays vertical kills slightly."
+    },
+    {
+      "id": "tp",
+      "score": 5,
+      "ban": false,
+      "cl": "Disjoints still contest ISF N-Air well on platforms.",
+      "opp": "Wide unchanged side BZ and high platforms aid Slow Fall escapes."
+    }
+  ],
+  "neutral": {
+    "plan": "Own Midrange Without Getting Baited: Clairen wins neutral because disjoints beat Fleet's modest run (17), bow, and ISF N-Air. Good Fleets bait auto-Counter with whiffed F-Special—mix Parry (stuns Fleet on D-Special, reflects Wind Chime/Tornado), dash-under, and spaced pokes. Respect Fleet's 1.7.5 increased standing grab range.",
+    "nfz": "NFZ deletes F-Special arrow/tornado, Getup Special, and B-Throw arrow instantly (F/U-Strong, D-Air, and D-Special vanish after 3f; Ledge Special after 2f). Never autopilot D-Spec Counter against obvious F-Special baits—mix Parry and dash-under.",
+    "avoidApp": [
+      "Auto-Countering whiffed F-Special baits instead of mixing Parry and dash-under.",
+      "Running into ISF N-Air or jumping into U-Tilt/F-Air anti-airs."
+    ],
+    "avoidDef": [
+      "Underestimating Fleet's explosive punish game once she gets in.",
+      "Floorhugging U-Tilt (~13%+) or holding pure inward drift offstage."
+    ],
+    "tools": [
+      "Grab",
+      "Parry",
+      "Tipper F-Tilt",
+      "D-Tilt",
+      "N-Air",
+      "WD OoS"
+    ],
+    "oos": [
+      {
+        "move": "D-Atk",
+        "safety": "-22 to -20",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong"
+        ],
+        "note": "No WD F-Strong."
+      },
+      {
+        "move": "D-Strong",
+        "safety": "-24 to -12",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "Early portion of D-Strong is -24 to -22."
+      }
+    ]
+  },
+  "advantage": {
+    "plan": "Floaty Cash-Out (Weight 85 / Grav 0.94): Long fastfaller juggles drop early—lean on Grab -> Special Pummel / F-Throw & B-Throw past ~70% (DI In dies to Tipper F-Strong near ledge) and tight Tipper N-Air 6 / F-Air 1 -> Grab / D-Strong / N-Special Lv2 confirms.",
+    "edgeguard": "Count her single Slow Fall (ISF active Frame 6, up to 60f; grabbing ledge does NOT restore it—must land onstage). Hold ledge invincibly to force U-Special onstage into heavy landing lag (Tipper F-Strong / Grab).",
+    "throws": {
+      "uthrow": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      },
+      "bthrow": {
+        "noDi": [],
+        "in": [
+          {
+            "move": "Tipper F-Strong",
+            "pct": "~70%+",
+            "note": "Rely on B-Throw/F-Throw DI In -> F-Strong near ledge past ~70%."
+          }
+        ],
+        "out": []
+      },
+      "fthrow": {
+        "noDi": [],
+        "in": [
+          {
+            "move": "Tipper F-Strong",
+            "pct": "~70%+",
+            "note": "Rely on B-Throw/F-Throw DI In -> F-Strong near ledge past ~70%."
+          }
+        ],
+        "out": []
+      },
+      "spummel": {
+        "noDi": [],
+        "in": [],
+        "out": [
+          {
+            "move": "Tipper U-Air",
+            "pct": "0–~105%",
+            "note": "Special Pummel -> U-Throw DI Out (purples at 67% from Godai ground)."
+          }
+        ]
+      }
+    },
+    "routes": [
+      {
+        "title": "Ledge Kill Grab 50/50 (~70%+)",
+        "seq": [
+          "Grab",
+          "S-Pummel",
+          "F-Throw",
+          "Tipper F-Strong"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "Tipper F-Strong"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "Tipper U-Air"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "B-Throw"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Tight Floaty Tipper Confirm",
+        "seq": [
+          "Tipper N-Air",
+          "Tipper F-Air",
+          "NS2"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "D-Strong",
+              "NS2"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "Grab",
+              "F-Throw"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "S-Pummel"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "disadvantage": [
+    {
+      "threat": "U-Tilt -> U-Air -> U-Strong",
+      "chain": [
+        "U-Tilt",
+        "U-Air",
+        "U-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "~13%+ · No FH",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out Early · R: Do NOT Floorhug — U-Tilt beats FH ~13%+; DI Out immediately so Clairen's fastfall weight does not eat 40–50% vertical juggles."
+        }
+      ]
+    },
+    {
+      "threat": "D-Throw / B-Throw 50/50",
+      "chain": [
+        "Grab",
+        "D-Throw",
+        "U-Air",
+        "U-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "D-Throw (DI Out)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out vs D-Throw · R: Hit Fleet to Pass Chime — D-Throw punishes DI In (U-Air -> U-Strong); vary throw DI and hit Fleet to pass Wind Chime back."
+        },
+        {
+          "pct": "B-Throw (Mix In)",
+          "l": "in",
+          "r": "neutral",
+          "rule": "L: Mix In vs B-Throw · R: Hit Fleet to Pass Chime — B-Throw punishes DI Out (3 arrows + Chime); vary throw DI and hit Fleet to pass Wind Chime back."
+        }
+      ]
+    },
+    {
+      "threat": "F-Special (Jet Stream Tornado)",
+      "chain": [
+        "F-Spec",
+        "N-Air",
+        "F-Air"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Parry / Hit 5f",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Away on Hit · R: Parry / Hit Early — Hit tornado during its 5f pre-active window or Parry so she cannot Slow-Fall bounce over shield."
+        }
+      ]
+    },
+    {
+      "threat": "Offstage D-Air Arrow & Edgeguards",
+      "chain": [
+        "F-Spec",
+        "D-Air",
+        "B-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Offstage · Wall Tech",
+          "l": "up-in",
+          "r": "in",
+          "rule": "L: Vary Offstage Drift · R: Buffer Wall Tech — Never hold pure inward drift offstage (hands free D-Air/B-Air/F-Strong snipes); expect & wall-tech D-Air after F-Special."
+        }
+      ]
+    }
+  ]
+}

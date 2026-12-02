@@ -1,0 +1,343 @@
+{
+  "id": "la-reina",
+  "code": "LR",
+  "name": "La Reina",
+  "elem": "Earth",
+  "mu": "0",
+  "wt": 101,
+  "fall": 24.5,
+  "ff": 35,
+  "run": 17.75,
+  "phoneCard": {
+    "n": "Out-run (20.1 vs 17.75) and camp her stubby normals; hit or throw Steel Chair (1.8.0: thrown Chair hits her + locks recall/roll until it lands!). Cross up her weak shield.",
+    "k": "Juggle her #3 hitstun gravity (1.60); disable Chair, then ledgehog her short U-Special—never get grabbed offstage into Loyal Fans!",
+    "s": "U-Air 3-Window DI: 0–55% = Out, 60%+ = Neutral DI, very high % = In! Break her 3x Pummel Gambit early."
+  },
+  "specials": {
+    "ns": "N-Spec (Steel Chair Recall — 1.8.0 Counterplay Buff!): Attacking Chair locks BOTH N-Spec Recall & D-Spec Ferrous Flip. 1.8.0: Grabbing & throwing an enemy Chair now has an active offensive hitbox, AND La Reina cannot recall or roll toward thrown Chair until it lands!",
+    "fs": "F-Spec (Command Grab): Beats shield & floorhug! Slow without Chair—space outside command grab range and punish whiffs.",
+    "us": "U-Spec (Command Grab): Beats shield & floorhug; short without Chair—disable/throw Chair and ledgehog cleanly.",
+    "ds": "D-Spec (Ferrous Flip) & Gambit: Locked when Chair is hit or thrown. F-Strong, U-Strong, F-Spec, and U-Spec are command grabs; U-Air spawns offstage Loyal Fans ring. Grappler's Gambit = up to 3 Attack vs. Special pummels (guessing right cancels throw immediately!). Standing grab buffed in 1.7.5."
+  },
+  "stages": [
+    {
+      "id": "af",
+      "score": 4,
+      "ban": true,
+      "cl": "Low platforms still aid vertical juggles.",
+      "opp": "Avoid: Cramped side BZs aid La Reina U-Air carries into early blastzone kills."
+    },
+    {
+      "id": "gd",
+      "score": 9,
+      "ban": false,
+      "cl": "Top pick: generous floor amplifies Clairen's 20.1 vs 17.75 speed advantage over stubby normals.",
+      "opp": "Top platform only offers limited Chair reset time."
+    },
+    {
+      "id": "hd",
+      "score": 6,
+      "ban": false,
+      "cl": "Triplats assist heavy juggles against Grav 1.60.",
+      "opp": "Compact side BZs help her U-Air carry threat."
+    },
+    {
+      "id": "jv",
+      "score": 7,
+      "ban": false,
+      "cl": "Clean flat floor favors camping her stubby normals and tossing Chair.",
+      "opp": "No top platform makes escaping command-grab corner traps require sharp movement."
+    },
+    {
+      "id": "mr",
+      "score": 9,
+      "ban": false,
+      "cl": "Top pick: long runway maximizes Clairen's 20.1 vs 17.75 speed advantage and Chair denial.",
+      "opp": "La Reina struggles to close gap without Chair Recall."
+    },
+    {
+      "id": "fc",
+      "score": 6,
+      "ban": false,
+      "cl": "Wide floor offers speed advantage if Chair stays disabled.",
+      "opp": "1.8.0 shrunk side BZs help U-Air corner carries."
+    },
+    {
+      "id": "hh",
+      "score": 8,
+      "ban": false,
+      "cl": "Unchanged wide side BZ blunts U-Air carry kills and rewards speed camping.",
+      "opp": "High plats give Chair setup breathing room."
+    },
+    {
+      "id": "mp",
+      "score": 5,
+      "ban": false,
+      "cl": "Fast Chair-less U-Special ledgehogs.",
+      "opp": "Tight side BZs amplify U-Air carries and corner command grabs."
+    },
+    {
+      "id": "rw",
+      "score": 4,
+      "ban": true,
+      "cl": "Open floor helps track Chair position.",
+      "opp": "Avoid: Cramped side BZs aid La Reina U-Air carries."
+    },
+    {
+      "id": "tp",
+      "score": 7,
+      "ban": false,
+      "cl": "Wide unchanged side BZ + speed advantage neutralize U-Air carries.",
+      "opp": "High platforms let her safely recall Chair if unpressured."
+    }
+  ],
+  "neutral": {
+    "plan": "Out-run (20.1 vs 17.75) and camp her stubby normals. Space outside F-Strong / F-Special command grabs, tap/throw her Steel Chair to shut down N-Special Recall and D-Special Ferrous Flip (1.8.0 thrown Chair hits her + locks recall/roll until it lands!), and cross up her weak shield with B-Air/N-Air outside buffed 1.7.5 shield-grab range.",
+    "nfz": "Steel Chair denial is the priority interaction—hit or grab-and-throw the Chair to lock out Ferrous Flip and Recall rather than relying on passive shielding.",
+    "avoidApp": [
+      "Sloppy spacing into D-Tilt floorhug scraps.",
+      "Running linearly into F-Strong or F-Special command grabs."
+    ],
+    "avoidDef": [
+      "Static shielding or floorhugging against a grappler (F-Strong, U-Strong, F-Spec, and U-Spec beat both shield and FH!).",
+      "Using static U-Air DI instead of switching Out (0–55%) -> Neutral (~60%+) -> In (very high %)."
+    ],
+    "tools": [
+      "Tipper F-Tilt",
+      "B-Air",
+      "N-Air",
+      "Grab",
+      "U-Tilt",
+      "WD OoS"
+    ],
+    "oos": [
+      {
+        "move": "D-Atk",
+        "safety": "-25 to -19",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "Full punish."
+      },
+      {
+        "move": "D-Strong",
+        "safety": "-25 to -19",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "All 4 (La Reina's hands hitbox is -21 to -19)."
+      }
+    ]
+  },
+  "advantage": {
+    "plan": "Heavy Combo Food (Wt 101 / Grav 1.60 [#3] / FF 35): Large body + high gravity eat U-Tilt/U-Air/F-Air/N-Special juggles cleanly.",
+    "edgeguard": "Disable/throw Steel Chair offstage—without Chair, F-Special is slow and U-Special is short and easy to ledgehog. Swat Chair-juggles with F-Air/B-Air while staying clear of offstage U-Air (Loyal Fans) / F-Special / B-Air reversals.",
+    "throws": {
+      "uthrow": {
+        "noDi": [
+          {
+            "move": "U-Tilt",
+            "pct": "4–17%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "U-Strong",
+            "pct": "11–30%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "B-Air",
+            "pct": "5–95%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "U-Air",
+            "pct": "45–108%",
+            "note": "Tipper % window"
+          }
+        ],
+        "in": [
+          {
+            "move": "U-Tilt",
+            "pct": "5–20%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "U-Strong",
+            "pct": "10–30%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "B-Air",
+            "pct": "15–105%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "U-Air",
+            "pct": "45–110%",
+            "note": "Tipper % window"
+          }
+        ],
+        "out": [
+          {
+            "move": "F-Air",
+            "pct": "10–35%",
+            "note": "U-Throw DI Out (10–53%)"
+          },
+          {
+            "move": "NS1",
+            "pct": "15–53%",
+            "note": "sh NS1 neutral"
+          }
+        ]
+      },
+      "bthrow": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      },
+      "fthrow": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      },
+      "spummel": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      }
+    },
+    "routes": [
+      {
+        "title": "Grav 1.60 Juggle & Chair Denial",
+        "seq": [
+          "Grab",
+          "U-Throw",
+          "Tipper U-Tilt",
+          "Tipper U-Air"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "Tipper U-Air",
+              "Tipper B-Air"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "F-Air",
+              "NS1"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "U-Throw"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cross-Up Shield Pressure -> Corner Push",
+        "seq": [
+          "B-Air",
+          "N-Air",
+          "Tipper F-Air"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "Tipper U-Tilt",
+              "Tipper U-Strong"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "Tipper F-Tilt",
+              "NS1"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "U-Throw"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "disadvantage": [
+    {
+      "threat": "U-Air Carry — 3-Window DI Matrix",
+      "chain": [
+        "U-Air",
+        "U-Air"
+      ],
+      "windows": [
+        {
+          "pct": "0–55% (DI Out)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: DI Out · R: (No SDI on Grabs) — DI In chains U-Airs and No DI still combos; hold Out early."
+        },
+        {
+          "pct": "~60%+ Mid–High (Neutral)",
+          "l": "neutral",
+          "r": "neutral",
+          "rule": "L: Neutral DI · R: (No SDI on Grabs) — DI In extends combos; DI Out carries straight into BZ; Neutral DI is the sweet spot!"
+        },
+        {
+          "pct": "Very High % (DI In)",
+          "l": "in",
+          "r": "neutral",
+          "rule": "L: DI In · R: (No SDI on Grabs) — Once DI In stops comboing, switch strictly to DI In for BZ survival."
+        }
+      ]
+    },
+    {
+      "threat": "Command Grabs & Throws",
+      "chain": [
+        "F-Spec",
+        "F-Strong",
+        "U-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Reactable DI",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Reactable DI · R: (No SDI on Grabs) — Long throw animations are reactable; watch BZ proximity & avoid DI-ing into stage edge vs. N-Air."
+        }
+      ]
+    },
+    {
+      "threat": "Grappler's Gambit (3× Pummels)",
+      "chain": [
+        "Grab",
+        "Pummel",
+        "S-Pummel"
+      ],
+      "windows": [
+        {
+          "pct": "Pummel 1 / 2 Break",
+          "l": "neutral",
+          "r": "neutral",
+          "rule": "L: — · R: Guess Attack vs. Special — Breaking on Pummel 1 or 2 cancels her entire throw reward."
+        }
+      ]
+    }
+  ]
+}

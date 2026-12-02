@@ -1,0 +1,353 @@
+{
+  "id": "maypul",
+  "code": "MA",
+  "name": "Maypul",
+  "elem": "Earth",
+  "mu": "0",
+  "wt": 82,
+  "fall": 28.3,
+  "ff": 36.25,
+  "run": 25.5,
+  "phoneCard": {
+    "n": "Abuse 0–30% Floorhug; FH Dash Attack 1 -> Shield/Parry Hit 2 (-21); NFZ deletes Seed, D-Air, AND Lily! MUST BAN Hyperborean Harbor.",
+    "k": "Swat DJ U-Air / F-Special before the wall with B-Air; once she hits wall, hold ledge to punish U-Special's 25f landing lag.",
+    "s": "HOLD BOTH STICKS UP (Double-Stick Up!) on Tether U-Air; DI Out U-Throw/U-Tilt/D-Tilt; clear Mark via shielding Strong/Lily, Grabbing, or Parrying."
+  },
+  "specials": {
+    "ns": "N-Spec (Seed / Watcher's Mark): NFZ deletes Seed, D-Air, AND Lily! Clear Mark by: Parrying, shielding any Strong, shielding Lily's bite, or Grabbing Maypul!",
+    "fs": "F-Spec: Negatively-disjointed horizontal burst—swat DJ U-Air & F-Special before the wall with tall B-Air.",
+    "us": "U-Spec (Tether / Uppercut): Universal Tether buffer (1.7.3). Once she hits wall (do NOT contest wall-cling tech!), hold ledge to force U-Special onstage (25f landing lag -> Tipper F-Strong/Grab).",
+    "ds": "D-Spec (Lily) & 1.7.3: Bait Lily (f11 bite) with Shield (clears Mark!), Parry, hit, or NFZ. Patch 1.7.3 widened U-Tilt's center deadzone (easier to challenge from above) & lowered base KB (6->5)."
+  },
+  "stages": [
+    {
+      "id": "af",
+      "score": 9,
+      "ban": false,
+      "cl": "Top pick: compact layout melts Wt 82 / Fall 28.3 short tech rolls and aids edgeguards.",
+      "opp": "Low platforms still allow occasional Tether mixups if Marked."
+    },
+    {
+      "id": "gd",
+      "score": 9,
+      "ban": false,
+      "cl": "Top pick: clean neutral floor to floorhug 0–30% scraps and bully her weak shield.",
+      "opp": "Top platform helps Maypul occasionally reset landings."
+    },
+    {
+      "id": "hd",
+      "score": 4,
+      "ban": true,
+      "cl": "Compact side BZs kill Wt 82 early.",
+      "opp": "Avoid: Hodojo favors Maypul platform speed and Mark setup traps."
+    },
+    {
+      "id": "jv",
+      "score": 7,
+      "ban": false,
+      "cl": "Open floor makes punishing 25f U-Special landing lag clean.",
+      "opp": "Flat ground gives Run 25.5 huge dash-dance burst lanes."
+    },
+    {
+      "id": "mr",
+      "score": 8,
+      "ban": false,
+      "cl": "Top pick: clean bi-plat geometry and strong edgeguard angles.",
+      "opp": "Long floor requires disciplined spacing against Run 25.5 bursts."
+    },
+    {
+      "id": "fc",
+      "score": 6,
+      "ban": false,
+      "cl": "Early side BZ kills vs Wt 82.",
+      "opp": "Low platforms help Maypul extend Tether U-Air strings."
+    },
+    {
+      "id": "hh",
+      "score": 2,
+      "ban": true,
+      "cl": "Worst stage in the matchup.",
+      "opp": "MUST BAN Hyperborean Harbor: wide layout and geometry heavily favor Maypul."
+    },
+    {
+      "id": "mp",
+      "score": 7,
+      "ban": false,
+      "cl": "Short offstage distance rewards 2-step edgeguarding and D-Air spikes.",
+      "opp": "Tight corner makes Tether 50/50s lethal when Marked."
+    },
+    {
+      "id": "rw",
+      "score": 6,
+      "ban": false,
+      "cl": "No low plats to disrupt tech-chases.",
+      "opp": "Wide open runway amplifies Run 25.5 neutral."
+    },
+    {
+      "id": "tp",
+      "score": 5,
+      "ban": false,
+      "cl": "Tall ceiling buys survival vs Tether U-Air.",
+      "opp": "Wide unchanged side BZ and high platforms favor Maypul mobility."
+    }
+  ],
+  "neutral": {
+    "plan": "Below ~30%, stay grounded & floorhug scraps (only U-Special, air D-Spec, f13 F-Air, Tipper F-Tilt, Grab beat FH). Bully her weak shield. FH Dash Attack 1 -> Shield/Parry Hit 2 (-21). Bait Lily (f11 bite) with Shield (clears Mark!), Parry, hit, or NFZ.",
+    "nfz": "Huge NFZ value: NFZ deletes Seed, D-Air, AND Lily! Actively clear Watcher's Mark before kill % by Parrying, shielding any Strong, shielding Lily's bite, or Grabbing Maypul.",
+    "avoidApp": [
+      "Running straight into Tipper F-Tilt.",
+      "Contesting her offstage wall-cling tech instead of holding ledge."
+    ],
+    "avoidDef": [
+      "Staying Marked at kill %.",
+      "Forgetting Double-Stick Up (BOTH sticks Up!) against Tether -> U-Air."
+    ],
+    "tools": [
+      "Floorhug",
+      "D-Spec",
+      "Parry",
+      "Shield",
+      "Grab",
+      "B-Air"
+    ],
+    "oos": [
+      {
+        "move": "D-Atk",
+        "safety": "-24 to -21",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "Full punish (FH Hit 1 -> Shield/Parry Hit 2)."
+      },
+      {
+        "move": "F-Strong",
+        "safety": "-24 to -22",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "All 4."
+      },
+      {
+        "move": "U-Strong",
+        "safety": "-23 to -20",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong"
+        ],
+        "note": "No WD F-Strong."
+      },
+      {
+        "move": "D-Strong",
+        "safety": "-28 to -26",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "D-Strong 1 — All 4."
+      },
+      {
+        "move": "D-Strong",
+        "safety": "-20 to -18",
+        "punishes": [
+          "WD D-Strong",
+          "WD U-Tilt"
+        ],
+        "note": "D-Strong 2 — WD D-Strong (WD U-Tilt if hit by 1st active frame)."
+      }
+    ]
+  },
+  "advantage": {
+    "plan": "Light Fastfaller (Wt 82 / Fall 28.3 / Grav 1.55): Short tech rolls melt to Clairen's punishes + offstage D-Air spikes. Grab also clears Watcher's Mark!",
+    "edgeguard": "2-Step Edgeguard: 1) Swat DJ U-Air & negatively-disjointed F-Special before wall with tall B-Air; 2) Once she hits wall (do NOT contest wall-cling tech!), hold ledge to force U-Special onstage (25f landing lag -> Tipper F-Strong/Grab).",
+    "throws": {
+      "uthrow": {
+        "noDi": [],
+        "in": [],
+        "out": [
+          {
+            "move": "NS1",
+            "pct": "0–11%",
+            "note": "Babydash NS1 (U-Throw DI Out 0–60%)"
+          },
+          {
+            "move": "NS1",
+            "pct": "0–38%",
+            "note": "Dash NS1"
+          },
+          {
+            "move": "F-Air",
+            "pct": "40–60%",
+            "note": "Tipper % window"
+          },
+          {
+            "move": "Tipper D-Atk",
+            "pct": "35–45%",
+            "note": "Tipper DA"
+          },
+          {
+            "move": "F-Strong",
+            "pct": "15–49%",
+            "note": "Dash -> F-Strong"
+          }
+        ]
+      },
+      "bthrow": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      },
+      "fthrow": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      },
+      "spummel": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      }
+    },
+    "routes": [
+      {
+        "title": "Mark-Clear Grab & Light Fastfaller Melt (Wt 82)",
+        "seq": [
+          "Grab",
+          "U-Throw",
+          "NS1",
+          "Tipper F-Strong"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "U-Tilt",
+              "Tipper U-Air"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "NS1",
+              "F-Strong"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "U-Throw"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "2-Step Offstage Wall & Ledge Punish",
+        "seq": [
+          "Tipper B-Air",
+          "Tipper F-Strong"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "Tipper D-Air"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "Tipper B-Air"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "U-Throw"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "disadvantage": [
+    {
+      "threat": "Tether -> U-Air vs. N-Air 50/50",
+      "chain": [
+        "U-Spec",
+        "U-Air",
+        "N-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Tether -> U-Air (BOTH UP!)",
+          "l": "up",
+          "r": "up",
+          "rule": "L: Up (U-Air) · R: HOLD UP (Double-Stick Up!) — Tether boosts U-Air ASDI; holding BOTH sticks UP pops you above the kill hit!"
+        },
+        {
+          "pct": "Top N-Air Mix (Out-Down)",
+          "l": "down-out",
+          "r": "up",
+          "rule": "L: Out-Down (top N-Air) · R: HOLD UP — Shift Left Stick Out-Down if she goes for top N-Air mixup."
+        }
+      ]
+    },
+    {
+      "threat": "U-Throw, U-Tilt, D-Tilt, U-Air",
+      "chain": [
+        "U-Throw",
+        "U-Tilt",
+        "D-Tilt",
+        "U-Air"
+      ],
+      "windows": [
+        {
+          "pct": "All % · DI Out",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: DI Out (mix U-Air) · R: Neutral — U-Throw has zero true combos on DI Out across most percents."
+        }
+      ]
+    },
+    {
+      "threat": "Dash Attack (2-Hit)",
+      "chain": [
+        "D-Atk"
+      ],
+      "windows": [
+        {
+          "pct": "All % · FH 1 -> Shield 2",
+          "l": "down",
+          "r": "down",
+          "rule": "L: Down (Hit 1) -> Shield Hit 2 · R: FH Hit 1 / Parry Hit 2 — Hit 1 never knocks down; Hit 2 is -21 on shield -> guaranteed Grab/Strong."
+        }
+      ]
+    },
+    {
+      "threat": "Low % Scraps (0–30%) & Mark",
+      "chain": [
+        "Jab",
+        "N-Spec",
+        "D-Spec"
+      ],
+      "windows": [
+        {
+          "pct": "0–30% · CC / Clear Mark",
+          "l": "down",
+          "r": "down",
+          "rule": "L: Down (True CC) · R: Floorhug / Clear Mark — Reverse early pokes; actively clear Mark before kill % via Shield Strong/Lily, Grab, or Parry."
+        }
+      ]
+    }
+  ]
+}

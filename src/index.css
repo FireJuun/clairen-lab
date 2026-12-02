@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-slate-925: #0c1322;
+  --color-slate-950: #070b14;
+}
+
+:root {
+  color-scheme: dark;
+  --plasma-cyan: #00f0ff;
+  --threat-red: #ef4444;
+  --parry-amber: #f59e0b;
+}
+
+@layer base {
+  /* Tournament Dark Slate Base & Responsive Typography (16px mobile / 15px desktop) */
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    background-color: #070b14;
+    color: #f1f5f9;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 15px;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: #070b14;
+    color: #f1f5f9;
+    padding-top: 54px;
+    min-height: 100dvh;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean scrollbar styling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Subtle tab transition */
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-animate {
+  animation: tabFadeIn 0.16s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-animate {
+    animation: none;
+  }
+}
+
+/* Tooltip styling for Icon-Only Move Mode */
+.move-chip {
+  position: relative;
+  user-select: none;
+}
+
+.move-chip .move-tip {
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.move-chip:hover .move-tip,
+.move-chip:focus-visible .move-tip,
+.move-chip.tip-open .move-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Fixed 54px Main Header & Pinned Subtabs */
+.fixed-header {
+  height: 54px;
+}
+
+.sticky-subtabs {
+  top: 54px;
+}
+
+/* Native Modal Dialog — Modern Web Guidance */
+dialog.lab-dialog {
+  padding: 0;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid rgb(51 65 85 / 0.8);
+  border-radius: 1rem;
+  background: #0f172a;
+  color: #f1f5f9;
+  max-width: calc(100vw - 1.5rem);
+  max-height: 88dvh;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.75);
+}
+
+dialog.lab-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.lab-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.lab-dialog::backdrop {
+  background: rgb(7 11 20 / 0.8);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native Details Accordion — Modern Web Guidance */
+details.lab-accordion summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.lab-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+details.lab-accordion summary .accordion-chevron {
+  transition: transform 0.2s ease;
+}
+
+details.lab-accordion[open] summary .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+details.lab-accordion::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.lab-accordion:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.lab-accordion::details-content {
+    transition:
+      block-size 0.22s ease,
+      content-visibility 0.22s ease;
+    transition-behavior: allow-discrete;
+  }
+}

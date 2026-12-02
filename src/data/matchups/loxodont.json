@@ -1,0 +1,309 @@
+{
+  "id": "loxodont",
+  "code": "LO",
+  "name": "Loxodont",
+  "elem": "Fire",
+  "mu": "-1",
+  "wt": 110,
+  "fall": 21,
+  "ff": 28,
+  "run": 15,
+  "phoneCard": {
+    "n": "Respect huge Grab, reflect Meatball, drop NFZ (deletes Boulder & Lava!), and shield-grab poorly-spaced Jab 1 (1.7.3 nerf!). Parry wipes ALL Molten Charges; Pummel strips 1.",
+    "k": "Use the 4 \"Lox Killers\" vs. U-Special (Ledgehog, Parry, Aerial OoS, CC low %); wait out offstage Molten D-Special.",
+    "s": "Exact U-Throw DI: 0–40% Mix, 50–80% DI In (not back-to-ledge), 80–110% DI In -> snap survival In on RAR B-Air, 120%+ Always DI In!"
+  },
+  "specials": {
+    "ns": "N-Spec (Meatball / Boulder): Hitting Meatball reflects it; NFZ deletes Meatball (past f6) AND Lava Pools! Stepping on Lava clears it.",
+    "fs": "F-Spec & Patches 1.7.3–1.7.5: Jab 1 sour 4->3 & Jab 2 startup 3->4 (timed shield-grab beats poorly-spaced Jab 1 even if Jab 2 is buffered!); D-Tilt sour 12->10; shorter DACUS (0.7->0.6); standing grab buffed & F-Tilt sweet pushback normalized (1.2->1.0, 1.7.5).",
+    "us": "U-Spec: 4 \"Lox Killers\" — 1) Ledgehog (force onstage slam -> huge punish), 2) Parry slam (wipes all Molten Charges!), 3) Aerial OoS (N-Air/B-Air), 4) CC low-% clip.",
+    "ds": "D-Spec (Magma / Eruption): Parrying wipes ALL 3 Molten Charges; Pummeling removes 1. Steeper D-Special Lv2/3 (70°); wait out charged offstage D-Special Eruption."
+  },
+  "stages": [
+    {
+      "id": "af",
+      "score": 9,
+      "ban": false,
+      "cl": "Top pick: open floor with fewer low-plat traps maximizes out-maneuvering his 15 run / 0.53 air accel.",
+      "opp": "Platforms still let Lox threaten occasional U-Air juggles."
+    },
+    {
+      "id": "gd",
+      "score": 8,
+      "ban": false,
+      "cl": "Clean open spacing floor helps starve Magma and punish whiffs.",
+      "opp": "1.8.0 shrunk side BZ boosts Lox horizontal corner threat."
+    },
+    {
+      "id": "hd",
+      "score": 4,
+      "ban": true,
+      "cl": "Compact stage only helps if you hold permanent corner control.",
+      "opp": "Avoid: Low-plat tech traps heavily favor Loxodont axe coverage."
+    },
+    {
+      "id": "jv",
+      "score": 8,
+      "ban": false,
+      "cl": "Open floor makes baiting axe pokes and reflecting Meatball clean.",
+      "opp": "No top platform makes escaping U-Throw chains rely strictly on crisp DI."
+    },
+    {
+      "id": "mr",
+      "score": 9,
+      "ban": false,
+      "cl": "Top pick: open floor with fewer low plats forces sluggish 15 run / 0.53 air accel to overcommit.",
+      "opp": "Lox struggles to trap Clairen without giving up center stage."
+    },
+    {
+      "id": "fc",
+      "score": 3,
+      "ban": true,
+      "cl": "Only viable if NFZ keeps Lava permanently erased.",
+      "opp": "Avoid: Fire Capital favors Lox Lava control and low-plat tech traps."
+    },
+    {
+      "id": "hh",
+      "score": 7,
+      "ban": false,
+      "cl": "Unchanged wide side BZ extends survival against Molten B-Air/F-Strong.",
+      "opp": "High side platforms give Lox recovery mixups."
+    },
+    {
+      "id": "mp",
+      "score": 3,
+      "ban": true,
+      "cl": "Short distance to offstage Lox Killers.",
+      "opp": "Avoid: Low-plat tech traps and tight side BZs heavily favor Loxodont."
+    },
+    {
+      "id": "rw",
+      "score": 7,
+      "ban": false,
+      "cl": "Open floor with zero low platforms limits tech traps.",
+      "opp": "High ceiling drags out vertical kills against Wt 110."
+    },
+    {
+      "id": "tp",
+      "score": 7,
+      "ban": false,
+      "cl": "Wide unchanged side BZ and open air blunt horizontal axe kills.",
+      "opp": "Harder to kill Wt 110 off the top—lean on offstage Lox Killers."
+    }
+  ],
+  "neutral": {
+    "plan": "Out-maneuver sluggish 15 run / 0.53 air accel. Respect huge buffed 1.7.5 Grab, beat F-Tilt with FH -> Shield or FH -> Counterattack, timed shield-grab poorly-spaced Jab 1 (1.7.3 nerf beats buffered Jab 2!) and sour D-Tilt, and starve Magma with NFZ/Parry.",
+    "nfz": "NFZ deletes Meatball (past f6) AND Lava Pools! Stepping on Lava clears it. Parrying wipes ALL 3 Molten Charges; Pummeling removes 1.",
+    "avoidApp": [
+      "Whiffing inside his huge Grab range.",
+      "Jumping recklessly into U-Tilt, F-Air, or magma U-Strong."
+    ],
+    "avoidDef": [
+      "Shielding on Lava.",
+      "Holding the same horizontal direction through U-Throw -> RAR B-Air at 80–110% (snap survival In on B-Air!)."
+    ],
+    "tools": [
+      "Shield Grab",
+      "Floorhug",
+      "Parry",
+      "D-Spec",
+      "Pummel",
+      "WD OoS"
+    ],
+    "oos": [
+      {
+        "move": "F-Tilt",
+        "safety": "-23 to -20",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong"
+        ],
+        "note": "F-Tilt 2 — Not punishable at max range."
+      },
+      {
+        "move": "F-Strong",
+        "safety": "-25 to -22",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong",
+          "WD F-Strong"
+        ],
+        "note": "All 4 (assuming no Magma charge)."
+      },
+      {
+        "move": "U-Strong",
+        "safety": "-23 to -20",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong"
+        ],
+        "note": "No WD F-Strong."
+      },
+      {
+        "move": "D-Spec",
+        "safety": "-23 to -21",
+        "punishes": [
+          "WD Grab",
+          "WD U-Tilt",
+          "WD D-Strong"
+        ],
+        "note": "D-Special 1 (D-Strong TBD; plus 1.7.3 bad Jab 1 timed Shield Grab)."
+      }
+    ]
+  },
+  "advantage": {
+    "plan": "Heavy Floaty (Wt 110 / Fall 21 / Grav 1.06): Chain Tipper N-Air/F-Air into Grab (Pummel to strip Magma!) and force him offstage.",
+    "edgeguard": "4 \"Lox Killers\" vs. U-Special: 1) Ledgehog (force onstage slam -> huge punish), 2) Parry slam (wipes all Molten Charges!), 3) Aerial OoS (N-Air/B-Air), 4) CC low-% clip. Wait out charged offstage D-Special Eruption.",
+    "throws": {
+      "uthrow": {
+        "noDi": [],
+        "in": [],
+        "out": [
+          {
+            "move": "NS1",
+            "pct": "15–33%",
+            "note": "sh NS1 neutral 15–33% (U-Throw DI Out 15–33%)"
+          },
+          {
+            "move": "NS1",
+            "pct": "16%",
+            "note": "sh NS1 up 16%"
+          }
+        ]
+      },
+      "bthrow": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      },
+      "fthrow": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      },
+      "spummel": {
+        "noDi": [],
+        "in": [],
+        "out": []
+      }
+    },
+    "routes": [
+      {
+        "title": "Magma-Strip Grab & Offstage Push (Wt 110 / Fall 21)",
+        "seq": [
+          "Tipper N-Air",
+          "Tipper F-Air",
+          "Grab",
+          "Pummel"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "U-Throw",
+              "Tipper U-Air"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "U-Throw",
+              "NS1"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "Pummel"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "4 \"Lox Killers\" U-Special Punish",
+        "seq": [
+          "Parry",
+          "Tipper F-Strong"
+        ],
+        "branches": [
+          {
+            "cond": "Opp DI In",
+            "follow": [
+              "Tipper U-Strong"
+            ]
+          },
+          {
+            "cond": "Opp DI Out",
+            "follow": [
+              "N-Air",
+              "B-Air"
+            ]
+          },
+          {
+            "cond": "Opp FH",
+            "follow": [
+              "Grab",
+              "Pummel"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "disadvantage": [
+    {
+      "threat": "Loxodont U-Throw — 4-Window Exact DI Matrix",
+      "chain": [
+        "Grab",
+        "U-Throw",
+        "B-Air"
+      ],
+      "windows": [
+        {
+          "pct": "0–40% (Mix)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Mix In & Away · R: Ready Escape — Both DIs yield fastfaller follow-ups; mix every grab."
+        },
+        {
+          "pct": "50–80% (DI In)",
+          "l": "in",
+          "r": "neutral",
+          "rule": "L: DI In (unless back to ledge) · R: Watch B-Air — Hold In center stage; with back to ledge, B-Air sends you deep offstage."
+        },
+        {
+          "pct": "80–110% (Snap In!)",
+          "l": "in",
+          "r": "in",
+          "rule": "L: DI In -> Snap Survival In on B-Air! · R: Snap Fast — Sweetspot for U-Throw -> RAR B-Air; holding same horizontal direction kills you; snap stick IN toward stage on B-Air!"
+        },
+        {
+          "pct": "120%+ (Always In)",
+          "l": "in",
+          "r": "neutral",
+          "rule": "L: Always DI In (watch ledge B-Throw) · R: Neutral — U-Throw -> B-Air kills anywhere on bad DI; always hold In."
+        }
+      ]
+    },
+    {
+      "threat": "F-Tilt Mix & Magma Strongs",
+      "chain": [
+        "F-Tilt",
+        "F-Strong",
+        "U-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "All % · FH / Parry",
+          "l": "down",
+          "r": "down",
+          "rule": "L: Down (F-Tilt) · R: FH -> Shield / Parry — FH->Shield/Counterattack beats F-Tilt; Parrying Magma Strong wipes all Molten Charges."
+        }
+      ]
+    }
+  ]
+}
