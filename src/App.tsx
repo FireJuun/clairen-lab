@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { registerSW } from 'virtual:pwa-register';
 import { AdvantageTab } from './components/AdvantageTab';
 import { CastMatrixAccordion } from './components/CastMatrixAccordion';
@@ -24,23 +24,49 @@ const SUBTABS: Array<{ id: ActiveTab; num: string; label: string }> = [
   { id: 'disadvantage', num: '3 ·', label: 'Disadvantage' },
 ];
 
+const HEADER_HEIGHT = 54;
+const QUICK_BAR_HEIGHT = 46;
+
+type TopCardKey = 'moves' | 'stages' | 'phone';
+
 export function App() {
   const rosterMap = useLabStore((s) => s.rosterMap);
   const activeRivalId = useLabStore((s) => s.activeRivalId);
   const activeTab = useLabStore((s) => s.activeTab);
   const mobileView = useLabStore((s) => s.mobileView);
+  const movesOpen = useLabStore((s) => s.movesOpen);
+  const stagesOpen = useLabStore((s) => s.stagesOpen);
+  const phoneCardOpen = useLabStore((s) => s.phoneCardOpen);
+  const setMovesOpen = useLabStore((s) => s.setMovesOpen);
+  const setStagesOpen = useLabStore((s) => s.setStagesOpen);
+  const setPhoneCardOpen = useLabStore((s) => s.setPhoneCardOpen);
   const setActiveTab = useLabStore((s) => s.setActiveTab);
   const setMobileView = useLabStore((s) => s.setMobileView);
   const setNotesModalOpen = useLabStore((s) => s.setNotesModalOpen);
 
   const desktopSearchRef = useRef<HTMLInputElement>(null);
   const mobileSearchRef = useRef<HTMLInputElement>(null);
+  const movesRef = useRef<HTMLDivElement>(null);
+  const stagesRef = useRef<HTMLDivElement>(null);
+  const phoneCardRef = useRef<HTMLDivElement>(null);
   const tabsAnchorRef = useRef<HTMLDivElement>(null);
   const touchStartRef = useRef<{ x: number; y: number; ignored: boolean }>({
     x: 0,
     y: 0,
     ignored: true,
   });
+
+  const [passedCards, setPassedCards] = useState<{
+    moves: boolean;
+    stages: boolean;
+    phone: boolean;
+  }>({
+    moves: false,
+    stages: false,
+    phone: false,
+  });
+
+  const showTopQuickBar = passedCards.moves || passedCards.stages || passedCards.phone;
 
   const rival = rosterMap[activeRivalId] || Object.values(rosterMap)[0];
 
@@ -50,11 +76,70 @@ export function App() {
     void updateSW;
   }, []);
 
+  // Track when user scrolls past top 3 cards to reveal the sticky [ Moves | Stages | 10-Sec ] row
+  useEffect(() => {
+    let rafId = 0;
+
+    const updatePassed = () => {
+      rafId = 0;
+      const threshold = HEADER_HEIGHT + 12;
+      const mRect = movesRef.current?.getBoundingClientRect();
+      const sRect = stagesRef.current?.getBoundingClientRect();
+      const pRect = phoneCardRef.current?.getBoundingClientRect();
+
+      const nextMoves = Boolean(mRect && mRect.height > 0 && mRect.bottom <= threshold);
+      const nextStages = Boolean(sRect && sRect.height > 0 && sRect.bottom <= threshold);
+      const nextPhone = Boolean(pRect && pRect.height > 0 && pRect.bottom <= threshold);
+
+      setPassedCards((prev) =>
+        prev.moves === nextMoves && prev.stages === nextStages && prev.phone === nextPhone
+          ? prev
+          : { moves: nextMoves, stages: nextStages, phone: nextPhone }
+      );
+    };
+
+    const scheduleCheck = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updatePassed);
+      }
+    };
+
+    updatePassed();
+    window.addEventListener('scroll', scheduleCheck, { passive: true });
+    window.addEventListener('resize', scheduleCheck, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleCheck);
+      window.removeEventListener('resize', scheduleCheck);
+    };
+  }, [activeRivalId, movesOpen, stagesOpen, phoneCardOpen, mobileView]);
+
+  const jumpToTopCard = useCallback(
+    (card: TopCardKey) => {
+      if (card === 'moves') setMovesOpen(true);
+      if (card === 'stages') setStagesOpen(true);
+      if (card === 'phone') setPhoneCardOpen(true);
+
+      // Wait a frame so newly expanded card layout settles before computing scroll target
+      window.requestAnimationFrame(() => {
+        const ref = card === 'moves' ? movesRef : card === 'stages' ? stagesRef : phoneCardRef;
+        const el = ref.current;
+        if (!el) return;
+        const offset =
+          card === 'moves' ? HEADER_HEIGHT + 12 : HEADER_HEIGHT + QUICK_BAR_HEIGHT + 10;
+        const y = el.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      });
+    },
+    [setMovesOpen, setStagesOpen, setPhoneCardOpen]
+  );
+
   const switchTab = useCallback(
     (tabName: ActiveTab, scrollToTabs = true) => {
       setActiveTab(tabName);
       if (scrollToTabs && tabsAnchorRef.current) {
-        const y = tabsAnchorRef.current.getBoundingClientRect().top + window.scrollY - 54;
+        const offset = HEADER_HEIGHT + QUICK_BAR_HEIGHT;
+        const y = tabsAnchorRef.current.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       }
     },
@@ -137,6 +222,17 @@ export function App() {
 
   if (!rival) return null;
 
+  const quickJumpItems: Array<{
+    key: TopCardKey;
+    label: string;
+    isOpen: boolean;
+    passed: boolean;
+  }> = [
+    { key: 'moves', label: 'Moves', isOpen: movesOpen, passed: passedCards.moves },
+    { key: 'stages', label: 'Stages', isOpen: stagesOpen, passed: passedCards.stages },
+    { key: 'phone', label: '10-Sec', isOpen: phoneCardOpen, passed: passedCards.phone },
+  ];
+
   return (
     <>
       {/* Floating Toast Notification */}
@@ -158,21 +254,69 @@ export function App() {
           {/* Matchup Guide View (Always shown on lg+, toggled on mobile) */}
           <section
             id="matchupView"
-            className={`${mobileView === 'roster' ? 'hidden lg:block' : 'block'} pb-12`}
+            className={`${mobileView === 'roster' ? 'hidden lg:block' : 'block'} pb-16`}
           >
-            {/* Top Section: Compact Hero + Phone Card + Stage Bar */}
-            <div className="px-3 sm:px-5 pt-4 pb-3 space-y-4 max-w-5xl mx-auto">
-              <HeroCard rival={rival} />
-              <PhoneCard rival={rival} />
-              <StageBar rival={rival} />
+            {/* Zero-Height Sticky Wrapper for Top 3-Card Quick-Jump Header (Zero Layout Shift) */}
+            <div className="sticky sticky-subtabs z-40 h-0 overflow-visible pointer-events-none">
+              <nav
+                aria-label="Jump to Overview Sections"
+                aria-hidden={!showTopQuickBar}
+                className={`w-full h-[46px] bg-slate-950/95 backdrop-blur-md border-b border-slate-800/90 transition-all duration-150 ${
+                  showTopQuickBar
+                    ? 'opacity-100 translate-y-0 pointer-events-auto shadow-md shadow-slate-950/60'
+                    : 'opacity-0 -translate-y-2 pointer-events-none'
+                }`}
+              >
+                <div className="max-w-5xl mx-auto px-2 sm:px-5 h-full grid grid-cols-3 gap-1 py-1">
+                  {quickJumpItems.map((item) => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      tabIndex={showTopQuickBar ? 0 : -1}
+                      onClick={() => jumpToTopCard(item.key)}
+                      className={`h-full rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 px-2 border ${
+                        item.passed
+                          ? 'bg-slate-900/90 text-slate-100 border-slate-700/80 hover:border-cyan-500/55 hover:text-cyan-200'
+                          : 'bg-transparent text-slate-400 border-transparent hover:text-slate-100 hover:bg-slate-900'
+                      }`}
+                    >
+                      {item.passed && (
+                        <span className="font-mono text-[11px] text-cyan-400" aria-hidden="true">
+                          ↑
+                        </span>
+                      )}
+                      <span>{item.label}</span>
+                      {!item.isOpen && (
+                        <span className="font-mono text-[10px] text-slate-400" aria-label="Collapsed">
+                          +
+                        </span>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </nav>
             </div>
 
-            {/* Sticky 3-Tab Sub-Header */}
+            {/* Top Section: Moves -> Stages -> 10-Sec Pre-Set Card */}
+            <div className="px-3 sm:px-5 pt-4 pb-3 space-y-4 max-w-5xl mx-auto">
+              <div ref={movesRef}>
+                <HeroCard rival={rival} />
+              </div>
+              <div ref={stagesRef}>
+                <StageBar rival={rival} />
+              </div>
+              <div ref={phoneCardRef}>
+                <PhoneCard rival={rival} />
+              </div>
+            </div>
+
+            {/* Sticky Footer until scrolled down, then docks directly under the Top Quick-Jump Bar */}
             <div ref={tabsAnchorRef} id="tabsAnchor" className="h-0" />
             <nav
               id="subTabBar"
               aria-label="Matchup Sections"
-              className="sticky sticky-subtabs z-40 w-full bg-slate-950/95 backdrop-blur-md border-y border-slate-800/90"
+              style={{ top: showTopQuickBar ? `${HEADER_HEIGHT + QUICK_BAR_HEIGHT}px` : `${HEADER_HEIGHT}px` }}
+              className="sticky bottom-0 z-30 w-full bg-slate-950/95 backdrop-blur-md border-y border-slate-800/90 shadow-[0_-6px_20px_rgba(7,11,20,0.65)]"
             >
               <div className="max-w-5xl mx-auto px-2 sm:px-5 grid grid-cols-3 gap-1 py-1">
                 {SUBTABS.map((t) => {
@@ -183,13 +327,15 @@ export function App() {
                       type="button"
                       onClick={() => switchTab(t.id, true)}
                       aria-current={active ? 'page' : undefined}
-                      className={`min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 px-2 ${
+                      className={`min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 px-1.5 sm:px-2 whitespace-nowrap ${
                         active
                           ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/55 shadow-sm'
                           : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900 border border-transparent'
                       }`}
                     >
-                      <span className="font-mono text-[11px] opacity-75">{t.num}</span>
+                      <span className="hidden sm:inline font-mono text-[11px] opacity-75">
+                        {t.num}
+                      </span>
                       <span>{t.label}</span>
                     </button>
                   );

@@ -104,7 +104,7 @@ export function StageSilhouette({
   };
 
   return (
-    <svg className="w-20 h-7 shrink-0" viewBox="0 0 90 30" fill="none" aria-hidden="true">
+    <svg className="w-full max-w-[80px] h-7 shrink-0" viewBox="0 0 90 30" fill="none" aria-hidden="true">
       {renderLayout()}
     </svg>
   );

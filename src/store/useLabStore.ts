@@ -121,6 +121,9 @@ interface LabState {
   moveMode: MoveDisplayMode;
 
   selectedStageId: StageId | null;
+  movesOpen: boolean;
+  stagesOpen: boolean;
+  phoneCardOpen: boolean;
   oosOpen: boolean;
   notesOpen: boolean;
   notesModalOpen: boolean;
@@ -149,6 +152,9 @@ interface LabState {
   toggleSort: (id: SortKey) => void;
   setMoveMode: (mode: MoveDisplayMode) => void;
   toggleStage: (stageId: StageId | null) => void;
+  setMovesOpen: (open: boolean) => void;
+  setStagesOpen: (open: boolean) => void;
+  setPhoneCardOpen: (open: boolean) => void;
   setOosOpen: (open: boolean) => void;
   setNotesOpen: (open: boolean) => void;
   setNotesModalOpen: (open: boolean) => void;
@@ -181,6 +187,9 @@ export const useLabStore = create<LabState>((set, get) => ({
   moveMode: loadInitialMoveMode(),
 
   selectedStageId: null,
+  movesOpen: true,
+  stagesOpen: true,
+  phoneCardOpen: true,
   oosOpen: false,
   notesOpen: false,
   notesModalOpen: false,
@@ -256,6 +265,9 @@ export const useLabStore = create<LabState>((set, get) => ({
       selectedStageId: stageId === null || s.selectedStageId === stageId ? null : stageId,
     })),
 
+  setMovesOpen: (open) => set({ movesOpen: open }),
+  setStagesOpen: (open) => set({ stagesOpen: open }),
+  setPhoneCardOpen: (open) => set({ phoneCardOpen: open }),
   setOosOpen: (open) => set({ oosOpen: open }),
   setNotesOpen: (open) => set({ notesOpen: open }),
   setNotesModalOpen: (open) => set({ notesModalOpen: open }),

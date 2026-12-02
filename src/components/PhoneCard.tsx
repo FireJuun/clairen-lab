@@ -1,17 +1,34 @@
+import { useLabStore } from '../store/useLabStore';
 import type { RivalMatchupDossier } from '../types/matchup';
 import { ProseWithMoves } from './MoveChip';
 
 export function PhoneCard({ rival }: { rival: RivalMatchupDossier }) {
+  const phoneCardOpen = useLabStore((s) => s.phoneCardOpen);
+  const setPhoneCardOpen = useLabStore((s) => s.setPhoneCardOpen);
+
   return (
-    <div className="bg-gradient-to-br from-cyan-950/45 via-slate-900 to-slate-900 border border-cyan-500/40 rounded-2xl p-4 shadow-lg">
-      <div className="flex items-center justify-between gap-2 mb-2.5">
+    <details
+      className="lab-accordion bg-gradient-to-br from-cyan-950/45 via-slate-900 to-slate-900 border border-cyan-500/40 rounded-2xl overflow-hidden shadow-lg"
+      open={phoneCardOpen}
+      onToggle={(e) => setPhoneCardOpen((e.currentTarget as HTMLDetailsElement).open)}
+    >
+      <summary className="w-full min-h-[54px] px-4 py-3 flex items-center justify-between gap-2 hover:bg-cyan-950/35 transition text-left select-none">
         <span className="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
           ⚡ 10-Second Pre-Set Card
         </span>
-        <span className="text-[11px] font-mono text-slate-400">Always Visible</span>
-      </div>
+        <svg
+          className="accordion-chevron w-5 h-5 text-cyan-300/80 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          aria-hidden="true"
+        >
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </summary>
 
-      <div className="space-y-2 text-sm leading-relaxed">
+      <div className="px-4 pb-4 pt-2 border-t border-cyan-500/20 space-y-2 text-sm leading-relaxed">
         <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2.5">
           <span className="font-mono text-xs font-bold uppercase text-emerald-400 shrink-0 sm:w-32">
             Neutral
@@ -39,6 +56,6 @@ export function PhoneCard({ rival }: { rival: RivalMatchupDossier }) {
           </span>
         </div>
       </div>
-    </div>
+    </details>
   );
 }
