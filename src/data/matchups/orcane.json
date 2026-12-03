@@ -9,9 +9,9 @@
   "ff": 28.9,
   "run": 19.8,
   "phoneCard": {
-    "n": "Space tippers outside close-range sweetspots; Parry N-Special Droplet, drop NFZ (wipes Droplet & Bubbles!), and punish blocked D-Tilt (x0.5 pushback!).",
-    "k": "ALWAYS Pummel Orcane to destroy Puddle! Stand between Puddle & ledge; swing straight through hitbox-less Orcahop (which now deletes his Puddle!).",
-    "s": "Hold DI + ASDI Out of Bubbles (SSDI mult 0, untechable, 10f Parry lockout); do NOT floorhug inner D-Tilt; mix D-Throw techs."
+    "n": "Check slippery dash-dance with Frame 6 Jab & spaced D-Tilt; drop NFZ or Pummel on grab to instantly wipe Puddles across stage!",
+    "k": "Swat soft Up-B (puddleless Orcahop has ZERO hitbox!) with F-Air/B-Air or hold ledge; don't fish deep offstage with D-Air.",
+    "s": "ASDI Out on Bubble traps (cannot be teched and locks Parry for 10f; avoid SSDI); DI Out on D-Throw to escape Up-Strong confirms."
   },
   "specials": {
     "ns": "N-Spec (Droplet / Puddle): Parry Droplet and drop NFZ (deletes Droplet AND Bubbles!). Pummeling Orcane destroys Puddle!",
@@ -92,7 +92,7 @@
     }
   ],
   "neutral": {
-    "plan": "Choke out point-blank range (inner D-Tilt, U-Tilt, N-Air, buffed 1.7.5 Grab) with spaced tippers, Parry N-Special Droplet, and punish blocked D-Tilt (1.7.5 x0.5 shield pushback!) and lean-forward F-Tilt (shield-grab cleanly).",
+    "plan": "Choke out point-blank range (inner D-Tilt, U-Tilt, N-Air, buffed 1.7.5 Grab) with spaced tippers, Parry N-Special Droplet, and punish blocked D-Tilt (1.7.5 x0.5 shield pushback!) and lean-forward F-Tilt (shield-grab cleanly). Utilize Frame 6 Jab as a premier grounded check against Orcane's low-profile burst approaches.",
     "nfz": "NFZ deletes BOTH Droplet AND Bubbles! Combine NFZ with mandatory Pummels on every Grab to keep Puddle permanently off the stage.",
     "avoidApp": [
       "Running across active Puddle (feeds Hydroplane Empowered Strongs and Bubble Pop).",
@@ -103,6 +103,7 @@
       "Floorhugging inner D-Tilt sweetspot (tumbles super early—block & punish OoS)."
     ],
     "tools": [
+      "Jab",
       "Tipper F-Tilt",
       "Parry",
       "D-Spec",
@@ -170,7 +171,7 @@
   },
   "advantage": {
     "plan": "Keep Him Off Platforms (Wt 95 / Fall 25): Open-air U-Tilt/U-Air juggles avoid 0.44 friction platform slideoffs. ALWAYS Pummel before throwing offstage to wipe Puddle!",
-    "edgeguard": "Stand between Puddle & ledge, swing straight through hitbox-less Orcahop (which now destroys his Puddle in 1.7.3!), and bait/punish reworked F-Special swipe endlag.",
+    "edgeguard": "Puddleless Up-B (Orcahop) has absolutely zero hitbox—swing freely with falling F-Air/B-Air or simply hold ledge to deny stage access. If puddle is placed, drop NFZ or grab and Pummel immediately to delete the puddle teleport target. Avoid deep D-Air fishing offstage.",
     "throws": {
       "uthrow": {
         "noDi": [],
@@ -242,18 +243,18 @@
   },
   "disadvantage": [
     {
-      "threat": "Bubbles (D-Spec / U-Throw / F-Air)",
+      "threat": "Bubble Shield & Trap Lockout",
       "chain": [
-        "D-Spec",
-        "U-Throw",
-        "F-Air"
+        "Puddle D-Spec",
+        "Bubbles",
+        "U-Strong"
       ],
       "windows": [
         {
-          "pct": "All % · Hold DI + ASDI Out",
-          "l": "up-out",
+          "pct": "All % · ASDI Out",
+          "l": "out",
           "r": "out",
-          "rule": "L: Hold DI Out / Up-Out · R: Hold ASDI Out (SSDI = 0) — Untechable & locks Parry 10f; hold clean DI + ASDI Out instead of mashing SDI/Parry."
+          "rule": "L: Drift Out · R: ASDI Out — Bubbles cannot be ground or wall teched and lock Parry for 10 frames. Avoid SSDI; drift away immediately."
         }
       ]
     },

@@ -9,6 +9,17 @@ export function NeutralTab({ rival }: { rival: RivalMatchupDossier }) {
 
   return (
     <div className="space-y-5">
+      <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+        <h3 className="text-xs font-extrabold uppercase tracking-wider text-emerald-400 mb-2.5">
+          Primary Approach &amp; Poke Tools
+        </h3>
+        <div className="flex flex-wrap gap-2">
+          {n.tools.map((tool, idx) => (
+            <MoveChip key={`${tool}-${idx}`} code={tool} />
+          ))}
+        </div>
+      </div>
+
       <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3.5">
         <div>
           <h2 className="text-sm font-extrabold uppercase tracking-wider text-cyan-300 mb-1.5">
@@ -63,17 +74,6 @@ export function NeutralTab({ rival }: { rival: RivalMatchupDossier }) {
               </li>
             ))}
           </ul>
-        </div>
-      </div>
-
-      <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
-        <h3 className="text-xs font-extrabold uppercase tracking-wider text-emerald-400 mb-2.5">
-          Primary Approach &amp; Poke Tools
-        </h3>
-        <div className="flex flex-wrap gap-2">
-          {n.tools.map((tool, idx) => (
-            <MoveChip key={`${tool}-${idx}`} code={tool} />
-          ))}
         </div>
       </div>
 

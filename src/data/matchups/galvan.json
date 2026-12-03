@@ -10,8 +10,8 @@
   "run": 17.6,
   "phoneCard": {
     "n": "Parry N-Special Magnet (watch SH Magnet -> Grab!), clear Drills with sword pokes, and respect F-Tilt, safe B-Air, & anti-FH D-Tilt tipper spike.",
-    "k": "Any hit/grab/parry strips Shiny (deletes UFO!). Intercept F-Special Drill Rush (no backside hitbox!) and never trade carelessly offstage.",
-    "s": "Never DI or shield near a Drill (triggers on shieldstun!); mix DI Out on Shiny U-Throw/F-Throw; mash Special vs. Special Pummel."
+    "k": "Rinse-and-Repeat Edgeguard: Swat Side-B (no backside hitbox) with falling B-Air / Sango wall-jumps; hold ledge to force Up-B onstage into heavy lag.",
+    "s": "DI In on U-Throw at low % (0–45%)! Holding DI Out is an inverse trap drifting into true Drill/U-Air ladder combos. Respect Wall-Climb box."
   },
   "specials": {
     "ns": "N-Spec (Magnet): Returns hot if Galvan turns Shiny before turn-back; SH Landing Magnet cancels into Grab. Parry Magnet and watch returning Shiny Magnet baits.",
@@ -100,7 +100,8 @@
     ],
     "avoidDef": [
       "DI-ing or shielding near an active Drill (triggers on hitstun OR shieldstun and ignores KB armor).",
-      "Letting Special Pummel connect (grants Shiny + 5s Magnetize pull—always mash Special)."
+      "Letting Special Pummel connect (grants Shiny + 5s Magnetize pull—always mash Special).",
+      "Holding shield directly adjacent to active grounded Drill (shieldstun allows Galvan guaranteed grab follow-up)."
     ],
     "tools": [
       "Parry",
@@ -169,7 +170,7 @@
   },
   "advantage": {
     "plan": "#1 Combo-Food Physics (Wt 104 / Hitstun Grav 1.75 [#1] / FF 37.75 / Air 8.85): Juggle freely once Shiny is stripped by any hit, Grab, or Parry.",
-    "edgeguard": "Offstage, any hit kills UFO—meet F-Special startup/backside (no backside hitbox!) with F-Air/B-Air/D-Air, wait out faster-decaying low UFO stalls (2x faster below stage level in 1.7.5), and never trade carelessly (hands him Shiny + UFO back!).",
+    "edgeguard": "Rinse-and-Repeat: Galvan's Side-B (Drill Rush) has no backside hitbox and travels horizontally. Do NOT fish for early D-Air spikes offstage ('poison in the water'). Use falling Back-Air wall-jump resets ('The Sango') to repeatedly swat Side-B away, or hold ledge to force Up-B onstage into heavy landing lag. CRITICAL: Never contest Galvan in the Wall-Climb box (he can tech-jump Up-B through you); control ledge or stage instead.",
     "throws": {
       "uthrow": {
         "noDi": [
@@ -398,6 +399,23 @@
     ]
   },
   "disadvantage": [
+    {
+      "threat": "Low-% Up-Throw Drill / U-Air Ladder Trap",
+      "chain": [
+        "Grab",
+        "U-Throw",
+        "Drill",
+        "U-Air"
+      ],
+      "windows": [
+        {
+          "pct": "0–45% · Mandatory DI In",
+          "l": "in",
+          "r": "neutral",
+          "rule": "L: DI In (Mandatory at low %) · R: Neutral — DI Out is an inverse trap that drifts Clairen directly into Galvan's true vertical juggle/drill ladder. DI In breaks the string."
+        }
+      ]
+    },
     {
       "threat": "U-Throw / F-Throw High-% Mix",
       "chain": [

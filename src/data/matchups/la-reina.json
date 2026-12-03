@@ -9,9 +9,9 @@
   "ff": 35,
   "run": 17.75,
   "phoneCard": {
-    "n": "Out-run (20.1 vs 17.75) and camp her stubby normals; hit or throw Steel Chair (1.8.0: thrown Chair hits her + locks recall/roll until it lands!). Cross up her weak shield.",
+    "n": "Keep-away spacing with D-Tilt, Jab & retreating B-Air outside command grab range; hit/throw Steel Chair immediately to lock out Recall!",
     "k": "Juggle her #3 hitstun gravity (1.60); disable Chair, then ledgehog her short U-Special—never get grabbed offstage into Loyal Fans!",
-    "s": "U-Air 3-Window DI: 0–55% = Out, 60%+ = Neutral DI, very high % = In! Break her 3x Pummel Gambit early."
+    "s": "DI In on U-Throw at low % (0–30%) to escape guaranteed tipper F-Air follow-up chains! Avoid command grab range."
   },
   "specials": {
     "ns": "N-Spec (Steel Chair Recall — 1.8.0 Counterplay Buff!): Attacking Chair locks BOTH N-Spec Recall & D-Spec Ferrous Flip. 1.8.0: Grabbing & throwing an enemy Chair now has an active offensive hitbox, AND La Reina cannot recall or roll toward thrown Chair until it lands!",
@@ -92,7 +92,7 @@
     }
   ],
   "neutral": {
-    "plan": "Out-run (20.1 vs 17.75) and camp her stubby normals. Space outside F-Strong / F-Special command grabs, tap/throw her Steel Chair to shut down N-Special Recall and D-Special Ferrous Flip (1.8.0 thrown Chair hits her + locks recall/roll until it lands!), and cross up her weak shield with B-Air/N-Air outside buffed 1.7.5 shield-grab range.",
+    "plan": "Out-run (20.1 vs 17.75) and camp her stubby normals. Space outside F-Strong / F-Special command grabs, tap/throw her Steel Chair to shut down N-Special Recall and D-Special Ferrous Flip (1.8.0 thrown Chair hits her + locks recall/roll until it lands!), and cross up her weak shield with B-Air/N-Air outside buffed 1.7.5 shield-grab range. Hit or grab-and-throw the Steel Chair immediately whenever it is placed on stage to place Recall (N-Spec) and Ferrous Flip (D-Spec) on full lockout.",
     "nfz": "Steel Chair denial is the priority interaction—hit or grab-and-throw the Chair to lock out Ferrous Flip and Recall rather than relying on passive shielding.",
     "avoidApp": [
       "Sloppy spacing into D-Tilt floorhug scraps.",
@@ -280,6 +280,23 @@
     ]
   },
   "disadvantage": [
+    {
+      "threat": "Low-% Up-Throw Tipper F-Air Chain",
+      "chain": [
+        "Grab",
+        "U-Throw",
+        "F-Air",
+        "Combo"
+      ],
+      "windows": [
+        {
+          "pct": "0–30% · DI In",
+          "l": "in",
+          "r": "neutral",
+          "rule": "L: DI In (0–30%) · R: Neutral — Snapping DI In breaks the trajectory angle for her guaranteed tipper F-Air extensions."
+        }
+      ]
+    },
     {
       "threat": "U-Air Carry — 3-Window DI Matrix",
       "chain": [

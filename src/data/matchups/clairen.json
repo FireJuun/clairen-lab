@@ -10,7 +10,7 @@
   "run": 20.1,
   "phoneCard": {
     "n": "Dash-dance outside tipper F-Tilt range; whiff punish D-Tilt & sloppy landing F-Air with Grab or WD OoS.",
-    "k": "Tipper F-Throw/B-Throw 50-50s at 85%+; intercept linear U-Spec/F-Spec recovery with hanging B-Air or tipper D-Air.",
+    "k": "Edgeguard: Full Up-Special beats passive ledge invulnerability; use timed ledge rolls or Hax Dash resets to punish onstage landing lag with Tipper Strongs!",
     "s": "DI Out on sour combos & U-Throw mid-%; mix DI In/Out on B-Throw/F-Throw so opponent cannot auto-space tipper F-Strong."
   },
   "specials": {
@@ -110,7 +110,8 @@
       "N-Air",
       "Grab",
       "WD OoS",
-      "U-Tilt"
+      "U-Tilt",
+      "Dash Attack (tempo-breaker)"
     ],
     "oos": [
       {
@@ -189,7 +190,7 @@
   },
   "advantage": {
     "plan": "At Wt 87 and Fall 28.35, Clairen sits right in the sweetspot for tipper U-Tilt juggles, N-Air extensions, and tech-chase grabs. Prioritize keeping her above you without platforms or pinned at the corner where sour F-Air into tipper F-Strong ends stocks at 80–95% on 1.8.0 stages.",
-    "edgeguard": "Force low recovery by taking ledge or threatening hanging B-Air at horizontal F-Spec height. Against low U-Spec, drop-off tipper D-Air or ledge-drop B-Air intercepts the startup cleanly. If she burns double jump early, run-off F-Air seals the stock.",
+    "edgeguard": "In the ditto, full Up-Special's wide slash will beat passive ledge hang. Use timed ledge rolls or Hax Dash resets (ledge-dash waveland back) to force Clairen onstage into 30+ frames of landing lag, converted into guaranteed Tipper F-Strong or D-Strong.",
     "throws": {
       "uthrow": {
         "noDi": [

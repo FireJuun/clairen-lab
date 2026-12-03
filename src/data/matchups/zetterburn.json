@@ -167,7 +167,7 @@
   },
   "advantage": {
     "plan": "Fastfaller Combo Food (Wt 95 / Fall 28 / Grav 1.40): Chain U-Tilt/U-Air/F-Air/N-Special, spacing tech-chases with disjointed tippers against Wake-up/Wiggle-out Shine. Pummel whenever burning!",
-    "edgeguard": "Offstage, swat linear U-Special charge/startup with F-Air/B-Air/D-Air or D-Special Counter from above, hold ledge to force onstage angles, and track Flip Cancel (D-Special restores DJ!) & Shine Stall.",
+    "edgeguard": "Offstage, swat linear U-Special charge/startup with lingering B-Air or invincible ledge-drop N-Air before he gains momentum (has zero forward disjoint). Hold ledge to force onstage landing lag into Tipper Strongs. Avoid deep D-Air fishing.",
     "throws": {
       "uthrow": {
         "noDi": [

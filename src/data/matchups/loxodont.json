@@ -9,8 +9,8 @@
   "ff": 28,
   "run": 15,
   "phoneCard": {
-    "n": "Respect huge Grab, reflect Meatball, drop NFZ (deletes Boulder & Lava!), and shield-grab poorly-spaced Jab 1 (1.7.3 nerf!). Parry wipes ALL Molten Charges; Pummel strips 1.",
-    "k": "Use the 4 \"Lox Killers\" vs. U-Special (Ledgehog, Parry, Aerial OoS, CC low %); wait out offstage Molten D-Special.",
+    "n": "Avoid horizontal scrap against Jab 1 / F-Air / B-Air; abuse vertical platform sharking (U-Tilt/U-Air) and waveland tech-chases!",
+    "k": "Parry/Pummel wipes Molten charges; punish raw axe whiffs with WD Strong; edgeguard linear recoveries with lingering B-Air.",
     "s": "Exact U-Throw DI: 0–40% Mix, 50–80% DI In (not back-to-ledge), 80–110% DI In -> snap survival In on RAR B-Air, 120%+ Always DI In!"
   },
   "specials": {
@@ -92,11 +92,12 @@
     }
   ],
   "neutral": {
-    "plan": "Out-maneuver sluggish 15 run / 0.53 air accel. Respect huge buffed 1.7.5 Grab, beat F-Tilt with FH -> Shield or FH -> Counterattack, timed shield-grab poorly-spaced Jab 1 (1.7.3 nerf beats buffered Jab 2!) and sour D-Tilt, and starve Magma with NFZ/Parry.",
+    "plan": "Do NOT contest Loxodont horizontally with stationary grounded pokes—his Jab 1, F-Air, and B-Air will beat or trade favorably with Clairen's sword. Instead, utilize Clairen's superior mobility for vertical platform sharking (U-Tilt/U-Air) and waveland tech-chases, keeping outside his axe sweep.",
     "nfz": "NFZ deletes Meatball (past f6) AND Lava Pools! Stepping on Lava clears it. Parrying wipes ALL 3 Molten Charges; Pummeling removes 1.",
     "avoidApp": [
       "Whiffing inside his huge Grab range.",
-      "Jumping recklessly into U-Tilt, F-Air, or magma U-Strong."
+      "Jumping recklessly into U-Tilt, F-Air, or magma U-Strong.",
+      "Contesting horizontally with stationary pokes against Jab 1 / F-Air / B-Air sweeps."
     ],
     "avoidDef": [
       "Shielding on Lava.",

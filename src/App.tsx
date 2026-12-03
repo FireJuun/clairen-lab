@@ -4,7 +4,7 @@ import { AdvantageTab } from './components/AdvantageTab';
 import { CastMatrixAccordion } from './components/CastMatrixAccordion';
 import { DisadvantageTab } from './components/DisadvantageTab';
 import { Header } from './components/Header';
-import { HeroCard } from './components/HeroCard';
+import { HeroCard, SpecialMovesCard } from './components/HeroCard';
 import { InfoModal } from './components/InfoModal';
 import { LabNotesAccordion } from './components/LabNotesAccordion';
 import { NeutralTab } from './components/NeutralTab';
@@ -122,11 +122,11 @@ export function App() {
 
       // Wait a frame so newly expanded card layout settles before computing scroll target
       window.requestAnimationFrame(() => {
-        const ref = card === 'moves' ? movesRef : card === 'stages' ? stagesRef : phoneCardRef;
+        const ref = card === 'phone' ? phoneCardRef : card === 'stages' ? stagesRef : movesRef;
         const el = ref.current;
         if (!el) return;
         const offset =
-          card === 'moves' ? HEADER_HEIGHT + 12 : HEADER_HEIGHT + QUICK_BAR_HEIGHT + 10;
+          card === 'phone' ? HEADER_HEIGHT + 12 : HEADER_HEIGHT + QUICK_BAR_HEIGHT + 10;
         const y = el.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       });
@@ -225,12 +225,19 @@ export function App() {
   const quickJumpItems: Array<{
     key: TopCardKey;
     label: string;
+    shortLabel?: string;
     isOpen: boolean;
     passed: boolean;
   }> = [
-    { key: 'moves', label: 'Moves', isOpen: movesOpen, passed: passedCards.moves },
-    { key: 'stages', label: 'Stages', isOpen: stagesOpen, passed: passedCards.stages },
     { key: 'phone', label: '10-Sec', isOpen: phoneCardOpen, passed: passedCards.phone },
+    { key: 'stages', label: 'Stages', isOpen: stagesOpen, passed: passedCards.stages },
+    {
+      key: 'moves',
+      label: 'Special Moves',
+      shortLabel: 'Moves',
+      isOpen: movesOpen,
+      passed: passedCards.moves,
+    },
   ];
 
   return (
@@ -285,7 +292,14 @@ export function App() {
                           ↑
                         </span>
                       )}
-                      <span>{item.label}</span>
+                      {item.shortLabel ? (
+                        <>
+                          <span className="sm:hidden">{item.shortLabel}</span>
+                          <span className="hidden sm:inline">{item.label}</span>
+                        </>
+                      ) : (
+                        <span>{item.label}</span>
+                      )}
                       {!item.isOpen && (
                         <span className="font-mono text-[10px] text-slate-400" aria-label="Collapsed">
                           +
@@ -297,16 +311,17 @@ export function App() {
               </nav>
             </div>
 
-            {/* Top Section: Moves -> Stages -> 10-Sec Pre-Set Card */}
+            {/* Top Section: Identity/Physics -> 10-Sec -> Stages -> Special Moves */}
             <div className="px-3 sm:px-5 pt-4 pb-3 space-y-4 max-w-5xl mx-auto">
-              <div ref={movesRef}>
-                <HeroCard rival={rival} />
+              <HeroCard rival={rival} />
+              <div ref={phoneCardRef}>
+                <PhoneCard rival={rival} />
               </div>
               <div ref={stagesRef}>
                 <StageBar rival={rival} />
               </div>
-              <div ref={phoneCardRef}>
-                <PhoneCard rival={rival} />
+              <div ref={movesRef}>
+                <SpecialMovesCard rival={rival} />
               </div>
             </div>
 

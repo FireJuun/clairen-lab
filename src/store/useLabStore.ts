@@ -187,7 +187,7 @@ export const useLabStore = create<LabState>((set, get) => ({
   moveMode: loadInitialMoveMode(),
 
   selectedStageId: null,
-  movesOpen: true,
+  movesOpen: false,
   stagesOpen: true,
   phoneCardOpen: true,
   oosOpen: false,

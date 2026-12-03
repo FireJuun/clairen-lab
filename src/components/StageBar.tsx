@@ -82,7 +82,7 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
       <summary className="w-full min-h-[54px] px-4 py-3 flex items-center justify-between gap-2 hover:bg-slate-800/60 transition text-left select-none">
         <div className="flex items-center gap-2 min-w-0">
           <span className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
-            Season 2 Stage Matrix
+            Stages
           </span>
           <span className="hidden sm:inline text-[11px] text-slate-400">
             · Tap stage for notes &amp; 1.8.0 BZ

@@ -9,8 +9,8 @@
   "ff": 36.25,
   "run": 25.5,
   "phoneCard": {
-    "n": "Abuse 0–30% Floorhug; FH Dash Attack 1 -> Shield/Parry Hit 2 (-21); NFZ deletes Seed, D-Air, AND Lily! MUST BAN Hyperborean Harbor.",
-    "k": "Swat DJ U-Air / F-Special before the wall with B-Air; once she hits wall, hold ledge to punish U-Special's 25f landing lag.",
+    "n": "Floorhug/CC early Dash Attack hit 1 (0–30%) into instant Grab/D-Tilt; wall out tether approaches with lingering B-Air.",
+    "k": "Intercept with B-Air BEFORE she reaches the wall; once clinging, hold ledge to force onstage Up-B into 25f landing lag.",
     "s": "HOLD BOTH STICKS UP (Double-Stick Up!) on Tether U-Air; DI Out U-Throw/U-Tilt/D-Tilt; clear Mark via shielding Strong/Lily, Grabbing, or Parrying."
   },
   "specials": {
@@ -100,7 +100,8 @@
     ],
     "avoidDef": [
       "Staying Marked at kill %.",
-      "Forgetting Double-Stick Up (BOTH sticks Up!) against Tether -> U-Air."
+      "Forgetting Double-Stick Up (BOTH sticks Up!) against Tether -> U-Air.",
+      "Failing to floorhug early Dash Attack hit 1 at 0–30% (does not tumble; gives free counter-grab)."
     ],
     "tools": [
       "Floorhug",
@@ -167,7 +168,7 @@
   },
   "advantage": {
     "plan": "Light Fastfaller (Wt 82 / Fall 28.3 / Grav 1.55): Short tech rolls melt to Clairen's punishes + offstage D-Air spikes. Grab also clears Watcher's Mark!",
-    "edgeguard": "2-Step Edgeguard: 1) Swat DJ U-Air & negatively-disjointed F-Special before wall with tall B-Air; 2) Once she hits wall (do NOT contest wall-cling tech!), hold ledge to force U-Special onstage (25f landing lag -> Tipper F-Strong/Grab).",
+    "edgeguard": "Intercept Maypul with lingering B-Air or N-Air BEFORE she reaches the wall. Once she clings, do not overcommit offstage—hold ledge invulnerability to force her Up-B onto the stage, which incurs a massive 25 frames of landing lag.",
     "throws": {
       "uthrow": {
         "noDi": [],
