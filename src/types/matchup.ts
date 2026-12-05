@@ -39,7 +39,7 @@ export type ThrowKey = 'uthrow' | 'bthrow' | 'fthrow' | 'spummel';
 
 export type ThrowDiKey = 'noDi' | 'in' | 'out';
 
-export type InfoModalTab = 'key' | 'patch' | 'backup';
+export type InfoModalTab = 'key' | 'warmup' | 'patch' | 'backup';
 
 export type ToastTone = 'info' | 'error';
 
@@ -71,10 +71,16 @@ export interface SpecialsData {
 
 export interface StageEvaluation {
   id: StageId;
-  score: number;
+  score: number | null;
   ban: boolean;
   cl: string;
   opp: string;
+}
+
+export interface StageDimensions {
+  len: number;
+  top: number;
+  side: number;
 }
 
 export interface StageMeta {
@@ -85,6 +91,8 @@ export interface StageMeta {
   bz: string;
   skin: string;
   layout: string;
+  dims: StageDimensions;
+  wikiUrl: string;
 }
 
 export interface OoSPunish {
@@ -130,7 +138,12 @@ export interface ComboBranch {
 export interface ComboRoute {
   title: string;
   seq: string[];
-  branches: ComboBranch[];
+  branches?: ComboBranch[];
+  startPct?: string;
+  di?: string;
+  difficulty?: string;
+  video?: string;
+  notes?: string;
 }
 
 export interface AdvantageData {
@@ -162,11 +175,64 @@ export interface MatchupLinks {
   vods?: string;
 }
 
+export interface LinkAnchorRect {
+  top: number;
+  right: number;
+  bottom: number;
+  left: number;
+  width: number;
+  height: number;
+}
+
 export interface LinkPreviewPayload {
   label: string;
   url: string;
   contextTitle?: string;
   contextExcerpt?: string;
+  anchorRect?: LinkAnchorRect;
+}
+
+export interface CharacterDrill {
+  name: string;
+  type: string;
+  difficulty: string;
+  estTimeMin?: number;
+  startPct?: string;
+  di?: string;
+  setup?: string;
+  goal?: string;
+  notes?: string;
+  video?: string;
+}
+
+export interface UniversalMovementDrill {
+  name: string;
+  category: string;
+  difficulty: string;
+  estTimeMin: number;
+  reps?: string;
+  video?: string;
+  description: string;
+}
+
+export interface UniversalComboDrill {
+  name: string;
+  targetType: string;
+  startPct: string;
+  di: string;
+  difficulty: string;
+  video?: string;
+  notes: string;
+}
+
+export interface UniversalDrillsDataset {
+  metadata: {
+    source: string;
+    version: string;
+    description: string;
+  };
+  movementWarmup: UniversalMovementDrill[];
+  universalCombos: UniversalComboDrill[];
 }
 
 export interface RivalMatchupDossier {
@@ -187,4 +253,5 @@ export interface RivalMatchupDossier {
   neutral: NeutralData;
   advantage: AdvantageData;
   disadvantage: DisadvantageThreat[];
+  drills?: CharacterDrill[];
 }

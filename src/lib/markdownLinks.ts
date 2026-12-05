@@ -2,10 +2,16 @@ export type MarkdownTextToken =
   | { type: 'text'; value: string }
   | { type: 'link'; label: string; url: string };
 
+export interface ExtractedCitation {
+  label: string;
+  url: string;
+}
+
 export interface LinkSourceMeta {
+  provider: string;
   sourceType: string;
   domain: string;
-  kind: 'wiki' | 'sheet' | 'vods' | 'external';
+  kind: 'wiki' | 'sheet' | 'vods' | 'video' | 'external';
 }
 
 // Matches standard inline Markdown links: [Anchor Text](https://...),
@@ -62,7 +68,7 @@ export function parseMarkdownLinks(input: string): MarkdownTextToken[] {
 
 /**
  * Removes inline markdown link syntax (and empty wrapping parentheses) so the remaining
- * tactical note can be displayed cleanly as Anchor Context inside the Details on Demand sheet.
+ * tactical note can be displayed cleanly without mid-sentence clutter.
  */
 export function stripMarkdownLinksForContext(input: string): string {
   if (!input) return '';
@@ -75,7 +81,38 @@ export function stripMarkdownLinksForContext(input: string): string {
 }
 
 /**
- * Classifies a URL + anchor label into a human-friendly source header, domain pill, and icon kind.
+ * Extracts all Markdown links into right-justified citation chips while returning
+ * clean, unbroken body prose (zero raw `[...]` syntax).
+ */
+export function extractMarkdownCitations(input: string): {
+  cleanText: string;
+  citations: ExtractedCitation[];
+} {
+  if (!input) return { cleanText: '', citations: [] };
+
+  const tokens = parseMarkdownLinks(input);
+  const citations: ExtractedCitation[] = [];
+  const seen = new Set<string>();
+
+  for (const token of tokens) {
+    if (token.type === 'link') {
+      const key = `${token.label}::${token.url}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        citations.push({ label: token.label, url: token.url });
+      }
+    }
+  }
+
+  // If the entire input is only markdown links (e.g. standalone chip trigger), keep cleanText empty
+  const hasProse = tokens.some((t) => t.type === 'text' && t.value.trim().length > 0);
+  const cleanText = hasProse ? stripMarkdownLinksForContext(input) : '';
+
+  return { cleanText, citations };
+}
+
+/**
+ * Classifies a URL + anchor label into a human-friendly source header, provider pill, and icon kind.
  */
 export function classifyLinkSource(url: string, label = ''): LinkSourceMeta {
   let hostname = '';
@@ -92,16 +129,44 @@ export function classifyLinkSource(url: string, label = ''): LinkSourceMeta {
   const lowerUrl = url.toLowerCase();
 
   if (hostname.includes('dragdown.wiki')) {
+    if (pathname.includes('/stages') || lowerLabel.includes('stage')) {
+      return {
+        provider: 'Dragdown Wiki',
+        sourceType: 'Dragdown Wiki · Stages',
+        domain: hostname,
+        kind: 'wiki',
+      };
+    }
     if (pathname.includes('/counterplay') || lowerLabel.includes('counterplay')) {
-      return { sourceType: 'Dragdown Wiki · Counterplay', domain: hostname, kind: 'wiki' };
+      return {
+        provider: 'Dragdown Wiki',
+        sourceType: 'Dragdown Wiki · Counterplay',
+        domain: hostname,
+        kind: 'wiki',
+      };
     }
     if (pathname.includes('/combos') || lowerLabel.includes('combo')) {
-      return { sourceType: 'Dragdown Wiki · Combos', domain: hostname, kind: 'wiki' };
+      return {
+        provider: 'Dragdown Wiki',
+        sourceType: 'Dragdown Wiki · Combos',
+        domain: hostname,
+        kind: 'wiki',
+      };
     }
     if (pathname.includes('/frame_data') || lowerLabel.includes('frame')) {
-      return { sourceType: 'Dragdown Wiki · Frame Data', domain: hostname, kind: 'wiki' };
+      return {
+        provider: 'Dragdown Wiki',
+        sourceType: 'Dragdown Wiki · Frame Data',
+        domain: hostname,
+        kind: 'wiki',
+      };
     }
-    return { sourceType: 'Dragdown Wiki', domain: hostname, kind: 'wiki' };
+    return {
+      provider: 'Dragdown Wiki',
+      sourceType: 'Dragdown Wiki',
+      domain: hostname,
+      kind: 'wiki',
+    };
   }
 
   if (hostname.includes('docs.google.com')) {
@@ -110,20 +175,63 @@ export function classifyLinkSource(url: string, label = ''): LinkSourceMeta {
       lowerLabel.includes('explode') ||
       lowerUrl.includes('1vjj0wlsw6becrlgitsc2g6c0v_gl1cbmmrvvgergfl0')
     ) {
-      return { sourceType: 'Shield Safety Sheet', domain: hostname, kind: 'sheet' };
+      return {
+        provider: 'Google Sheets',
+        sourceType: 'Shield Safety Sheet',
+        domain: hostname,
+        kind: 'sheet',
+      };
     }
     if (
       lowerLabel.includes('throw') ||
       lowerUrl.includes('16mqbhhr--unbgjxxef6poxjm6mruz_l5vpuxnrycue8')
     ) {
-      return { sourceType: 'Community Throw Routes Sheet', domain: hostname, kind: 'sheet' };
+      return {
+        provider: 'Google Sheets',
+        sourceType: 'Community Throw Routes Sheet',
+        domain: hostname,
+        kind: 'sheet',
+      };
     }
-    return { sourceType: 'Community Reference Sheet', domain: hostname, kind: 'sheet' };
+    return {
+      provider: 'Google Sheets',
+      sourceType: 'Community Reference Sheet',
+      domain: hostname,
+      kind: 'sheet',
+    };
   }
 
   if (hostname.includes('rivals2vods.com')) {
-    return { sourceType: 'Match VODs Archive', domain: hostname, kind: 'vods' };
+    return {
+      provider: 'Rivals2VODs',
+      sourceType: 'Match VODs Archive',
+      domain: hostname,
+      kind: 'vods',
+    };
   }
 
-  return { sourceType: 'External Source', domain: hostname || 'External Link', kind: 'external' };
+  if (hostname.includes('youtube.com') || hostname.includes('youtu.be')) {
+    return {
+      provider: 'YouTube',
+      sourceType: 'YouTube Clip',
+      domain: hostname,
+      kind: 'video',
+    };
+  }
+
+  if (hostname.includes('medal.tv')) {
+    return {
+      provider: 'Medal.tv',
+      sourceType: 'Medal.tv Clip',
+      domain: hostname,
+      kind: 'video',
+    };
+  }
+
+  return {
+    provider: 'External Source',
+    sourceType: 'External Source',
+    domain: hostname || 'External Link',
+    kind: 'external',
+  };
 }

@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "source": "Clairen Training - Crowd Input v0.5",
+    "version": "1.8.0",
+    "description": "Universal practice drills and warmup routines for competitive Clairen play"
+  },
+  "movementWarmup": [
+    {
+      "name": "Ledge Wavedashing + Grab / Shield",
+      "category": "Ledge Fundamentals",
+      "difficulty": "Core BnB",
+      "estTimeMin": 4,
+      "reps": "30 each side",
+      "description": "Wavedash from ledge to stage and immediately input Grab or Shield on both left and right ledges."
+    },
+    {
+      "name": "Wavedash Out of Shield (WD OoS)",
+      "category": "OoS Mobility",
+      "difficulty": "Core BnB",
+      "estTimeMin": 4,
+      "reps": "30 reps",
+      "description": "1 rep = WD OoS Forward, WD OoS Neutral, and WD OoS Backward. Build muscle memory for escaping shield pressure without rolling."
+    },
+    {
+      "name": "Platform Waveland -> Down-Strong",
+      "category": "Platform Execution",
+      "difficulty": "Core Movement",
+      "estTimeMin": 6,
+      "reps": "20 each side",
+      "video": "https://medal.tv/games/rivals-2/clips/lCufhIoyF1puyeD-x?invite=cr-MSxpb1AsNDQ1OTM5MTQ2&v=9",
+      "description": "Back throw opponent onto platform, waveland onto it, and hit them with Down-Strong. Practice from multiple angles."
+    },
+    {
+      "name": "Pivot Down-Strong Tech Chase",
+      "category": "Tech Chasing",
+      "difficulty": "Core Movement",
+      "estTimeMin": 6,
+      "reps": "20 each side (pass on 3/5 in a row)",
+      "video": "https://medal.tv/games/rivals-2/clips/lCu51SVqgc03yKgsh?invite=cr-MSxVR3gsNDQ1OTM5MTQ2&v=6",
+      "description": "Set CPU to tech option away; practice using pivot D-Strong to catch rolling opponents."
+    },
+    {
+      "name": "Shield Dropping",
+      "category": "Platform Defense",
+      "difficulty": "Core BnB",
+      "estTimeMin": 3,
+      "reps": "20 reps",
+      "video": "https://youtube.com/clip/UgkxDiTaRTR0E5q5fmvi1PiVhOFOGry9vUZj",
+      "description": "Practice fast shield drop into aerial attacks (U-Air, B-Air) from platforms."
+    },
+    {
+      "name": "Dash Dancing Pace Variation",
+      "category": "Neutral Spacing",
+      "difficulty": "Core BnB",
+      "estTimeMin": 5,
+      "description": "Dash dance across the stage mixing up short/tight and long dash lengths. 2 mins on, 1 min break, 2 mins on."
+    }
+  ],
+  "universalCombos": [
+    {
+      "name": "N-Air -> Dash Attack -> U-Strong",
+      "targetType": "Mid / Heavy",
+      "startPct": "60%",
+      "di": "In",
+      "difficulty": "Core BnB",
+      "video": "https://medal.tv/games/rivals-2/clips/lysPE2gAwbVyidHFG?invite=cr-MSxkZUUsNDQ1OTM5MTQ2&v=8",
+      "notes": "Do not rush the dash attack timing to connect the tipper launcher."
+    },
+    {
+      "name": "N-Air -> Dash Attack -> F-Strong",
+      "targetType": "Mid / Heavy",
+      "startPct": "60%",
+      "di": "In",
+      "difficulty": "Core BnB",
+      "video": "https://medal.tv/games/rivals-2/clips/lysNxsMMpDvPhkSAR?invite=cr-MSxGOGgsNDQ1OTM5MTQ2&v=6",
+      "notes": "Horizontal kill variant of the N-Air confirm."
+    },
+    {
+      "name": "Forward Throw -> Tipper F-Strong",
+      "targetType": "Mid / Light",
+      "startPct": "89%",
+      "di": "Away",
+      "difficulty": "Core BnB",
+      "notes": "Standard kill confirm near the ledge when opponent holds DI Away."
+    },
+    {
+      "name": "Down-Tilt -> Down-Air Spike",
+      "targetType": "Mid / All",
+      "startPct": "60-71%",
+      "di": "In",
+      "difficulty": "Advanced Tech",
+      "video": "https://medal.tv/games/rivals-2/clips/lypxVIQZiDxcEHvbA?invite=cr-MSxJWEQsNDQ1OTM5MTQ2&v=7",
+      "notes": "Fastfall to connect Tipper D-Air spike near edge."
+    }
+  ]
+}

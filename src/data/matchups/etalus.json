@@ -16,7 +16,7 @@
   "specials": {
     "ns": "N-Spec (Hammer): Has 1 hit of Super Armor when Ice Armored (drops armor on recovery). Blocking N-Special stops shield regen until you hit, Pummel, or Parry him. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))",
     "fs": "F-Spec (Icicles): Sets ice and controls space; Clairen NFZ deletes BOTH Icicles and Ice simultaneously! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))",
-    "us": "U-Spec: Launches straight up while inactionable offstage—meet him mid-rise with F-Air/B-Air/D-Air. Ice Armor U-Special super armor negates tipstun. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))",
+    "us": "U-Spec: Launches straight up while inactionable offstage–meet him mid-rise with F-Air/B-Air/D-Air. Ice Armor U-Special super armor negates tipstun. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))",
     "ds": "D-Spec (Freeze / Ice Armor): Iced D-Special freezes shield regen on block and freezes Clairen (94f; tech locks f65). Break Ice Armor via 30% damage, Grab, or Parry. Fully charged Strongs fire Ice Shards even WITHOUT Ice Armor (). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))"
   },
   "stages": [
@@ -148,7 +148,7 @@
   },
   "advantage": {
     "plan": "Combo-Food Heavy (Weight 106 / Fall 27.6 / Grav ): Juggle relentlessly with U-Tilt/U-Air/F-Air/N-Special; watch 0.43 friction platform slideoffs. Break Ice Armor via 30% damage, Grab, or Parry. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
-    "edgeguard": "#1 Win Condition: Etalus has no fast horizontal move to reach the wall—U-Special launches him straight up while inactionable. Meet him mid-rise with F-Air/B-Air/D-Air to strip his jump and repeat. Stay spaced from wall/ledge against Falling Beargrab (U-Air spike hitgrab) and wall-tech U-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay)).",
+    "edgeguard": "#1 Win Condition: Etalus has no fast horizontal move to reach the wall–U-Special launches him straight up while inactionable. Meet him mid-rise with F-Air/B-Air/D-Air to strip his jump and repeat. Stay spaced from wall/ledge against Falling Beargrab (U-Air spike hitgrab) and wall-tech U-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay)).",
     "throws": {
       "uthrow": {
         "noDi": [],
@@ -273,7 +273,7 @@
           "pct": "Low–Mid % · CC / FH",
           "l": "down",
           "r": "down",
-          "rule": "L: Down (CC) · R: Down (Floorhug) — CC/Floorhug early to shut down jump-cancel and wavedash-cancel starter routes. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
+          "rule": "L: Down (CC) · R: Down (Floorhug) – CC/Floorhug early to shut down jump-cancel and wavedash-cancel starter routes. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
         }
       ]
     },
@@ -288,7 +288,7 @@
           "pct": "All % · Parry",
           "l": "neutral",
           "r": "neutral",
-          "rule": "L: Guard Grab · R: Parry — Normal OoS buttons lose/trade; Parry breaks pressure, unfreezes shield, and strips Ice Armor. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
+          "rule": "L: Guard Grab · R: Parry – Normal OoS buttons lose/trade; Parry breaks pressure, unfreezes shield, and strips Ice Armor. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
         }
       ]
     },
@@ -304,7 +304,7 @@
           "pct": "Lock < f65 / Tech f94",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Lock Tech Dir (< f65) · R: Auto-Tech f94 — Tech direction locks on Frame 65; mix Tech In Place vs. Rolls (F-Strong covers TIP + 1 roll; D-Strong covers both rolls). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
+          "rule": "L: Lock Tech Dir (< f65) · R: Auto-Tech f94 – Tech direction locks on Frame 65; mix Tech In Place vs. Rolls (F-Strong covers TIP + 1 roll; D-Strong covers both rolls). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
         }
       ]
     },
@@ -320,7 +320,7 @@
           "pct": "All % · Hold Shield",
           "l": "neutral",
           "r": "neutral",
-          "rule": "L: Hold Shield · R: Punish Endlag — prevents dropping shield between F-Strong/U-Strong hits; halved D-Air 1–2 pushback (x0.5) makes blocked D-Air punishable. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
+          "rule": "L: Hold Shield · R: Punish Endlag – prevents dropping shield between F-Strong/U-Strong hits; halved D-Air 1–2 pushback (x0.5) makes blocked D-Air punishable. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
         }
       ]
     },
@@ -335,7 +335,7 @@
           "pct": "Offstage · Wall Tech",
           "l": "in",
           "r": "in",
-          "rule": "L: Mix Timing · R: Wall Tech — Save double jump/F-Special timing so Icicles do not strip resources into U-Air spikes. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
+          "rule": "L: Mix Timing · R: Wall Tech – Save double jump/F-Special timing so Icicles do not strip resources into U-Air spikes. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
         }
       ]
     }
@@ -347,5 +347,15 @@
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
     "vods": "https://www.rivals2vods.com/?c1=clairen&c2=etalus"
-  }
+  },
+  "drills": [
+    {
+      "name": "Etalus Spacing & Whiff Punish",
+      "type": "Neutral Spacing",
+      "difficulty": "Core",
+      "estTimeMin": 5,
+      "setup": "Set dummy to basic approach options.",
+      "goal": "Maintain tipper spacing and confirm D-Tilt or Grab on whiffed attacks."
+    }
+  ]
 }

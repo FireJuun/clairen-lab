@@ -117,7 +117,7 @@
         "punishes": [
           "WD OoS"
         ],
-        "note": "New in — lab laggy D-Attack Power Dunk, F-Strong, and whiffs in Training Mode. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
+        "note": "New in – lab laggy D-Attack Power Dunk, F-Strong, and whiffs in Training Mode. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       }
     ]
   },
@@ -130,21 +130,21 @@
           {
             "move": "TBD",
             "pct": "TBD",
-            "note": "New in Patch 1.8.0 — start with standard Weight ~92 fastfaller U-Throw -> B-Air/U-Air/NS1 routes."
+            "note": "New in Patch 1.8.0 – start with standard Weight ~92 fastfaller U-Throw -> B-Air/U-Air/NS1 routes."
           }
         ],
         "in": [
           {
             "move": "TBD",
             "pct": "TBD",
-            "note": "New in Patch 1.8.0 — start with standard Weight ~92 fastfaller U-Throw -> B-Air/U-Air/NS1 routes."
+            "note": "New in Patch 1.8.0 – start with standard Weight ~92 fastfaller U-Throw -> B-Air/U-Air/NS1 routes."
           }
         ],
         "out": [
           {
             "move": "TBD",
             "pct": "TBD",
-            "note": "New in Patch 1.8.0 — start with standard Weight ~92 fastfaller U-Throw -> B-Air/U-Air/NS1 routes."
+            "note": "New in Patch 1.8.0 – start with standard Weight ~92 fastfaller U-Throw -> B-Air/U-Air/NS1 routes."
           }
         ]
       },
@@ -153,21 +153,21 @@
           {
             "move": "TBD",
             "pct": "TBD",
-            "note": "New in Patch 1.8.0 — lab exact sheet % ranges."
+            "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
           }
         ],
         "in": [
           {
             "move": "TBD",
             "pct": "TBD",
-            "note": "New in Patch 1.8.0 — start with standard Weight ~92 fastfaller B-Throw/F-Throw DI In -> F-Strong routes."
+            "note": "New in Patch 1.8.0 – start with standard Weight ~92 fastfaller B-Throw/F-Throw DI In -> F-Strong routes."
           }
         ],
         "out": [
           {
             "move": "TBD",
             "pct": "TBD",
-            "note": "New in Patch 1.8.0 — lab exact sheet % ranges."
+            "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
           }
         ]
       },
@@ -176,21 +176,21 @@
           {
             "move": "TBD",
             "pct": "TBD",
-            "note": "New in Patch 1.8.0 — lab exact sheet % ranges."
+            "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
           }
         ],
         "in": [
           {
             "move": "TBD",
             "pct": "TBD",
-            "note": "New in Patch 1.8.0 — start with standard Weight ~92 fastfaller B-Throw/F-Throw DI In -> F-Strong routes."
+            "note": "New in Patch 1.8.0 – start with standard Weight ~92 fastfaller B-Throw/F-Throw DI In -> F-Strong routes."
           }
         ],
         "out": [
           {
             "move": "TBD",
             "pct": "TBD",
-            "note": "New in Patch 1.8.0 — lab exact sheet % ranges."
+            "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
           }
         ]
       },
@@ -199,21 +199,21 @@
           {
             "move": "TBD",
             "pct": "TBD",
-            "note": "New in Patch 1.8.0 — lab exact sheet % ranges."
+            "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
           }
         ],
         "in": [
           {
             "move": "TBD",
             "pct": "TBD",
-            "note": "New in Patch 1.8.0 — lab exact sheet % ranges."
+            "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
           }
         ],
         "out": [
           {
             "move": "TBD",
             "pct": "TBD",
-            "note": "New in Patch 1.8.0 — lab exact sheet % ranges."
+            "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
           }
         ]
       }
@@ -265,7 +265,7 @@
           "pct": "All % · Do NOT CC",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out / Jump · R: Do NOT CC — Crouch Canceling eats extra multihits; shield, jump, or parry instead. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
+          "rule": "L: Out / Jump · R: Do NOT CC – Crouch Canceling eats extra multihits; shield, jump, or parry instead. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
         }
       ]
     },
@@ -280,7 +280,7 @@
           "pct": "All % · Track Ghost",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Track Ghost · R: Hit / Grab to Dispel — Rewinded tippers deal massive stun; grabbing or knocking her down erases Afterimage, and any hit clears Special Pummel. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
+          "rule": "L: Track Ghost · R: Hit / Grab to Dispel – Rewinded tippers deal massive stun; grabbing or knocking her down erases Afterimage, and any hit clears Special Pummel. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
         }
       ]
     },
@@ -297,7 +297,7 @@
           "pct": "All % · Mix Throw DI",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Mix Throw DI · R: Hit Fast vs. Spec Pummel — All three throws form combo DI mixups (F-Throw sends offstage); never autopilot one throw DI. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
+          "rule": "L: Mix Throw DI · R: Hit Fast vs. Spec Pummel – All three throws form combo DI mixups (F-Throw sends offstage); never autopilot one throw DI. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
         }
       ]
     },
@@ -311,7 +311,7 @@
           "pct": "All % · Parry to Steal",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Space Around · R: Parry to Steal — Parrying steals ownership (costs 1 HP); striking it disables the wall for ~1s. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
+          "rule": "L: Space Around · R: Parry to Steal – Parrying steals ownership (costs 1 HP); striking it disables the wall for ~1s. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
         }
       ]
     },
@@ -326,7 +326,7 @@
           "pct": "All % · Parry",
           "l": "neutral",
           "r": "neutral",
-          "rule": "L: Punish Whiff · R: Parry — Both collapse to Parry; parrying Getup Special prevents rewind and opens a full punish. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
+          "rule": "L: Punish Whiff · R: Parry – Both collapse to Parry; parrying Getup Special prevents rewind and opens a full punish. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
         }
       ]
     }
@@ -338,5 +338,15 @@
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
     "vods": "https://www.rivals2vods.com/?c1=clairen&c2=burnette"
-  }
+  },
+  "drills": [
+    {
+      "name": "Burnette Spacing & Whiff Punish",
+      "type": "Neutral Spacing",
+      "difficulty": "Core",
+      "estTimeMin": 5,
+      "setup": "Set dummy to basic approach options.",
+      "goal": "Maintain tipper spacing and confirm D-Tilt or Grab on whiffed attacks."
+    }
+  ]
 }

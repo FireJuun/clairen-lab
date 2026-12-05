@@ -92,7 +92,7 @@
     }
   ],
   "neutral": {
-    "plan": "Forsburn has weak overshoots—clear Smoke religiously with quick pokes or NFZ, floorhug early grounded pokes (Cape 1, Jab, F-Tilt, early D-Tilt, N-Air), and force committal B-Air/D-Air/Grab. Respect his buffed standing grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay)).",
+    "plan": "Forsburn has weak overshoots–clear Smoke religiously with quick pokes or NFZ, floorhug early grounded pokes (Cape 1, Jab, F-Tilt, early D-Tilt, N-Air), and force committal B-Air/D-Air/Grab. Respect his buffed standing grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay)).",
     "nfz": "Any hitbox or NFZ clears Smoke cleanly, stripping his invisibility, actionable Smoke teleports, and Empowered Smoke double-jump restores. Parrying wipes ALL 3 Smoke Charges immediately.",
     "avoidApp": [
       "Running into retreating B-Air.",
@@ -131,7 +131,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "F-Cape 2 — Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
+        "note": "F-Cape 2 – Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "U-Strong",
@@ -141,7 +141,7 @@
           "WD U-Tilt",
           "WD D-Strong"
         ],
-        "note": "Up-Cape 2 — No WD F-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
+        "note": "Up-Cape 2 – No WD F-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Strong",
@@ -428,7 +428,7 @@
           "pct": "Low–Mid % · FH / Parry",
           "l": "down",
           "r": "down",
-          "rule": "L: Down · R: Floorhug / Parry Cape — Reverse early pokes with D-Tilt/Grab; force B-Air/D-Air/Grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
+          "rule": "L: Down · R: Floorhug / Parry Cape – Reverse early pokes with D-Tilt/Grab; force B-Air/D-Air/Grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
         }
       ]
     },
@@ -444,7 +444,7 @@
           "pct": "All % · DI Out",
           "l": "out",
           "r": "neutral",
-          "rule": "L: DI Out (Default) · R: Watch N-Air 1 Mix — DI Out cuts onstage Combust chains short; avoid getting carried into corner/plats. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
+          "rule": "L: DI Out (Default) · R: Watch N-Air 1 Mix – DI Out cuts onstage Combust chains short; avoid getting carried into corner/plats. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
         }
       ]
     },
@@ -460,7 +460,7 @@
           "pct": "All % · Mix Techs",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Mix Techs · R: Vary TIP / Rolls — Never autopilot missed tech or same-side roll into fast D-Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
+          "rule": "L: Mix Techs · R: Vary TIP / Rolls – Never autopilot missed tech or same-side roll into fast D-Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
         }
       ]
     },
@@ -476,7 +476,7 @@
           "pct": "Offstage · Wall Tech",
           "l": "in",
           "r": "in",
-          "rule": "L: Mix Recovery · R: Buffer Wall Tech — Expect invincible downward U-Spec ledge steals, ledge-drop N-Air, and walljump D-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
+          "rule": "L: Mix Recovery · R: Buffer Wall Tech – Expect invincible downward U-Spec ledge steals, ledge-drop N-Air, and walljump D-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
         }
       ]
     }
@@ -488,5 +488,15 @@
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
     "vods": "https://www.rivals2vods.com/?c1=clairen&c2=forsburn"
-  }
+  },
+  "drills": [
+    {
+      "name": "Forsburn Spacing & Whiff Punish",
+      "type": "Neutral Spacing",
+      "difficulty": "Core",
+      "estTimeMin": 5,
+      "setup": "Set dummy to basic approach options.",
+      "goal": "Maintain tipper spacing and confirm D-Tilt or Grab on whiffed attacks."
+    }
+  ]
 }

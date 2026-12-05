@@ -10,13 +10,13 @@
   "run": 17.75,
   "phoneCard": {
     "n": "Keep-away spacing with D-Tilt, Jab & retreating B-Air outside command grab range; hit/throw Steel Chair immediately to lock out Recall!",
-    "k": "Juggle her #3 hitstun gravity (); disable Chair, then ledgehog her short U-Special—never get grabbed offstage into Loyal Fans!",
+    "k": "Juggle her #3 hitstun gravity (); disable Chair, then ledgehog her short U-Special–never get grabbed offstage into Loyal Fans!",
     "s": "DI In on U-Throw at low % (0–30%) to escape guaranteed tipper F-Air follow-up chains! Avoid command grab range."
   },
   "specials": {
-    "ns": "N-Spec (Steel Chair Recall — Counterplay Buff!): Attacking Chair locks BOTH N-Spec Recall & D-Spec Ferrous Flip. Grabbing & throwing an enemy Chair now has an active offensive hitbox, AND La Reina cannot recall or roll toward thrown Chair until it lands! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))",
-    "fs": "F-Spec (Command Grab): Beats shield & floorhug! Slow without Chair—space outside command grab range and punish whiffs. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))",
-    "us": "U-Spec (Command Grab): Beats shield & floorhug; short without Chair—disable/throw Chair and ledgehog cleanly. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))",
+    "ns": "N-Spec (Steel Chair Recall – Counterplay Buff!): Attacking Chair locks BOTH N-Spec Recall & D-Spec Ferrous Flip. Grabbing & throwing an enemy Chair now has an active offensive hitbox, AND La Reina cannot recall or roll toward thrown Chair until it lands! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))",
+    "fs": "F-Spec (Command Grab): Beats shield & floorhug! Slow without Chair–space outside command grab range and punish whiffs. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))",
+    "us": "U-Spec (Command Grab): Beats shield & floorhug; short without Chair–disable/throw Chair and ledgehog cleanly. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))",
     "ds": "D-Spec (Ferrous Flip) & Gambit: Locked when Chair is hit or thrown. F-Strong, U-Strong, F-Spec, and U-Spec are command grabs; U-Air spawns offstage Loyal Fans ring. Grappler's Gambit = up to 3 Attack vs. Special pummels (guessing right cancels throw immediately!). Standing grab buffed in . ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))"
   },
   "stages": [
@@ -93,7 +93,7 @@
   ],
   "neutral": {
     "plan": "Out-run (20.1 vs 17.75) and camp her stubby normals. Space outside F-Strong / F-Special command grabs, tap/throw her Steel Chair to shut down N-Special Recall and D-Special Ferrous Flip ( thrown Chair hits her + locks recall/roll until it lands!), and cross up her weak shield with B-Air/N-Air outside buffed shield-grab range. Hit or grab-and-throw the Steel Chair immediately whenever it is placed on stage to place Recall (N-Spec) and Ferrous Flip (D-Spec) on full lockout. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay)).",
-    "nfz": "Steel Chair denial is the priority interaction—hit or grab-and-throw the Chair to lock out Ferrous Flip and Recall rather than relying on passive shielding.",
+    "nfz": "Steel Chair denial is the priority interaction–hit or grab-and-throw the Chair to lock out Ferrous Flip and Recall rather than relying on passive shielding.",
     "avoidApp": [
       "Sloppy spacing into D-Tilt floorhug scraps.",
       "Running linearly into F-Strong or F-Special command grabs."
@@ -137,7 +137,7 @@
   },
   "advantage": {
     "plan": "Heavy Combo Food (Wt 101 / Grav [#3] / FF 35): Large body + high gravity eat U-Tilt/U-Air/F-Air/N-Special juggles cleanly. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
-    "edgeguard": "Disable/throw Steel Chair offstage—without Chair, F-Special is slow and U-Special is short and easy to ledgehog. Swat Chair-juggles with F-Air/B-Air while staying clear of offstage U-Air (Loyal Fans) / F-Special / B-Air reversals. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay)).",
+    "edgeguard": "Disable/throw Steel Chair offstage–without Chair, F-Special is slow and U-Special is short and easy to ledgehog. Swat Chair-juggles with F-Air/B-Air while staying clear of offstage U-Air (Loyal Fans) / F-Special / B-Air reversals. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay)).",
     "throws": {
       "uthrow": {
         "noDi": [
@@ -293,12 +293,12 @@
           "pct": "0–30% · DI In",
           "l": "in",
           "r": "neutral",
-          "rule": "L: DI In (0–30%) · R: Neutral — Snapping DI In breaks the trajectory angle for her guaranteed tipper F-Air extensions. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
+          "rule": "L: DI In (0–30%) · R: Neutral – Snapping DI In breaks the trajectory angle for her guaranteed tipper F-Air extensions. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
         }
       ]
     },
     {
-      "threat": "U-Air Carry — 3-Window DI Matrix",
+      "threat": "U-Air Carry – 3-Window DI Matrix",
       "chain": [
         "U-Air",
         "U-Air"
@@ -308,19 +308,19 @@
           "pct": "0–55% (DI Out)",
           "l": "out",
           "r": "neutral",
-          "rule": "L: DI Out · R: (No SDI on Grabs) — DI In chains U-Airs and No DI still combos; hold Out early. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
+          "rule": "L: DI Out · R: (No SDI on Grabs) – DI In chains U-Airs and No DI still combos; hold Out early. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
         },
         {
           "pct": "~60%+ Mid–High (Neutral)",
           "l": "neutral",
           "r": "neutral",
-          "rule": "L: Neutral DI · R: (No SDI on Grabs) — DI In extends combos; DI Out carries straight into BZ; Neutral DI is the sweet spot! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
+          "rule": "L: Neutral DI · R: (No SDI on Grabs) – DI In extends combos; DI Out carries straight into BZ; Neutral DI is the sweet spot! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
         },
         {
           "pct": "Very High % (DI In)",
           "l": "in",
           "r": "neutral",
-          "rule": "L: DI In · R: (No SDI on Grabs) — Once DI In stops comboing, switch strictly to DI In for BZ survival. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
+          "rule": "L: DI In · R: (No SDI on Grabs) – Once DI In stops comboing, switch strictly to DI In for BZ survival. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
         }
       ]
     },
@@ -336,12 +336,12 @@
           "pct": "All % · Reactable DI",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Reactable DI · R: (No SDI on Grabs) — Long throw animations are reactable; watch BZ proximity & avoid DI-ing into stage edge vs. N-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
+          "rule": "L: Reactable DI · R: (No SDI on Grabs) – Long throw animations are reactable; watch BZ proximity & avoid DI-ing into stage edge vs. N-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
         }
       ]
     },
     {
-      "threat": "Grappler's Gambit (3× Pummels)",
+      "threat": "Grappler's Gambit (3\u00d7 Pummels)",
       "chain": [
         "Grab",
         "Pummel",
@@ -352,7 +352,7 @@
           "pct": "Pummel 1 / 2 Break",
           "l": "neutral",
           "r": "neutral",
-          "rule": "L: — · R: Guess Attack vs. Special — Breaking on Pummel 1 or 2 cancels her entire throw reward. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
+          "rule": "L: – · R: Guess Attack vs. Special – Breaking on Pummel 1 or 2 cancels her entire throw reward. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
         }
       ]
     }
@@ -364,5 +364,15 @@
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
     "vods": "https://www.rivals2vods.com/?c1=clairen&c2=la_reina"
-  }
+  },
+  "drills": [
+    {
+      "name": "La Reina Spacing & Whiff Punish",
+      "type": "Neutral Spacing",
+      "difficulty": "Core",
+      "estTimeMin": 5,
+      "setup": "Set dummy to basic approach options.",
+      "goal": "Maintain tipper spacing and confirm D-Tilt or Grab on whiffed attacks."
+    }
+  ]
 }

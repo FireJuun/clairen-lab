@@ -100,7 +100,7 @@
     ],
     "avoidDef": [
       "Static shielding against FADC landings or releasing shield early against U-Special (+5 shield stun).",
-      "Fishing floorhug-techs on U-Strong / D-Strong Hit 1 (untechable in —forces knockdown into Hit 2)."
+      "Fishing floorhug-techs on U-Strong / D-Strong Hit 1 (untechable in –forces knockdown into Hit 2)."
     ],
     "tools": [
       "Tipper D-Tilt",
@@ -452,7 +452,7 @@
           "pct": "All % · Untechable 1.7.5",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Shield / Space · R: Do NOT FH-Tech — Untechable in ; block/space instead of floorhugging into Hit 2. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
+          "rule": "L: Shield / Space · R: Do NOT FH-Tech – Untechable in ; block/space instead of floorhugging into Hit 2. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
         }
       ]
     },
@@ -467,7 +467,7 @@
           "pct": "Low–Mid % · True CC / FH",
           "l": "down",
           "r": "down",
-          "rule": "L: Down (True CC) · R: Floorhug — Reverse lazy Jab/D-Tilt chains early (respect Grab & Strongs). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
+          "rule": "L: Down (True CC) · R: Floorhug – Reverse lazy Jab/D-Tilt chains early (respect Grab & Strongs). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
         }
       ]
     },
@@ -483,7 +483,7 @@
           "pct": "Pop Window · DI / ASDI Away",
           "l": "out",
           "r": "out",
-          "rule": "L: Optimal Pop DI · R: ASDI / SDI Pop — Triggers a 2nd pop when hitstun ends/lands; DI/ASDI away from U-Spec/F-Air lines. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
+          "rule": "L: Optimal Pop DI · R: ASDI / SDI Pop – Triggers a 2nd pop when hitstun ends/lands; DI/ASDI away from U-Spec/F-Air lines. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
         }
       ]
     },
@@ -500,7 +500,7 @@
           "pct": "All % · Mix DI Hard",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Mix DI Hard (Out vs. In) · R: Watch Reverse — Never autopilot one direction or reverse hits carry into U-Spec/F-Air kills. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
+          "rule": "L: Mix DI Hard (Out vs. In) · R: Watch Reverse – Never autopilot one direction or reverse hits carry into U-Spec/F-Air kills. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
         }
       ]
     },
@@ -515,13 +515,13 @@
           "pct": "U-Spec (Hold Shield / Out)",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out (U-Spec) · R: Hold Shield — Hold shield through U-Special (+5 stun); snap perpendicular DI on kill hits. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
+          "rule": "L: Out (U-Spec) · R: Hold Shield – Hold shield through U-Special (+5 stun); snap perpendicular DI on kill hits. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
         },
         {
           "pct": "F-Air Finisher (Up & In)",
           "l": "up-in",
           "r": "neutral",
-          "rule": "L: Up & In (F-Air) · R: Neutral — Snap survival DI Up & In against enlarged inner F-Air (30->40) kill hits. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
+          "rule": "L: Up & In (F-Air) · R: Neutral – Snap survival DI Up & In against enlarged inner F-Air (30->40) kill hits. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
         }
       ]
     }
@@ -533,5 +533,15 @@
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
     "vods": "https://www.rivals2vods.com/?c1=clairen&c2=olympia"
-  }
+  },
+  "drills": [
+    {
+      "name": "Olympia Spacing & Whiff Punish",
+      "type": "Neutral Spacing",
+      "difficulty": "Core",
+      "estTimeMin": 5,
+      "setup": "Set dummy to basic approach options.",
+      "goal": "Maintain tipper spacing and confirm D-Tilt or Grab on whiffed attacks."
+    }
+  ]
 }

@@ -145,33 +145,33 @@ export function SpecialMovesCard({ rival }: { rival: RivalMatchupDossier }) {
           <div className="shrink-0 pt-0.5">
             <MoveChip code="N-Spec" />
           </div>
-          <p className="text-xs text-slate-300 leading-relaxed">
+          <div className="text-xs text-slate-300 leading-relaxed flex-1 min-w-0">
             <MarkdownLinkText text={rival.specials.ns} contextTitle={`${rival.name} · N-Spec`} />
-          </p>
+          </div>
         </div>
         <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-2.5 flex items-start gap-2">
           <div className="shrink-0 pt-0.5">
             <MoveChip code="F-Spec" />
           </div>
-          <p className="text-xs text-slate-300 leading-relaxed">
+          <div className="text-xs text-slate-300 leading-relaxed flex-1 min-w-0">
             <MarkdownLinkText text={rival.specials.fs} contextTitle={`${rival.name} · F-Spec`} />
-          </p>
+          </div>
         </div>
         <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-2.5 flex items-start gap-2">
           <div className="shrink-0 pt-0.5">
             <MoveChip code="U-Spec" />
           </div>
-          <p className="text-xs text-slate-300 leading-relaxed">
+          <div className="text-xs text-slate-300 leading-relaxed flex-1 min-w-0">
             <MarkdownLinkText text={rival.specials.us} contextTitle={`${rival.name} · U-Spec`} />
-          </p>
+          </div>
         </div>
         <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-2.5 flex items-start gap-2">
           <div className="shrink-0 pt-0.5">
             <MoveChip code="D-Spec" />
           </div>
-          <p className="text-xs text-slate-300 leading-relaxed">
+          <div className="text-xs text-slate-300 leading-relaxed flex-1 min-w-0">
             <MarkdownLinkText text={rival.specials.ds} contextTitle={`${rival.name} · D-Spec`} />
-          </p>
+          </div>
         </div>
       </div>
     </details>

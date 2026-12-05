@@ -136,6 +136,7 @@ interface LabState {
   stagesOpen: boolean;
   phoneCardOpen: boolean;
   oosOpen: boolean;
+  drillsOpen: boolean;
   notesOpen: boolean;
   notesModalOpen: boolean;
   matrixOpen: boolean;
@@ -170,6 +171,7 @@ interface LabState {
   setStagesOpen: (open: boolean) => void;
   setPhoneCardOpen: (open: boolean) => void;
   setOosOpen: (open: boolean) => void;
+  setDrillsOpen: (open: boolean) => void;
   setNotesOpen: (open: boolean) => void;
   setNotesModalOpen: (open: boolean) => void;
   setMatrixOpen: (open: boolean) => void;
@@ -208,6 +210,7 @@ export const useLabStore = create<LabState>((set, get) => ({
   stagesOpen: true,
   phoneCardOpen: true,
   oosOpen: false,
+  drillsOpen: false,
   notesOpen: false,
   notesModalOpen: false,
   matrixOpen: false,
@@ -289,6 +292,7 @@ export const useLabStore = create<LabState>((set, get) => ({
   setStagesOpen: (open) => set({ stagesOpen: open }),
   setPhoneCardOpen: (open) => set({ phoneCardOpen: open }),
   setOosOpen: (open) => set({ oosOpen: open }),
+  setDrillsOpen: (open) => set({ drillsOpen: open }),
   setNotesOpen: (open) => set({ notesOpen: open }),
   setNotesModalOpen: (open) => set({ notesModalOpen: open }),
   setMatrixOpen: (open) => set({ matrixOpen: open }),

@@ -149,7 +149,10 @@
             ]
           },
           "score": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "minimum": 1,
             "maximum": 10
           },
@@ -323,6 +326,50 @@
         },
         "vods": {
           "type": "string"
+        }
+      }
+    },
+    "drills": {
+      "type": "array",
+      "description": "Character-specific execution drills and practice exercises",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "difficulty"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "difficulty": {
+            "type": "string"
+          },
+          "estTimeMin": {
+            "type": "number"
+          },
+          "startPct": {
+            "type": "string"
+          },
+          "di": {
+            "type": "string"
+          },
+          "setup": {
+            "type": "string"
+          },
+          "goal": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "video": {
+            "type": "string"
+          }
         }
       }
     }

@@ -4,9 +4,11 @@ import type { InfoModalTab } from '../types/matchup';
 import { DualStickVisualizer } from './DualStickVisualizer';
 import { ModalDialog } from './ModalDialog';
 import { MoveChip } from './MoveChip';
+import { WarmupLabTab } from './WarmupLabTab';
 
 const MODAL_TABS: Array<{ id: InfoModalTab; label: string }> = [
   { id: 'key', label: 'Icon & DI Key' },
+  { id: 'warmup', label: 'Warmup Lab' },
   { id: 'patch', label: 'Patch 1.8.0' },
   { id: 'backup', label: 'Notes Backup' },
 ];
@@ -133,7 +135,7 @@ export function InfoModal() {
       </div>
 
       {/* Modal Tabs */}
-      <div className="px-3 pt-2.5 pb-2 border-b border-slate-800 bg-slate-950/50 grid grid-cols-3 gap-1.5 shrink-0">
+      <div className="px-3 pt-2.5 pb-2 border-b border-slate-800 bg-slate-950/50 grid grid-cols-2 sm:grid-cols-4 gap-1.5 shrink-0">
         {MODAL_TABS.map((t) => {
           const act = infoModalTab === t.id;
           return (
@@ -281,8 +283,8 @@ export function InfoModal() {
                     Always open links directly in new tab
                   </div>
                   <div className="text-[11px] text-slate-400 leading-relaxed mt-0.5">
-                    By default, tapping in-line citations opens a mobile-safe Details on Demand
-                    drawer so tournament taps never kick you off the matchup page.
+                    By default, tapping citation chips opens a non-disruptive Sources drawer so
+                    tournament taps never kick you off the matchup page.
                   </div>
                 </div>
                 <input
@@ -293,7 +295,7 @@ export function InfoModal() {
                     showToast(
                       e.target.checked
                         ? 'Direct links enabled — taps open immediately in a new tab.'
-                        : 'Details on Demand drawer enabled for in-line links.'
+                        : 'Sources drawer enabled for citation chips.'
                     );
                   }}
                   className="w-4 h-4 accent-sky-400 rounded shrink-0 cursor-pointer"
@@ -330,6 +332,8 @@ export function InfoModal() {
             </div>
           </div>
         )}
+
+        {infoModalTab === 'warmup' && <WarmupLabTab />}
 
         {infoModalTab === 'patch' && (
           <div className="space-y-3.5 text-sm text-slate-200">

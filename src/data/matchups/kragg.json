@@ -15,9 +15,9 @@
   },
   "specials": {
     "ns": "N-Spec (Rock / Kargo): Ground pulls Rock; air without rock = Kargo Command Grab (N-Spec can grab grabbable articles; Rock thrown by other chars deals proper KB). NFZ deletes Rock on release & Shards. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))",
-    "fs": "F-Spec (Defense Ball): Parry or stuff cleanly; F-Special jump-cancel offstage sacrifices Pillar—swat his linear climb with B-Air/D-Air/N-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))",
+    "fs": "F-Spec (Defense Ball): Parry or stuff cleanly; F-Special jump-cancel offstage sacrifices Pillar–swat his linear climb with B-Air/D-Air/N-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))",
     "us": "U-Spec (Pillar): Breaking Pillar while Kragg stands on it drops him into instant helpless freefall! NFZ deletes Pillar too. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))",
-    "ds": "D-Spec & Patches –NFZ deletes Ledge Special Earthquake. Standing grab buffed (). D-Air grounded KB increased 6+0.5 -> 6+0.6 (bounces higher—worse at confirming into Strongs, still leads into aerials at high %). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))"
+    "ds": "D-Spec & Patches –NFZ deletes Ledge Special Earthquake. Standing grab buffed (). D-Air grounded KB increased 6+0.5 -> 6+0.6 (bounces higher–worse at confirming into Strongs, still leads into aerials at high %). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))"
   },
   "stages": [
     {
@@ -52,7 +52,7 @@
       "id": "mr",
       "score": 8,
       "ban": false,
-      "cl": "Strong Clairen pick—clean ground lane punishes slow 16.3 midrange.",
+      "cl": "Strong Clairen pick–clean ground lane punishes slow 16.3 midrange.",
       "opp": "Long floor only helps Kragg if you let him pull Rock uncontested."
     },
     {
@@ -345,7 +345,7 @@
           "pct": "All % · DI Out",
           "l": "out",
           "r": "neutral",
-          "rule": "L: DI Out · R: Mix Plat Techs — DI Out stops heavy strings; D-Air bounces higher (fewer Strong confirms, watch aerial follow-ups). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
+          "rule": "L: DI Out · R: Mix Plat Techs – DI Out stops heavy strings; D-Air bounces higher (fewer Strong confirms, watch aerial follow-ups). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
         }
       ]
     },
@@ -360,7 +360,7 @@
           "pct": "All % · Ready Tech",
           "l": "out",
           "r": "down",
-          "rule": "L: Mix DI · R: Ready Ground/Rock Tech — Do not static-shield full-hops; stay ready for downward throw tech mixes. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
+          "rule": "L: Mix DI · R: Ready Ground/Rock Tech – Do not static-shield full-hops; stay ready for downward throw tech mixes. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
         }
       ]
     },
@@ -375,7 +375,7 @@
           "pct": "All % · Parry / NFZ",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out on Hit · R: Parry / NFZ — Parry or NFZ-delete both; stationary Rock acts as a techable wall. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
+          "rule": "L: Out on Hit · R: Parry / NFZ – Parry or NFZ-delete both; stationary Rock acts as a techable wall. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
         }
       ]
     },
@@ -391,7 +391,7 @@
           "pct": "High % · Up & In",
           "l": "up-in",
           "r": "neutral",
-          "rule": "L: Up & In · R: Neutral — Even Jab 3 kills on bad DI; snap survival DI on every horizontal heavy hit. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
+          "rule": "L: Up & In · R: Neutral – Even Jab 3 kills on bad DI; snap survival DI on every horizontal heavy hit. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
         }
       ]
     },
@@ -406,7 +406,7 @@
           "pct": "Offstage · Wall Tech",
           "l": "in",
           "r": "in",
-          "rule": "L: Vary F-Spec/U-Spec · R: Wall Tech — Mix Shortened U-Special vs. Pillar traps and wall-tech Shards. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
+          "rule": "L: Vary F-Spec/U-Spec · R: Wall Tech – Mix Shortened U-Special vs. Pillar traps and wall-tech Shards. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
         }
       ]
     }
@@ -418,5 +418,15 @@
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
     "vods": "https://www.rivals2vods.com/?c1=clairen&c2=kragg"
-  }
+  },
+  "drills": [
+    {
+      "name": "Kragg Spacing & Whiff Punish",
+      "type": "Neutral Spacing",
+      "difficulty": "Core",
+      "estTimeMin": 5,
+      "setup": "Set dummy to basic approach options.",
+      "goal": "Maintain tipper spacing and confirm D-Tilt or Grab on whiffed attacks."
+    }
+  ]
 }

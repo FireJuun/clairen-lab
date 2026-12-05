@@ -1,5 +1,7 @@
 import type { StageMeta } from '../types/matchup';
 
+export const DRAGDOWN_STAGES_URL = 'https://dragdown.wiki/wiki/RoA2/Stages';
+
 export const STAGES_META: StageMeta[] = [
   {
     id: 'af',
@@ -9,6 +11,8 @@ export const STAGES_META: StageMeta[] = [
     bz: '1.8.0 Shrunk (-60px side BZ)',
     skin: 'Aetherian Forest · Sunlit Canopy',
     layout: 'tri-asym',
+    dims: { len: 1280, top: 2180, side: 1380 },
+    wikiUrl: `${DRAGDOWN_STAGES_URL}#Aetherian_Forest`,
   },
   {
     id: 'gd',
@@ -18,6 +22,8 @@ export const STAGES_META: StageMeta[] = [
     bz: '1.8.0 Shrunk (-50px side BZ)',
     skin: 'Godai Delta · Spirit Shrine',
     layout: 'tri-wide',
+    dims: { len: 1600, top: 2030, side: 1680 },
+    wikiUrl: `${DRAGDOWN_STAGES_URL}#Godai_Delta`,
   },
   {
     id: 'hd',
@@ -27,6 +33,8 @@ export const STAGES_META: StageMeta[] = [
     bz: '1.8.0 Shrunk (-45px side BZ)',
     skin: 'Hodojo · Dojo Courtyard',
     layout: 'tri-std',
+    dims: { len: 1460, top: 2195, side: 1478 },
+    wikiUrl: `${DRAGDOWN_STAGES_URL}#Hodojo`,
   },
   {
     id: 'jv',
@@ -36,6 +44,8 @@ export const STAGES_META: StageMeta[] = [
     bz: '1.8.0 Shrunk (-55px side BZ)',
     skin: 'Julesvale · Steam Foundry',
     layout: 'bi-low',
+    dims: { len: 1400, top: 2170, side: 1560 },
+    wikiUrl: `${DRAGDOWN_STAGES_URL}#Julesvale`,
   },
   {
     id: 'mr',
@@ -45,6 +55,8 @@ export const STAGES_META: StageMeta[] = [
     bz: '1.8.0 Shrunk (-50px side BZ)',
     skin: 'Metal Refinery · Core Smelter',
     layout: 'bi-wide',
+    dims: { len: 1630, top: 2150, side: 1480 },
+    wikiUrl: `${DRAGDOWN_STAGES_URL}#Metal_Refinery`,
   },
   {
     id: 'fc',
@@ -54,6 +66,8 @@ export const STAGES_META: StageMeta[] = [
     bz: '1.8.0 Shrunk (-60px side BZ)',
     skin: 'Fire Capital · Ember Citadel',
     layout: 'tri-low',
+    dims: { len: 1800, top: 2200, side: 1620 },
+    wikiUrl: `${DRAGDOWN_STAGES_URL}#Fire_Capital`,
   },
   {
     id: 'hh',
@@ -63,6 +77,8 @@ export const STAGES_META: StageMeta[] = [
     bz: 'Unchanged Wide Side BZ',
     skin: 'Hyperborean Harbor · Glacier Pier',
     layout: 'bi-high',
+    dims: { len: 1740, top: 2010, side: 1640 },
+    wikiUrl: `${DRAGDOWN_STAGES_URL}#Hyperborean_Harbor`,
   },
   {
     id: 'mp',
@@ -72,6 +88,8 @@ export const STAGES_META: StageMeta[] = [
     bz: '1.8.0 Shrunk (-40px side BZ)',
     skin: 'Merchant Port · Market Dock',
     layout: 'bi-tight',
+    dims: { len: 1630, top: 2140, side: 1540 },
+    wikiUrl: `${DRAGDOWN_STAGES_URL}#Merchant_Port`,
   },
   {
     id: 'rw',
@@ -81,6 +99,8 @@ export const STAGES_META: StageMeta[] = [
     bz: '1.8.0 Shrunk (-50px side BZ)',
     skin: 'Rock Wall · Canyon Bastion',
     layout: 'single-hi',
+    dims: { len: 1860, top: 2130, side: 1320 },
+    wikiUrl: `${DRAGDOWN_STAGES_URL}#Rock_Wall`,
   },
   {
     id: 'tp',
@@ -90,5 +110,7 @@ export const STAGES_META: StageMeta[] = [
     bz: 'Unchanged Wide Side BZ',
     skin: 'Tempest Peak · Storm Spire',
     layout: 'tri-high',
+    dims: { len: 1320, top: 2220, side: 1560 },
+    wikiUrl: `${DRAGDOWN_STAGES_URL}#Tempest_Peak`,
   },
 ];

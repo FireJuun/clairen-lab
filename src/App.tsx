@@ -8,6 +8,7 @@ import { HeroCard, SpecialMovesCard } from './components/HeroCard';
 import { InfoModal } from './components/InfoModal';
 import { LabNotesAccordion } from './components/LabNotesAccordion';
 import { LinkPreviewSheet } from './components/LinkPreviewSheet';
+import { MatchupDrillsAccordion } from './components/MatchupDrillsAccordion';
 import { NeutralTab } from './components/NeutralTab';
 import { NotesModal } from './components/NotesModal';
 import { PhoneCard } from './components/PhoneCard';
@@ -372,6 +373,9 @@ export function App() {
                 {activeTab === 'disadvantage' && <DisadvantageTab rival={rival} />}
               </div>
 
+              {/* Character-Specific Matchup Practice & Drills */}
+              <MatchupDrillsAccordion rival={rival} />
+
               {/* Per-Character Lab Notes Accordion */}
               <LabNotesAccordion rival={rival} />
 
@@ -385,10 +389,10 @@ export function App() {
       {/* Quick Lab Notes Overlay Modal */}
       <NotesModal rival={rival} />
 
-      {/* ? Tabbed Info Modal (Key / Patch 1.8.0 / Backup) */}
+      {/* ? Tabbed Info Modal (Key / Warmup Lab / Patch 1.8.0 / Backup) */}
       <InfoModal />
 
-      {/* Details on Demand In-Line Link Preview Sheet */}
+      {/* Mobile Bottom Sheet & Desktop Anchored Sources Popover */}
       <LinkPreviewSheet />
     </>
   );

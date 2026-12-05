@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   classifyLinkSource,
+  extractMarkdownCitations,
   parseMarkdownLinks,
   stripMarkdownLinksForContext,
 } from './markdownLinks';
@@ -20,6 +21,22 @@ describe('Markdown link parser & source classifier', () => {
         url: 'https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing',
       },
     ]);
+  });
+
+  it('extracts right-justified citations and returns clean unbroken prose', () => {
+    const input =
+      'Wall out his zero-disjoint approach. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay)).';
+    const result = extractMarkdownCitations(input);
+
+    expect(result).toEqual({
+      cleanText: 'Wall out his zero-disjoint approach.',
+      citations: [
+        {
+          label: 'Dragdown Counterplay',
+          url: 'https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay',
+        },
+      ],
+    });
   });
 
   it('parses bare inline markdown links and preserves surrounding prose', () => {
@@ -54,14 +71,24 @@ describe('Markdown link parser & source classifier', () => {
     expect(stripMarkdownLinksForContext(input)).toBe('Wall out his zero-disjoint approach.');
   });
 
-  it('classifies Dragdown Wiki, Shield Safety Sheet, Throw Routes Sheet, and VODs links', () => {
+  it('classifies Dragdown Wiki (Counterplay & Stages), Google Sheets, and VODs links', () => {
     expect(
       classifyLinkSource(
         'https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay',
         'Dragdown Counterplay'
       )
     ).toEqual({
+      provider: 'Dragdown Wiki',
       sourceType: 'Dragdown Wiki · Counterplay',
+      domain: 'dragdown.wiki',
+      kind: 'wiki',
+    });
+
+    expect(
+      classifyLinkSource('https://dragdown.wiki/wiki/RoA2/Stages#Godai_Delta', 'Godai Delta')
+    ).toEqual({
+      provider: 'Dragdown Wiki',
+      sourceType: 'Dragdown Wiki · Stages',
       domain: 'dragdown.wiki',
       kind: 'wiki',
     });
@@ -72,6 +99,7 @@ describe('Markdown link parser & source classifier', () => {
         'Shield Explode Sheet'
       )
     ).toEqual({
+      provider: 'Google Sheets',
       sourceType: 'Shield Safety Sheet',
       domain: 'docs.google.com',
       kind: 'sheet',
@@ -83,6 +111,7 @@ describe('Markdown link parser & source classifier', () => {
         'Throw Routes'
       )
     ).toEqual({
+      provider: 'Google Sheets',
       sourceType: 'Community Throw Routes Sheet',
       domain: 'docs.google.com',
       kind: 'sheet',
@@ -91,21 +120,25 @@ describe('Markdown link parser & source classifier', () => {
     expect(
       classifyLinkSource('https://www.rivals2vods.com/?c1=clairen&c2=zetterburn', 'Match VODs')
     ).toEqual({
+      provider: 'Rivals2VODs',
       sourceType: 'Match VODs Archive',
       domain: 'rivals2vods.com',
       kind: 'vods',
     });
   });
 
-  it('leaves zero unparsed markdown link tokens across all 18 matchup dossiers', () => {
+  it('leaves zero raw markdown link syntax in clean prose across all 18 matchup dossiers', () => {
     const all = getAllMatchupsSync();
     const rawLinkRe = /\[[^\]]+\]\(https?:\/\/[^)\s]+\)/;
 
-    const checkString = (value: string, label: string) => {
+    const checkString = (value: string | undefined, label: string) => {
+      if (!value) return;
+      const { cleanText } = extractMarkdownCitations(value);
+      expect(cleanText, `Raw markdown syntax leaked in ${label}`).not.toMatch(rawLinkRe);
       const tokens = parseMarkdownLinks(value);
       for (const t of tokens) {
         if (t.type === 'text') {
-          expect(t.value, `Raw markdown syntax leaked in ${label}`).not.toMatch(rawLinkRe);
+          expect(t.value, `Raw markdown token leaked in ${label}`).not.toMatch(rawLinkRe);
         }
       }
     };
@@ -128,6 +161,11 @@ describe('Markdown link parser & source classifier', () => {
           checkString(w.rule, `${id}.disadvantage[${i}].windows[${j}].rule`)
         )
       );
+      rival.drills?.forEach((drill, i) => {
+        checkString(drill.setup, `${id}.drills[${i}].setup`);
+        checkString(drill.goal, `${id}.drills[${i}].goal`);
+        checkString(drill.notes, `${id}.drills[${i}].notes`);
+      });
     }
   });
 });

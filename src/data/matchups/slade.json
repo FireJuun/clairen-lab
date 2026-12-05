@@ -14,10 +14,10 @@
     "s": "Tech AWAY in disadvantage! Teching in feeds devastating tech-chase regrabs and D-Strong loops. DI Away on throw combos."
   },
   "specials": {
-    "ns": "N-Spec (Items / Plunder): Earns 10x dmg in coins (& on physical Parry). Scoop coins & catch/parry items (Shuriken 50—broke airborne Fail stall; Drop 100; Boomerang 200 reflects if parried <30f; Bomb 300 = 15%). HUD: Earrings 800, Chain Hook 1000, Winged Boots 1200 (+1 DJ & low friction), Phoenix Feather 1500 (1-time BZ save!). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))",
-    "fs": "F-Spec (–): F-Special 2 Downward flinches grounded floorhuggers & F-Special 1 cancels 3f faster; F-Tilt tipper 9% @ 35°; angleable F-Strong; standing grab buffed (). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))",
+    "ns": "N-Spec (Items / Plunder): Earns 10x dmg in coins (& on physical Parry). Scoop coins & catch/parry items (Shuriken 50–broke airborne Fail stall; Drop 100; Boomerang 200 reflects if parried <30f; Bomb 300 = 15%). HUD: Earrings 800, Chain Hook 1000, Winged Boots 1200 (+1 DJ & low friction), Phoenix Feather 1500 (1-time BZ save!). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))",
+    "fs": "F-Spec (–): F-Special 2 Downward flinches grounded floorhuggers & F-Special 1 cancels 3f faster; F-Tilt tipper 9% @ 35\u00b0; angleable F-Strong; standing grab buffed (). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))",
     "us": "U-Spec: Hold/refresh ledge invincibly or Parry U-Special onstage into Tipper F/D-Strong; respect grounded U-Special semi-spike. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))",
-    "ds": "D-Spec (Treasure Chest — ): Parrying Chest summon stuns Slade! moved Treasure Chest falling hitbox +45cm upward and puts thrown Chest directly into Falling Active window. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))"
+    "ds": "D-Spec (Treasure Chest – ): Parrying Chest summon stuns Slade! moved Treasure Chest falling hitbox +45cm upward and puts thrown Chest directly into Falling Active window. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))"
   },
   "stages": [
     {
@@ -355,7 +355,7 @@
           "pct": "All % · Avoid DI In on B-Throw",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Avoid DI In on B-Throw · R: Mix Plat Techs — B-Throw DI In confirms into Grab, D/F-Strong, or U-Special kill! Avoid helpless plat landings vs. U-Throw -> U-Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
+          "rule": "L: Avoid DI In on B-Throw · R: Mix Plat Techs – B-Throw DI In confirms into Grab, D/F-Strong, or U-Special kill! Avoid helpless plat landings vs. U-Throw -> U-Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
         }
       ]
     },
@@ -372,7 +372,7 @@
           "pct": "All % · Mix Rolls & TIP",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Mix Rolls & TIP · R: Vary Tech Timing — Missed tech / No DI feeds Pivot D-Strong; Tech Away feeds Dash Attack. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
+          "rule": "L: Mix Rolls & TIP · R: Vary Tech Timing – Missed tech / No DI feeds Pivot D-Strong; Tech Away feeds Dash Attack. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
         }
       ]
     },
@@ -387,7 +387,7 @@
           "pct": "All % · Shield, No Auto-FH",
           "l": "neutral",
           "r": "neutral",
-          "rule": "L: Shield & Punish · R: Do NOT Auto-FH — Both beat floorhug cleanly; block and punish recovery instead. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
+          "rule": "L: Shield & Punish · R: Do NOT Auto-FH – Both beat floorhug cleanly; block and punish recovery instead. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
         }
       ]
     },
@@ -403,13 +403,13 @@
           "pct": "Horiz (F-Tilt Tip / Bomb)",
           "l": "up-in",
           "r": "neutral",
-          "rule": "L: Up & In (horiz) · R: Catch / Parry Items — Respect 15% Bomb, 9% @ 35° tipper F-Tilt, and grounded U-Special semi-spike. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
+          "rule": "L: Up & In (horiz) · R: Catch / Parry Items – Respect 15% Bomb, 9% @ 35\u00b0 tipper F-Tilt, and grounded U-Special semi-spike. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
         },
         {
           "pct": "Vert (U-Spec / Up Kill)",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out (vert) · R: Catch / Parry Items — Snap Out on vertical finishers and catch/parry live items. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
+          "rule": "L: Out (vert) · R: Catch / Parry Items – Snap Out on vertical finishers and catch/parry live items. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
         }
       ]
     }
@@ -421,5 +421,15 @@
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
     "vods": "https://www.rivals2vods.com/?c1=clairen&c2=slade"
-  }
+  },
+  "drills": [
+    {
+      "name": "Slade Spacing & Whiff Punish",
+      "type": "Neutral Spacing",
+      "difficulty": "Core",
+      "estTimeMin": 5,
+      "setup": "Set dummy to basic approach options.",
+      "goal": "Maintain tipper spacing and confirm D-Tilt or Grab on whiffed attacks."
+    }
+  ]
 }

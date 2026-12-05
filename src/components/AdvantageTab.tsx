@@ -70,6 +70,7 @@ export function AdvantageTab({ rival }: { rival: RivalMatchupDossier }) {
                 text={`[Throw Routes Sheet](${rival.links.throwRoutesSheet})`}
                 contextTitle={`${rival.name} · Community Throw Routes Sheet (${activeThrowLabel}, ${activeDiLabel})`}
                 renderMoves={false}
+                chipPlacement="inline"
               />
             )}
           </div>
@@ -219,7 +220,44 @@ export function AdvantageTab({ rival }: { rival: RivalMatchupDossier }) {
               key={`${rt.title}-${rIdx}`}
               className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3"
             >
-              <div className="font-bold text-sm text-slate-100">{rt.title}</div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <div className="font-bold text-sm text-slate-100">{rt.title}</div>
+                  {rt.difficulty && (
+                    <span
+                      className={`font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-md border ${
+                        rt.difficulty.toLowerCase().includes('adv')
+                          ? 'bg-purple-500/15 text-purple-300 border-purple-500/40'
+                          : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40'
+                      }`}
+                    >
+                      {rt.difficulty}
+                    </span>
+                  )}
+                  {rt.startPct && (
+                    <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-amber-300 tabular-nums">
+                      {rt.startPct}
+                    </span>
+                  )}
+                  {rt.di && (
+                    <span className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-slate-300">
+                      DI {rt.di}
+                    </span>
+                  )}
+                </div>
+                {rt.video && (
+                  <a
+                    href={rt.video}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-purple-500/15 text-purple-200 border border-purple-500/40 hover:bg-purple-500/25 transition shrink-0"
+                  >
+                    <span aria-hidden="true">▶</span>
+                    <span>Watch Clip</span>
+                  </a>
+                )}
+              </div>
+
               <div className="flex flex-wrap items-center gap-1.5">
                 {rt.seq.map((m, idx) => (
                   <React.Fragment key={`${m}-${idx}`}>
@@ -230,28 +268,40 @@ export function AdvantageTab({ rival }: { rival: RivalMatchupDossier }) {
                   </React.Fragment>
                 ))}
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
-                {rt.branches.map((br, bIdx) => (
-                  <div
-                    key={`${br.cond}-${bIdx}`}
-                    className="bg-slate-950/80 border border-slate-800/90 rounded-xl p-2.5 space-y-1.5"
-                  >
-                    <div className="text-[11px] font-mono font-bold uppercase text-cyan-300">
-                      {br.cond}
+
+              {rt.notes && (
+                <div className="text-xs text-slate-300 leading-relaxed bg-slate-950/60 border border-slate-800/80 rounded-xl px-3 py-2">
+                  <MarkdownLinkText
+                    text={rt.notes}
+                    contextTitle={`${rival.name} · ${rt.title}`}
+                  />
+                </div>
+              )}
+
+              {rt.branches && rt.branches.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                  {rt.branches.map((br, bIdx) => (
+                    <div
+                      key={`${br.cond}-${bIdx}`}
+                      className="bg-slate-950/80 border border-slate-800/90 rounded-xl p-2.5 space-y-1.5"
+                    >
+                      <div className="text-[11px] font-mono font-bold uppercase text-cyan-300">
+                        {br.cond}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1">
+                        {br.follow.map((m, i) => (
+                          <React.Fragment key={`${m}-${i}`}>
+                            <MoveChip code={m} />
+                            {i < br.follow.length - 1 && (
+                              <span className="text-slate-500 text-xs">→</span>
+                            )}
+                          </React.Fragment>
+                        ))}
+                      </div>
                     </div>
-                    <div className="flex flex-wrap items-center gap-1">
-                      {br.follow.map((m, i) => (
-                        <React.Fragment key={`${m}-${i}`}>
-                          <MoveChip code={m} />
-                          {i < br.follow.length - 1 && (
-                            <span className="text-slate-500 text-xs">→</span>
-                          )}
-                        </React.Fragment>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </div>
           ))
         ) : (

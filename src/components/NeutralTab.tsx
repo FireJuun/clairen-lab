@@ -64,7 +64,7 @@ export function NeutralTab({ rival }: { rival: RivalMatchupDossier }) {
             {n.avoidApp.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2">
                 <span className="text-rose-400 font-bold mt-0.5">•</span>
-                <span>
+                <span className="flex-1 min-w-0">
                   <MarkdownLinkText
                     text={item}
                     contextTitle={`${rival.name} · Avoid Approaching`}
@@ -83,7 +83,7 @@ export function NeutralTab({ rival }: { rival: RivalMatchupDossier }) {
             {n.avoidDef.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2">
                 <span className="text-amber-400 font-bold mt-0.5">•</span>
-                <span>
+                <span className="flex-1 min-w-0">
                   <MarkdownLinkText text={item} contextTitle={`${rival.name} · Avoid Defending`} />
                 </span>
               </li>
@@ -99,13 +99,10 @@ export function NeutralTab({ rival }: { rival: RivalMatchupDossier }) {
       >
         <summary className="w-full min-h-[54px] px-4 py-3 flex items-center justify-between gap-2 hover:bg-slate-800/60 transition text-left select-none">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-base" aria-hidden="true">
-              💥
+            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-300 truncate">
+              Shield Punish (OoS Explode)
             </span>
-            <span className="font-bold text-sm sm:text-base text-slate-100 truncate">
-              Shield Punishes (OoS Explode List)
-            </span>
-            <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 shrink-0 tabular-nums">
+            <span className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 shrink-0 tabular-nums">
               {n.oos.length}
             </span>
           </div>
@@ -243,12 +240,12 @@ export function NeutralTab({ rival }: { rival: RivalMatchupDossier }) {
                               ))}
                             </div>
                             {row.note && (
-                              <p className="text-xs text-slate-300 leading-relaxed pt-1.5 border-t border-cyan-500/15">
+                              <div className="text-xs text-slate-300 leading-relaxed pt-1.5 border-t border-cyan-500/15">
                                 <MarkdownLinkText
                                   text={row.note}
                                   contextTitle={`${rival.name} · ${row.move} (${row.safety} on shield)`}
                                 />
-                              </p>
+                              </div>
                             )}
                           </div>
                         </td>

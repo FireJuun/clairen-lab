@@ -283,6 +283,30 @@ dialog.lab-sheet[open]:where(:not([data-closing])) {
   }
 }
 
+/* Desktop Non-Blocking Anchored Sources Popover (<dialog popover="auto">) */
+dialog.sources-desktop-popover {
+  padding: 0;
+  border: 1px solid rgb(56 189 248 / 0.35);
+  border-radius: 1rem;
+  background: #0f172a;
+  color: #f1f5f9;
+  box-shadow: 0 22px 48px -12px rgb(0 0 0 / 0.85);
+  max-height: 75dvh;
+  overflow: hidden;
+  z-index: 60;
+}
+
+dialog.sources-desktop-popover:popover-open,
+dialog.sources-desktop-popover[open] {
+  display: flex;
+  flex-direction: column;
+  animation: tabFadeIn 0.14s ease-out;
+}
+
+dialog.sources-desktop-popover::backdrop {
+  background: transparent;
+}
+
 /* Matchup Resources Mobile Popover — Viewport-Aware Anchor Positioning + Fallback */
 [popover].resources-popover {
   padding: 0;

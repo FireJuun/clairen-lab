@@ -14,7 +14,7 @@
     "s": "Mix D-Throw DI at kill % (In dies to U-Strong); respect B-Throw -> Superjump F-Air (85–105%) at ledge; steer Bubble away & SSDI hits inside!"
   },
   "specials": {
-    "ns": "N-Spec (Darts / Poison — Max 4): Poison adds 1% self-damage per attack/grab & +30f per stack in Bubble (up to 150f!). NFZ deletes N-Special & U-Special Darts. Parrying or Pummeling clears ALL Poison! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))",
+    "ns": "N-Spec (Darts / Poison – Max 4): Poison adds 1% self-damage per attack/grab & +30f per stack in Bubble (up to 150f!). NFZ deletes N-Special & U-Special Darts. Parrying or Pummeling clears ALL Poison! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))",
     "fs": "F-Spec (Tongue / Bubble): Intercept Tongue Sling to Bubble offstage! Breaking his own bubble locks out making another until grounded. Steer Bubble away (8.5 cm/f) & SSDI hits inside. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))",
     "us": "U-Spec (Divekick / Spin): Wait out Divekick edge-cancels and intercept U-Special startup offstage; NFZ deletes U-Special Darts. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))",
     "ds": "D-Spec (Bubble) & halved D-Tilt shield pushback (x0.5) so lean-back D-Tilt is punishable OoS again (Ranno received no standing grab buff). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))"
@@ -118,7 +118,7 @@
           "WD Grab",
           "WD U-Tilt"
         ],
-        "note": "F-Tilt 1 — Watch 2nd hit spacing. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
+        "note": "F-Tilt 1 – Watch 2nd hit spacing. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "U-Tilt",
@@ -144,7 +144,7 @@
           "WD Grab",
           "WD U-Tilt"
         ],
-        "note": "Sheet flags WD D/F-Strong no—verify spacing/hurtbox. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
+        "note": "Sheet flags WD D/F-Strong no–verify spacing/hurtbox. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "U-Strong",
@@ -153,7 +153,7 @@
           "WD Grab",
           "WD U-Tilt"
         ],
-        "note": "Watch DACUS; sheet flags WD D/F-Strong no—verify spacing/hurtbox. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
+        "note": "Watch DACUS; sheet flags WD D/F-Strong no–verify spacing/hurtbox. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Strong",
@@ -162,7 +162,7 @@
           "WD Grab",
           "WD U-Tilt"
         ],
-        "note": "Sheet flags WD D/F-Strong no—verify spacing/hurtbox. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
+        "note": "Sheet flags WD D/F-Strong no–verify spacing/hurtbox. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       }
     ]
   },
@@ -251,7 +251,7 @@
           "pct": "0–40%+ · Super FH",
           "l": "down",
           "r": "down",
-          "rule": "L: Down · R: Floorhug — Floorhug aggressively early; respect U-Tilt (breaks FH) and Grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
+          "rule": "L: Down · R: Floorhug – Floorhug aggressively early; respect U-Tilt (breaks FH) and Grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
         }
       ]
     },
@@ -268,7 +268,7 @@
           "pct": "~90–120%+ · Mix Out vs In",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Mix In vs. Out · R: Mix Low-% Techs — DI In dies to U-Strong; DI Out chased by F-Strong/F-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
+          "rule": "L: Mix In vs. Out · R: Mix Low-% Techs – DI In dies to U-Strong; DI Out chased by F-Strong/F-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
         }
       ]
     },
@@ -284,7 +284,7 @@
           "pct": "85–105% · Ledge Danger",
           "l": "down-out",
           "r": "neutral",
-          "rule": "L: Out / Down-Out · R: Avoid Ledge Grab >80% — Clairen (Wt 87) sits squarely in this kill window near ledge. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
+          "rule": "L: Out / Down-Out · R: Avoid Ledge Grab >80% – Clairen (Wt 87) sits squarely in this kill window near ledge. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
         }
       ]
     },
@@ -300,7 +300,7 @@
           "pct": "In Bubble · Steer & SSDI",
           "l": "out",
           "r": "out",
-          "rule": "L: Steer Away (8.5 cm/f) · R: SSDI Hits Inside — Steer out of kill lines, SSDI hits, and note Fastfall works Frame 3 of 10f pop-out (ready tech!). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
+          "rule": "L: Steer Away (8.5 cm/f) · R: SSDI Hits Inside – Steer out of kill lines, SSDI hits, and note Fastfall works Frame 3 of 10f pop-out (ready tech!). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
         }
       ]
     },
@@ -316,13 +316,13 @@
           "pct": "Sweetspot F-Air (Up & In)",
           "l": "up-in",
           "r": "neutral",
-          "rule": "L: Up & In (F-Air) · R: Neutral — Sweetspot F-Air kills midscreen ~100% on bad DI. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
+          "rule": "L: Up & In (F-Air) · R: Neutral – Sweetspot F-Air kills midscreen ~100% on bad DI. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
         },
         {
           "pct": "D-Air -> U-Strong (Out)",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out (D-Air) · R: Neutral — DI Out escapes D-Air -> U-Strong confirms. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
+          "rule": "L: Out (D-Air) · R: Neutral – DI Out escapes D-Air -> U-Strong confirms. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
         }
       ]
     }
@@ -334,5 +334,15 @@
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
     "vods": "https://www.rivals2vods.com/?c1=clairen&c2=ranno"
-  }
+  },
+  "drills": [
+    {
+      "name": "Ranno Spacing & Whiff Punish",
+      "type": "Neutral Spacing",
+      "difficulty": "Core",
+      "estTimeMin": 5,
+      "setup": "Set dummy to basic approach options.",
+      "goal": "Maintain tipper spacing and confirm D-Tilt or Grab on whiffed attacks."
+    }
+  ]
 }

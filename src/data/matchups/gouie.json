@@ -20,7 +20,7 @@
     "s": "Mix throw DI unpredictably ( nerfed F/U-Throw air accel 2.2 -> ); use Out or Neutral DI to break offstage Wall of Pain."
   },
   "specials": {
-    "ns": "N-Spec (Inhale / Spit): Enters Big Mode (Wt 105 / Fall 24 / Air 9.6 vs Small Wt 68 / Fall 15.5 / Air Accel 2.2). Grabs shield cleanly—stuff with disjoints! Reverts Big -> Small on Spit, Spec Pummel, OR getting Pummelled by Clairen! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))",
+    "ns": "N-Spec (Inhale / Spit): Enters Big Mode (Wt 105 / Fall 24 / Air 9.6 vs Small Wt 68 / Fall 15.5 / Air Accel 2.2). Grabs shield cleanly–stuff with disjoints! Reverts Big -> Small on Spit, Spec Pummel, OR getting Pummelled by Clairen! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))",
     "fs": "F-Spec: 1 F-Spec 1 per offstage recovery. buffed Big F-Special Lv3 knockback (sweet 7.4+0.85 -> 8+0.95, sour 7.4+0.75 -> 8+0.85). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))",
     "us": "U-Spec & Ledge Delay: Count 5 air jumps + 1 U-Spec + 1 airdodge + 1 F-Spec 1. All 5 aerial ledge-grab windows delayed in (N-Air 25, F-Air 18, B-Air 28, U-Air 28, D-Air 25). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))",
     "ds": "D-Spec (The Mire): Ground puddle is unblockable (MUST Parry or avoid!) and cuts escape KB. Jump-cancelable ( fixed AirGrab/AirParry Special-bind cancels). enlarged Big Gouie U-Strong lower hitbox & grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))"
@@ -296,7 +296,7 @@
           "pct": "All % · Mix Unpredictably",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Mix Unpredictably (In/Out/Neutral) · R: Watch Big N-Spec — nerfed throw accel 2.2 -> ; unpredictable DI stops free confirms. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
+          "rule": "L: Mix Unpredictably (In/Out/Neutral) · R: Watch Big N-Spec – nerfed throw accel 2.2 -> ; unpredictable DI stops free confirms. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
         }
       ]
     },
@@ -311,13 +311,13 @@
           "pct": "Out DI (Break Chain)",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out or Neutral DI · R: Save DJ / Mix Drift — Break his slow vertical carry at key chain points to exhaust his 5 jumps. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
+          "rule": "L: Out or Neutral DI · R: Save DJ / Mix Drift – Break his slow vertical carry at key chain points to exhaust his 5 jumps. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
         },
         {
           "pct": "Neutral DI (Mix)",
           "l": "neutral",
           "r": "neutral",
-          "rule": "L: Out or Neutral DI · R: Save DJ / Mix Drift — Alternate Neutral DI to throw off his jump spacing and save double jump. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
+          "rule": "L: Out or Neutral DI · R: Save DJ / Mix Drift – Alternate Neutral DI to throw off his jump spacing and save double jump. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
         }
       ]
     },
@@ -333,13 +333,13 @@
           "pct": "Hitfall D-Air (Out)",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out · R: Do Not Sit Underneath — Enlarged Big Gouie U-Strong hits grounded targets consistently; get out on D-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
+          "rule": "L: Out · R: Do Not Sit Underneath – Enlarged Big Gouie U-Strong hits grounded targets consistently; get out on D-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
         },
         {
           "pct": "Big F-Spec Lv3 (Survival)",
           "l": "up-in",
           "r": "neutral",
-          "rule": "L: Up & In (Lv3) · R: Neutral — Respect buffed Big F-Spec Lv3 knockback (sweet 8+0.95 / sour 8+0.85). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
+          "rule": "L: Up & In (Lv3) · R: Neutral – Respect buffed Big F-Spec Lv3 knockback (sweet 8+0.95 / sour 8+0.85). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
         }
       ]
     },
@@ -353,7 +353,7 @@
           "pct": "All % · Parry",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Space Around · R: Parry Mire — Unblockable Mire cuts escape KB; always Parry or stay clear. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
+          "rule": "L: Space Around · R: Parry Mire – Unblockable Mire cuts escape KB; always Parry or stay clear. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
         }
       ]
     }
@@ -365,5 +365,15 @@
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
     "vods": "https://www.rivals2vods.com/?c1=clairen&c2=gouie"
-  }
+  },
+  "drills": [
+    {
+      "name": "Gouie Spacing & Whiff Punish",
+      "type": "Neutral Spacing",
+      "difficulty": "Core",
+      "estTimeMin": 5,
+      "setup": "Set dummy to basic approach options.",
+      "goal": "Maintain tipper spacing and confirm D-Tilt or Grab on whiffed attacks."
+    }
+  ]
 }

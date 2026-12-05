@@ -37,21 +37,20 @@ export function CastMatrixAccordion() {
   };
 
   return (
-    <div className="pt-2">
-      <details
-        className="lab-accordion bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden"
-        open={matrixOpen}
-        onToggle={(e) => setMatrixOpen((e.currentTarget as HTMLDetailsElement).open)}
-      >
-        <summary className="w-full min-h-[54px] px-4 py-3 flex items-center justify-between gap-2 hover:bg-slate-800/60 transition text-left select-none">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-bold text-slate-100">
-              Cast Physics &amp; Matchup Matrix
-            </span>
-            <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 tabular-nums">
-              {rosterList.length} Rivals
-            </span>
-          </div>
+    <details
+      className="lab-accordion bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden"
+      open={matrixOpen}
+      onToggle={(e) => setMatrixOpen((e.currentTarget as HTMLDetailsElement).open)}
+    >
+      <summary className="w-full min-h-[54px] px-4 py-3 flex items-center justify-between gap-2 hover:bg-slate-800/60 transition text-left select-none">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-slate-300 truncate">
+            Matchup Matrix
+          </span>
+          <span className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 tabular-nums shrink-0">
+            {rosterList.length} Rivals
+          </span>
+        </div>
           <svg
             className="accordion-chevron w-5 h-5 text-slate-400 shrink-0"
             viewBox="0 0 24 24"
@@ -132,6 +131,5 @@ export function CastMatrixAccordion() {
           </table>
         </div>
       </details>
-    </div>
   );
 }

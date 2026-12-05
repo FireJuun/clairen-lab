@@ -16,7 +16,7 @@
   "specials": {
     "ns": "N-Spec (Droplet / Puddle): Parry Droplet and drop NFZ (deletes Droplet AND Bubbles!). Pummeling Orcane destroys Puddle! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))",
     "fs": "F-Spec (Swipe): Bait and punish reworked F-Special swipe endlag offstage and in midrange. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))",
-    "us": "U-Spec (Puddle Teleport / Orcahop): Holding Shield on U-Special (Orcahop) has NO hitbox and destroys Puddle ()—swing straight through it! Puddle Teleport is -41 to -28 on shield. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))",
+    "us": "U-Spec (Puddle Teleport / Orcahop): Holding Shield on U-Special (Orcahop) has NO hitbox and destroys Puddle ()–swing straight through it! Puddle Teleport is -41 to -28 on shield. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))",
     "ds": "D-Spec (Bubbles) & Bubbles have 0 SSDI (hold pure Left-Stick DI + ASDI Out, do NOT mash SDI), cannot be teched, lock Parry 10f, and vanish if Orcane is hit. D-Tilt shield pushback halved (x0.5); standing grab buffed. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))"
   },
   "stages": [
@@ -99,8 +99,8 @@
       "Disrespecting 0.44 friction Hydroplane bursts."
     ],
     "avoidDef": [
-      "Mashing Parry or SDI after hitting a Bubble (SSDI mult = 0, untechable, 10f Parry lockout—hold clean DI + ASDI Out instead).",
-      "Floorhugging inner D-Tilt sweetspot (tumbles super early—block & punish OoS)."
+      "Mashing Parry or SDI after hitting a Bubble (SSDI mult = 0, untechable, 10f Parry lockout–hold clean DI + ASDI Out instead).",
+      "Floorhugging inner D-Tilt sweetspot (tumbles super early–block & punish OoS)."
     ],
     "tools": [
       "Jab",
@@ -165,13 +165,13 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Puddle Teleport — All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
+        "note": "Puddle Teleport – All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       }
     ]
   },
   "advantage": {
     "plan": "Keep Him Off Platforms (Wt 95 / Fall 25): Open-air U-Tilt/U-Air juggles avoid 0.44 friction platform slideoffs. ALWAYS Pummel before throwing offstage to wipe Puddle! ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
-    "edgeguard": "Puddleless Up-B (Orcahop) has absolutely zero hitbox—swing freely with falling F-Air/B-Air or simply hold ledge to deny stage access. If puddle is placed, drop NFZ or grab and Pummel immediately to delete the puddle teleport target. Avoid deep D-Air fishing offstage. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay)).",
+    "edgeguard": "Puddleless Up-B (Orcahop) has absolutely zero hitbox–swing freely with falling F-Air/B-Air or simply hold ledge to deny stage access. If puddle is placed, drop NFZ or grab and Pummel immediately to delete the puddle teleport target. Avoid deep D-Air fishing offstage. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay)).",
     "throws": {
       "uthrow": {
         "noDi": [],
@@ -254,7 +254,7 @@
           "pct": "All % · ASDI Out",
           "l": "out",
           "r": "out",
-          "rule": "L: Drift Out · R: ASDI Out — Bubbles cannot be ground or wall teched and lock Parry for 10 frames. Avoid SSDI; drift away immediately. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
+          "rule": "L: Drift Out · R: ASDI Out – Bubbles cannot be ground or wall teched and lock Parry for 10 frames. Avoid SSDI; drift away immediately. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
         }
       ]
     },
@@ -270,7 +270,7 @@
           "pct": "Mid / High % · No FH",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out (Mid/High %) · R: Do NOT FH Inner Hit — Tumbles super early; block & punish OoS ( x0.5 shield pushback!). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
+          "rule": "L: Out (Mid/High %) · R: Do NOT FH Inner Hit – Tumbles super early; block & punish OoS ( x0.5 shield pushback!). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
         }
       ]
     },
@@ -285,13 +285,13 @@
           "pct": "U-Tilt (DI Out)",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out (U-Tilt) · R: Shield-Grab F-Tilt — DI Out escapes U-Tilt chains cleanly. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
+          "rule": "L: Out (U-Tilt) · R: Shield-Grab F-Tilt – DI Out escapes U-Tilt chains cleanly. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
         },
         {
           "pct": "F-Tilt (Up-In / Shield Grab)",
           "l": "up-in",
           "r": "neutral",
-          "rule": "L: Up-In (F-Tilt) · R: Shield-Grab F-Tilt — F-Tilt leans far forward; shield-grab cleanly on block. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
+          "rule": "L: Up-In (F-Tilt) · R: Shield-Grab F-Tilt – F-Tilt leans far forward; shield-grab cleanly on block. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
         }
       ]
     },
@@ -307,7 +307,7 @@
           "pct": "All % · Mix Techs",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Mix Rolls / TIP · R: Vary Tech Timing — Do not autopilot one tech option into D-Strong or regrab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
+          "rule": "L: Mix Rolls / TIP · R: Vary Tech Timing – Do not autopilot one tech option into D-Strong or regrab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
         }
       ]
     },
@@ -322,13 +322,13 @@
           "pct": "N-Air Bounce (Down-Out)",
           "l": "down-out",
           "r": "neutral",
-          "rule": "L: Down-Out (N-Air) · R: Save DJ vs. Weak B-Air — Escape N-Air bounce chains cleanly and never panic-burn DJ offstage on weak B-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
+          "rule": "L: Down-Out (N-Air) · R: Save DJ vs. Weak B-Air – Escape N-Air bounce chains cleanly and never panic-burn DJ offstage on weak B-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
         },
         {
           "pct": "Strong B-Air (Up-In)",
           "l": "up-in",
           "r": "neutral",
-          "rule": "L: Up-In (B-Air) · R: Save DJ vs. Weak B-Air — Strong B-Air breaks FH early; snap Up-In on kill hits. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
+          "rule": "L: Up-In (B-Air) · R: Save DJ vs. Weak B-Air – Strong B-Air breaks FH early; snap Up-In on kill hits. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
         }
       ]
     }
@@ -340,5 +340,23 @@
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
     "vods": "https://www.rivals2vods.com/?c1=clairen&c2=orcane"
-  }
+  },
+  "drills": [
+    {
+      "name": "ASDI Out vs Bubble Strings",
+      "type": "Defensive Reaction",
+      "difficulty": "Core",
+      "estTimeMin": 5,
+      "setup": "Set Orcane to Bubble multihits.",
+      "goal": "Hold ASDI Out to pop out of 0 SSDI bubble strings before parry lockout."
+    },
+    {
+      "name": "Pummel on Grab Puddle Wipe",
+      "type": "Advantage Execution",
+      "difficulty": "Core",
+      "estTimeMin": 3,
+      "setup": "Grab Orcane while Puddle is active.",
+      "goal": "Input regular Pummel immediately to delete Puddle from the stage."
+    }
+  ]
 }

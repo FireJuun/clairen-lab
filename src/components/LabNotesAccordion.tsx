@@ -16,13 +16,15 @@ export function LabNotesAccordion({ rival }: { rival: RivalMatchupDossier }) {
     >
       <summary className="w-full min-h-[54px] px-4 py-3 flex items-center justify-between gap-2 hover:bg-slate-800/60 transition text-left select-none">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="text-sm font-bold text-slate-100">Lab Notes — {rival.name}</span>
+          <span className="text-xs font-extrabold uppercase tracking-wider text-slate-300 truncate">
+            Notes – {rival.name}
+          </span>
           {charCount > 0 ? (
-            <span className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 tabular-nums">
+            <span className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 tabular-nums shrink-0">
               {charCount} chars
             </span>
           ) : (
-            <span className="text-xs text-slate-500">Empty</span>
+            <span className="font-mono text-[11px] text-slate-500 shrink-0">Empty</span>
           )}
         </div>
         <svg

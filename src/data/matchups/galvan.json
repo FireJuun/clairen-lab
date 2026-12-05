@@ -15,9 +15,9 @@
   },
   "specials": {
     "ns": "N-Spec (Magnet): Returns hot if Galvan turns Shiny before turn-back; SH Landing Magnet cancels into Grab. Parry Magnet and watch returning Shiny Magnet baits. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))",
-    "fs": "F-Spec (Drill Rush): JC-able with no backside hitbox! Same shield safety (-35 to -33) even when Galvanized—meet startup/backside offstage with F-Air/B-Air/D-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))",
+    "fs": "F-Spec (Drill Rush): JC-able with no backside hitbox! Same shield safety (-35 to -33) even when Galvanized–meet startup/backside offstage with F-Air/B-Air/D-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))",
     "us": "U-Spec (Spin / Shiny UFO): Any hit/grab/parry strips Shiny and deletes UFO! Shiny UFO decays 2x faster below stage level (); ungalvanized U-Special Spin is easy to SDI. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))",
-    "ds": "D-Spec (Drills — Max 3) & Shiny: Shiny gained on normals or Spec Pummel (stripped immediately on hit, grab, or parry!). Drills trigger on hitstun OR shieldstun, ignore KB armor, redirect Magnets, and break to sword swings. Standing grab buffed in . ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))"
+    "ds": "D-Spec (Drills – Max 3) & Shiny: Shiny gained on normals or Spec Pummel (stripped immediately on hit, grab, or parry!). Drills trigger on hitstun OR shieldstun, ignore KB armor, redirect Magnets, and break to sword swings. Standing grab buffed in . ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))"
   },
   "stages": [
     {
@@ -93,14 +93,14 @@
   ],
   "neutral": {
     "plan": "Volatile 0 MU: Respect high-level Galvan neutral (SH Magnet -> Grab, F-Tilt, safe B-Air, anti-FH D-Tilt tipper spike). Parry N-Special Magnet, clear Drills with quick sword swings, and never shield beside an active Drill (triggers on shieldstun). Standing grab buffed in . ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay)).",
-    "nfz": "Sword pokes break Drills cleanly, and any hit, Grab, or Parry strips Galvanization (\"Shiny\") immediately—denying hot Magnet turn-backs and deleting offstage UFO.",
+    "nfz": "Sword pokes break Drills cleanly, and any hit, Grab, or Parry strips Galvanization (\"Shiny\") immediately–denying hot Magnet turn-backs and deleting offstage UFO.",
     "avoidApp": [
       "Jumping into full-hop D-Air.",
       "Disrespecting Galvanized F-Air (-4 late) or Dash Attack, or eating returning Shiny Magnet baits."
     ],
     "avoidDef": [
       "DI-ing or shielding near an active Drill (triggers on hitstun OR shieldstun and ignores KB armor).",
-      "Letting Special Pummel connect (grants Shiny + 5s Magnetize pull—always mash Special).",
+      "Letting Special Pummel connect (grants Shiny + 5s Magnetize pull–always mash Special).",
       "Holding shield directly adjacent to active grounded Drill (shieldstun allows Galvan guaranteed grab follow-up)."
     ],
     "tools": [
@@ -412,7 +412,7 @@
           "pct": "0–45% · Mandatory DI In",
           "l": "in",
           "r": "neutral",
-          "rule": "L: DI In (Mandatory at low %) · R: Neutral — DI Out is an inverse trap that drifts Clairen directly into Galvan's true vertical juggle/drill ladder. DI In breaks the string. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
+          "rule": "L: DI In (Mandatory at low %) · R: Neutral – DI Out is an inverse trap that drifts Clairen directly into Galvan's true vertical juggle/drill ladder. DI In breaks the string. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
         }
       ]
     },
@@ -429,7 +429,7 @@
           "pct": "High % · Mix DI Out",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Mix DI Out (esp. Shiny) · R: Check Shiny — Both confirm into F-Air/U-Air on DI In (Shiny F-Air kills far earlier). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
+          "rule": "L: Mix DI Out (esp. Shiny) · R: Check Shiny – Both confirm into F-Air/U-Air on DI In (Shiny F-Air kills far earlier). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
         }
       ]
     },
@@ -445,13 +445,13 @@
           "pct": "Mix Out (vs F-Air/D-Air)",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Mix Out vs. In · R: Watch Tilt Cancel — DI In eats F-Air/D-Air; DI Out eats Tilts/Dash Attack; mix DI. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
+          "rule": "L: Mix Out vs. In · R: Watch Tilt Cancel – DI In eats F-Air/D-Air; DI Out eats Tilts/Dash Attack; mix DI. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
         },
         {
           "pct": "Mix In (vs Tilts/DA)",
           "l": "in",
           "r": "neutral",
-          "rule": "L: Mix Out vs. In · R: Watch Tilt Cancel — Switch DI In occasionally when he commits to Tilt/Dash Attack follow-ups. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
+          "rule": "L: Mix Out vs. In · R: Watch Tilt Cancel – Switch DI In occasionally when he commits to Tilt/Dash Attack follow-ups. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
         }
       ]
     },
@@ -466,7 +466,7 @@
           "pct": "All % · Away from Drills",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Away from Drills · R: Break in Neutral — Drills ignore KB armor & trigger on hitstun/shieldstun; never DI or block into them. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
+          "rule": "L: Away from Drills · R: Break in Neutral – Drills ignore KB armor & trigger on hitstun/shieldstun; never DI or block into them. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
         }
       ]
     },
@@ -481,7 +481,7 @@
           "pct": "All % · Mash Special",
           "l": "neutral",
           "r": "neutral",
-          "rule": "L: — · R: Mash Special — Grants Shiny + 5s pull toward Galvan; always break Special Pummel. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
+          "rule": "L: – · R: Mash Special – Grants Shiny + 5s pull toward Galvan; always break Special Pummel. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
         }
       ]
     },
@@ -497,13 +497,13 @@
           "pct": "U-Spec Spin (SDI Out)",
           "l": "out",
           "r": "out",
-          "rule": "L: SDI Out (U-Spec) · R: Wall Tech — SDI out of ungalvanized U-Special Spin easily. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
+          "rule": "L: SDI Out (U-Spec) · R: Wall Tech – SDI out of ungalvanized U-Special Spin easily. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
         },
         {
           "pct": "Offstage Shiny UFO (Low)",
           "l": "down-in",
           "r": "in",
-          "rule": "L: Recover Low (UFO) · R: Wall Tech — Against offstage Shiny UFO (shield-grab / D-Air / D-Spec), recover low via F-Spec. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
+          "rule": "L: Recover Low (UFO) · R: Wall Tech – Against offstage Shiny UFO (shield-grab / D-Air / D-Spec), recover low via F-Spec. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
         }
       ]
     }
@@ -515,5 +515,23 @@
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
     "vods": "https://www.rivals2vods.com/?c1=clairen&c2=galvan"
-  }
+  },
+  "drills": [
+    {
+      "name": "Up-Throw 0-45% Mandatory DI In",
+      "type": "Defensive Reaction",
+      "difficulty": "Core",
+      "estTimeMin": 5,
+      "setup": "Set Galvan to Up-Throw at 20%.",
+      "goal": "Hold DI In. (DI Out is an inverse trap drifting into true Drill ladders)."
+    },
+    {
+      "name": "Parry SH Magnet & Strip Shiny",
+      "type": "Neutral Timing",
+      "difficulty": "Core",
+      "estTimeMin": 5,
+      "setup": "Practice parrying incoming SH Magnet.",
+      "goal": "Parry deletes incoming Magnet and immediately strips Galvanization."
+    }
+  ]
 }

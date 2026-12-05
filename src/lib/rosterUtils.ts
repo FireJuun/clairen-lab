@@ -62,7 +62,8 @@ export function muBadgeClass(mu: MatchupRating): string {
   return 'bg-amber-500/15 text-amber-300 border-amber-500/40';
 }
 
-export function scoreBadgeClass(score: number, ban: boolean): string {
+export function scoreBadgeClass(score: number | null, ban: boolean): string {
+  if (score === null) return 'bg-slate-800/80 text-slate-300 border-slate-600/80';
   if (ban) return 'bg-rose-500/20 text-rose-300 border-rose-500/50';
   if (score >= 8) return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/45';
   if (score >= 6) return 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40';
