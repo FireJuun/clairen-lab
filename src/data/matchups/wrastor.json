@@ -14,10 +14,10 @@
     "s": "Mix Slipstream carry DI hard (In early -> Down-Out to stage/plat); DI Out on D-Air (sends behind!) & U-Throw; ALWAYS tech D-Throw/D-Strong!"
   },
   "specials": {
-    "ns": "N-Spec (Tornado): Slow offstage recovery tool—swat slow N-Special away from wall cleanly with disjointed aerials.",
-    "fs": "F-Spec (Slipstream): Turns OFF if Wrastor or tornado is hit or parried (cannot reactivate if parried until re-thrown; do not waste NFZ). Tilts JC 12f early on hit (NOT on shield); 3 Double Jumps.",
-    "us": "U-Spec: Cannot sweetspot ledge (always pokes above—ledgehog or hit it!). Aerial-only Strongs (\"Claps\").",
-    "ds": "D-Spec & Patch 1.8.0: Parry fake D-Special into Tipper F/U-Strong (jumps back on shield at -18 -> punish with B-Air/F-Air OoS). 1.8.0: D-Strong grounded KB increased 6+0.6 -> 6+0.7 (bounces opponents higher, forcing Wrastor to chase higher for follow-ups)."
+    "ns": "N-Spec (Tornado): Slow offstage recovery tool—swat slow N-Special away from wall cleanly with disjointed aerials. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))",
+    "fs": "F-Spec (Slipstream): Turns OFF if Wrastor or tornado is hit or parried (cannot reactivate if parried until re-thrown; do not waste NFZ). Tilts JC 12f early on hit (NOT on shield); 3 Double Jumps. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))",
+    "us": "U-Spec: Cannot sweetspot ledge (always pokes above—ledgehog or hit it!). Aerial-only Strongs (\"Claps\"). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))",
+    "ds": "D-Spec & Parry fake D-Special into Tipper F/U-Strong (jumps back on shield at -18 -> punish with B-Air/F-Air OoS). D-Strong grounded KB increased 6+0.6 -> 6+0.7 (bounces opponents higher, forcing Wrastor to chase higher for follow-ups). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))"
   },
   "stages": [
     {
@@ -92,7 +92,7 @@
     }
   ],
   "neutral": {
-    "plan": "Disjointed U-Tilt, F-Air, B-Air, and D-Tilt own his airspace and win every trade vs. Wt 71. Hit or Parry Slipstream (parrying locks reactivation until re-thrown), Parry D-Special into Tipper F/U-Strong, and Floorhug 0–20% (only Grab & U-Tilt spike beat FH early).",
+    "plan": "Disjointed U-Tilt, F-Air, B-Air, and D-Tilt own his airspace and win every trade vs. Wt 71. Hit or Parry Slipstream (parrying locks reactivation until re-thrown), Parry D-Special into Tipper F/U-Strong, and Floorhug 0–20% (only Grab & U-Tilt spike beat FH early). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay)).",
     "nfz": "Do not waste NFZ on Slipstream—simply hit or Parry Wrastor or the tornado to turn Slipstream OFF (parrying locks reactivation until re-thrown).",
     "avoidApp": [
       "Whiffing laggy midair swings into active Slipstream.",
@@ -120,7 +120,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Full punish."
+        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Tilt",
@@ -128,7 +128,7 @@
         "punishes": [
           "WD D-Strong"
         ],
-        "note": "WD D-Strong if hit by 1st active frame."
+        "note": "WD D-Strong if hit by 1st active frame. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Atk",
@@ -139,7 +139,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "All 4 (early -28 to -25, mid -25 to -22, late -23 to -20)."
+        "note": "All 4 (early -28 to -25, mid -25 to -22, late -23 to -20). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "F-Strong",
@@ -150,7 +150,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "All 4."
+        "note": "All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "U-Strong",
@@ -161,7 +161,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "All 4 (rare level hit)."
+        "note": "All 4 (rare level hit). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Spec",
@@ -170,13 +170,13 @@
           "B-Air",
           "F-Air"
         ],
-        "note": "Jumps back on shield—punish with B-Air / F-Air OoS."
+        "note": "Jumps back on shield—punish with B-Air / F-Air OoS. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       }
     ]
   },
   "advantage": {
-    "plan": "Ultra-Light Cash-Out (Wt 71 / Grav 1.10): Bait impatient Double Jumps with empty-hop/spaced U-Air and kill early with Tipper F-Strong/U-Strong/N-Air/B-Air.",
-    "edgeguard": "Offstage, U-Special cannot sweetspot ledge (always pokes above—easy ledgehog/intercept), swat slow N-Special away from wall, and space vs. wall-tech reversals.",
+    "plan": "Ultra-Light Cash-Out (Wt 71 / Grav ): Bait impatient Double Jumps with empty-hop/spaced U-Air and kill early with Tipper F-Strong/U-Strong/N-Air/B-Air. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
+    "edgeguard": "Offstage, U-Special cannot sweetspot ledge (always pokes above—easy ledgehog/intercept), swat slow N-Special away from wall, and space vs. wall-tech reversals. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay)).",
     "throws": {
       "uthrow": {
         "noDi": [],
@@ -289,13 +289,13 @@
           "pct": "Early Carry (DI In)",
           "l": "in",
           "r": "neutral",
-          "rule": "L: Mix Hard! (In early -> Down-Out) · R: Never Pure Out — Holding In early breaks horizontal carry."
+          "rule": "L: Mix Hard! (In early -> Down-Out) · R: Never Pure Out — Holding In early breaks horizontal carry. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
         },
         {
           "pct": "Stage / Plat Tech (Down-Out)",
           "l": "down-out",
           "r": "down",
-          "rule": "L: Down-Out to Stage/Plat · R: Ready Tech — Switch Down-Out toward stage/platform to land and tech cleanly."
+          "rule": "L: Down-Out to Stage/Plat · R: Ready Tech — Switch Down-Out toward stage/platform to land and tech cleanly. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
         }
       ]
     },
@@ -311,13 +311,13 @@
           "pct": "D-Air Hit (DI Out)",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out on D-Air · R: Protect Closer BZ — D-Air sends BEHIND Wrastor; DI Out on D-Air itself drops the combo cleanly."
+          "rule": "L: Out on D-Air · R: Protect Closer BZ — D-Air sends BEHIND Wrastor; DI Out on D-Air itself drops the combo cleanly. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
         },
         {
           "pct": "Aerial Claps (Up & In)",
           "l": "up-in",
           "r": "neutral",
-          "rule": "L: Up & In vs. Claps · R: Protect Closer BZ — Snap survival DI Up & In on F-Strong/U-Strong Clap finishers."
+          "rule": "L: Up & In vs. Claps · R: Protect Closer BZ — Snap survival DI Up & In on F-Strong/U-Strong Clap finishers. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
         }
       ]
     },
@@ -334,7 +334,7 @@
           "pct": "All % · Out vs U-Throw",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out vs. U-Throw (mix B-Throw) · R: Never No/In DI — Never hold In/No DI on U-Throw (free U-Air -> U-Strong on Clairen's fall speed)."
+          "rule": "L: Out vs. U-Throw (mix B-Throw) · R: Never No/In DI — Never hold In/No DI on U-Throw (free U-Air -> U-Strong on Clairen's fall speed). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
         }
       ]
     },
@@ -349,9 +349,17 @@
           "pct": "All % · Always Tech",
           "l": "down",
           "r": "in",
-          "rule": "L: Ready Tech · R: Always Tech / Wall Tech — Mandatory tech check onstage/offstage (1.8.0 D-Strong bounces higher onstage: 6+0.6 -> 6+0.7)."
+          "rule": "L: Ready Tech · R: Always Tech / Wall Tech — Mandatory tech check onstage/offstage ( D-Strong bounces higher onstage: 6+0.6 -> 6+0.7). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
         }
       ]
     }
-  ]
+  ],
+  "links": {
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay",
+    "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
+    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+    "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=wrastor"
+  }
 }

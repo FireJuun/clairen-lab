@@ -11,13 +11,13 @@
   "phoneCard": {
     "n": "Wall out her zero-disjoint kit at tipper length; break Gem (N-Special) with sword pokes to kill Crystal Field & Frame-7 ACID OoS (D-Special Gem Dash)!",
     "k": "Break offstage Gem immediately, punish #1 fall speed (33.07) with tech-chases & D-Air, and ledgehog U-Special.",
-    "s": "Do NOT fish floorhug-techs on U-Strong/D-Strong 1 (untechable in 1.7.5!); hold shield through U-Special (+5 stun); mix DI hard on U-Throw/U-Air cross-ups."
+    "s": "Do NOT fish floorhug-techs on U-Strong/D-Strong 1 (untechable in !); hold shield through U-Special (+5 stun); mix DI hard on U-Throw/U-Air cross-ups."
   },
   "specials": {
-    "ns": "N-Spec (Crystal Field / Gem): Breaking Gem with sword pokes deletes Crystal Field & puts it on CD (also deletes Rat Trick offstage); parry long-range N-Special Gem Tosses.",
-    "fs": "F-Spec (Focus / FADC): Split F-Special grabboxes + better aerial recovery drift (1.7.3–1.7.5); avoid static shield vs. FADC landings and track F-Special drift offstage.",
-    "us": "U-Spec: Multihits gained +5 shield stun (hold shield through all hits!). Ledgehog U-Special offstage.",
-    "ds": "D-Spec (Gem Dash / ACID) & 1.7.3–1.7.5: ACID cancels startup of Jab/Tilts/Strongs/Grab/Specials into Gem Dash (f7 OoS burst; buffered in 1.7.3). U-Strong & D-Strong Hit 1 lost auto-FH AND are untechable (force knockdown into Hit 2); full-charge Strongs Crystallize; enlarged inner F-Air (30->40)."
+    "ns": "N-Spec (Crystal Field / Gem): Breaking Gem with sword pokes deletes Crystal Field & puts it on CD (also deletes Rat Trick offstage); parry long-range N-Special Gem Tosses. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))",
+    "fs": "F-Spec (Focus / FADC): Split F-Special grabboxes + better aerial recovery drift (–); avoid static shield vs. FADC landings and track F-Special drift offstage. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))",
+    "us": "U-Spec: Multihits gained +5 shield stun (hold shield through all hits!). Ledgehog U-Special offstage. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))",
+    "ds": "D-Spec (Gem Dash / ACID) & –ACID cancels startup of Jab/Tilts/Strongs/Grab/Specials into Gem Dash (f7 OoS burst; buffered in ). U-Strong & D-Strong Hit 1 lost auto-FH AND are untechable (force knockdown into Hit 2); full-charge Strongs Crystallize; enlarged inner F-Air (30->40). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))"
   },
   "stages": [
     {
@@ -92,7 +92,7 @@
     }
   ],
   "neutral": {
-    "plan": "Space tipper D-Tilt, B-Air, F-Air, and N-Air outside her zero-disjoint scrap range and f7 ACID OoS. Break N-Special Crystal Field on sight with sword pokes (deletes Crystal Field and puts it on CD); parry long-range N-Special Gem Tosses.",
+    "plan": "Space tipper D-Tilt, B-Air, F-Air, and N-Air outside her zero-disjoint scrap range and f7 ACID OoS. Break N-Special Crystal Field on sight with sword pokes (deletes Crystal Field and puts it on CD); parry long-range N-Special Gem Tosses. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay)).",
     "nfz": "Break the Gem directly with sword pokes to delete Crystal Field and shut down f7 ACID Gem Dash OoS, and parry long-range Gem Tosses.",
     "avoidApp": [
       "Point-blank scraps into f3 Jab, N-Air, or D-Tilt.",
@@ -100,7 +100,7 @@
     ],
     "avoidDef": [
       "Static shielding against FADC landings or releasing shield early against U-Special (+5 shield stun).",
-      "Fishing floorhug-techs on U-Strong / D-Strong Hit 1 (untechable in 1.7.5—forces knockdown into Hit 2)."
+      "Fishing floorhug-techs on U-Strong / D-Strong Hit 1 (untechable in —forces knockdown into Hit 2)."
     ],
     "tools": [
       "Tipper D-Tilt",
@@ -120,7 +120,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Full punish."
+        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "F-Strong",
@@ -131,7 +131,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "All 4."
+        "note": "All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "U-Strong",
@@ -142,7 +142,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "All 4."
+        "note": "All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Strong",
@@ -153,13 +153,13 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "All 4."
+        "note": "All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       }
     ]
   },
   "advantage": {
-    "plan": "Extreme Glass Cannon (Wt 78 / Fall 33.07 [#1] / FF 40 [#1] / Grav 1.85 [#1]): Explodes to D-Tilt/Grab tech-chases, U-Tilt/U-Air juggles, and tipper D-Air spikes.",
-    "edgeguard": "Offstage, break Gem immediately to delete Rat Trick, track improved F-Special aerial drift & FADC, and ledgehog U-Special.",
+    "plan": "Extreme Glass Cannon (Wt 78 / Fall 33.07 [#1] / FF 40 [#1] / Grav [#1]): Explodes to D-Tilt/Grab tech-chases, U-Tilt/U-Air juggles, and tipper D-Air spikes. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
+    "edgeguard": "Offstage, break Gem immediately to delete Rat Trick, track improved F-Special aerial drift & FADC, and ledgehog U-Special. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay)).",
     "throws": {
       "uthrow": {
         "noDi": [
@@ -452,7 +452,7 @@
           "pct": "All % · Untechable 1.7.5",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Shield / Space · R: Do NOT FH-Tech — Untechable in 1.7.5; block/space instead of floorhugging into Hit 2."
+          "rule": "L: Shield / Space · R: Do NOT FH-Tech — Untechable in ; block/space instead of floorhugging into Hit 2. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
         }
       ]
     },
@@ -467,7 +467,7 @@
           "pct": "Low–Mid % · True CC / FH",
           "l": "down",
           "r": "down",
-          "rule": "L: Down (True CC) · R: Floorhug — Reverse lazy Jab/D-Tilt chains early (respect Grab & Strongs)."
+          "rule": "L: Down (True CC) · R: Floorhug — Reverse lazy Jab/D-Tilt chains early (respect Grab & Strongs). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
         }
       ]
     },
@@ -483,7 +483,7 @@
           "pct": "Pop Window · DI / ASDI Away",
           "l": "out",
           "r": "out",
-          "rule": "L: Optimal Pop DI · R: ASDI / SDI Pop — Triggers a 2nd pop when hitstun ends/lands; DI/ASDI away from U-Spec/F-Air lines."
+          "rule": "L: Optimal Pop DI · R: ASDI / SDI Pop — Triggers a 2nd pop when hitstun ends/lands; DI/ASDI away from U-Spec/F-Air lines. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
         }
       ]
     },
@@ -500,7 +500,7 @@
           "pct": "All % · Mix DI Hard",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Mix DI Hard (Out vs. In) · R: Watch Reverse — Never autopilot one direction or reverse hits carry into U-Spec/F-Air kills."
+          "rule": "L: Mix DI Hard (Out vs. In) · R: Watch Reverse — Never autopilot one direction or reverse hits carry into U-Spec/F-Air kills. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
         }
       ]
     },
@@ -515,15 +515,23 @@
           "pct": "U-Spec (Hold Shield / Out)",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out (U-Spec) · R: Hold Shield — Hold shield through U-Special (+5 stun); snap perpendicular DI on kill hits."
+          "rule": "L: Out (U-Spec) · R: Hold Shield — Hold shield through U-Special (+5 stun); snap perpendicular DI on kill hits. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
         },
         {
           "pct": "F-Air Finisher (Up & In)",
           "l": "up-in",
           "r": "neutral",
-          "rule": "L: Up & In (F-Air) · R: Neutral — Snap survival DI Up & In against enlarged inner F-Air (30->40) kill hits."
+          "rule": "L: Up & In (F-Air) · R: Neutral — Snap survival DI Up & In against enlarged inner F-Air (30->40) kill hits. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
         }
       ]
     }
-  ]
+  ],
+  "links": {
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay",
+    "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
+    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+    "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=olympia"
+  }
 }

@@ -14,10 +14,10 @@
     "s": "Exact U-Throw DI: 0–40% Mix, 50–80% DI In (not back-to-ledge), 80–110% DI In -> snap survival In on RAR B-Air, 120%+ Always DI In!"
   },
   "specials": {
-    "ns": "N-Spec (Meatball / Boulder): Hitting Meatball reflects it; NFZ deletes Meatball (past f6) AND Lava Pools! Stepping on Lava clears it.",
-    "fs": "F-Spec & Patches 1.7.3–1.7.5: Jab 1 sour 4->3 & Jab 2 startup 3->4 (timed shield-grab beats poorly-spaced Jab 1 even if Jab 2 is buffered!); D-Tilt sour 12->10; shorter DACUS (0.7->0.6); standing grab buffed & F-Tilt sweet pushback normalized (1.2->1.0, 1.7.5).",
-    "us": "U-Spec: 4 \"Lox Killers\" — 1) Ledgehog (force onstage slam -> huge punish), 2) Parry slam (wipes all Molten Charges!), 3) Aerial OoS (N-Air/B-Air), 4) CC low-% clip.",
-    "ds": "D-Spec (Magma / Eruption): Parrying wipes ALL 3 Molten Charges; Pummeling removes 1. Steeper D-Special Lv2/3 (70°); wait out charged offstage D-Special Eruption."
+    "ns": "N-Spec (Meatball / Boulder): Hitting Meatball reflects it; NFZ deletes Meatball (past f6) AND Lava Pools! Stepping on Lava clears it. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))",
+    "fs": "F-Spec & Patches –Jab 1 sour 4->3 & Jab 2 startup 3->4 (timed shield-grab beats poorly-spaced Jab 1 even if Jab 2 is buffered!); D-Tilt sour 12->10; shorter DACUS (0.7->0.6); standing grab buffed & F-Tilt sweet pushback normalized (->, ). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))",
+    "us": "U-Spec: 4 \"Lox Killers\" — 1) Ledgehog (force onstage slam -> huge punish), 2) Parry slam (wipes all Molten Charges!), 3) Aerial OoS (N-Air/B-Air), 4) CC low-% clip. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))",
+    "ds": "D-Spec (Magma / Eruption): Parrying wipes ALL 3 Molten Charges; Pummeling removes 1. Steeper D-Special Lv2/3 (70°); wait out charged offstage D-Special Eruption. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))"
   },
   "stages": [
     {
@@ -92,7 +92,7 @@
     }
   ],
   "neutral": {
-    "plan": "Do NOT contest Loxodont horizontally with stationary grounded pokes—his Jab 1, F-Air, and B-Air will beat or trade favorably with Clairen's sword. Instead, utilize Clairen's superior mobility for vertical platform sharking (U-Tilt/U-Air) and waveland tech-chases, keeping outside his axe sweep.",
+    "plan": "Do NOT contest Loxodont horizontally with stationary grounded pokes—his Jab 1, F-Air, and B-Air will beat or trade favorably with Clairen's sword. Instead, utilize Clairen's superior mobility for vertical platform sharking (U-Tilt/U-Air) and waveland tech-chases, keeping outside his axe sweep. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay)).",
     "nfz": "NFZ deletes Meatball (past f6) AND Lava Pools! Stepping on Lava clears it. Parrying wipes ALL 3 Molten Charges; Pummeling removes 1.",
     "avoidApp": [
       "Whiffing inside his huge Grab range.",
@@ -120,7 +120,7 @@
           "WD U-Tilt",
           "WD D-Strong"
         ],
-        "note": "F-Tilt 2 — Not punishable at max range."
+        "note": "F-Tilt 2 — Not punishable at max range. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "F-Strong",
@@ -131,7 +131,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "All 4 (assuming no Magma charge)."
+        "note": "All 4 (assuming no Magma charge). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "U-Strong",
@@ -141,7 +141,7 @@
           "WD U-Tilt",
           "WD D-Strong"
         ],
-        "note": "No WD F-Strong."
+        "note": "No WD F-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Spec",
@@ -151,13 +151,13 @@
           "WD U-Tilt",
           "WD D-Strong"
         ],
-        "note": "D-Special 1 (D-Strong TBD; plus 1.7.3 bad Jab 1 timed Shield Grab)."
+        "note": "D-Special 1 (D-Strong TBD; plus bad Jab 1 timed Shield Grab). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       }
     ]
   },
   "advantage": {
-    "plan": "Heavy Floaty (Wt 110 / Fall 21 / Grav 1.06): Chain Tipper N-Air/F-Air into Grab (Pummel to strip Magma!) and force him offstage.",
-    "edgeguard": "4 \"Lox Killers\" vs. U-Special: 1) Ledgehog (force onstage slam -> huge punish), 2) Parry slam (wipes all Molten Charges!), 3) Aerial OoS (N-Air/B-Air), 4) CC low-% clip. Wait out charged offstage D-Special Eruption.",
+    "plan": "Heavy Floaty (Wt 110 / Fall 21 / Grav ): Chain Tipper N-Air/F-Air into Grab (Pummel to strip Magma!) and force him offstage. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
+    "edgeguard": "4 \"Lox Killers\" vs. U-Special: 1) Ledgehog (force onstage slam -> huge punish), 2) Parry slam (wipes all Molten Charges!), 3) Aerial OoS (N-Air/B-Air), 4) CC low-% clip. Wait out charged offstage D-Special Eruption. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay)).",
     "throws": {
       "uthrow": {
         "noDi": [],
@@ -268,25 +268,25 @@
           "pct": "0–40% (Mix)",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Mix In & Away · R: Ready Escape — Both DIs yield fastfaller follow-ups; mix every grab."
+          "rule": "L: Mix In & Away · R: Ready Escape — Both DIs yield fastfaller follow-ups; mix every grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))."
         },
         {
           "pct": "50–80% (DI In)",
           "l": "in",
           "r": "neutral",
-          "rule": "L: DI In (unless back to ledge) · R: Watch B-Air — Hold In center stage; with back to ledge, B-Air sends you deep offstage."
+          "rule": "L: DI In (unless back to ledge) · R: Watch B-Air — Hold In center stage; with back to ledge, B-Air sends you deep offstage. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))."
         },
         {
           "pct": "80–110% (Snap In!)",
           "l": "in",
           "r": "in",
-          "rule": "L: DI In -> Snap Survival In on B-Air! · R: Snap Fast — Sweetspot for U-Throw -> RAR B-Air; holding same horizontal direction kills you; snap stick IN toward stage on B-Air!"
+          "rule": "L: DI In -> Snap Survival In on B-Air! · R: Snap Fast — Sweetspot for U-Throw -> RAR B-Air; holding same horizontal direction kills you; snap stick IN toward stage on B-Air! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))."
         },
         {
           "pct": "120%+ (Always In)",
           "l": "in",
           "r": "neutral",
-          "rule": "L: Always DI In (watch ledge B-Throw) · R: Neutral — U-Throw -> B-Air kills anywhere on bad DI; always hold In."
+          "rule": "L: Always DI In (watch ledge B-Throw) · R: Neutral — U-Throw -> B-Air kills anywhere on bad DI; always hold In. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))."
         }
       ]
     },
@@ -302,9 +302,17 @@
           "pct": "All % · FH / Parry",
           "l": "down",
           "r": "down",
-          "rule": "L: Down (F-Tilt) · R: FH -> Shield / Parry — FH->Shield/Counterattack beats F-Tilt; Parrying Magma Strong wipes all Molten Charges."
+          "rule": "L: Down (F-Tilt) · R: FH -> Shield / Parry — FH->Shield/Counterattack beats F-Tilt; Parrying Magma Strong wipes all Molten Charges. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))."
         }
       ]
     }
-  ]
+  ],
+  "links": {
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay",
+    "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
+    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+    "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=loxodont"
+  }
 }

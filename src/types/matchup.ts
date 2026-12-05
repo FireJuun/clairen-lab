@@ -153,6 +153,22 @@ export interface DisadvantageThreat {
   windows: DiWindow[];
 }
 
+export interface MatchupLinks {
+  dragdownCounterplay?: string;
+  dragdownClairen?: string;
+  dragdownClairenFrameData?: string;
+  throwRoutesSheet?: string;
+  shieldExplodeSheet?: string;
+  vods?: string;
+}
+
+export interface LinkPreviewPayload {
+  label: string;
+  url: string;
+  contextTitle?: string;
+  contextExcerpt?: string;
+}
+
 export interface RivalMatchupDossier {
   id: string;
   code: string;
@@ -164,6 +180,7 @@ export interface RivalMatchupDossier {
   ff: number;
   run: number;
   bigPhysics?: PhysicsProfile;
+  links?: MatchupLinks;
   phoneCard: PhoneCardData;
   specials: SpecialsData;
   stages: StageEvaluation[];

@@ -11,13 +11,13 @@
   "phoneCard": {
     "n": "Wall out his zero-disjoint kit (only B-Air is disjointed!) at sword length; NFZ deletes Fireball & Flame Puddles, and Parry/Pummel clears ALL Burn!",
     "k": "Juggle freely (space tech-chases vs. Wake-up/Wiggle-out Shine!), then swat linear U-Special startup with F-Air/B-Air/D-Air or D-Special Counter.",
-    "s": "DI Out on D-Throw (true into Burn U-Strong on everything else!); watch 1.8.0 80° U-Air cross-up DI mixes; WD OoS / Parry Aerial -> Shine shield pressure."
+    "s": "DI Out on D-Throw (true into Burn U-Strong on everything else!); watch 80° U-Air cross-up DI mixes; WD OoS / Parry Aerial -> Shine shield pressure."
   },
   "specials": {
-    "ns": "N-Spec (Shine): Escape Aerial -> Shine shield pressure via WD OoS, roll mixups, or timed Parry. Space tech-chases with disjointed tippers vs. Wake-up/Wiggle-out Shine; track Shine Stall offstage.",
-    "fs": "F-Spec (Fireball): Parry Fireballs (clears ALL Burn!) or drop NFZ (deletes Fireball AND Flame Puddles!). Invincibility extinguishes Flame Puddles.",
-    "us": "U-Spec: Linear charge/startup—swat with F-Air/B-Air/D-Air or D-Special Counter from above; hold ledge to force onstage angles.",
-    "ds": "D-Spec (Flip Cancel) & 1.7.5–1.8.0: D-Special restores DJ! Burn consumed by Strongs & F-Throw for massive KB (Pummel/Parry clears ALL Burn). 1.7.5: Standing grab buffed. 1.8.0: U-Air sweetspot angle 90°->80° + hitfall hitstun restored (x0.9->x1.0); D-Air sourspot grounded KB 5+0.55->5+0.7."
+    "ns": "N-Spec (Shine): Escape Aerial -> Shine shield pressure via WD OoS, roll mixups, or timed Parry. Space tech-chases with disjointed tippers vs. Wake-up/Wiggle-out Shine; track Shine Stall offstage. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))",
+    "fs": "F-Spec (Fireball): Parry Fireballs (clears ALL Burn!) or drop NFZ (deletes Fireball AND Flame Puddles!). Invincibility extinguishes Flame Puddles. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))",
+    "us": "U-Spec: Linear charge/startup—swat with F-Air/B-Air/D-Air or D-Special Counter from above; hold ledge to force onstage angles. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))",
+    "ds": "D-Spec (Flip Cancel) & –D-Special restores DJ! Burn consumed by Strongs & F-Throw for massive KB (Pummel/Parry clears ALL Burn). Standing grab buffed. U-Air sweetspot angle 90°->80° + hitfall hitstun restored (x0.9->x1.0); D-Air sourspot grounded KB 5+0.55->5+0.7. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))"
   },
   "stages": [
     {
@@ -92,7 +92,7 @@
     }
   ],
   "neutral": {
-    "plan": "Wall out his zero-disjoint approach (only B-Air is disjointed!) with D-Tilt, F-Air, B-Air, U-Tilt, and N-Air (leveraging 1.7.5 aerial pushback). Parry Fireballs (clears ALL Burn!) or drop NFZ. Escape Aerial -> Shine shield pressure via WD OoS, roll mixups, or timed Parry. Respect buffed 1.7.5 standing grab.",
+    "plan": "Wall out his zero-disjoint approach (only B-Air is disjointed!) with D-Tilt, F-Air, B-Air, U-Tilt, and N-Air (leveraging aerial pushback). Parry Fireballs (clears ALL Burn!) or drop NFZ. Escape Aerial -> Shine shield pressure via WD OoS, roll mixups, or timed Parry. Respect buffed standing grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay)).",
     "nfz": "NFZ deletes BOTH Fireball AND Flame Puddles! Invincibility also extinguishes Flame Puddles, and Parrying or Pummeling clears ALL Burn immediately.",
     "avoidApp": [
       "Whiffing inside his 20-speed dashdance (feeds Grab, D-Air, or Shine).",
@@ -117,7 +117,7 @@
         "punishes": [
           "WD D-Strong"
         ],
-        "note": "WD D-Strong punish."
+        "note": "WD D-Strong punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "F-Strong",
@@ -128,7 +128,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Full punish."
+        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "U-Strong",
@@ -139,7 +139,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "All 4."
+        "note": "All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Strong",
@@ -150,7 +150,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "D-Strong 1 (-39 to -28) & D-Strong 2 (-27 to -26) — All 4."
+        "note": "D-Strong 1 (-39 to -28) & D-Strong 2 (-27 to -26) — All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Spec",
@@ -161,13 +161,13 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "All 4."
+        "note": "All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       }
     ]
   },
   "advantage": {
-    "plan": "Fastfaller Combo Food (Wt 95 / Fall 28 / Grav 1.40): Chain U-Tilt/U-Air/F-Air/N-Special, spacing tech-chases with disjointed tippers against Wake-up/Wiggle-out Shine. Pummel whenever burning!",
-    "edgeguard": "Offstage, swat linear U-Special charge/startup with lingering B-Air or invincible ledge-drop N-Air before he gains momentum (has zero forward disjoint). Hold ledge to force onstage landing lag into Tipper Strongs. Avoid deep D-Air fishing.",
+    "plan": "Fastfaller Combo Food (Wt 95 / Fall 28 / Grav ): Chain U-Tilt/U-Air/F-Air/N-Special, spacing tech-chases with disjointed tippers against Wake-up/Wiggle-out Shine. Pummel whenever burning! ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
+    "edgeguard": "Offstage, swat linear U-Special charge/startup with lingering B-Air or invincible ledge-drop N-Air before he gains momentum (has zero forward disjoint). Hold ledge to force onstage landing lag into Tipper Strongs. Avoid deep D-Air fishing. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay)).",
     "throws": {
       "uthrow": {
         "noDi": [
@@ -416,7 +416,7 @@
           "pct": "High % · Mandatory Out",
           "l": "out",
           "r": "neutral",
-          "rule": "L: DI Out (Mandatory vs. D-Throw!) · R: Clear Burn — At high %, D-Throw -> U-Strong is true on everything except DI Out."
+          "rule": "L: DI Out (Mandatory vs. D-Throw!) · R: Clear Burn — At high %, D-Throw -> U-Strong is true on everything except DI Out. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))."
         }
       ]
     },
@@ -432,12 +432,12 @@
           "pct": "All % · WD OoS / Parry",
           "l": "out",
           "r": "neutral",
-          "rule": "L: WD OoS / Roll Mix · R: Parry Rhythm — Never hold static shield against Aerial -> Shine -> WD/Grab."
+          "rule": "L: WD OoS / Roll Mix · R: Parry Rhythm — Never hold static shield against Aerial -> Shine -> WD/Grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))."
         }
       ]
     },
     {
-      "threat": "1.8.0 80° U-Air / Rev B-Air / Sour D-Air",
+      "threat": "80° U-Air / Rev B-Air / Sour D-Air",
       "chain": [
         "U-Air",
         "B-Air",
@@ -448,7 +448,7 @@
           "pct": "All % · Away from Facing",
           "l": "out",
           "r": "neutral",
-          "rule": "L: DI Out (Away from facing) · R: Watch Cross-Ups — 1.8.0 80° U-Air lets you create more space on good DI, but watch cross-up DI mixups; sour D-Air bounces higher (fewer U-Strong confirms)."
+          "rule": "L: DI Out (Away from facing) · R: Watch Cross-Ups — 80° U-Air lets you create more space on good DI, but watch cross-up DI mixups; sour D-Air bounces higher (fewer U-Strong confirms). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))."
         }
       ]
     },
@@ -464,7 +464,7 @@
           "pct": ">80% · Up & In",
           "l": "up-in",
           "r": "neutral",
-          "rule": "L: Up & In · R: Clear Burn >80% — F-Throw consumes Burn for huge KB; snap survival DI immediately."
+          "rule": "L: Up & In · R: Clear Burn >80% — F-Throw consumes Burn for huge KB; snap survival DI immediately. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))."
         }
       ]
     },
@@ -479,9 +479,17 @@
           "pct": "Offstage · Wall Tech",
           "l": "in",
           "r": "in",
-          "rule": "L: Vary F-Spec/U-Spec Height · R: Buffer Wall Tech — Expect wall-tech Shine/B-Air counterhits near wall; vary recovery heights and wall tech."
+          "rule": "L: Vary F-Spec/U-Spec Height · R: Buffer Wall Tech — Expect wall-tech Shine/B-Air counterhits near wall; vary recovery heights and wall tech. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))."
         }
       ]
     }
-  ]
+  ],
+  "links": {
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay",
+    "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
+    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+    "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=zetterburn"
+  }
 }

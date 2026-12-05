@@ -301,6 +301,30 @@
           }
         }
       }
+    },
+    "links": {
+      "type": "object",
+      "description": "Public verified source links for this matchup",
+      "properties": {
+        "dragdownCounterplay": {
+          "type": "string"
+        },
+        "dragdownClairen": {
+          "type": "string"
+        },
+        "dragdownClairenFrameData": {
+          "type": "string"
+        },
+        "throwRoutesSheet": {
+          "type": "string"
+        },
+        "shieldExplodeSheet": {
+          "type": "string"
+        },
+        "vods": {
+          "type": "string"
+        }
+      }
     }
   }
 }

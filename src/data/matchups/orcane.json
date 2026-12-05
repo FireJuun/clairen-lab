@@ -14,10 +14,10 @@
     "s": "ASDI Out on Bubble traps (cannot be teched and locks Parry for 10f; avoid SSDI); DI Out on D-Throw to escape Up-Strong confirms."
   },
   "specials": {
-    "ns": "N-Spec (Droplet / Puddle): Parry Droplet and drop NFZ (deletes Droplet AND Bubbles!). Pummeling Orcane destroys Puddle!",
-    "fs": "F-Spec (Swipe): Bait and punish reworked F-Special swipe endlag offstage and in midrange.",
-    "us": "U-Spec (Puddle Teleport / Orcahop): Holding Shield on U-Special (Orcahop) has NO hitbox and destroys Puddle (1.7.3)—swing straight through it! Puddle Teleport is -41 to -28 on shield.",
-    "ds": "D-Spec (Bubbles) & 1.7.5: Bubbles have 0 SSDI (hold pure Left-Stick DI + ASDI Out, do NOT mash SDI), cannot be teched, lock Parry 10f, and vanish if Orcane is hit. 1.7.5: D-Tilt shield pushback halved (x0.5); standing grab buffed."
+    "ns": "N-Spec (Droplet / Puddle): Parry Droplet and drop NFZ (deletes Droplet AND Bubbles!). Pummeling Orcane destroys Puddle! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))",
+    "fs": "F-Spec (Swipe): Bait and punish reworked F-Special swipe endlag offstage and in midrange. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))",
+    "us": "U-Spec (Puddle Teleport / Orcahop): Holding Shield on U-Special (Orcahop) has NO hitbox and destroys Puddle ()—swing straight through it! Puddle Teleport is -41 to -28 on shield. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))",
+    "ds": "D-Spec (Bubbles) & Bubbles have 0 SSDI (hold pure Left-Stick DI + ASDI Out, do NOT mash SDI), cannot be teched, lock Parry 10f, and vanish if Orcane is hit. D-Tilt shield pushback halved (x0.5); standing grab buffed. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))"
   },
   "stages": [
     {
@@ -92,7 +92,7 @@
     }
   ],
   "neutral": {
-    "plan": "Choke out point-blank range (inner D-Tilt, U-Tilt, N-Air, buffed 1.7.5 Grab) with spaced tippers, Parry N-Special Droplet, and punish blocked D-Tilt (1.7.5 x0.5 shield pushback!) and lean-forward F-Tilt (shield-grab cleanly). Utilize Frame 6 Jab as a premier grounded check against Orcane's low-profile burst approaches.",
+    "plan": "Choke out point-blank range (inner D-Tilt, U-Tilt, N-Air, buffed Grab) with spaced tippers, Parry N-Special Droplet, and punish blocked D-Tilt ( x0.5 shield pushback!) and lean-forward F-Tilt (shield-grab cleanly). Utilize Frame 6 Jab as a premier grounded check against Orcane's low-profile burst approaches. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay)).",
     "nfz": "NFZ deletes BOTH Droplet AND Bubbles! Combine NFZ with mandatory Pummels on every Grab to keep Puddle permanently off the stage.",
     "avoidApp": [
       "Running across active Puddle (feeds Hydroplane Empowered Strongs and Bubble Pop).",
@@ -121,7 +121,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "All 4 (early -25 to -23, late -23 to -16)."
+        "note": "All 4 (early -25 to -23, late -23 to -16). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "F-Strong",
@@ -132,7 +132,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Full punish."
+        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "U-Strong",
@@ -143,7 +143,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "All 4 (early -26 to -24, late -25 to -21)."
+        "note": "All 4 (early -26 to -24, late -25 to -21). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Strong",
@@ -154,7 +154,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "All 4."
+        "note": "All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "U-Spec",
@@ -165,13 +165,13 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Puddle Teleport — All 4."
+        "note": "Puddle Teleport — All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       }
     ]
   },
   "advantage": {
-    "plan": "Keep Him Off Platforms (Wt 95 / Fall 25): Open-air U-Tilt/U-Air juggles avoid 0.44 friction platform slideoffs. ALWAYS Pummel before throwing offstage to wipe Puddle!",
-    "edgeguard": "Puddleless Up-B (Orcahop) has absolutely zero hitbox—swing freely with falling F-Air/B-Air or simply hold ledge to deny stage access. If puddle is placed, drop NFZ or grab and Pummel immediately to delete the puddle teleport target. Avoid deep D-Air fishing offstage.",
+    "plan": "Keep Him Off Platforms (Wt 95 / Fall 25): Open-air U-Tilt/U-Air juggles avoid 0.44 friction platform slideoffs. ALWAYS Pummel before throwing offstage to wipe Puddle! ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
+    "edgeguard": "Puddleless Up-B (Orcahop) has absolutely zero hitbox—swing freely with falling F-Air/B-Air or simply hold ledge to deny stage access. If puddle is placed, drop NFZ or grab and Pummel immediately to delete the puddle teleport target. Avoid deep D-Air fishing offstage. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay)).",
     "throws": {
       "uthrow": {
         "noDi": [],
@@ -254,7 +254,7 @@
           "pct": "All % · ASDI Out",
           "l": "out",
           "r": "out",
-          "rule": "L: Drift Out · R: ASDI Out — Bubbles cannot be ground or wall teched and lock Parry for 10 frames. Avoid SSDI; drift away immediately."
+          "rule": "L: Drift Out · R: ASDI Out — Bubbles cannot be ground or wall teched and lock Parry for 10 frames. Avoid SSDI; drift away immediately. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
         }
       ]
     },
@@ -270,7 +270,7 @@
           "pct": "Mid / High % · No FH",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out (Mid/High %) · R: Do NOT FH Inner Hit — Tumbles super early; block & punish OoS (1.7.5 x0.5 shield pushback!)."
+          "rule": "L: Out (Mid/High %) · R: Do NOT FH Inner Hit — Tumbles super early; block & punish OoS ( x0.5 shield pushback!). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
         }
       ]
     },
@@ -285,13 +285,13 @@
           "pct": "U-Tilt (DI Out)",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out (U-Tilt) · R: Shield-Grab F-Tilt — DI Out escapes U-Tilt chains cleanly."
+          "rule": "L: Out (U-Tilt) · R: Shield-Grab F-Tilt — DI Out escapes U-Tilt chains cleanly. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
         },
         {
           "pct": "F-Tilt (Up-In / Shield Grab)",
           "l": "up-in",
           "r": "neutral",
-          "rule": "L: Up-In (F-Tilt) · R: Shield-Grab F-Tilt — F-Tilt leans far forward; shield-grab cleanly on block."
+          "rule": "L: Up-In (F-Tilt) · R: Shield-Grab F-Tilt — F-Tilt leans far forward; shield-grab cleanly on block. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
         }
       ]
     },
@@ -307,7 +307,7 @@
           "pct": "All % · Mix Techs",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Mix Rolls / TIP · R: Vary Tech Timing — Do not autopilot one tech option into D-Strong or regrab."
+          "rule": "L: Mix Rolls / TIP · R: Vary Tech Timing — Do not autopilot one tech option into D-Strong or regrab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
         }
       ]
     },
@@ -322,15 +322,23 @@
           "pct": "N-Air Bounce (Down-Out)",
           "l": "down-out",
           "r": "neutral",
-          "rule": "L: Down-Out (N-Air) · R: Save DJ vs. Weak B-Air — Escape N-Air bounce chains cleanly and never panic-burn DJ offstage on weak B-Air."
+          "rule": "L: Down-Out (N-Air) · R: Save DJ vs. Weak B-Air — Escape N-Air bounce chains cleanly and never panic-burn DJ offstage on weak B-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
         },
         {
           "pct": "Strong B-Air (Up-In)",
           "l": "up-in",
           "r": "neutral",
-          "rule": "L: Up-In (B-Air) · R: Save DJ vs. Weak B-Air — Strong B-Air breaks FH early; snap Up-In on kill hits."
+          "rule": "L: Up-In (B-Air) · R: Save DJ vs. Weak B-Air — Strong B-Air breaks FH early; snap Up-In on kill hits. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
         }
       ]
     }
-  ]
+  ],
+  "links": {
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay",
+    "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
+    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+    "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=orcane"
+  }
 }

@@ -3,7 +3,7 @@ import { STAGES_META } from '../data/stages';
 import { scoreBadgeClass } from '../lib/rosterUtils';
 import { useLabStore } from '../store/useLabStore';
 import type { RivalMatchupDossier, StageEvaluation, StageMeta } from '../types/matchup';
-import { ProseWithMoves } from './MoveChip';
+import { MarkdownLinkText } from './MarkdownLinkText';
 import { StageSilhouette } from './StageSilhouette';
 
 export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
@@ -158,7 +158,10 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
                   Good for Clairen
                 </div>
                 <p className="text-slate-200 leading-relaxed">
-                  <ProseWithMoves text={selectedEntry.cl} />
+                  <MarkdownLinkText
+                    text={selectedEntry.cl}
+                    contextTitle={`${rival.name} · ${selectedMeta.name} (Clairen)`}
+                  />
                 </p>
               </div>
               <div className="bg-slate-900/90 border border-rose-500/30 rounded-xl p-2.5">
@@ -166,7 +169,10 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
                   Good for {rival.name}
                 </div>
                 <p className="text-slate-200 leading-relaxed">
-                  <ProseWithMoves text={selectedEntry.opp} />
+                  <MarkdownLinkText
+                    text={selectedEntry.opp}
+                    contextTitle={`${rival.name} · ${selectedMeta.name} (${rival.name})`}
+                  />
                 </p>
               </div>
             </div>

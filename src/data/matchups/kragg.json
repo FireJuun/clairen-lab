@@ -10,14 +10,14 @@
   "run": 16.3,
   "phoneCard": {
     "n": "Crowd his slow midrange (16.3) to deny Rock pulls; NFZ deletes Rock, Shards, Ledge Special, AND Pillar! MUST BAN Hyperborean Harbor.",
-    "k": "Juggle his #2 fall/gravity (28.8 / 1.70) relentlessly, then break Pillar while he stands on it (instant freefall death!).",
+    "k": "Juggle his #2 fall/gravity (28.8 / ) relentlessly, then break Pillar while he stands on it (instant freefall death!).",
     "s": "Never static-shield full-hops (eats Kargo Command Grab); DI Out combo chains and snap Up & In vs. F-Air/F-Strong/Jab 3."
   },
   "specials": {
-    "ns": "N-Spec (Rock / Kargo): Ground pulls Rock; air without rock = Kargo Command Grab (1.8.0: N-Spec can grab grabbable articles; Rock thrown by other chars deals proper KB). NFZ deletes Rock on release & Shards.",
-    "fs": "F-Spec (Defense Ball): Parry or stuff cleanly; F-Special jump-cancel offstage sacrifices Pillar—swat his linear climb with B-Air/D-Air/N-Air.",
-    "us": "U-Spec (Pillar): Breaking Pillar while Kragg stands on it drops him into instant helpless freefall! NFZ deletes Pillar too.",
-    "ds": "D-Spec & Patches 1.7.5–1.8.0: NFZ deletes Ledge Special Earthquake. Standing grab buffed (1.7.5). 1.8.0: D-Air grounded KB increased 6+0.5 -> 6+0.6 (bounces higher—worse at confirming into Strongs, still leads into aerials at high %)."
+    "ns": "N-Spec (Rock / Kargo): Ground pulls Rock; air without rock = Kargo Command Grab (N-Spec can grab grabbable articles; Rock thrown by other chars deals proper KB). NFZ deletes Rock on release & Shards. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))",
+    "fs": "F-Spec (Defense Ball): Parry or stuff cleanly; F-Special jump-cancel offstage sacrifices Pillar—swat his linear climb with B-Air/D-Air/N-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))",
+    "us": "U-Spec (Pillar): Breaking Pillar while Kragg stands on it drops him into instant helpless freefall! NFZ deletes Pillar too. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))",
+    "ds": "D-Spec & Patches –NFZ deletes Ledge Special Earthquake. Standing grab buffed (). D-Air grounded KB increased 6+0.5 -> 6+0.6 (bounces higher—worse at confirming into Strongs, still leads into aerials at high %). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))"
   },
   "stages": [
     {
@@ -92,7 +92,7 @@
     }
   ],
   "neutral": {
-    "plan": "Stay inside midrange (16.3 run) to punish Rock pulls; drop NFZ or Parry Rock/Shards. Jab is unsafe on shield (watch Jab 1/2 tilt-cancels & Jab 3 KD 19–24%); parry or stuff F-Special Defense Ball cleanly. Respect buffed 1.7.5 standing grab.",
+    "plan": "Stay inside midrange (16.3 run) to punish Rock pulls; drop NFZ or Parry Rock/Shards. Jab is unsafe on shield (watch Jab 1/2 tilt-cancels & Jab 3 KD 19–24%); parry or stuff F-Special Defense Ball cleanly. Respect buffed standing grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay)).",
     "nfz": "Top-tier NFZ matchup: NFZ deletes Rock (on release), Rock Shards, Ledge Special Earthquake, AND Pillar!",
     "avoidApp": [
       "Jumping into D-Special, U-Tilt, or F-Air.",
@@ -120,7 +120,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "All 4 (F-Strong only on first 2f; careful if Rock is near for Jab/Tilt cancel)."
+        "note": "All 4 (F-Strong only on first 2f; careful if Rock is near for Jab/Tilt cancel). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "F-Strong",
@@ -131,7 +131,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Full punish."
+        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "U-Strong",
@@ -142,7 +142,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "All 4 (early -22 to -19, late -27 to -26)."
+        "note": "All 4 (early -22 to -19, late -27 to -26). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Strong",
@@ -153,13 +153,13 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Full punish."
+        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       }
     ]
   },
   "advantage": {
-    "plan": "Heavy Combo Food (Wt 108 / Fall 28.8 [#2] / Grav 1.70 [#2]): Chain U-Tilt/U-Air/F-Air/N-Special relentlessly into offstage gimps.",
-    "edgeguard": "Intercept before Pillar or break Pillar beneath him while he stands on it for an instant freefall stock; if he burns F-Special Cancel (sacrificing Pillar), swat his linear climb with B-Air/D-Air/N-Air.",
+    "plan": "Heavy Combo Food (Wt 108 / Fall 28.8 [#2] / Grav [#2]): Chain U-Tilt/U-Air/F-Air/N-Special relentlessly into offstage gimps. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
+    "edgeguard": "Intercept before Pillar or break Pillar beneath him while he stands on it for an instant freefall stock; if he burns F-Special Cancel (sacrificing Pillar), swat his linear climb with B-Air/D-Air/N-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay)).",
     "throws": {
       "uthrow": {
         "noDi": [
@@ -345,7 +345,7 @@
           "pct": "All % · DI Out",
           "l": "out",
           "r": "neutral",
-          "rule": "L: DI Out · R: Mix Plat Techs — DI Out stops heavy strings; 1.8.0 D-Air bounces higher (fewer Strong confirms, watch aerial follow-ups)."
+          "rule": "L: DI Out · R: Mix Plat Techs — DI Out stops heavy strings; D-Air bounces higher (fewer Strong confirms, watch aerial follow-ups). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
         }
       ]
     },
@@ -360,7 +360,7 @@
           "pct": "All % · Ready Tech",
           "l": "out",
           "r": "down",
-          "rule": "L: Mix DI · R: Ready Ground/Rock Tech — Do not static-shield full-hops; stay ready for downward throw tech mixes."
+          "rule": "L: Mix DI · R: Ready Ground/Rock Tech — Do not static-shield full-hops; stay ready for downward throw tech mixes. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
         }
       ]
     },
@@ -375,7 +375,7 @@
           "pct": "All % · Parry / NFZ",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out on Hit · R: Parry / NFZ — Parry or NFZ-delete both; stationary Rock acts as a techable wall."
+          "rule": "L: Out on Hit · R: Parry / NFZ — Parry or NFZ-delete both; stationary Rock acts as a techable wall. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
         }
       ]
     },
@@ -391,7 +391,7 @@
           "pct": "High % · Up & In",
           "l": "up-in",
           "r": "neutral",
-          "rule": "L: Up & In · R: Neutral — Even Jab 3 kills on bad DI; snap survival DI on every horizontal heavy hit."
+          "rule": "L: Up & In · R: Neutral — Even Jab 3 kills on bad DI; snap survival DI on every horizontal heavy hit. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
         }
       ]
     },
@@ -406,9 +406,17 @@
           "pct": "Offstage · Wall Tech",
           "l": "in",
           "r": "in",
-          "rule": "L: Vary F-Spec/U-Spec · R: Wall Tech — Mix Shortened U-Special vs. Pillar traps and wall-tech Shards."
+          "rule": "L: Vary F-Spec/U-Spec · R: Wall Tech — Mix Shortened U-Special vs. Pillar traps and wall-tech Shards. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
         }
       ]
     }
-  ]
+  ],
+  "links": {
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay",
+    "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
+    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+    "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=kragg"
+  }
 }

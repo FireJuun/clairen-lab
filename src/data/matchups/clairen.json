@@ -14,10 +14,10 @@
     "s": "DI Out on sour combos & U-Throw mid-%; mix DI In/Out on B-Throw/F-Throw so opponent cannot auto-space tipper F-Strong."
   },
   "specials": {
-    "ns": "N-Spec (NS1/NS2): Uncharged NS1 combos on tipper; shield and WD punish (-22+ on close hit).",
-    "fs": "F-Spec: Burst recovery & horizontal mix; reactable startup, shield for guaranteed WD D-Strong / Grab.",
-    "us": "U-Spec: Two-hit vertical slash; punish sweetspot ledge snap or intercept startup below stage with D-Air.",
-    "ds": "D-Spec (Counter/NFZ): Zero projectiles in ditto; only fear counter on predictable multi-hit N-Air or recovery."
+    "ns": "N-Spec (NS1/NS2): Uncharged NS1 combos on tipper; shield and WD punish (-22+ on close hit). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))",
+    "fs": "F-Spec: Burst recovery & horizontal mix; reactable startup, shield for guaranteed WD D-Strong / Grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))",
+    "us": "U-Spec: Two-hit vertical slash; punish sweetspot ledge snap or intercept startup below stage with D-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))",
+    "ds": "D-Spec (Counter/NFZ): Zero projectiles in ditto; only fear counter on predictable multi-hit N-Air or recovery. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))"
   },
   "stages": [
     {
@@ -92,7 +92,7 @@
     }
   ],
   "neutral": {
-    "plan": "The ditto is a razor-thin spacing war around tipper F-Tilt and D-Tilt range. Stay grounded, micro-dash in and out of sword tip range to bait whiffed pokes, and convert every close-range shield contact into WD OoS Grab or U-Tilt. Never jump mindlessly at mid-range where opponent F-Air and U-Air beat your rise.",
+    "plan": "The ditto is a razor-thin spacing war around tipper F-Tilt and D-Tilt range. Stay grounded, micro-dash in and out of sword tip range to bait whiffed pokes, and convert every close-range shield contact into WD OoS Grab or U-Tilt. Never jump mindlessly at mid-range where opponent F-Air and U-Air beat your rise. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay)).",
     "nfz": "No projectiles exist in the mirror, so D-Spec only triggers NFZ on direct counter activations. Watch for defensive D-Spec when sharking with obvious U-Air strings or hitting opponent recovery—empty land into Grab blows up counter habits.",
     "avoidApp": [
       "Full-hop raw F-Air from neutral (loses to dash-back D-Tilt or instant U-Tilt anti-air).",
@@ -123,7 +123,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Explode on block every time; crossup goes straight into WD D-Strong."
+        "note": "Explode on block every time; crossup goes straight into WD D-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "F-Spec",
@@ -134,7 +134,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Massive endlag if clipped on shield—turn around WD F-Strong for stocks."
+        "note": "Massive endlag if clipped on shield—turn around WD F-Strong for stocks. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "F-Strong",
@@ -145,7 +145,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "At max tipper pushback (1.7.5), WD Grab/U-Tilt reaches cleanly; close hit gets F-Strong."
+        "note": "At max tipper pushback (), WD Grab/U-Tilt reaches cleanly; close hit gets F-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Strong",
@@ -155,7 +155,7 @@
           "WD U-Tilt",
           "WD D-Strong"
         ],
-        "note": "Wait for both front and back hits before releasing shield, then WD in."
+        "note": "Wait for both front and back hits before releasing shield, then WD in. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "N-Spec",
@@ -165,7 +165,7 @@
           "WD U-Tilt",
           "WD D-Strong"
         ],
-        "note": "Uncharged NS1 on close block is guaranteed WD U-Tilt or WD D-Strong."
+        "note": "Uncharged NS1 on close block is guaranteed WD U-Tilt or WD D-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "F-Tilt",
@@ -173,7 +173,7 @@
         "punishes": [
           "Shield Grab"
         ],
-        "note": "Only Shield Grab if spaced poorly inside sword hilt; spaced tipper is safe vs WD."
+        "note": "Only Shield Grab if spaced poorly inside sword hilt; spaced tipper is safe vs WD. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "U-Spec",
@@ -184,13 +184,13 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Landed on stage = full charge F-Strong punish."
+        "note": "Landed on stage = full charge F-Strong punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       }
     ]
   },
   "advantage": {
-    "plan": "At Wt 87 and Fall 28.35, Clairen sits right in the sweetspot for tipper U-Tilt juggles, N-Air extensions, and tech-chase grabs. Prioritize keeping her above you without platforms or pinned at the corner where sour F-Air into tipper F-Strong ends stocks at 80–95% on 1.8.0 stages.",
-    "edgeguard": "In the ditto, full Up-Special's wide slash will beat passive ledge hang. Use timed ledge rolls or Hax Dash resets (ledge-dash waveland back) to force Clairen onstage into 30+ frames of landing lag, converted into guaranteed Tipper F-Strong or D-Strong.",
+    "plan": "At Wt 87 and Fall 28.35, Clairen sits right in the sweetspot for tipper U-Tilt juggles, N-Air extensions, and tech-chase grabs. Prioritize keeping her above you without platforms or pinned at the corner where sour F-Air into tipper F-Strong ends stocks at 80–95% on stages. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
+    "edgeguard": "In the ditto, full Up-Special's wide slash will beat passive ledge hang. Use timed ledge rolls or Hax Dash resets (ledge-dash waveland back) to force Clairen onstage into 30+ frames of landing lag, converted into guaranteed Tipper F-Strong or D-Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay)).",
     "throws": {
       "uthrow": {
         "noDi": [
@@ -452,19 +452,19 @@
           "pct": "0–50%",
           "l": "out",
           "r": "down",
-          "rule": "DI Out + ASDI Down to force tech-chase instead of direct U-Tilt juggle."
+          "rule": "DI Out + ASDI Down to force tech-chase instead of direct U-Tilt juggle. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
         },
         {
           "pct": "50–85%",
           "l": "down-out",
           "r": "out",
-          "rule": "DI Down-Out + SSDI Out to slip past grounded tipper F-Tilt/F-Strong range."
+          "rule": "DI Down-Out + SSDI Out to slip past grounded tipper F-Tilt/F-Strong range. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
         },
         {
           "pct": "85%+",
           "l": "up-in",
           "r": "in",
-          "rule": "Survival DI Up-In on tipper F-Strong; mix throw DI so she whiffs the sweetspot."
+          "rule": "Survival DI Up-In on tipper F-Strong; mix throw DI so she whiffs the sweetspot. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
         }
       ]
     },
@@ -480,19 +480,19 @@
           "pct": "0–45%",
           "l": "out",
           "r": "down-out",
-          "rule": "DI Out + ASDI Down-Out to land fast and tech away from center."
+          "rule": "DI Out + ASDI Down-Out to land fast and tech away from center. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
         },
         {
           "pct": "45–90%",
           "l": "out",
           "r": "out",
-          "rule": "Full DI Out to escape second tipper U-Air; save double jump until drift clears sword."
+          "rule": "Full DI Out to escape second tipper U-Air; save double jump until drift clears sword. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
         },
         {
           "pct": "90%+",
           "l": "down-out",
           "r": "out",
-          "rule": "DI Down-Out against horizontal finishers, or switch Up-In if she commits to U-Strong."
+          "rule": "DI Down-Out against horizontal finishers, or switch Up-In if she commits to U-Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
         }
       ]
     },
@@ -507,15 +507,23 @@
           "pct": "0–70%",
           "l": "in",
           "r": "in",
-          "rule": "DI In + ASDI In toward stage wall to tech walljump if clipped near ledge."
+          "rule": "DI In + ASDI In toward stage wall to tech walljump if clipped near ledge. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
         },
         {
           "pct": "70%+",
           "l": "up-in",
           "r": "in",
-          "rule": "Max Up-In to preserve U-Spec angle; avoid panicking F-Spec directly into her shield."
+          "rule": "Max Up-In to preserve U-Spec angle; avoid panicking F-Spec directly into her shield. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
         }
       ]
     }
-  ]
+  ],
+  "links": {
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay",
+    "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
+    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+    "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=clairen"
+  }
 }

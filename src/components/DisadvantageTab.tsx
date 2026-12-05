@@ -2,7 +2,8 @@ import React from 'react';
 import { useLabStore } from '../store/useLabStore';
 import type { RivalMatchupDossier } from '../types/matchup';
 import { DualStickVisualizer } from './DualStickVisualizer';
-import { MoveChip, ProseWithMoves } from './MoveChip';
+import { MarkdownLinkText } from './MarkdownLinkText';
+import { MoveChip } from './MoveChip';
 
 export function DisadvantageTab({ rival }: { rival: RivalMatchupDossier }) {
   const diWindowIdx = useLabStore((s) => s.diWindowIdx);
@@ -71,7 +72,10 @@ export function DisadvantageTab({ rival }: { rival: RivalMatchupDossier }) {
             <DualStickVisualizer lDir={win.l} rDir={win.r} />
 
             <div className="bg-slate-950/70 border-l-4 border-cyan-400 rounded-r-xl px-3.5 py-2.5 text-sm text-slate-100 leading-relaxed">
-              <ProseWithMoves text={win.rule} />
+              <MarkdownLinkText
+                text={win.rule}
+                contextTitle={`${rival.name} · ${card.threat} (${win.pct})`}
+              />
             </div>
           </div>
         );

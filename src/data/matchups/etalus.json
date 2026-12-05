@@ -11,13 +11,13 @@
   "phoneCard": {
     "n": "CC/Floorhug Dash Attack, Parry -2 F-Air, and drop NFZ (deletes BOTH Icicles & Ice!). Respect his near-largest cast grab and armored N-Special.",
     "k": "Intercept his straight-up inactionable U-Special offstage with F-Air/B-Air/D-Air; Grab/Parry strips Ice Armor.",
-    "s": "Do NOT drop shield mid-F-Strong/U-Strong (1.7.3 shield-lock); when Frozen (94f), lock tech mixup before Frame 65."
+    "s": "Do NOT drop shield mid-F-Strong/U-Strong ( shield-lock); when Frozen (94f), lock tech mixup before Frame 65."
   },
   "specials": {
-    "ns": "N-Spec (Hammer): Has 1 hit of Super Armor when Ice Armored (drops armor on recovery). Blocking N-Special stops shield regen until you hit, Pummel, or Parry him.",
-    "fs": "F-Spec (Icicles): Sets ice and controls space; Clairen NFZ deletes BOTH Icicles and Ice simultaneously!",
-    "us": "U-Spec: Launches straight up while inactionable offstage—meet him mid-rise with F-Air/B-Air/D-Air. Ice Armor U-Special super armor negates tipstun.",
-    "ds": "D-Spec (Freeze / Ice Armor): Iced D-Special freezes shield regen on block and freezes Clairen (94f; tech locks f65). Break Ice Armor via 30% damage, Grab, or Parry. Fully charged Strongs fire Ice Shards even WITHOUT Ice Armor (1.7.3)."
+    "ns": "N-Spec (Hammer): Has 1 hit of Super Armor when Ice Armored (drops armor on recovery). Blocking N-Special stops shield regen until you hit, Pummel, or Parry him. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))",
+    "fs": "F-Spec (Icicles): Sets ice and controls space; Clairen NFZ deletes BOTH Icicles and Ice simultaneously! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))",
+    "us": "U-Spec: Launches straight up while inactionable offstage—meet him mid-rise with F-Air/B-Air/D-Air. Ice Armor U-Special super armor negates tipstun. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))",
+    "ds": "D-Spec (Freeze / Ice Armor): Iced D-Special freezes shield regen on block and freezes Clairen (94f; tech locks f65). Break Ice Armor via 30% damage, Grab, or Parry. Fully charged Strongs fire Ice Shards even WITHOUT Ice Armor (). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))"
   },
   "stages": [
     {
@@ -92,15 +92,15 @@
     }
   ],
   "neutral": {
-    "plan": "Starve Ice & Punish Burst: Without ice, Etalus is sluggish (14.2 run). Contest space before he sets ice (F-Tilt, F-Special, U-Special waveland), and use NFZ to erase ice and icicles simultaneously. Blow Up Dash Attack & Parry F-Air: CC/Floorhug Dash Attack at low–mid % to stop jump/wavedash-cancel combos. Parry is the primary counter to -2 F-Air (also unfreezes shield and shatters Ice Armor!). Respect his near-largest cast grab (#2 largest in 1.7.3, increased again in 1.7.5).",
+    "plan": "Starve Ice & Punish Burst: Without ice, Etalus is sluggish (14.2 run). Contest space before he sets ice (F-Tilt, F-Special, U-Special waveland), and use NFZ to erase ice and icicles simultaneously. Blow Up Dash Attack & Parry F-Air: CC/Floorhug Dash Attack at low–mid % to stop jump/wavedash-cancel combos. Parry is the primary counter to -2 F-Air (also unfreezes shield and shatters Ice Armor!). Respect his near-largest cast grab (#2 largest in , increased again in ). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay)).",
     "nfz": "Clairen's No-Fun Zone deletes BOTH Icicles and Ice on the floor! Triggering NFZ strips Etalus's mobility engine, prevents Frozen Shield traps, and forces him into his sluggish 14.2 base run speed.",
     "avoidApp": [
       "Swinging lazily into armored N-Special or Ice-Armored Strongs/U-Special (super armor negates tipstun).",
       "Running into anti-Floorhug D-Air."
     ],
     "avoidDef": [
-      "Sitting passively in shield on ice (feeds Freeze & his #2 largest standing Grab boosted in 1.7.3/1.7.5).",
-      "Dropping shield between Hit 1 and Hit 2 of F-Strong or U-Strong (1.7.3 +1 stun shield-lock)."
+      "Sitting passively in shield on ice (feeds Freeze & his #2 largest standing Grab boosted in /).",
+      "Dropping shield between Hit 1 and Hit 2 of F-Strong or U-Strong ( +1 stun shield-lock)."
     ],
     "tools": [
       "Floorhug",
@@ -120,7 +120,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Hold through Hit 1 (1.7.3 shield-lock)."
+        "note": "Hold through Hit 1 ( shield-lock). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "U-Strong",
@@ -131,7 +131,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Hold through Hit 1 (1.7.3 shield-lock)."
+        "note": "Hold through Hit 1 ( shield-lock). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Strong",
@@ -142,13 +142,13 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Full punish."
+        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       }
     ]
   },
   "advantage": {
-    "plan": "Combo-Food Heavy (Weight 106 / Fall 27.6 / Grav 1.56): Juggle relentlessly with U-Tilt/U-Air/F-Air/N-Special; watch 0.43 friction platform slideoffs. Break Ice Armor via 30% damage, Grab, or Parry.",
-    "edgeguard": "#1 Win Condition: Etalus has no fast horizontal move to reach the wall—U-Special launches him straight up while inactionable. Meet him mid-rise with F-Air/B-Air/D-Air to strip his jump and repeat. Stay spaced from wall/ledge against Falling Beargrab (U-Air spike hitgrab) and wall-tech U-Air.",
+    "plan": "Combo-Food Heavy (Weight 106 / Fall 27.6 / Grav ): Juggle relentlessly with U-Tilt/U-Air/F-Air/N-Special; watch 0.43 friction platform slideoffs. Break Ice Armor via 30% damage, Grab, or Parry. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
+    "edgeguard": "#1 Win Condition: Etalus has no fast horizontal move to reach the wall—U-Special launches him straight up while inactionable. Meet him mid-rise with F-Air/B-Air/D-Air to strip his jump and repeat. Stay spaced from wall/ledge against Falling Beargrab (U-Air spike hitgrab) and wall-tech U-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay)).",
     "throws": {
       "uthrow": {
         "noDi": [],
@@ -273,7 +273,7 @@
           "pct": "Low–Mid % · CC / FH",
           "l": "down",
           "r": "down",
-          "rule": "L: Down (CC) · R: Down (Floorhug) — CC/Floorhug early to shut down jump-cancel and wavedash-cancel starter routes."
+          "rule": "L: Down (CC) · R: Down (Floorhug) — CC/Floorhug early to shut down jump-cancel and wavedash-cancel starter routes. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
         }
       ]
     },
@@ -288,7 +288,7 @@
           "pct": "All % · Parry",
           "l": "neutral",
           "r": "neutral",
-          "rule": "L: Guard Grab · R: Parry — Normal OoS buttons lose/trade; Parry breaks pressure, unfreezes shield, and strips Ice Armor."
+          "rule": "L: Guard Grab · R: Parry — Normal OoS buttons lose/trade; Parry breaks pressure, unfreezes shield, and strips Ice Armor. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
         }
       ]
     },
@@ -304,7 +304,7 @@
           "pct": "Lock < f65 / Tech f94",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Lock Tech Dir (< f65) · R: Auto-Tech f94 — Tech direction locks on Frame 65; mix Tech In Place vs. Rolls (F-Strong covers TIP + 1 roll; D-Strong covers both rolls)."
+          "rule": "L: Lock Tech Dir (< f65) · R: Auto-Tech f94 — Tech direction locks on Frame 65; mix Tech In Place vs. Rolls (F-Strong covers TIP + 1 roll; D-Strong covers both rolls). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
         }
       ]
     },
@@ -320,7 +320,7 @@
           "pct": "All % · Hold Shield",
           "l": "neutral",
           "r": "neutral",
-          "rule": "L: Hold Shield · R: Punish Endlag — Patch 1.7.3 prevents dropping shield between F-Strong/U-Strong hits; Patch 1.7.5 halved D-Air 1–2 pushback (x0.5) makes blocked D-Air punishable."
+          "rule": "L: Hold Shield · R: Punish Endlag — prevents dropping shield between F-Strong/U-Strong hits; halved D-Air 1–2 pushback (x0.5) makes blocked D-Air punishable. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
         }
       ]
     },
@@ -335,9 +335,17 @@
           "pct": "Offstage · Wall Tech",
           "l": "in",
           "r": "in",
-          "rule": "L: Mix Timing · R: Wall Tech — Save double jump/F-Special timing so Icicles do not strip resources into U-Air spikes."
+          "rule": "L: Mix Timing · R: Wall Tech — Save double jump/F-Special timing so Icicles do not strip resources into U-Air spikes. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
         }
       ]
     }
-  ]
+  ],
+  "links": {
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay",
+    "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
+    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+    "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=etalus"
+  }
 }

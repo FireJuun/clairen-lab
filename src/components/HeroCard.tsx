@@ -1,7 +1,9 @@
 import { ELEM_STYLES, muBadgeClass } from '../lib/rosterUtils';
 import { useLabStore } from '../store/useLabStore';
 import type { RivalMatchupDossier } from '../types/matchup';
-import { MoveChip, ProseWithMoves } from './MoveChip';
+import { MarkdownLinkText } from './MarkdownLinkText';
+import { MatchupQuickLinks } from './MatchupQuickLinks';
+import { MoveChip } from './MoveChip';
 
 export function HeroCard({ rival }: { rival: RivalMatchupDossier }) {
   const gouieBig = useLabStore((s) => s.gouieBig);
@@ -14,23 +16,19 @@ export function HeroCard({ rival }: { rival: RivalMatchupDossier }) {
   const ff = useBig && rival.bigPhysics ? rival.bigPhysics.ff : rival.ff;
   const run = useBig && rival.bigPhysics ? rival.bigPhysics.run : rival.run;
   const kbFactor = (255 / (wt + 150)).toFixed(3);
-  const dragdownUrl = `https://dragdown.wiki/wiki/RoA2/${encodeURIComponent(
-    rival.name.replace(/\s+/g, '_')
-  )}`;
-  const vodsUrl = 'https://rivals2vods.com/';
 
   return (
-    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3.5 shadow-lg">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
+    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-2.5 sm:space-y-3.5 shadow-lg">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <div
-            className={`w-12 h-12 rounded-2xl font-mono font-extrabold text-base flex items-center justify-center shrink-0 border ${es.mono}`}
+            className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl font-mono font-extrabold text-sm sm:text-base flex items-center justify-center shrink-0 border ${es.mono}`}
           >
             {rival.code}
           </div>
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight text-white">
                 {rival.name}
               </h1>
               <span
@@ -44,9 +42,9 @@ export function HeroCard({ rival }: { rival: RivalMatchupDossier }) {
                 {rival.elem}
               </span>
             </div>
-            <div className="text-xs font-mono text-slate-400 mt-0.5">
-              1.7.3 Wt Factor: <span className="text-slate-200 tabular-nums">{kbFactor}</span> ·
-              Clairen vs {rival.name}
+            <div className="text-[11px] sm:text-xs font-mono text-slate-400 mt-0.5">
+              Wt Factor: <span className="text-slate-200 tabular-nums">{kbFactor}</span> · Clairen
+              vs {rival.name}
             </div>
           </div>
         </div>
@@ -57,7 +55,7 @@ export function HeroCard({ rival }: { rival: RivalMatchupDossier }) {
               <button
                 type="button"
                 onClick={() => setGouieBig(false)}
-                className={`min-h-[38px] px-3 rounded-lg text-xs font-bold transition ${
+                className={`min-h-[36px] px-3 rounded-lg text-xs font-bold transition ${
                   !gouieBig
                     ? 'bg-blue-500/25 text-blue-200 border border-blue-500/50'
                     : 'text-slate-400 hover:text-slate-200 border border-transparent'
@@ -68,7 +66,7 @@ export function HeroCard({ rival }: { rival: RivalMatchupDossier }) {
               <button
                 type="button"
                 onClick={() => setGouieBig(true)}
-                className={`min-h-[38px] px-3 rounded-lg text-xs font-bold transition ${
+                className={`min-h-[36px] px-3 rounded-lg text-xs font-bold transition ${
                   gouieBig
                     ? 'bg-blue-500/25 text-blue-200 border border-blue-500/50'
                     : 'text-slate-400 hover:text-slate-200 border border-transparent'
@@ -79,64 +77,34 @@ export function HeroCard({ rival }: { rival: RivalMatchupDossier }) {
             </div>
           )}
 
-          <a
-            href={dragdownUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[44px] px-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-cyan-500/50 text-xs font-semibold text-cyan-300 flex items-center gap-1.5 transition"
-          >
-            <span>Dragdown</span>
-            <svg
-              className="w-3.5 h-3.5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-              <polyline points="15 3 21 3 21 9" />
-              <line x1="10" y1="14" x2="21" y2="3" />
-            </svg>
-          </a>
-
-          <a
-            href={vodsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[44px] px-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-cyan-500/50 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition"
-          >
-            <span>Rivals2VODs</span>
-            <svg
-              className="w-3.5 h-3.5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <polygon points="5 3 19 12 5 21 5 3" />
-            </svg>
-          </a>
+          <MatchupQuickLinks links={rival.links} rivalName={rival.name} />
         </div>
       </div>
 
-      <div className="grid grid-cols-4 gap-2">
-        <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-3 py-2">
-          <div className="text-[11px] font-mono uppercase text-slate-400">Wt</div>
-          <div className="text-base font-mono font-bold text-slate-100 tabular-nums">{wt}</div>
+      <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
+        <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2">
+          <div className="text-[10px] sm:text-[11px] font-mono uppercase text-slate-400">Wt</div>
+          <div className="text-sm sm:text-base font-mono font-bold text-slate-100 tabular-nums">
+            {wt}
+          </div>
         </div>
-        <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-3 py-2">
-          <div className="text-[11px] font-mono uppercase text-slate-400">Fall</div>
-          <div className="text-base font-mono font-bold text-slate-100 tabular-nums">{fall}</div>
+        <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2">
+          <div className="text-[10px] sm:text-[11px] font-mono uppercase text-slate-400">Fall</div>
+          <div className="text-sm sm:text-base font-mono font-bold text-slate-100 tabular-nums">
+            {fall}
+          </div>
         </div>
-        <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-3 py-2">
-          <div className="text-[11px] font-mono uppercase text-slate-400">FF</div>
-          <div className="text-base font-mono font-bold text-slate-100 tabular-nums">{ff}</div>
+        <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2">
+          <div className="text-[10px] sm:text-[11px] font-mono uppercase text-slate-400">FF</div>
+          <div className="text-sm sm:text-base font-mono font-bold text-slate-100 tabular-nums">
+            {ff}
+          </div>
         </div>
-        <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-3 py-2">
-          <div className="text-[11px] font-mono uppercase text-slate-400">Run</div>
-          <div className="text-base font-mono font-bold text-slate-100 tabular-nums">{run}</div>
+        <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2">
+          <div className="text-[10px] sm:text-[11px] font-mono uppercase text-slate-400">Run</div>
+          <div className="text-sm sm:text-base font-mono font-bold text-slate-100 tabular-nums">
+            {run}
+          </div>
         </div>
       </div>
     </div>
@@ -178,7 +146,7 @@ export function SpecialMovesCard({ rival }: { rival: RivalMatchupDossier }) {
             <MoveChip code="N-Spec" />
           </div>
           <p className="text-xs text-slate-300 leading-relaxed">
-            <ProseWithMoves text={rival.specials.ns} />
+            <MarkdownLinkText text={rival.specials.ns} contextTitle={`${rival.name} · N-Spec`} />
           </p>
         </div>
         <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-2.5 flex items-start gap-2">
@@ -186,7 +154,7 @@ export function SpecialMovesCard({ rival }: { rival: RivalMatchupDossier }) {
             <MoveChip code="F-Spec" />
           </div>
           <p className="text-xs text-slate-300 leading-relaxed">
-            <ProseWithMoves text={rival.specials.fs} />
+            <MarkdownLinkText text={rival.specials.fs} contextTitle={`${rival.name} · F-Spec`} />
           </p>
         </div>
         <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-2.5 flex items-start gap-2">
@@ -194,7 +162,7 @@ export function SpecialMovesCard({ rival }: { rival: RivalMatchupDossier }) {
             <MoveChip code="U-Spec" />
           </div>
           <p className="text-xs text-slate-300 leading-relaxed">
-            <ProseWithMoves text={rival.specials.us} />
+            <MarkdownLinkText text={rival.specials.us} contextTitle={`${rival.name} · U-Spec`} />
           </p>
         </div>
         <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-2.5 flex items-start gap-2">
@@ -202,7 +170,7 @@ export function SpecialMovesCard({ rival }: { rival: RivalMatchupDossier }) {
             <MoveChip code="D-Spec" />
           </div>
           <p className="text-xs text-slate-300 leading-relaxed">
-            <ProseWithMoves text={rival.specials.ds} />
+            <MarkdownLinkText text={rival.specials.ds} contextTitle={`${rival.name} · D-Spec`} />
           </p>
         </div>
       </div>

@@ -68,6 +68,16 @@ describe('Clairen Lab Roster & Matchup Integrity Tests', () => {
         expect(phoneCard.s.length).toBeGreaterThan(10);
       });
 
+      it('includes a valid v3.0 links registry', async () => {
+        const rival = await loadMatchup(slug);
+
+        expect(rival.links).toBeDefined();
+        expect(rival.links?.dragdownCounterplay).toMatch(/^https?:\/\//);
+        expect(rival.links?.vods).toMatch(/^https?:\/\//);
+        expect(rival.links?.throwRoutesSheet).toMatch(/^https?:\/\//);
+        expect(rival.links?.shieldExplodeSheet).toMatch(/^https?:\/\//);
+      });
+
       it('evaluates all 10 Season 2 tournament stages', async () => {
         const rival = await loadMatchup(slug);
 

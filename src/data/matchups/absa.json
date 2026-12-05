@@ -9,15 +9,15 @@
   "ff": 23,
   "run": 17.7,
   "phoneCard": {
-    "n": "Crowd her worst-in-cast dashdance (11.33); Parry Cloud & U-Special 1 (parrying Zip 1 locks out Zip 2). Respect buffed Pivot Grab + 1.8.0 low grab hitbox.",
+    "n": "Crowd her worst-in-cast dashdance (11.33); Parry Cloud & U-Special 1 (parrying Zip 1 locks out Zip 2). Respect buffed Pivot Grab + low grab hitbox.",
     "k": "Cash out early off the top (Weight 80 / Grav 0.83) with tipper U-Air/U-Strong/F-Strong; Grab deletes Cloud + uncharged D-Special.",
-    "s": "Track the 1 active Cloud and DI away from it; never floorhug falling N-Air or low-% plat U-Air. Respect wider 1.7.3 lightning sweetspots (12 -> 15)."
+    "s": "Track the 1 active Cloud and DI away from it; never floorhug falling N-Air or low-% plat U-Air. Respect wider lightning sweetspots (12 -> 15)."
   },
   "specials": {
-    "ns": "N-Spec / Patch 1.8.0: Wait out offstage N-Special stalls & B-reverse wall-jump climbs. 1.8.0: Grab gained low hitbox; cannot land during first 8f of double jump state (previously 10f upward-velocity-only).",
-    "fs": "F-Spec (Cloud): Max 1 Cloud (throws/steers; 20f cooldown after pop). Grabbing Absa deletes active Cloud and uncharged D-Special Shock Bomb. Parrying Cloud yields heavy stun for a run-up Strong.",
-    "us": "U-Spec (Shock Dash): 2-part zip; hurtbox expands during/between zips; parrying Zip 1 cancels Zip 2 completely.",
-    "ds": "D-Spec (Shock Bomb): Uncharged Shock Bomb is deleted when you Grab Absa; watch offstage time-bomb setups above ledge paired with U-Special."
+    "ns": "N-Spec / Wait out offstage N-Special stalls & B-reverse wall-jump climbs. Grab gained low hitbox; cannot land during first 8f of double jump state (previously 10f upward-velocity-only). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay))",
+    "fs": "F-Spec (Cloud): Max 1 Cloud (throws/steers; 20f cooldown after pop). Grabbing Absa deletes active Cloud and uncharged D-Special Shock Bomb. Parrying Cloud yields heavy stun for a run-up Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay))",
+    "us": "U-Spec (Shock Dash): 2-part zip; hurtbox expands during/between zips; parrying Zip 1 cancels Zip 2 completely. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay))",
+    "ds": "D-Spec (Shock Bomb): Uncharged Shock Bomb is deleted when you Grab Absa; watch offstage time-bomb setups above ledge paired with U-Special. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay))"
   },
   "stages": [
     {
@@ -92,11 +92,11 @@
     }
   ],
   "neutral": {
-    "plan": "Crowd Midrange: Absa's worst-in-cast dashdance (11.33, 8f) forces committal wavedashes, DJC aerials, grounded U-Special 1, and F-Special Cloud setups. Use Clairen's speed and sword pokes before she bunkers down. Respect Grab & Sweetspot Buffs: F-Air, B-Air, and D-Air lightning sweetspot radius grew 12 -> 15 (1.7.3), Standing/Dash/Pivot Grab grew (1.7.5), and Grab now has a low hitbox (1.8.0)—do not lazily crouch or dash-dance inside grab range.",
+    "plan": "Crowd Midrange: Absa's worst-in-cast dashdance (11.33, 8f) forces committal wavedashes, DJC aerials, grounded U-Special 1, and F-Special Cloud setups. Use Clairen's speed and sword pokes before she bunkers down. Respect Grab & Sweetspot Buffs: F-Air, B-Air, and D-Air lightning sweetspot radius grew 12 -> 15 (), Standing/Dash/Pivot Grab grew (), and Grab now has a low hitbox ()—do not lazily crouch or dash-dance inside grab range. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay)).",
     "nfz": "Grabbing Absa deletes both her 1 active Cloud and uncharged D-Special Shock Bomb. Lean on Parry against Cloud (heavy stun for run-up Strong) and grounded U-Special 1 (locks out Zip 2 completely) rather than blindly fishing for D-Spec counter.",
     "avoidApp": [
       "Running into F-Tilt 1 or retreating DJC B-Air.",
-      "Lazily crouching or dash-dancing inside buffed Standing/Dash/Pivot Grab + 1.8.0 low grab hitbox range."
+      "Lazily crouching or dash-dancing inside buffed Standing/Dash/Pivot Grab + low grab hitbox range."
     ],
     "avoidDef": [
       "Floorhugging falling N-Air (downward hits flinch through CC/FH -> Grab) or low-% plat U-Air.",
@@ -120,7 +120,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Dash Attack 1 — Full punish."
+        "note": "Dash Attack 1 — Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Atk",
@@ -131,7 +131,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Dash Attack 2 — Full punish."
+        "note": "Dash Attack 2 — Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "F-Strong",
@@ -142,7 +142,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Full punish."
+        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "U-Strong",
@@ -152,7 +152,7 @@
           "WD U-Tilt",
           "WD D-Strong"
         ],
-        "note": "No WD F-Strong."
+        "note": "No WD F-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Strong",
@@ -162,13 +162,13 @@
           "WD U-Tilt",
           "WD D-Strong"
         ],
-        "note": "No WD F-Strong."
+        "note": "No WD F-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       }
     ]
   },
   "advantage": {
-    "plan": "Easiest Vertical Kill (Weight 80 / Fall 17 / Grav 0.83): Do not overextend long fastfaller strings—cash out early with tipper U-Air, U-Strong, and plat tipper F-Strong. Force an air dodge coin flip or punish Cloud Hop landings.",
-    "edgeguard": "Intercept her expanded U-Special hurtbox with F-Air/B-Air/D-Air. Wait out offstage N-Special stalls / B-reverse wall-jump climbs instead of swinging early, and parry predictable onstage zips.",
+    "plan": "Easiest Vertical Kill (Weight 80 / Fall 17 / Grav 0.83): Do not overextend long fastfaller strings—cash out early with tipper U-Air, U-Strong, and plat tipper F-Strong. Force an air dodge coin flip or punish Cloud Hop landings. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
+    "edgeguard": "Intercept her expanded U-Special hurtbox with F-Air/B-Air/D-Air. Wait out offstage N-Special stalls / B-reverse wall-jump climbs instead of swinging early, and parry predictable onstage zips. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay)).",
     "throws": {
       "uthrow": {
         "noDi": [],
@@ -390,7 +390,7 @@
           "pct": "All % · Parry Cloud",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Away from Cloud · R: Parry Cloud — Never DI stray hits into Cloud for Thunder Line; watch offstage D-Special time-bomb above ledge + U-Special trap."
+          "rule": "L: Away from Cloud · R: Parry Cloud — Never DI stray hits into Cloud for Thunder Line; watch offstage D-Special time-bomb above ledge + U-Special trap. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay))."
         }
       ]
     },
@@ -406,7 +406,7 @@
           "pct": "All % · Parry Zip 1",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out · R: Parry Zip 1 — Parrying Zip 1 locks out Zip 2 completely; stuff or parry U-Special 1 -> N-Air -> Grab."
+          "rule": "L: Out · R: Parry Zip 1 — Parrying Zip 1 locks out Zip 2 completely; stuff or parry U-Special 1 -> N-Air -> Grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay))."
         }
       ]
     },
@@ -422,7 +422,7 @@
           "pct": "Low–Mid % · No FH",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Mix / Out · R: Do NOT Floorhug — Downward N-Air flinches through CC/FH into Grab; shield/space N-Air and mix platform techs."
+          "rule": "L: Mix / Out · R: Do NOT Floorhug — Downward N-Air flinches through CC/FH into Grab; shield/space N-Air and mix platform techs. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay))."
         }
       ]
     },
@@ -438,7 +438,7 @@
           "pct": "0%+ · Mix Tech Rolls",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Mix Tech Rolls · R: Mash Special — D-Throw tumbles at 0%; mix tech options vs. U-Air/F-Tilt loops and deny Special Pummel Cloud attach."
+          "rule": "L: Mix Tech Rolls · R: Mash Special — D-Throw tumbles at 0%; mix tech options vs. U-Air/F-Tilt loops and deny Special Pummel Cloud attach. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay))."
         }
       ]
     },
@@ -454,15 +454,23 @@
           "pct": "Horiz (F-Air / B-Air)",
           "l": "up-in",
           "r": "neutral",
-          "rule": "L: Up & In (horiz) · R: Neutral — Wider 1.7.3 sweetspots (12 -> 15) kill dramatically earlier; snap to survival DI away from closer BZ and Cloud."
+          "rule": "L: Up & In (horiz) · R: Neutral — Wider sweetspots (12 -> 15) kill dramatically earlier; snap to survival DI away from closer BZ and Cloud. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay))."
         },
         {
           "pct": "Vert (U-Air)",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out (vert) · R: Neutral — Wider 1.7.3 sweetspots (12 -> 15) kill dramatically earlier; snap to survival DI away from closer BZ and Cloud."
+          "rule": "L: Out (vert) · R: Neutral — Wider sweetspots (12 -> 15) kill dramatically earlier; snap to survival DI away from closer BZ and Cloud. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay))."
         }
       ]
     }
-  ]
+  ],
+  "links": {
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Absa/Counterplay",
+    "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
+    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+    "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=absa"
+  }
 }

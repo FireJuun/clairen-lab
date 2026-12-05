@@ -14,10 +14,10 @@
     "s": "Fleet's advantage & edgeguards on Clairen are lethal—DI Out U-Tilt (~13%+), vary offstage drift (never autopilot full-in), and buffer Wall Tech vs. D-Air."
   },
   "specials": {
-    "ns": "N-Spec (Wind Chime): Empowered arrows attach a 3-second countdown explosion; hitting Fleet transfers Wind Chime back to her!",
-    "fs": "F-Spec (Jet Stream Tornado): NFZ deletes F-Special arrow/tornado instantly. Hit tornado during its 5f pre-active window or Parry so she cannot Slow-Fall bounce over shield.",
-    "us": "U-Spec: Hold ledge invincibly to force U-Special onstage into heavy landing lag (Tipper F-Strong / Grab). Count her single Slow Fall (ISF f6, up to 60f; ledge does NOT restore it).",
-    "ds": "D-Spec & NFZ: Parry stuns Fleet on D-Special. NFZ deletes F-Spec, Getup Special, and B-Throw arrow instantly (F/U-Strong, D-Air, D-Special vanish after 3f; Ledge Special after 2f). 1.7.5 increased Fleet's standing grab range."
+    "ns": "N-Spec (Wind Chime): Empowered arrows attach a 3-second countdown explosion; hitting Fleet transfers Wind Chime back to her! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))",
+    "fs": "F-Spec (Jet Stream Tornado): NFZ deletes F-Special arrow/tornado instantly. Hit tornado during its 5f pre-active window or Parry so she cannot Slow-Fall bounce over shield. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))",
+    "us": "U-Spec: Hold ledge invincibly to force U-Special onstage into heavy landing lag (Tipper F-Strong / Grab). Count her single Slow Fall (ISF f6, up to 60f; ledge does NOT restore it). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))",
+    "ds": "D-Spec & NFZ: Parry stuns Fleet on D-Special. NFZ deletes F-Spec, Getup Special, and B-Throw arrow instantly (F/U-Strong, D-Air, D-Special vanish after 3f; Ledge Special after 2f). increased Fleet's standing grab range. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))"
   },
   "stages": [
     {
@@ -92,7 +92,7 @@
     }
   ],
   "neutral": {
-    "plan": "Own Midrange Without Getting Baited: Clairen wins neutral because disjoints beat Fleet's modest run (17), bow, and ISF N-Air. Good Fleets bait auto-Counter with whiffed F-Special—mix Parry (stuns Fleet on D-Special, reflects Wind Chime/Tornado), dash-under, and spaced pokes. Respect Fleet's 1.7.5 increased standing grab range.",
+    "plan": "Own Midrange Without Getting Baited: Clairen wins neutral because disjoints beat Fleet's modest run (17), bow, and ISF N-Air. Good Fleets bait auto-Counter with whiffed F-Special—mix Parry (stuns Fleet on D-Special, reflects Wind Chime/Tornado), dash-under, and spaced pokes. Respect Fleet's increased standing grab range. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay)).",
     "nfz": "NFZ deletes F-Special arrow/tornado, Getup Special, and B-Throw arrow instantly (F/U-Strong, D-Air, and D-Special vanish after 3f; Ledge Special after 2f). Never autopilot D-Spec Counter against obvious F-Special baits—mix Parry and dash-under.",
     "avoidApp": [
       "Auto-Countering whiffed F-Special baits instead of mixing Parry and dash-under.",
@@ -119,7 +119,7 @@
           "WD U-Tilt",
           "WD D-Strong"
         ],
-        "note": "No WD F-Strong."
+        "note": "No WD F-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Strong",
@@ -130,13 +130,13 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Early portion of D-Strong is -24 to -22."
+        "note": "Early portion of D-Strong is -24 to -22. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       }
     ]
   },
   "advantage": {
-    "plan": "Floaty Cash-Out (Weight 85 / Grav 0.94): Long fastfaller juggles drop early—lean on Grab -> Special Pummel / F-Throw & B-Throw past ~70% (DI In dies to Tipper F-Strong near ledge) and tight Tipper N-Air 6 / F-Air 1 -> Grab / D-Strong / N-Special Lv2 confirms.",
-    "edgeguard": "Count her single Slow Fall (ISF active Frame 6, up to 60f; grabbing ledge does NOT restore it—must land onstage). Hold ledge invincibly to force U-Special onstage into heavy landing lag (Tipper F-Strong / Grab).",
+    "plan": "Floaty Cash-Out (Weight 85 / Grav 0.94): Long fastfaller juggles drop early—lean on Grab -> Special Pummel / F-Throw & B-Throw past ~70% (DI In dies to Tipper F-Strong near ledge) and tight Tipper N-Air 6 / F-Air 1 -> Grab / D-Strong / N-Special Lv2 confirms. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
+    "edgeguard": "Count her single Slow Fall (ISF active Frame 6, up to 60f; grabbing ledge does NOT restore it—must land onstage). Hold ledge invincibly to force U-Special onstage into heavy landing lag (Tipper F-Strong / Grab). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay)).",
     "throws": {
       "uthrow": {
         "noDi": [],
@@ -254,7 +254,7 @@
           "pct": "~13%+ · No FH",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out Early · R: Do NOT Floorhug — U-Tilt beats FH ~13%+; DI Out immediately so Clairen's fastfall weight does not eat 40–50% vertical juggles."
+          "rule": "L: Out Early · R: Do NOT Floorhug — U-Tilt beats FH ~13%+; DI Out immediately so Clairen's fastfall weight does not eat 40–50% vertical juggles. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))."
         }
       ]
     },
@@ -271,13 +271,13 @@
           "pct": "D-Throw (DI Out)",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out vs D-Throw · R: Hit Fleet to Pass Chime — D-Throw punishes DI In (U-Air -> U-Strong); vary throw DI and hit Fleet to pass Wind Chime back."
+          "rule": "L: Out vs D-Throw · R: Hit Fleet to Pass Chime — D-Throw punishes DI In (U-Air -> U-Strong); vary throw DI and hit Fleet to pass Wind Chime back. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))."
         },
         {
           "pct": "B-Throw (Mix In)",
           "l": "in",
           "r": "neutral",
-          "rule": "L: Mix In vs B-Throw · R: Hit Fleet to Pass Chime — B-Throw punishes DI Out (3 arrows + Chime); vary throw DI and hit Fleet to pass Wind Chime back."
+          "rule": "L: Mix In vs B-Throw · R: Hit Fleet to Pass Chime — B-Throw punishes DI Out (3 arrows + Chime); vary throw DI and hit Fleet to pass Wind Chime back. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))."
         }
       ]
     },
@@ -293,7 +293,7 @@
           "pct": "All % · Parry / Hit 5f",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Away on Hit · R: Parry / Hit Early — Hit tornado during its 5f pre-active window or Parry so she cannot Slow-Fall bounce over shield."
+          "rule": "L: Away on Hit · R: Parry / Hit Early — Hit tornado during its 5f pre-active window or Parry so she cannot Slow-Fall bounce over shield. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))."
         }
       ]
     },
@@ -309,9 +309,17 @@
           "pct": "Offstage · Wall Tech",
           "l": "up-in",
           "r": "in",
-          "rule": "L: Vary Offstage Drift · R: Buffer Wall Tech — Never hold pure inward drift offstage (hands free D-Air/B-Air/F-Strong snipes); expect & wall-tech D-Air after F-Special."
+          "rule": "L: Vary Offstage Drift · R: Buffer Wall Tech — Never hold pure inward drift offstage (hands free D-Air/B-Air/F-Strong snipes); expect & wall-tech D-Air after F-Special. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))."
         }
       ]
     }
-  ]
+  ],
+  "links": {
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay",
+    "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
+    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+    "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=fleet"
+  }
 }

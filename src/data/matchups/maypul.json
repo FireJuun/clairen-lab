@@ -14,10 +14,10 @@
     "s": "HOLD BOTH STICKS UP (Double-Stick Up!) on Tether U-Air; DI Out U-Throw/U-Tilt/D-Tilt; clear Mark via shielding Strong/Lily, Grabbing, or Parrying."
   },
   "specials": {
-    "ns": "N-Spec (Seed / Watcher's Mark): NFZ deletes Seed, D-Air, AND Lily! Clear Mark by: Parrying, shielding any Strong, shielding Lily's bite, or Grabbing Maypul!",
-    "fs": "F-Spec: Negatively-disjointed horizontal burst—swat DJ U-Air & F-Special before the wall with tall B-Air.",
-    "us": "U-Spec (Tether / Uppercut): Universal Tether buffer (1.7.3). Once she hits wall (do NOT contest wall-cling tech!), hold ledge to force U-Special onstage (25f landing lag -> Tipper F-Strong/Grab).",
-    "ds": "D-Spec (Lily) & 1.7.3: Bait Lily (f11 bite) with Shield (clears Mark!), Parry, hit, or NFZ. Patch 1.7.3 widened U-Tilt's center deadzone (easier to challenge from above) & lowered base KB (6->5)."
+    "ns": "N-Spec (Seed / Watcher's Mark): NFZ deletes Seed, D-Air, AND Lily! Clear Mark by: Parrying, shielding any Strong, shielding Lily's bite, or Grabbing Maypul! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay))",
+    "fs": "F-Spec: Negatively-disjointed horizontal burst—swat DJ U-Air & F-Special before the wall with tall B-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay))",
+    "us": "U-Spec (Tether / Uppercut): Universal Tether buffer (). Once she hits wall (do NOT contest wall-cling tech!), hold ledge to force U-Special onstage (25f landing lag -> Tipper F-Strong/Grab). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay))",
+    "ds": "D-Spec (Lily) & Bait Lily (f11 bite) with Shield (clears Mark!), Parry, hit, or NFZ. widened U-Tilt's center deadzone (easier to challenge from above) & lowered base KB (6->5). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay))"
   },
   "stages": [
     {
@@ -92,7 +92,7 @@
     }
   ],
   "neutral": {
-    "plan": "Below ~30%, stay grounded & floorhug scraps (only U-Special, air D-Spec, f13 F-Air, Tipper F-Tilt, Grab beat FH). Bully her weak shield. FH Dash Attack 1 -> Shield/Parry Hit 2 (-21). Bait Lily (f11 bite) with Shield (clears Mark!), Parry, hit, or NFZ.",
+    "plan": "Below ~30%, stay grounded & floorhug scraps (only U-Special, air D-Spec, f13 F-Air, Tipper F-Tilt, Grab beat FH). Bully her weak shield. FH Dash Attack 1 -> Shield/Parry Hit 2 (-21). Bait Lily (f11 bite) with Shield (clears Mark!), Parry, hit, or NFZ. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay)).",
     "nfz": "Huge NFZ value: NFZ deletes Seed, D-Air, AND Lily! Actively clear Watcher's Mark before kill % by Parrying, shielding any Strong, shielding Lily's bite, or Grabbing Maypul.",
     "avoidApp": [
       "Running straight into Tipper F-Tilt.",
@@ -121,7 +121,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Full punish (FH Hit 1 -> Shield/Parry Hit 2)."
+        "note": "Full punish (FH Hit 1 -> Shield/Parry Hit 2). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "F-Strong",
@@ -132,7 +132,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "All 4."
+        "note": "All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "U-Strong",
@@ -142,7 +142,7 @@
           "WD U-Tilt",
           "WD D-Strong"
         ],
-        "note": "No WD F-Strong."
+        "note": "No WD F-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Strong",
@@ -153,7 +153,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "D-Strong 1 — All 4."
+        "note": "D-Strong 1 — All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Strong",
@@ -162,13 +162,13 @@
           "WD D-Strong",
           "WD U-Tilt"
         ],
-        "note": "D-Strong 2 — WD D-Strong (WD U-Tilt if hit by 1st active frame)."
+        "note": "D-Strong 2 — WD D-Strong (WD U-Tilt if hit by 1st active frame). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       }
     ]
   },
   "advantage": {
-    "plan": "Light Fastfaller (Wt 82 / Fall 28.3 / Grav 1.55): Short tech rolls melt to Clairen's punishes + offstage D-Air spikes. Grab also clears Watcher's Mark!",
-    "edgeguard": "Intercept Maypul with lingering B-Air or N-Air BEFORE she reaches the wall. Once she clings, do not overcommit offstage—hold ledge invulnerability to force her Up-B onto the stage, which incurs a massive 25 frames of landing lag.",
+    "plan": "Light Fastfaller (Wt 82 / Fall 28.3 / Grav ): Short tech rolls melt to Clairen's punishes + offstage D-Air spikes. Grab also clears Watcher's Mark! ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
+    "edgeguard": "Intercept Maypul with lingering B-Air or N-Air BEFORE she reaches the wall. Once she clings, do not overcommit offstage—hold ledge invulnerability to force her Up-B onto the stage, which incurs a massive 25 frames of landing lag. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay)).",
     "throws": {
       "uthrow": {
         "noDi": [],
@@ -293,13 +293,13 @@
           "pct": "Tether -> U-Air (BOTH UP!)",
           "l": "up",
           "r": "up",
-          "rule": "L: Up (U-Air) · R: HOLD UP (Double-Stick Up!) — Tether boosts U-Air ASDI; holding BOTH sticks UP pops you above the kill hit!"
+          "rule": "L: Up (U-Air) · R: HOLD UP (Double-Stick Up!) — Tether boosts U-Air ASDI; holding BOTH sticks UP pops you above the kill hit! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay))."
         },
         {
           "pct": "Top N-Air Mix (Out-Down)",
           "l": "down-out",
           "r": "up",
-          "rule": "L: Out-Down (top N-Air) · R: HOLD UP — Shift Left Stick Out-Down if she goes for top N-Air mixup."
+          "rule": "L: Out-Down (top N-Air) · R: HOLD UP — Shift Left Stick Out-Down if she goes for top N-Air mixup. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay))."
         }
       ]
     },
@@ -316,7 +316,7 @@
           "pct": "All % · DI Out",
           "l": "out",
           "r": "neutral",
-          "rule": "L: DI Out (mix U-Air) · R: Neutral — U-Throw has zero true combos on DI Out across most percents."
+          "rule": "L: DI Out (mix U-Air) · R: Neutral — U-Throw has zero true combos on DI Out across most percents. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay))."
         }
       ]
     },
@@ -330,7 +330,7 @@
           "pct": "All % · FH 1 -> Shield 2",
           "l": "down",
           "r": "down",
-          "rule": "L: Down (Hit 1) -> Shield Hit 2 · R: FH Hit 1 / Parry Hit 2 — Hit 1 never knocks down; Hit 2 is -21 on shield -> guaranteed Grab/Strong."
+          "rule": "L: Down (Hit 1) -> Shield Hit 2 · R: FH Hit 1 / Parry Hit 2 — Hit 1 never knocks down; Hit 2 is -21 on shield -> guaranteed Grab/Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay))."
         }
       ]
     },
@@ -346,9 +346,17 @@
           "pct": "0–30% · CC / Clear Mark",
           "l": "down",
           "r": "down",
-          "rule": "L: Down (True CC) · R: Floorhug / Clear Mark — Reverse early pokes; actively clear Mark before kill % via Shield Strong/Lily, Grab, or Parry."
+          "rule": "L: Down (True CC) · R: Floorhug / Clear Mark — Reverse early pokes; actively clear Mark before kill % via Shield Strong/Lily, Grab, or Parry. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay))."
         }
       ]
     }
-  ]
+  ],
+  "links": {
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay",
+    "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
+    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+    "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=maypul"
+  }
 }

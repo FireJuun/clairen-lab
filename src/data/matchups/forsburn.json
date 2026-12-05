@@ -14,10 +14,10 @@
     "s": "Default DI Out on onstage combos; mix tech rolls vs. fast D-Strong; watch ledge-drop N-Air / walljump D-Air edgeguards."
   },
   "specials": {
-    "ns": "N-Spec (Smoke / Inhale): Invisible in Smoke while actionable; any hitbox or NFZ clears Smoke. 3 Charges unlock Combust & autonomous Superclone. Parrying wipes ALL 3 charges; Pummeling strips 1 charge!",
-    "fs": "F-Spec (Clone): Autonomous Superclone at 3 charges; avoid swinging U-Tilt at Full-Hop Clone -> DJ baits or tunneling on Superclone. Do not swing early on held Clone Toss stalls offstage.",
-    "us": "U-Spec (Teleport): Downward angle grabs ledge invincibly; teleport into Smoke leaves him immediately actionable (Empowered Smoke restores DJ). Clear offstage Smoke first, then fast-ledgehog.",
-    "ds": "D-Spec (Combust) & 1.7.5: 3 Charges unlock Combust (Parry wipes ALL 3; Pummel strips 1). Standing grab buffed in 1.7.5."
+    "ns": "N-Spec (Smoke / Inhale): Invisible in Smoke while actionable; any hitbox or NFZ clears Smoke. 3 Charges unlock Combust & autonomous Superclone. Parrying wipes ALL 3 charges; Pummeling strips 1 charge! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))",
+    "fs": "F-Spec (Clone): Autonomous Superclone at 3 charges; avoid swinging U-Tilt at Full-Hop Clone -> DJ baits or tunneling on Superclone. Do not swing early on held Clone Toss stalls offstage. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))",
+    "us": "U-Spec (Teleport): Downward angle grabs ledge invincibly; teleport into Smoke leaves him immediately actionable (Empowered Smoke restores DJ). Clear offstage Smoke first, then fast-ledgehog. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))",
+    "ds": "D-Spec (Combust) & 3 Charges unlock Combust (Parry wipes ALL 3; Pummel strips 1). Standing grab buffed in . ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))"
   },
   "stages": [
     {
@@ -92,7 +92,7 @@
     }
   ],
   "neutral": {
-    "plan": "Forsburn has weak overshoots—clear Smoke religiously with quick pokes or NFZ, floorhug early grounded pokes (Cape 1, Jab, F-Tilt, early D-Tilt, N-Air), and force committal B-Air/D-Air/Grab. Respect his buffed 1.7.5 standing grab.",
+    "plan": "Forsburn has weak overshoots—clear Smoke religiously with quick pokes or NFZ, floorhug early grounded pokes (Cape 1, Jab, F-Tilt, early D-Tilt, N-Air), and force committal B-Air/D-Air/Grab. Respect his buffed standing grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay)).",
     "nfz": "Any hitbox or NFZ clears Smoke cleanly, stripping his invisibility, actionable Smoke teleports, and Empowered Smoke double-jump restores. Parrying wipes ALL 3 Smoke Charges immediately.",
     "avoidApp": [
       "Running into retreating B-Air.",
@@ -120,7 +120,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Full punish."
+        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "F-Strong",
@@ -131,7 +131,7 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "F-Cape 2 — Full punish."
+        "note": "F-Cape 2 — Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "U-Strong",
@@ -141,7 +141,7 @@
           "WD U-Tilt",
           "WD D-Strong"
         ],
-        "note": "Up-Cape 2 — No WD F-Strong."
+        "note": "Up-Cape 2 — No WD F-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       },
       {
         "move": "D-Strong",
@@ -152,13 +152,13 @@
           "WD D-Strong",
           "WD F-Strong"
         ],
-        "note": "Full punish."
+        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       }
     ]
   },
   "advantage": {
-    "plan": "Punish Disengages (Wt 95 / Fall 27): Overshoot his 0.54 friction wavedash OoS / roll-away / platform slideoffs, bait/grab fast D-Strong floorhug reversals, and Pummel to strip 1 Smoke Charge per grab.",
-    "edgeguard": "Wipe offstage Smoke first, then fast-ledgehog U-Special (watch downward invincible ledge grabs). Do not swing early on held Clone Toss stalls.",
+    "plan": "Punish Disengages (Wt 95 / Fall 27): Overshoot his 0.54 friction wavedash OoS / roll-away / platform slideoffs, bait/grab fast D-Strong floorhug reversals, and Pummel to strip 1 Smoke Charge per grab. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
+    "edgeguard": "Wipe offstage Smoke first, then fast-ledgehog U-Special (watch downward invincible ledge grabs). Do not swing early on held Clone Toss stalls. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay)).",
     "throws": {
       "uthrow": {
         "noDi": [
@@ -428,7 +428,7 @@
           "pct": "Low–Mid % · FH / Parry",
           "l": "down",
           "r": "down",
-          "rule": "L: Down · R: Floorhug / Parry Cape — Reverse early pokes with D-Tilt/Grab; force B-Air/D-Air/Grab."
+          "rule": "L: Down · R: Floorhug / Parry Cape — Reverse early pokes with D-Tilt/Grab; force B-Air/D-Air/Grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
         }
       ]
     },
@@ -444,7 +444,7 @@
           "pct": "All % · DI Out",
           "l": "out",
           "r": "neutral",
-          "rule": "L: DI Out (Default) · R: Watch N-Air 1 Mix — DI Out cuts onstage Combust chains short; avoid getting carried into corner/plats."
+          "rule": "L: DI Out (Default) · R: Watch N-Air 1 Mix — DI Out cuts onstage Combust chains short; avoid getting carried into corner/plats. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
         }
       ]
     },
@@ -460,7 +460,7 @@
           "pct": "All % · Mix Techs",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Mix Techs · R: Vary TIP / Rolls — Never autopilot missed tech or same-side roll into fast D-Strong."
+          "rule": "L: Mix Techs · R: Vary TIP / Rolls — Never autopilot missed tech or same-side roll into fast D-Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
         }
       ]
     },
@@ -476,9 +476,17 @@
           "pct": "Offstage · Wall Tech",
           "l": "in",
           "r": "in",
-          "rule": "L: Mix Recovery · R: Buffer Wall Tech — Expect invincible downward U-Spec ledge steals, ledge-drop N-Air, and walljump D-Air."
+          "rule": "L: Mix Recovery · R: Buffer Wall Tech — Expect invincible downward U-Spec ledge steals, ledge-drop N-Air, and walljump D-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
         }
       ]
     }
-  ]
+  ],
+  "links": {
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay",
+    "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
+    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+    "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=forsburn"
+  }
 }

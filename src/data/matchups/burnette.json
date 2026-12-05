@@ -14,10 +14,10 @@
     "s": "NEVER Crouch Cancel grounded F-Special (eats repeated multihits); track her afterimage because rewinded tippers gain huge stun."
   },
   "specials": {
-    "ns": "N-Spec (Afterimage Rewind): Primes next attack to leave a ghost; pressing N-Special again rewinds Burnette to repeat it (spawns temp holo-platform if ground moved). Grabbing or knocking her down dispels the afterimage!",
-    "fs": "F-Spec: Grounded = accelerating chargeable multihit ground wave (do NOT CC). Aerial = short airdash -> strike + energy wave kill move (no stall).",
-    "us": "U-Spec: Omnidirectional dash (rewinding extends distance + adds kill sweetspot; 1.8.0 fixed AirGrab/AirParry Special-bound rewind); explicitly vulnerable to ledgehogging.",
-    "ds": "D-Spec (Scorched Shield): Uncharged = fast JC pull-in burst (\"Shine vibes\"). Charged = stationary reflecting shield wall with battery HP (hitting disables ~1s; Parrying steals it!). Shield moves (F-Tilt, B-Air, charging D-Spec) reflect projectiles."
+    "ns": "N-Spec (Afterimage Rewind): Primes next attack to leave a ghost; pressing N-Special again rewinds Burnette to repeat it (spawns temp holo-platform if ground moved). Grabbing or knocking her down dispels the afterimage! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))",
+    "fs": "F-Spec: Grounded = accelerating chargeable multihit ground wave (do NOT CC). Aerial = short airdash -> strike + energy wave kill move (no stall). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))",
+    "us": "U-Spec: Omnidirectional dash (rewinding extends distance + adds kill sweetspot; fixed AirGrab/AirParry Special-bound rewind); explicitly vulnerable to ledgehogging. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))",
+    "ds": "D-Spec (Scorched Shield): Uncharged = fast JC pull-in burst (\"Shine vibes\"). Charged = stationary reflecting shield wall with battery HP (hitting disables ~1s; Parrying steals it!). Shield moves (F-Tilt, B-Air, charging D-Spec) reflect projectiles. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))"
   },
   "stages": [
     {
@@ -92,7 +92,7 @@
     }
   ],
   "neutral": {
-    "plan": "Space the Hilt Out: Reverse-Grip Baton means Burnette's hilt/base hits are stronger than tippers (while tippers add light stun and rewinded tippers gain greatly increased stun). Burnette wants point-blank hilt hits (D-Tilt base pops up, D-Strong base kills, uncharged D-Special Shine burst) backed by ground F-Special. Maintain true tipper range, force defensive afterimage burns, and Parry charged D-Special Shield Wall to steal it.",
+    "plan": "Space the Hilt Out: Reverse-Grip Baton means Burnette's hilt/base hits are stronger than tippers (while tippers add light stun and rewinded tippers gain greatly increased stun). Burnette wants point-blank hilt hits (D-Tilt base pops up, D-Strong base kills, uncharged D-Special Shine burst) backed by ground F-Special. Maintain true tipper range, force defensive afterimage burns, and Parry charged D-Special Shield Wall to steal it. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay)).",
     "nfz": "Burnette's shield moves (F-Tilt, B-Air, charging D-Special) reflect projectiles, and charged D-Special forms a reflecting wall with battery HP (striking disables ~1s; Parrying steals ownership for 1 HP). Any hit on Burnette dispels Special Pummel rewind timer; Parrying Getup Special cancels her rewind; Ledge Special is easily parried.",
     "avoidApp": [
       "Running into uncharged D-Special pull-in (\"Shine vibes\") or leg-intangible F-Strong leap.",
@@ -117,13 +117,13 @@
         "punishes": [
           "WD OoS"
         ],
-        "note": "New in Patch 1.8.0 — lab laggy D-Attack Power Dunk, F-Strong, and whiffs in Training Mode."
+        "note": "New in — lab laggy D-Attack Power Dunk, F-Strong, and whiffs in Training Mode. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
       }
     ]
   },
   "advantage": {
-    "plan": "Fastfaller Combo Food (Weight 92, ~Zetterburn fall speed): Juggle with U-Tilt/U-Air/N-Special and strip her N-Special Afterimage immediately via Grab or knockdown.",
-    "edgeguard": "Refresh and hold ledge cleanly to ledgehog her explicitly ledgehog-vulnerable U-Special (watch for rewind extension + kill sweetspot if an afterimage is live). Ready Parry against dashing Ledge Special and Getup Special.",
+    "plan": "Fastfaller Combo Food (Weight 92, ~Zetterburn fall speed): Juggle with U-Tilt/U-Air/N-Special and strip her N-Special Afterimage immediately via Grab or knockdown. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
+    "edgeguard": "Refresh and hold ledge cleanly to ledgehog her explicitly ledgehog-vulnerable U-Special (watch for rewind extension + kill sweetspot if an afterimage is live). Ready Parry against dashing Ledge Special and Getup Special. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay)).",
     "throws": {
       "uthrow": {
         "noDi": [
@@ -265,7 +265,7 @@
           "pct": "All % · Do NOT CC",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Out / Jump · R: Do NOT CC — Crouch Canceling eats extra multihits; shield, jump, or parry instead."
+          "rule": "L: Out / Jump · R: Do NOT CC — Crouch Canceling eats extra multihits; shield, jump, or parry instead. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
         }
       ]
     },
@@ -280,7 +280,7 @@
           "pct": "All % · Track Ghost",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Track Ghost · R: Hit / Grab to Dispel — Rewinded tippers deal massive stun; grabbing or knocking her down erases Afterimage, and any hit clears Special Pummel."
+          "rule": "L: Track Ghost · R: Hit / Grab to Dispel — Rewinded tippers deal massive stun; grabbing or knocking her down erases Afterimage, and any hit clears Special Pummel. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
         }
       ]
     },
@@ -297,7 +297,7 @@
           "pct": "All % · Mix Throw DI",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Mix Throw DI · R: Hit Fast vs. Spec Pummel — All three throws form combo DI mixups (F-Throw sends offstage); never autopilot one throw DI."
+          "rule": "L: Mix Throw DI · R: Hit Fast vs. Spec Pummel — All three throws form combo DI mixups (F-Throw sends offstage); never autopilot one throw DI. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
         }
       ]
     },
@@ -311,7 +311,7 @@
           "pct": "All % · Parry to Steal",
           "l": "out",
           "r": "neutral",
-          "rule": "L: Space Around · R: Parry to Steal — Parrying steals ownership (costs 1 HP); striking it disables the wall for ~1s."
+          "rule": "L: Space Around · R: Parry to Steal — Parrying steals ownership (costs 1 HP); striking it disables the wall for ~1s. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
         }
       ]
     },
@@ -326,9 +326,17 @@
           "pct": "All % · Parry",
           "l": "neutral",
           "r": "neutral",
-          "rule": "L: Punish Whiff · R: Parry — Both collapse to Parry; parrying Getup Special prevents rewind and opens a full punish."
+          "rule": "L: Punish Whiff · R: Parry — Both collapse to Parry; parrying Getup Special prevents rewind and opens a full punish. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
         }
       ]
     }
-  ]
+  ],
+  "links": {
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay",
+    "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
+    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+    "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=burnette"
+  }
 }

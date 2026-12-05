@@ -3,6 +3,7 @@ import { getAllMatchupsSync } from '../lib/matchupLoader';
 import type {
   ActiveTab,
   InfoModalTab,
+  LinkPreviewPayload,
   MatrixSortKey,
   MoveDisplayMode,
   RivalMatchupDossier,
@@ -19,6 +20,7 @@ export const STORAGE_KEYS = {
   MOVE_MODE: 'clairen_lab_move_mode_v1',
   NOTES: 'clairen_lab_notes_v1',
   LAST_RIVAL: 'clairen_lab_last_rival_v1',
+  DIRECT_LINKS: 'clairen_lab_direct_links_v1',
 } as const;
 
 const VALID_TABS: ActiveTab[] = ['neutral', 'advantage', 'disadvantage'];
@@ -58,6 +60,15 @@ function loadInitialMoveMode(): MoveDisplayMode {
     // ignore
   }
   return 'both';
+}
+
+function loadInitialDirectLinks(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(STORAGE_KEYS.DIRECT_LINKS) === 'true';
+  } catch {
+    return false;
+  }
 }
 
 function loadInitialNotes(): Record<string, string> {
@@ -140,6 +151,9 @@ interface LabState {
   infoModalTab: InfoModalTab;
   clearConfirmStep: boolean;
 
+  directLinks: boolean;
+  activeLinkPreview: LinkPreviewPayload | null;
+
   notes: Record<string, string>;
   toasts: ToastItem[];
 
@@ -168,6 +182,9 @@ interface LabState {
   closeInfoModal: () => void;
   setInfoModalTab: (tab: InfoModalTab) => void;
   setClearConfirmStep: (step: boolean) => void;
+  setDirectLinks: (enabled: boolean) => void;
+  openLinkPreview: (payload: LinkPreviewPayload) => void;
+  closeLinkPreview: () => void;
   updateActiveNote: (val: string) => void;
   importNotes: (parsed: Record<string, string>) => void;
   clearAllNotes: () => void;
@@ -205,6 +222,9 @@ export const useLabStore = create<LabState>((set, get) => ({
   infoModalOpen: false,
   infoModalTab: 'key',
   clearConfirmStep: false,
+
+  directLinks: loadInitialDirectLinks(),
+  activeLinkPreview: null,
 
   notes: loadInitialNotes(),
   toasts: [],
@@ -308,6 +328,19 @@ export const useLabStore = create<LabState>((set, get) => ({
   setInfoModalTab: (tab) => set({ infoModalTab: tab, clearConfirmStep: false }),
 
   setClearConfirmStep: (step) => set({ clearConfirmStep: step }),
+
+  setDirectLinks: (enabled) => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.DIRECT_LINKS, String(enabled));
+    } catch {
+      // ignore
+    }
+    set({ directLinks: enabled });
+  },
+
+  openLinkPreview: (payload) => set({ activeLinkPreview: payload }),
+
+  closeLinkPreview: () => set({ activeLinkPreview: null }),
 
   updateActiveNote: (val) => {
     const rivalId = get().activeRivalId;

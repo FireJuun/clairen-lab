@@ -21,6 +21,8 @@ export function InfoModal() {
   const clearAllNotes = useLabStore((s) => s.clearAllNotes);
   const clearConfirmStep = useLabStore((s) => s.clearConfirmStep);
   const setClearConfirmStep = useLabStore((s) => s.setClearConfirmStep);
+  const directLinks = useLabStore((s) => s.directLinks);
+  const setDirectLinks = useLabStore((s) => s.setDirectLinks);
   const showToast = useLabStore((s) => s.showToast);
 
   const [backupJsonText, setBackupJsonText] = useState('');
@@ -267,6 +269,36 @@ export function InfoModal() {
                   <span className="text-orange-300 font-bold">-24</span>
                 </div>
               </div>
+            </div>
+
+            <div className="space-y-2">
+              <h2 className="text-xs font-extrabold uppercase tracking-wider text-sky-300">
+                Link Handling Preference
+              </h2>
+              <label className="bg-slate-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3 cursor-pointer select-none">
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-slate-100">
+                    Always open links directly in new tab
+                  </div>
+                  <div className="text-[11px] text-slate-400 leading-relaxed mt-0.5">
+                    By default, tapping in-line citations opens a mobile-safe Details on Demand
+                    drawer so tournament taps never kick you off the matchup page.
+                  </div>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={directLinks}
+                  onChange={(e) => {
+                    setDirectLinks(e.target.checked);
+                    showToast(
+                      e.target.checked
+                        ? 'Direct links enabled — taps open immediately in a new tab.'
+                        : 'Details on Demand drawer enabled for in-line links.'
+                    );
+                  }}
+                  className="w-4 h-4 accent-sky-400 rounded shrink-0 cursor-pointer"
+                />
+              </label>
             </div>
 
             <div className="space-y-2">

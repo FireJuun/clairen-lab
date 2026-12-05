@@ -7,6 +7,7 @@ import { Header } from './components/Header';
 import { HeroCard, SpecialMovesCard } from './components/HeroCard';
 import { InfoModal } from './components/InfoModal';
 import { LabNotesAccordion } from './components/LabNotesAccordion';
+import { LinkPreviewSheet } from './components/LinkPreviewSheet';
 import { NeutralTab } from './components/NeutralTab';
 import { NotesModal } from './components/NotesModal';
 import { PhoneCard } from './components/PhoneCard';
@@ -152,16 +153,16 @@ export function App() {
       const activeEl = document.activeElement as HTMLElement | null;
       const tag = (activeEl?.tagName || '').toLowerCase();
       const isTyping = tag === 'input' || tag === 'textarea';
-      const { notesModalOpen, infoModalOpen } = useLabStore.getState();
+      const { notesModalOpen, infoModalOpen, activeLinkPreview } = useLabStore.getState();
 
       if (e.key === 'Escape') {
-        if (!notesModalOpen && !infoModalOpen && isTyping) {
+        if (!notesModalOpen && !infoModalOpen && !activeLinkPreview && isTyping) {
           activeEl?.blur();
         }
         return;
       }
 
-      if (isTyping || notesModalOpen || infoModalOpen) return;
+      if (isTyping || notesModalOpen || infoModalOpen || activeLinkPreview) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       if (e.key === '/') {
@@ -386,6 +387,9 @@ export function App() {
 
       {/* ? Tabbed Info Modal (Key / Patch 1.8.0 / Backup) */}
       <InfoModal />
+
+      {/* Details on Demand In-Line Link Preview Sheet */}
+      <LinkPreviewSheet />
     </>
   );
 }
