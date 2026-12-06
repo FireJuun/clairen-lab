@@ -1,5 +1,7 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { DRAGDOWN_STAGES_URL, STAGES_META } from '../data/stages';
+import type { MoveSectionKey, SourceCategory, SourceRef, StickDirection } from '../types/matchup';
+import { parseDragdownHitboxUrl } from './dragdownHitboxes';
 import { rollWarmupRoutine, UNIVERSAL_DRILLS } from './drillsLoader';
 import {
   getAllMatchupsSync,
@@ -7,6 +9,7 @@ import {
   loadAllMatchups,
   loadMatchup,
 } from './matchupLoader';
+import { SORT_PILLS, countThrowEntries, getMatchupTabCounts, getRosterSubtitle } from './rosterUtils';
 
 const stageWebpAssets = import.meta.glob('../../public/stages/*.webp');
 
@@ -31,7 +34,50 @@ const EXPECTED_ROSTER = [
   'olympia',
 ];
 
-describe('Clairen Lab Roster & Matchup Integrity Tests', () => {
+const VALID_SOURCE_CATEGORIES: SourceCategory[] = [
+  'dragdown',
+  'discord',
+  'top_player',
+  'vod_review',
+  'sheet',
+  'community_approved',
+];
+
+const VALID_STICK_DIRS: StickDirection[] = [
+  'neutral',
+  'out',
+  'in',
+  'up',
+  'down',
+  'up-out',
+  'down-out',
+  'up-in',
+  'down-in',
+];
+
+const VALID_MOVE_SECTIONS: MoveSectionKey[] = ['attacks', 'specials', 'grabs', 'strongs'];
+
+const FORBIDDEN_LEGACY_KEYS = [
+  'mu',
+  'phoneCard',
+  'specials',
+  'neutral',
+  'advantage',
+  'disadvantage',
+  'stages',
+];
+
+const BROKEN_TEXT_RE = /(Grav\s*\)|buffed\s*\(\)|New in\s*[—–]|normalized\s*\(->)/i;
+
+function assertValidSourceRef(src: SourceRef | undefined, label: string) {
+  expect(src, `Missing SourceRef on ${label}`).toBeDefined();
+  if (!src) return;
+  expect(VALID_SOURCE_CATEGORIES, `Invalid source category on ${label}`).toContain(src.category);
+  expect(src.label.trim().length, `Empty source label on ${label}`).toBeGreaterThan(0);
+  expect(src.url, `Source URL must be direct HTTPS on ${label}`).toMatch(/^https:\/\//);
+}
+
+describe('Clairen Lab Sourced-Only Trust & Integrity Tests', () => {
   it('loads all 18 characters without missing files', async () => {
     const all = await loadAllMatchups();
     const loadedIds = Object.keys(all).sort();
@@ -48,42 +94,75 @@ describe('Clairen Lab Roster & Matchup Integrity Tests', () => {
     expect(Object.keys(syncRoster).sort()).toEqual([...EXPECTED_ROSTER].sort());
   });
 
-  it('ships all 10 WebP stage screenshots and Dragdown Wiki stage links', () => {
+  it('ships all 10 WebP stage screenshots with full titles, L/T/S dims, and Dragdown citations', () => {
     expect(STAGES_META.length).toBe(10);
     expect(DRAGDOWN_STAGES_URL).toBe('https://dragdown.wiki/wiki/RoA2/Stages');
 
     for (const stage of STAGES_META) {
       const assetKey = `../../public/stages/${stage.id}.webp`;
       expect(stageWebpAssets[assetKey], `Missing WebP screenshot: ${assetKey}`).toBeDefined();
-      expect(stage.dims.len).toBeGreaterThan(0);
-      expect(stage.dims.top).toBeGreaterThan(0);
-      expect(stage.dims.side).toBeGreaterThan(0);
+      expect(stage.short).toBe(stage.name);
+      expect(stage.dims.len).toBeGreaterThan(1000);
+      expect(stage.dims.top).toBeGreaterThan(1500);
+      expect(stage.dims.side).toBeGreaterThan(1000);
+      expect(stage.clairenNote.length).toBeGreaterThan(10);
       expect(stage.wikiUrl).toContain(DRAGDOWN_STAGES_URL);
+      assertValidSourceRef(stage.source, `stages.${stage.id}`);
     }
+
+    const counterpicks = STAGES_META.filter((s) => s.type === 'Counterpick');
+    const mpIdx = counterpicks.findIndex((s) => s.id === 'mp');
+    const fcIdx = counterpicks.findIndex((s) => s.id === 'fc');
+    expect(counterpicks[mpIdx]?.name).toBe('Merchant Port');
+    expect(counterpicks[fcIdx]?.name).toBe('Fire Capital');
+    expect(mpIdx).toBeGreaterThanOrEqual(0);
+    expect(mpIdx).toBeLessThan(fcIdx);
   });
 
-  it('keeps Clairen mirror stages neutral (score === null, ban === false)', async () => {
-    const clairen = await loadMatchup('clairen');
-    expect(clairen.stages.length).toBe(10);
-    clairen.stages.forEach((stg) => {
-      expect(stg.score).toBeNull();
-      expect(stg.ban).toBe(false);
-    });
-  });
+  it('removes Verified sort pill and aligns opponent subtitles with exact DI / OOS / C&D tab counts', async () => {
+    expect(SORT_PILLS.map((p) => p.id)).toEqual(['name', 'elem', 'wt', 'fall']);
 
-  it('marks Loxodont Godai Delta as a 3/10 BAN citing low-platform U-Strong tech-chase coverage', async () => {
     const lox = await loadMatchup('loxodont');
-    const gd = lox.stages.find((s) => s.id === 'gd');
-    expect(gd).toBeDefined();
-    expect(gd?.score).toBe(3);
-    expect(gd?.ban).toBe(true);
-    expect(gd?.opp.toLowerCase()).toContain('u-strong');
-    expect(gd?.opp.toLowerCase()).toContain('tech');
+    const slade = await loadMatchup('slade');
+    const fleet = await loadMatchup('fleet');
+    const galvan = await loadMatchup('galvan');
+
+    expect(getMatchupTabCounts(lox)).toEqual({ di: 1, oos: 4, cd: 5 });
+    expect(getRosterSubtitle(lox, 'name')).toBe('1 DI · 4 OOS · 5 C&D');
+
+    expect(getMatchupTabCounts(slade)).toEqual({ di: 0, oos: 0, cd: 1 });
+    expect(getRosterSubtitle(slade, 'name')).toBe('1 C&D');
+
+    expect(getMatchupTabCounts(fleet).cd).toBe(2);
+    expect(getRosterSubtitle(fleet, 'name')).toContain('2 C&D');
+    expect(getRosterSubtitle(fleet, 'name')).not.toContain('0 DI');
+
+    const galvanCounts = getMatchupTabCounts(galvan, 1);
+    expect(galvanCounts.di).toBe(1);
+    expect(getRosterSubtitle(galvan, 'name', 1)).toContain('1 DI');
+
+    const emptyRival = {
+      ...slade,
+      diChecks: [],
+      oos: [],
+      combos: [],
+      drills: [],
+      throws: {},
+    };
+    expect(getRosterSubtitle(emptyRival, 'name')).toBe('');
+    expect(getRosterSubtitle(slade, 'wt')).toBe(`Wt ${slade.wt}`);
   });
 
-  it('ingests universal drills.json and generates a 3-slot 10-min warmup routine', () => {
-    expect(UNIVERSAL_DRILLS.movementWarmup.length).toBeGreaterThan(0);
-    expect(UNIVERSAL_DRILLS.universalCombos.length).toBeGreaterThan(0);
+  it('preserves all 6 video-backed universal drills & combos and rolls a valid 3-slot routine', () => {
+    expect(UNIVERSAL_DRILLS.movementWarmup).toHaveLength(3);
+    expect(UNIVERSAL_DRILLS.universalCombos).toHaveLength(3);
+
+    for (const drill of UNIVERSAL_DRILLS.movementWarmup) {
+      assertValidSourceRef(drill.source, `drills.movementWarmup.${drill.id}`);
+    }
+    for (const combo of UNIVERSAL_DRILLS.universalCombos) {
+      assertValidSourceRef(combo.source, `drills.universalCombos.${combo.id}`);
+    }
 
     const routine = rollWarmupRoutine(getAllMatchupsSync());
     expect(routine).toHaveLength(3);
@@ -92,13 +171,65 @@ describe('Clairen Lab Roster & Matchup Integrity Tests', () => {
       expect(item.name.length).toBeGreaterThan(0);
       expect(item.goal.length).toBeGreaterThan(0);
       expect(item.estTimeMin).toBeGreaterThan(0);
+      assertValidSourceRef(item.source, `warmup.${item.id}`);
     });
+  });
+
+  it('preserves all recovered direct video clips on Fleet, Loxodont, and Wrastor', async () => {
+    const fleet = await loadMatchup('fleet');
+    const lox = await loadMatchup('loxodont');
+    const wrastor = await loadMatchup('wrastor');
+
+    expect(fleet.combos).toHaveLength(2);
+    expect(lox.combos).toHaveLength(3);
+    expect(lox.diChecks).toHaveLength(1);
+    expect(lox.drills).toHaveLength(1);
+    expect(wrastor.combos).toHaveLength(3);
+  });
+
+  it('retains only strictly cited Dragdown Strategy stage bans (Kragg & Maypul on HH)', async () => {
+    const all = await loadAllMatchups();
+    const bannedPairs: Array<[string, string]> = [];
+
+    for (const rival of Object.values(all)) {
+      for (const ban of rival.stageBans) {
+        bannedPairs.push([rival.id, ban.id]);
+        assertValidSourceRef(ban.source, `${rival.id}.stageBans.${ban.id}`);
+      }
+    }
+
+    expect(bannedPairs.sort()).toEqual([
+      ['kragg', 'hh'],
+      ['maypul', 'hh'],
+    ]);
+  });
+
+  it('maps Clairen F-Tilt directly to Dragdown #tabber-Hitboxes_2 and parses hitbox URLs cleanly', async () => {
+    const clairen = await loadMatchup('clairen');
+    const ftilt = clairen.moves.find((m) => m.code === 'F-Tilt');
+    expect(ftilt).toBeDefined();
+    expect(ftilt?.section).toBe('attacks');
+    expect(ftilt?.hitboxUrl).toBe('https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_2');
+    expect(parseDragdownHitboxUrl(ftilt!.hitboxUrl)).toEqual({
+      page: 'RoA2/Clairen',
+      anchor: 'tabber-Hitboxes_2',
+    });
+
+    const gouie = await loadMatchup('gouie');
+    const gouieFtilt = gouie.moves.find((m) => m.code === 'F-Tilt');
+    expect(gouieFtilt?.hitboxUrl).toMatch(/#tabber-Hitboxes_\d+$/);
+    expect(gouieFtilt?.bigHitboxUrl).toMatch(/#tabber-Hitboxes_\d+$/);
   });
 
   EXPECTED_ROSTER.forEach((slug) => {
     describe(`Matchup Dossier: ${slug}`, () => {
-      it('has valid metadata and physics telemetry', async () => {
+      it('has valid physics telemetry, Dragdown source, and zero legacy uncited fields', async () => {
         const rival = await loadMatchup(slug);
+        const raw = rival as unknown as Record<string, unknown>;
+
+        for (const forbidden of FORBIDDEN_LEGACY_KEYS) {
+          expect(raw[forbidden], `Forbidden uncited legacy field "${forbidden}" on ${slug}`).toBeUndefined();
+        }
 
         expect(rival.id).toBe(slug);
         expect(rival.code).toMatch(/^[A-Z]{2}$/);
@@ -107,83 +238,108 @@ describe('Clairen Lab Roster & Matchup Integrity Tests', () => {
         expect(rival.fall).toBeGreaterThan(0);
         expect(rival.ff).toBeGreaterThan(0);
         expect(rival.run).toBeGreaterThan(0);
+        assertValidSourceRef(rival.physicsSource, `${slug}.physicsSource`);
       });
 
-      it('contains the 10-second glanceable pre-set card', async () => {
-        const rival = await loadMatchup(slug);
-        const { phoneCard } = rival;
-
-        expect(phoneCard).toBeDefined();
-        expect(phoneCard.n.length).toBeGreaterThan(10);
-        expect(phoneCard.k.length).toBeGreaterThan(10);
-        expect(phoneCard.s.length).toBeGreaterThan(10);
-      });
-
-      it('includes a valid v3.0 links registry', async () => {
+      it('includes direct primary external links', async () => {
         const rival = await loadMatchup(slug);
 
-        expect(rival.links).toBeDefined();
-        expect(rival.links?.dragdownCounterplay).toMatch(/^https?:\/\//);
-        expect(rival.links?.vods).toMatch(/^https?:\/\//);
-        expect(rival.links?.throwRoutesSheet).toMatch(/^https?:\/\//);
-        expect(rival.links?.shieldExplodeSheet).toMatch(/^https?:\/\//);
-      });
+        expect(rival.links.dragdownCharacter).toMatch(/^https:\/\/dragdown\.wiki\/wiki\/RoA2\//);
+        expect(rival.links.dragdownClairen).toMatch(/^https:\/\/dragdown\.wiki\/wiki\/RoA2\/Clairen/);
+        expect(rival.links.vods).toMatch(/^https:\/\//);
+        expect(rival.links.throwRoutesSheet).toMatch(/^https:\/\//);
+        expect(rival.links.shieldExplodeSheet).toMatch(/^https:\/\//);
+        if (rival.links.dragdownCounterplay) {
+          expect(rival.links.dragdownCounterplay).toMatch(/^https:\/\/dragdown\.wiki\/wiki\/RoA2\//);
+        }
 
-      it('evaluates all 10 Season 2 tournament stages', async () => {
-        const rival = await loadMatchup(slug);
-
-        expect(rival.stages.length).toBe(10);
-        rival.stages.forEach((stg) => {
-          if (slug === 'clairen') {
-            expect(stg.score).toBeNull();
-          } else {
-            expect(stg.score).toBeGreaterThanOrEqual(1);
-            expect(stg.score).toBeLessThanOrEqual(10);
+        // Verified Dragdown Move Hitbox Anchor Registry
+        expect(rival.moves.length).toBeGreaterThanOrEqual(20);
+        const seenCodes = new Set<string>();
+        rival.moves.forEach((mv) => {
+          expect(mv.code.trim().length).toBeGreaterThan(0);
+          expect(seenCodes.has(mv.code), `Duplicate move code "${mv.code}" on ${slug}`).toBe(false);
+          seenCodes.add(mv.code);
+          expect(VALID_MOVE_SECTIONS).toContain(mv.section);
+          expect(mv.hitboxUrl).toMatch(/^https:\/\/dragdown\.wiki\/wiki\/RoA2\/.+#tabber-Hitboxes/);
+          expect(parseDragdownHitboxUrl(mv.hitboxUrl)).not.toBeNull();
+          if (mv.bigHitboxUrl) {
+            expect(mv.bigHitboxUrl).toMatch(
+              /^https:\/\/dragdown\.wiki\/wiki\/RoA2\/.+#tabber-Hitboxes/
+            );
           }
-          expect(typeof stg.ban).toBe('boolean');
-          expect(stg.cl.length).toBeGreaterThan(0);
-          expect(stg.opp.length).toBeGreaterThan(0);
         });
       });
 
-      it('has non-empty Out-of-Shield punishes, DI threat cards, and valid drills', async () => {
+      it('enforces direct SourceRef on every DI check, combo, drill, OoS row, and throw sheet block', async () => {
         const rival = await loadMatchup(slug);
 
-        expect(rival.neutral.oos.length).toBeGreaterThan(0);
-        rival.neutral.oos.forEach((punish) => {
-          expect(punish.move).toBeTruthy();
-          expect(punish.safety).toBeTruthy();
-          expect(punish.punishes.length).toBeGreaterThan(0);
-        });
+        // DI Checks
+        rival.diChecks.forEach((check) => {
+          expect(check.id).toBeTruthy();
+          expect(check.threat).toBeTruthy();
+          expect(['kill_check', 'combo_escape', 'tech_check']).toContain(check.severity);
+          expect(check.chain.length).toBeGreaterThan(0);
+          expect(check.windows.length).toBeGreaterThan(0);
+          assertValidSourceRef(check.source, `${slug}.diChecks.${check.id}`);
 
-        expect(rival.disadvantage.length).toBeGreaterThan(0);
-        rival.disadvantage.forEach((threat) => {
-          expect(threat.threat).toBeTruthy();
-          expect(threat.windows.length).toBeGreaterThan(0);
-          threat.windows.forEach((win) => {
+          check.windows.forEach((win) => {
             expect(win.pct).toBeTruthy();
             expect(win.rule).toBeTruthy();
-            expect([
-              'neutral',
-              'out',
-              'in',
-              'up',
-              'down',
-              'up-out',
-              'down-out',
-              'up-in',
-              'down-in',
-            ]).toContain(win.l);
+            expect(win.rule).not.toMatch(BROKEN_TEXT_RE);
+            expect(VALID_STICK_DIRS).toContain(win.l);
+            expect(VALID_STICK_DIRS).toContain(win.r);
           });
         });
 
-        if (rival.drills) {
-          rival.drills.forEach((drill) => {
-            expect(drill.name).toBeTruthy();
-            expect(drill.type).toBeTruthy();
-            expect(drill.difficulty).toBeTruthy();
-          });
+        // Combos
+        rival.combos.forEach((combo) => {
+          expect(combo.id).toBeTruthy();
+          expect(combo.title).toBeTruthy();
+          expect(combo.seq.length).toBeGreaterThan(0);
+          assertValidSourceRef(combo.source, `${slug}.combos.${combo.id}`);
+          if (combo.notes) {
+            expect(combo.notes).not.toMatch(BROKEN_TEXT_RE);
+          }
+        });
+
+        // Character Drills
+        rival.drills.forEach((drill) => {
+          expect(drill.id).toBeTruthy();
+          expect(drill.name).toBeTruthy();
+          expect(drill.type).toBeTruthy();
+          expect(drill.difficulty).toBeTruthy();
+          assertValidSourceRef(drill.source, `${slug}.drills.${drill.id}`);
+        });
+
+        // Throw Routes (no TBD / ~ placeholders; source required whenever rows exist)
+        const throwCount = countThrowEntries(rival.throws);
+        if (throwCount > 0) {
+          assertValidSourceRef(rival.throws.source, `${slug}.throws.source`);
+          expect(rival.throws.source?.patch).toBe('1.6.0');
         }
+        for (const tk of ['uthrow', 'bthrow', 'fthrow', 'spummel'] as const) {
+          const dimap = rival.throws[tk];
+          if (!dimap) continue;
+          for (const dk of ['noDi', 'in', 'out'] as const) {
+            for (const row of dimap[dk] ?? []) {
+              expect(row.move.toUpperCase()).not.toContain('TBD');
+              expect(row.pct.toUpperCase()).not.toContain('TBD');
+              expect(row.pct).not.toContain('~');
+            }
+          }
+        }
+
+        // Shield Explode OoS (no TBD placeholders; source required on every row)
+        rival.oos.forEach((punish, idx) => {
+          expect(punish.move.toUpperCase()).not.toContain('TBD');
+          expect(punish.safety.toUpperCase()).not.toContain('TBD');
+          expect(punish.punishes.length).toBeGreaterThan(0);
+          assertValidSourceRef(punish.source, `${slug}.oos[${idx}]`);
+          if (punish.note) {
+            expect(punish.note).not.toMatch(BROKEN_TEXT_RE);
+          }
+        });
       });
     });
   });

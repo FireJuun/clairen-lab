@@ -1,6 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ExternalLink, ShieldCheck } from 'lucide-react';
+import { DRAGDOWN_CLAIREN_STAGES_URL, DRAGDOWN_STAGES_URL } from '../data/stages';
+import { UNIVERSAL_DRILLS } from '../lib/drillsLoader';
+import { countThrowEntries } from '../lib/rosterUtils';
 import { useLabStore } from '../store/useLabStore';
-import type { InfoModalTab } from '../types/matchup';
+import type {
+  DiSeverity,
+  InfoModalTab,
+  PersonalDiCheck,
+  PersonalDiChecksByRival,
+  PersonalStagePref,
+  PersonalStagePrefsByRival,
+  StageId,
+  StickDirection,
+} from '../types/matchup';
 import { DualStickVisualizer } from './DualStickVisualizer';
 import { ModalDialog } from './ModalDialog';
 import { MoveChip } from './MoveChip';
@@ -9,7 +22,7 @@ import { WarmupLabTab } from './WarmupLabTab';
 const MODAL_TABS: Array<{ id: InfoModalTab; label: string }> = [
   { id: 'key', label: 'Icon & DI Key' },
   { id: 'warmup', label: 'Warmup Lab' },
-  { id: 'patch', label: 'Patch 1.8.0' },
+  { id: 'sources', label: 'Trust & Sources' },
   { id: 'backup', label: 'Notes Backup' },
 ];
 
@@ -18,8 +31,13 @@ export function InfoModal() {
   const infoModalTab = useLabStore((s) => s.infoModalTab);
   const closeInfoModal = useLabStore((s) => s.closeInfoModal);
   const setInfoModalTab = useLabStore((s) => s.setInfoModalTab);
+  const rosterMap = useLabStore((s) => s.rosterMap);
   const notes = useLabStore((s) => s.notes);
+  const stagePrefs = useLabStore((s) => s.stagePrefs);
+  const personalDiChecks = useLabStore((s) => s.personalDiChecks);
   const importNotes = useLabStore((s) => s.importNotes);
+  const importStagePrefs = useLabStore((s) => s.importStagePrefs);
+  const importPersonalDiChecks = useLabStore((s) => s.importPersonalDiChecks);
   const clearAllNotes = useLabStore((s) => s.clearAllNotes);
   const clearConfirmStep = useLabStore((s) => s.clearConfirmStep);
   const setClearConfirmStep = useLabStore((s) => s.setClearConfirmStep);
@@ -31,21 +49,191 @@ export function InfoModal() {
 
   useEffect(() => {
     if (infoModalOpen && infoModalTab === 'backup') {
-      setBackupJsonText(JSON.stringify(notes, null, 2));
+      setBackupJsonText(JSON.stringify({ notes, stagePrefs, personalDiChecks }, null, 2));
     }
-  }, [infoModalOpen, infoModalTab, notes]);
+  }, [infoModalOpen, infoModalTab, notes, stagePrefs, personalDiChecks]);
 
   const noteCount = Object.values(notes).filter((v) => v && v.trim()).length;
+  const stagePrefCount = useMemo(() => {
+    let count = 0;
+    for (const rivalMap of Object.values(stagePrefs)) {
+      if (!rivalMap) continue;
+      count += Object.keys(rivalMap).length;
+    }
+    return count;
+  }, [stagePrefs]);
+  const personalDiCount = useMemo(() => {
+    let count = 0;
+    for (const list of Object.values(personalDiChecks)) {
+      if (Array.isArray(list)) count += list.length;
+    }
+    return count;
+  }, [personalDiChecks]);
+
+  const rosterTotals = useMemo(() => {
+    const rivals = Object.values(rosterMap);
+    return {
+      rivals: rivals.length,
+      diChecks: rivals.reduce((acc, r) => acc + r.diChecks.length, 0),
+      combos: rivals.reduce((acc, r) => acc + r.combos.length, 0),
+      drills:
+        rivals.reduce((acc, r) => acc + r.drills.length, 0) +
+        UNIVERSAL_DRILLS.movementWarmup.length +
+        UNIVERSAL_DRILLS.universalCombos.length,
+      throws: rivals.reduce((acc, r) => acc + countThrowEntries(r.throws), 0),
+      oos: rivals.reduce((acc, r) => acc + r.oos.length, 0),
+      stageBans: rivals.reduce((acc, r) => acc + r.stageBans.length, 0),
+    };
+  }, [rosterMap]);
+
+  const parseBackupPayload = (parsed: unknown) => {
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw new Error('Invalid format');
+    }
+    const obj = parsed as Record<string, unknown>;
+    const validStageIds = new Set<StageId>([
+      'af',
+      'gd',
+      'hd',
+      'jv',
+      'mr',
+      'fc',
+      'hh',
+      'mp',
+      'rw',
+      'tp',
+    ]);
+
+    const validStageTags = new Set(['pick', 'prefer', 'avoid', 'ban']);
+    const validSeverities = new Set<DiSeverity>(['kill_check', 'combo_escape', 'tech_check']);
+    const validStickDirs = new Set<StickDirection>([
+      'neutral',
+      'out',
+      'in',
+      'up',
+      'down',
+      'up-out',
+      'down-out',
+      'up-in',
+      'down-in',
+    ]);
+
+    // Support both structured { notes, stagePrefs, personalDiChecks } and legacy flat Record<string, string> backups
+    if ('notes' in obj || 'stagePrefs' in obj || 'personalDiChecks' in obj) {
+      if (obj.notes && typeof obj.notes === 'object' && !Array.isArray(obj.notes)) {
+        const sanitizedNotes: Record<string, string> = {};
+        for (const [k, v] of Object.entries(obj.notes as Record<string, unknown>)) {
+          if (typeof v === 'string') sanitizedNotes[k] = v;
+        }
+        importNotes(sanitizedNotes);
+      }
+      if (obj.stagePrefs && typeof obj.stagePrefs === 'object' && !Array.isArray(obj.stagePrefs)) {
+        const sanitizedPrefs: PersonalStagePrefsByRival = {};
+        for (const [rivalId, stageMap] of Object.entries(obj.stagePrefs as Record<string, unknown>)) {
+          if (!stageMap || typeof stageMap !== 'object' || Array.isArray(stageMap)) continue;
+          const cleanRival: Partial<Record<StageId, PersonalStagePref>> = {};
+          for (const [stgId, rawPref] of Object.entries(stageMap as Record<string, unknown>)) {
+            if (!validStageIds.has(stgId as StageId)) continue;
+            if (!rawPref || typeof rawPref !== 'object' || Array.isArray(rawPref)) continue;
+            const prefObj = rawPref as Record<string, unknown>;
+            const tag =
+              typeof prefObj.tag === 'string' && validStageTags.has(prefObj.tag)
+                ? (prefObj.tag as PersonalStagePref['tag'])
+                : undefined;
+            const note = typeof prefObj.note === 'string' && prefObj.note ? prefObj.note : undefined;
+            if (tag || note) {
+              cleanRival[stgId as StageId] = {
+                ...(tag ? { tag } : {}),
+                ...(note ? { note } : {}),
+              };
+            }
+          }
+          if (Object.keys(cleanRival).length > 0) {
+            sanitizedPrefs[rivalId] = cleanRival;
+          }
+        }
+        importStagePrefs(sanitizedPrefs);
+      }
+      if (
+        obj.personalDiChecks &&
+        typeof obj.personalDiChecks === 'object' &&
+        !Array.isArray(obj.personalDiChecks)
+      ) {
+        const sanitizedDi: PersonalDiChecksByRival = {};
+        for (const [rivalId, rawList] of Object.entries(
+          obj.personalDiChecks as Record<string, unknown>
+        )) {
+          if (!Array.isArray(rawList)) continue;
+          const cleanList: PersonalDiCheck[] = [];
+          for (const rawItem of rawList) {
+            if (!rawItem || typeof rawItem !== 'object' || Array.isArray(rawItem)) continue;
+            const item = rawItem as Record<string, unknown>;
+            if (typeof item.threat !== 'string' || !item.threat.trim()) continue;
+            const sev: DiSeverity =
+              typeof item.severity === 'string' && validSeverities.has(item.severity as DiSeverity)
+                ? (item.severity as DiSeverity)
+                : 'kill_check';
+            const l: StickDirection =
+              typeof item.l === 'string' && validStickDirs.has(item.l as StickDirection)
+                ? (item.l as StickDirection)
+                : 'neutral';
+            const r: StickDirection =
+              typeof item.r === 'string' && validStickDirs.has(item.r as StickDirection)
+                ? (item.r as StickDirection)
+                : 'neutral';
+            const chain = Array.isArray(item.chain)
+              ? item.chain.filter((c): c is string => typeof c === 'string' && Boolean(c.trim()))
+              : [];
+            const sourceUrl =
+              typeof item.sourceUrl === 'string' && /^https?:\/\/\S+/i.test(item.sourceUrl.trim())
+                ? item.sourceUrl.trim()
+                : undefined;
+            cleanList.push({
+              id:
+                typeof item.id === 'string' && item.id.trim()
+                  ? item.id
+                  : `local-di-${Date.now()}-${cleanList.length}`,
+              threat: item.threat.trim(),
+              severity: sev,
+              chain,
+              pct: typeof item.pct === 'string' && item.pct.trim() ? item.pct.trim() : 'All %',
+              l,
+              r,
+              rule:
+                typeof item.rule === 'string' && item.rule.trim()
+                  ? item.rule.trim()
+                  : `Hold DI ${l}.`,
+              ...(sourceUrl ? { sourceUrl } : {}),
+              createdAt: typeof item.createdAt === 'number' ? item.createdAt : Date.now(),
+            });
+          }
+          if (cleanList.length > 0) {
+            sanitizedDi[rivalId] = cleanList;
+          }
+        }
+        importPersonalDiChecks(sanitizedDi);
+      }
+      return;
+    }
+
+    const sanitized: Record<string, string> = {};
+    for (const [k, v] of Object.entries(obj)) {
+      if (typeof v === 'string') sanitized[k] = v;
+    }
+    importNotes(sanitized);
+  };
 
   const handleDownloadJson = () => {
-    const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ notes, stagePrefs, personalDiChecks }, null, 2)], {
+      type: 'application/json',
+    });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'clairen_lab_notes_180.json';
+    a.download = 'clairen_lab_backup.json';
     a.click();
     URL.revokeObjectURL(url);
-    showToast('Exported JSON notes file.');
+    showToast('Exported local notes, stage plans & DI checks.');
   };
 
   const handleCopyJson = async () => {
@@ -59,16 +247,8 @@ export function InfoModal() {
 
   const handleImportJson = () => {
     try {
-      const parsed = JSON.parse(backupJsonText);
-      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-        throw new Error('Invalid format');
-      }
-      const sanitized: Record<string, string> = {};
-      for (const [k, v] of Object.entries(parsed)) {
-        if (typeof v === 'string') sanitized[k] = v;
-      }
-      importNotes(sanitized);
-      showToast('Imported lab notes.');
+      parseBackupPayload(JSON.parse(backupJsonText));
+      showToast('Imported local notes, stage plans & DI checks.');
     } catch {
       showToast('Invalid JSON format. Check syntax and try again.', 'error');
     }
@@ -80,16 +260,8 @@ export function InfoModal() {
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(String(reader.result || '{}'));
-        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-          throw new Error('Invalid');
-        }
-        const sanitized: Record<string, string> = {};
-        for (const [k, v] of Object.entries(parsed)) {
-          if (typeof v === 'string') sanitized[k] = v;
-        }
-        importNotes(sanitized);
-        showToast('Loaded JSON notes file.');
+        parseBackupPayload(JSON.parse(String(reader.result || '{}')));
+        showToast('Loaded JSON backup file.');
       } catch {
         showToast('Could not parse selected JSON file.', 'error');
       }
@@ -103,7 +275,7 @@ export function InfoModal() {
       setClearConfirmStep(true);
     } else {
       clearAllNotes();
-      showToast('All local lab notes cleared.');
+      showToast('All local notes, stage plans & DI checks cleared.');
     }
   };
 
@@ -247,34 +419,6 @@ export function InfoModal() {
 
             <div className="space-y-2">
               <h2 className="text-xs font-extrabold uppercase tracking-wider text-sky-300">
-                Clairen Out-of-Shield (OoS) Frame Thresholds
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs">
-                <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex justify-between">
-                  <span className="text-slate-300">WD OoS (Total Startup)</span>
-                  <span className="text-cyan-300 font-bold">12f</span>
-                </div>
-                <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex justify-between">
-                  <span className="text-slate-300">Shield Grab</span>
-                  <span className="text-purple-300 font-bold">f8</span>
-                </div>
-                <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex justify-between">
-                  <span className="text-slate-300">WD D-Strong Punish</span>
-                  <span className="text-orange-300 font-bold">-20</span>
-                </div>
-                <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex justify-between">
-                  <span className="text-slate-300">WD Grab / WD U-Tilt</span>
-                  <span className="text-emerald-300 font-bold">-21</span>
-                </div>
-                <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex justify-between sm:col-span-2">
-                  <span className="text-slate-300">WD F-Strong Punish</span>
-                  <span className="text-orange-300 font-bold">-24</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <h2 className="text-xs font-extrabold uppercase tracking-wider text-sky-300">
                 Link Handling Preference
               </h2>
               <label className="bg-slate-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3 cursor-pointer select-none">
@@ -283,7 +427,7 @@ export function InfoModal() {
                     Always open links directly in new tab
                   </div>
                   <div className="text-[11px] text-slate-400 leading-relaxed mt-0.5">
-                    By default, tapping citation chips opens a non-disruptive Sources drawer so
+                    By default, tapping source badges opens a non-disruptive Sources preview so
                     tournament taps never kick you off the matchup page.
                   </div>
                 </div>
@@ -295,7 +439,7 @@ export function InfoModal() {
                     showToast(
                       e.target.checked
                         ? 'Direct links enabled — taps open immediately in a new tab.'
-                        : 'Sources drawer enabled for citation chips.'
+                        : 'Sources preview enabled for source badges.'
                     );
                   }}
                   className="w-4 h-4 accent-sky-400 rounded shrink-0 cursor-pointer"
@@ -335,67 +479,112 @@ export function InfoModal() {
 
         {infoModalTab === 'warmup' && <WarmupLabTab />}
 
-        {infoModalTab === 'patch' && (
-          <div className="space-y-3.5 text-sm text-slate-200">
-            <div className="bg-slate-950/80 border border-cyan-500/35 rounded-xl p-3.5 space-y-1.5">
-              <div className="font-mono text-xs font-bold uppercase text-cyan-300">
-                Patch 1.8.0 — Season 2 Blastzones &amp; Burnette
+        {infoModalTab === 'sources' && (
+          <div className="space-y-4 text-sm text-slate-200">
+            <div className="bg-emerald-950/25 border border-emerald-500/35 rounded-xl p-3.5 space-y-2">
+              <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase text-emerald-300">
+                <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Zero-Hallucination Trust Policy</span>
               </div>
-              <p className="leading-relaxed">
-                8 tournament stages received horizontal side blastzone shrinks (all except
-                Hyperborean Harbor &amp; Tempest Peak), making Clairen tipper F-Strong and B-Air
-                kills significantly deadlier near corners while increasing survival DI importance
-                against heavy hitters.
-              </p>
-              <p className="leading-relaxed text-slate-300">
-                <strong>Burnette</strong> joins the Fire roster (Wt 92, Fall 28, FF 34, Run 18) with
-                matchup assessment marked <span className="font-mono text-amber-300">TBD</span>{' '}
-                while meta develops.
+              <p className="text-xs text-slate-200 leading-relaxed">
+                Every DI check, combo route, kill confirm, practice drill, shield punish, and stage
+                ban displayed in Clairen Lab must link directly to a primary source:{' '}
+                <strong>Dragdown.wiki</strong>, <strong>Clairen Discord resources</strong>,{' '}
+                <strong>high-level Clairen player clips</strong>,{' '}
+                <strong>VOD review notes (e.g., Zeke)</strong>, or{' '}
+                <strong>verified community frame/throw sheets</strong>. Uncited AI summaries,
+                unattributed MU ratings, and fake stage scores are strictly excluded.
               </p>
             </div>
 
-            <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
-              <div className="font-mono text-xs font-bold uppercase text-sky-300">
-                Patch 1.7.5 — Asymmetric Shield Pushback
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-xs">
+              <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+                <div className="text-[10.5px] text-slate-400 uppercase">Verified DI Clips</div>
+                <div className="text-lg font-extrabold text-rose-300 tabular-nums">
+                  {rosterTotals.diChecks}
+                </div>
               </div>
-              <p className="leading-relaxed text-slate-300">
-                Shield pushback scales asymmetrically based on spacing and attacker momentum. Spaced
-                tippers are safer than ever, while poorly spaced close strongs/specials remain fully
-                vulnerable to Clairen’s 12f WD OoS punishes.
-              </p>
+              <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+                <div className="text-[10.5px] text-slate-400 uppercase">Clipped Combos</div>
+                <div className="text-lg font-extrabold text-cyan-300 tabular-nums">
+                  {rosterTotals.combos}
+                </div>
+              </div>
+              <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+                <div className="text-[10.5px] text-slate-400 uppercase">Clipped Drills</div>
+                <div className="text-lg font-extrabold text-emerald-300 tabular-nums">
+                  {rosterTotals.drills}
+                </div>
+              </div>
+              <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+                <div className="text-[10.5px] text-slate-400 uppercase">Throw Sheet Rows</div>
+                <div className="text-lg font-extrabold text-purple-300 tabular-nums">
+                  {rosterTotals.throws}
+                </div>
+              </div>
+              <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+                <div className="text-[10.5px] text-slate-400 uppercase">OoS Explode Rows</div>
+                <div className="text-lg font-extrabold text-amber-300 tabular-nums">
+                  {rosterTotals.oos}
+                </div>
+              </div>
+              <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+                <div className="text-[10.5px] text-slate-400 uppercase">Cited Stage Bans</div>
+                <div className="text-lg font-extrabold text-sky-300 tabular-nums">
+                  {rosterTotals.stageBans}
+                </div>
+              </div>
             </div>
 
-            <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
-              <div className="font-mono text-xs font-bold uppercase text-emerald-300">
-                Patch 1.7.3 — Weight Knockback Formula
+            <div className="space-y-2">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                Primary External References
               </div>
-              <p className="leading-relaxed text-slate-300">
-                Knockback scaling uses{' '}
-                <code className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 font-mono text-cyan-300">
-                  255 / (Wt + 150)
-                </code>
-                . Lighter fast-fallers like Olympia (Wt 78 → 1.118) explode early off tipper
-                confirms, whereas Loxodont (Wt 110 → 0.981) demands edgeguard conversion.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2 pt-1">
-              <a
-                href="https://dragdown.wiki/wiki/RoA2/Clairen"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[44px] px-4 rounded-xl bg-cyan-500/15 border border-cyan-500/45 text-cyan-200 font-semibold text-xs flex items-center gap-2 hover:bg-cyan-500/25 transition"
-              >
-                Open Dragdown Wiki (Clairen)
-              </a>
-              <a
-                href="https://rivals2vods.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[44px] px-4 rounded-xl bg-slate-800 border border-slate-700 text-slate-100 font-semibold text-xs flex items-center gap-2 hover:bg-slate-700 transition"
-              >
-                Open Rivals2VODs
-              </a>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {[
+                  {
+                    label: 'Dragdown Wiki · Clairen',
+                    url: 'https://dragdown.wiki/wiki/RoA2/Clairen',
+                    cls: 'bg-sky-500/15 border-sky-500/40 text-sky-200 hover:bg-sky-500/25',
+                  },
+                  {
+                    label: 'Dragdown · Clairen Strategy & Stages',
+                    url: DRAGDOWN_CLAIREN_STAGES_URL,
+                    cls: 'bg-sky-500/15 border-sky-500/40 text-sky-200 hover:bg-sky-500/25',
+                  },
+                  {
+                    label: 'Dragdown · RoA2 Stages',
+                    url: DRAGDOWN_STAGES_URL,
+                    cls: 'bg-sky-500/15 border-sky-500/40 text-sky-200 hover:bg-sky-500/25',
+                  },
+                  {
+                    label: 'Throw Routes Sheet (v1.6.0)',
+                    url: 'https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing',
+                    cls: 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200 hover:bg-emerald-500/25',
+                  },
+                  {
+                    label: 'Shield Explode Sheet',
+                    url: 'https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing',
+                    cls: 'bg-amber-500/15 border-amber-500/40 text-amber-200 hover:bg-amber-500/25',
+                  },
+                  {
+                    label: 'Rivals2VODs Archive',
+                    url: 'https://www.rivals2vods.com/',
+                    cls: 'bg-purple-500/15 border-purple-500/40 text-purple-200 hover:bg-purple-500/25',
+                  },
+                ].map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`min-h-[42px] px-3.5 rounded-xl border text-xs font-bold flex items-center justify-between gap-2 transition ${link.cls}`}
+                  >
+                    <span className="truncate">{link.label}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-80" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         )}
@@ -404,11 +593,16 @@ export function InfoModal() {
           <div className="space-y-4">
             <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div className="font-bold text-sm text-slate-100">Local Lab Notes Backup</div>
+                <div className="font-bold text-sm text-slate-100">
+                  Local Notes, Stage Plans &amp; DI Checks Backup
+                </div>
                 <div className="text-xs text-slate-400">
-                  Stored notes across{' '}
-                  <span className="font-mono text-cyan-300 tabular-nums">{noteCount}</span>{' '}
-                  matchup(s).
+                  <span className="font-mono text-cyan-300 tabular-nums">{noteCount}</span> matchup
+                  note(s) ·{' '}
+                  <span className="font-mono text-emerald-300 tabular-nums">{stagePrefCount}</span>{' '}
+                  stage plan(s) ·{' '}
+                  <span className="font-mono text-rose-300 tabular-nums">{personalDiCount}</span>{' '}
+                  local DI check(s).
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">

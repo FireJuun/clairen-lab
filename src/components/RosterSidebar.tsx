@@ -4,7 +4,6 @@ import {
   SORT_PILLS,
   getRosterSubtitle,
   getSortedRivals,
-  muBadgeClass,
 } from '../lib/rosterUtils';
 import { useLabStore } from '../store/useLabStore';
 
@@ -50,6 +49,7 @@ export function DesktopRosterSidebar({
   const sortBy = useLabStore((s) => s.sortBy);
   const sortDir = useLabStore((s) => s.sortDir);
   const notes = useLabStore((s) => s.notes);
+  const personalDiChecks = useLabStore((s) => s.personalDiChecks);
   const selectRival = useLabStore((s) => s.selectRival);
 
   const rosterList = useMemo(() => Object.values(rosterMap), [rosterMap]);
@@ -122,14 +122,16 @@ export function DesktopRosterSidebar({
           rivals.map((r) => {
             const active = r.id === activeRivalId;
             const es = ELEM_STYLES[r.elem];
-            const sub = getRosterSubtitle(r, sortBy);
+            const personalDiCount = personalDiChecks[r.id]?.length ?? 0;
+            const sub = getRosterSubtitle(r, sortBy, personalDiCount);
             const hasNote = Boolean(notes[r.id] && notes[r.id].trim());
+
             return (
               <button
                 key={r.id}
                 type="button"
                 onClick={() => handleSelect(r.id)}
-                className={`w-full min-h-[52px] px-2.5 py-2 rounded-xl border text-left flex items-center gap-2.5 transition relative ${
+                className={`w-full min-h-[52px] px-2.5 py-2 rounded-xl border text-left flex items-center gap-2.5 transition relative cursor-pointer ${
                   active
                     ? 'bg-slate-800/90 border-cyan-500/60 shadow-md shadow-cyan-950/30'
                     : 'bg-slate-900/55 border-slate-800/70 hover:bg-slate-900 hover:border-slate-700'
@@ -140,7 +142,7 @@ export function DesktopRosterSidebar({
                 >
                   {r.code}
                 </span>
-                <div className="min-w-0 flex-1 pr-9">
+                <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <span className="font-semibold text-sm text-slate-100 truncate">{r.name}</span>
                     {hasNote && (
@@ -150,15 +152,10 @@ export function DesktopRosterSidebar({
                       />
                     )}
                   </div>
-                  <div className="text-[11px] font-mono text-slate-400 truncate">{sub}</div>
+                  {sub && (
+                    <div className="text-[11px] font-mono text-slate-400 truncate">{sub}</div>
+                  )}
                 </div>
-                <span
-                  className={`absolute top-2 right-2 font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md border ${muBadgeClass(
-                    r.mu
-                  )}`}
-                >
-                  {r.mu}
-                </span>
               </button>
             );
           })
@@ -180,6 +177,7 @@ export function MobileRosterGrid({
   const setSearch = useLabStore((s) => s.setSearch);
   const sortBy = useLabStore((s) => s.sortBy);
   const sortDir = useLabStore((s) => s.sortDir);
+  const personalDiChecks = useLabStore((s) => s.personalDiChecks);
   const selectRival = useLabStore((s) => s.selectRival);
 
   const rosterList = useMemo(() => Object.values(rosterMap), [rosterMap]);
@@ -202,10 +200,10 @@ export function MobileRosterGrid({
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-lg font-extrabold tracking-tight text-slate-100">
-              Clairen Lab <span className="text-cyan-400 font-mono text-sm">1.8.0</span>
+              Clairen Lab <span className="text-emerald-400 font-mono text-xs">Sourced Only</span>
             </h1>
             <p className="text-xs text-slate-400">
-              Select an opponent for neutral, OoS, throws &amp; DI
+              Select an opponent for verified DI checks, combos, throws &amp; OoS
             </p>
           </div>
           <span className="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-bold">
@@ -259,25 +257,20 @@ export function MobileRosterGrid({
           rivals.map((r) => {
             const active = r.id === activeRivalId;
             const es = ELEM_STYLES[r.elem];
-            const sub = getRosterSubtitle(r, sortBy);
+            const personalDiCount = personalDiChecks[r.id]?.length ?? 0;
+            const sub = getRosterSubtitle(r, sortBy, personalDiCount);
+
             return (
               <button
                 key={r.id}
                 type="button"
                 onClick={() => handleSelect(r.id)}
-                className={`relative min-h-[96px] p-2.5 rounded-2xl border text-left flex flex-col justify-between transition active:scale-[0.98] ${
+                className={`relative min-h-[96px] p-2.5 rounded-2xl border text-left flex flex-col justify-between transition active:scale-[0.98] cursor-pointer ${
                   active
                     ? 'bg-slate-800/95 border-cyan-500/70 ring-1 ring-cyan-500/30'
                     : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'
                 }`}
               >
-                <span
-                  className={`absolute top-2 right-2 font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-md border ${muBadgeClass(
-                    r.mu
-                  )}`}
-                >
-                  {r.mu}
-                </span>
                 <span
                   className={`w-10 h-10 rounded-xl font-mono font-extrabold text-sm flex items-center justify-center border ${es.mono}`}
                 >
@@ -287,7 +280,11 @@ export function MobileRosterGrid({
                   <div className="font-bold text-sm text-slate-100 truncate leading-tight">
                     {r.name}
                   </div>
-                  <div className="text-[11px] font-mono text-slate-400 truncate mt-0.5">{sub}</div>
+                  {sub && (
+                    <div className="text-[11px] font-mono text-slate-400 truncate mt-0.5">
+                      {sub}
+                    </div>
+                  )}
                 </div>
               </button>
             );

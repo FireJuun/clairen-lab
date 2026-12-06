@@ -3,511 +3,399 @@
   "code": "ZE",
   "name": "Zetterburn",
   "elem": "Fire",
-  "mu": "0",
   "wt": 95,
   "fall": 28,
   "ff": 34,
   "run": 18,
-  "phoneCard": {
-    "n": "Wall out his zero-disjoint kit (only B-Air is disjointed!) at sword length; NFZ deletes Fireball & Flame Puddles, and Parry/Pummel clears ALL Burn!",
-    "k": "Juggle freely (space tech-chases vs. Wake-up/Wiggle-out Shine!), then swat linear U-Special startup with F-Air/B-Air/D-Air or D-Special Counter.",
-    "s": "DI Out on D-Throw (true into Burn U-Strong on everything else!); watch 80\u00b0 U-Air cross-up DI mixes; WD OoS / Parry Aerial -> Shine shield pressure."
+  "physicsSource": {
+    "category": "dragdown",
+    "label": "Dragdown · Zetterburn",
+    "url": "https://dragdown.wiki/wiki/RoA2/Zetterburn"
   },
-  "specials": {
-    "ns": "N-Spec (Shine): Escape Aerial -> Shine shield pressure via WD OoS, roll mixups, or timed Parry. Space tech-chases with disjointed tippers vs. Wake-up/Wiggle-out Shine; track Shine Stall offstage. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))",
-    "fs": "F-Spec (Fireball): Parry Fireballs (clears ALL Burn!) or drop NFZ (deletes Fireball AND Flame Puddles!). Invincibility extinguishes Flame Puddles. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))",
-    "us": "U-Spec: Linear charge/startup–swat with F-Air/B-Air/D-Air or D-Special Counter from above; hold ledge to force onstage angles. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))",
-    "ds": "D-Spec (Flip Cancel) & –D-Special restores DJ! Burn consumed by Strongs & F-Throw for massive KB (Pummel/Parry clears ALL Burn). Standing grab buffed. U-Air sweetspot angle 90\u00b0->80\u00b0 + hitfall hitstun restored (x0.9->x1.0); D-Air sourspot grounded KB 5+0.55->5+0.7. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))"
-  },
-  "stages": [
-    {
-      "id": "af",
-      "score": 9,
-      "ban": false,
-      "cl": "Top pick: clean neutral spacing + higher ceiling than Godai/Julesvale vs Burn U-Strong.",
-      "opp": "Platforms still let Zetterburn weave aerial-to-Shine pressure."
-    },
-    {
-      "id": "gd",
-      "score": 4,
-      "ban": true,
-      "cl": "Clean dash-dance floor for sword walling.",
-      "opp": "Avoid: Low ceiling makes Burn U-Strong kill absurdly early."
-    },
-    {
-      "id": "hd",
-      "score": 6,
-      "ban": false,
-      "cl": "Tri-plat aids fastfaller U-Tilt/U-Air juggles.",
-      "opp": "Compact corners amplify Shine shield pressure and Burn F-Throw."
-    },
-    {
-      "id": "jv",
-      "score": 4,
-      "ban": true,
-      "cl": "Flat center favors disjointed pokes.",
-      "opp": "Avoid: Low ceiling makes Burn U-Strong kill absurdly early."
-    },
-    {
-      "id": "mr",
-      "score": 8,
-      "ban": false,
-      "cl": "Top pick: spacious floor walls out his zero-disjoint approaches and keeps ceiling safer.",
-      "opp": "Zetterburn still threatens long dash-dance baits if you whiff."
-    },
-    {
-      "id": "fc",
-      "score": 6,
-      "ban": false,
-      "cl": "Low plats support tipper U-Tilt extensions.",
-      "opp": "1.8.0 side BZ shrink makes Burn F-Strong and F-Throw lethal near edges."
-    },
-    {
-      "id": "hh",
-      "score": 7,
-      "ban": false,
-      "cl": "Unchanged wide side BZ extends survival vs Burn F-Throw/F-Strong.",
-      "opp": "High side plats give Zetterburn Shine landing resets."
-    },
-    {
-      "id": "mp",
-      "score": 6,
-      "ban": false,
-      "cl": "Fast edgeguards against linear U-Special.",
-      "opp": "Tight corners magnify Burn F-Strong and F-Throw kills."
-    },
-    {
-      "id": "rw",
-      "score": 7,
-      "ban": false,
-      "cl": "High ceiling delays Burn U-Strong kills and open floor aids sword spacing.",
-      "opp": "Flat ground gives clean Fireball lanes when NFZ is down."
-    },
-    {
-      "id": "tp",
-      "score": 9,
-      "ban": false,
-      "cl": "Top pick: high ceiling + wide unchanged side BZ blunt Burn U-Strong and F-Throw kills.",
-      "opp": "High platforms allow Shine landing mixups."
-    }
-  ],
-  "neutral": {
-    "plan": "Wall out his zero-disjoint approach (only B-Air is disjointed!) with D-Tilt, F-Air, B-Air, U-Tilt, and N-Air (leveraging aerial pushback). Parry Fireballs (clears ALL Burn!) or drop NFZ. Escape Aerial -> Shine shield pressure via WD OoS, roll mixups, or timed Parry. Respect buffed standing grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay)).",
-    "nfz": "NFZ deletes BOTH Fireball AND Flame Puddles! Invincibility also extinguishes Flame Puddles, and Parrying or Pummeling clears ALL Burn immediately.",
-    "avoidApp": [
-      "Whiffing inside his 20-speed dashdance (feeds Grab, D-Air, or Shine).",
-      "Running actionable over active Flame Puddles."
-    ],
-    "avoidDef": [
-      "Holding static shield against Aerial -> Shine -> WD/Grab pressure.",
-      "Failing to hold mandatory DI Out on D-Throw at high % (true into Burn U-Strong on everything else!)."
-    ],
-    "tools": [
-      "D-Tilt",
-      "F-Air",
-      "B-Air",
-      "U-Tilt",
-      "N-Air",
-      "Parry"
-    ],
-    "oos": [
-      {
-        "move": "F-Tilt",
-        "safety": "-20 to -18",
-        "punishes": [
-          "WD D-Strong"
-        ],
-        "note": "WD D-Strong punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "F-Strong",
-        "safety": "-25 to -24",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "U-Strong",
-        "safety": "-27 to -25",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "D-Strong",
-        "safety": "-39 to -28 / -27 to -26",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "D-Strong 1 (-39 to -28) & D-Strong 2 (-27 to -26) – All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "D-Spec",
-        "safety": "-29 to -27",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      }
-    ]
-  },
-  "advantage": {
-    "plan": "Fastfaller Combo Food (Wt 95 / Fall 28 / Grav ): Chain U-Tilt/U-Air/F-Air/N-Special, spacing tech-chases with disjointed tippers against Wake-up/Wiggle-out Shine. Pummel whenever burning! ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
-    "edgeguard": "Offstage, swat linear U-Special charge/startup with lingering B-Air or invincible ledge-drop N-Air before he gains momentum (has zero forward disjoint). Hold ledge to force onstage landing lag into Tipper Strongs. Avoid deep D-Air fishing. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay)).",
-    "throws": {
-      "uthrow": {
-        "noDi": [
-          {
-            "move": "U-Tilt",
-            "pct": "14–32%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Strong",
-            "pct": "24–47%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "B-Air",
-            "pct": "25–120%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Air",
-            "pct": "45–130%",
-            "note": "Tipper % window"
-          }
-        ],
-        "in": [
-          {
-            "move": "U-Tilt",
-            "pct": "3–20%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Strong",
-            "pct": "30–48%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "B-Air",
-            "pct": "10–130%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Air",
-            "pct": "50–130%",
-            "note": "Tipper % window"
-          }
-        ],
-        "out": [
-          {
-            "move": "NS1",
-            "pct": "0–12%",
-            "note": "Dash NS1 (U-Throw DI Out 0–60%)"
-          },
-          {
-            "move": "F-Air",
-            "pct": "0–60%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "NS1",
-            "pct": "15–39%",
-            "note": "sh NS1 neutral"
-          },
-          {
-            "move": "Tipper D-Atk",
-            "pct": "26–35%",
-            "note": "Tipper DA"
-          },
-          {
-            "move": "F-Strong",
-            "pct": "23–29%",
-            "note": "Dash -> F-Strong"
-          }
-        ]
-      },
-      "bthrow": {
-        "noDi": [
-          {
-            "move": "NS1",
-            "pct": "15–25%",
-            "note": "Tipper % window"
-          }
-        ],
-        "in": [
-          {
-            "move": "F-Air",
-            "pct": "0–230%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Air",
-            "pct": "60–210%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "D-Air",
-            "pct": "80–195%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Strong",
-            "pct": "16–140%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "D-Strong",
-            "pct": "0–120%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Strong",
-            "pct": "110–165%",
-            "note": "Tipper % window"
-          }
-        ],
-        "out": []
-      },
-      "fthrow": {
-        "noDi": [
-          {
-            "move": "NS1",
-            "pct": "15–45%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Air",
-            "pct": "0–35%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "D-Atk",
-            "pct": "145–320%",
-            "note": "DA Tipper % window"
-          },
-          {
-            "move": "Jab",
-            "pct": "0–75%",
-            "note": "Babydash Jab"
-          }
-        ],
-        "in": [
-          {
-            "move": "NS1",
-            "pct": "0–485%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Air",
-            "pct": "0–150%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Air",
-            "pct": "115–340%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "D-Air",
-            "pct": "120–400%",
-            "note": "Tipper % window"
-          }
-        ],
-        "out": []
-      },
-      "spummel": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      }
-    },
-    "routes": [
-      {
-        "title": "Burn-Clear Grab & Fastfaller Juggle (Wt 95 / Fall 28)",
-        "seq": [
-          "Grab",
-          "Pummel",
-          "U-Throw",
-          "Tipper U-Air"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "Tipper B-Air",
-              "Tipper U-Air"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "F-Air",
-              "NS1"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "Grab",
-              "Pummel"
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Shine-Safe Spaced Tech-Chase -> Offstage Swat",
-        "seq": [
-          "Tipper D-Tilt",
-          "Tipper F-Air",
-          "Tipper D-Air"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "Tipper U-Tilt",
-              "Tipper U-Strong"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "Tipper B-Air",
-              "D-Spec"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "Grab",
-              "B-Throw"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "disadvantage": [
-    {
-      "threat": "D-Throw / U-Throw -> Burn U-Strong",
-      "chain": [
-        "Grab",
-        "D-Throw",
-        "U-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "High % · Mandatory Out",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: DI Out (Mandatory vs. D-Throw!) · R: Clear Burn – At high %, D-Throw -> U-Strong is true on everything except DI Out. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Shine (N-Special) Shield Pressure",
-      "chain": [
-        "N-Air",
-        "N-Spec",
-        "Grab"
-      ],
-      "windows": [
-        {
-          "pct": "All % · WD OoS / Parry",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: WD OoS / Roll Mix · R: Parry Rhythm – Never hold static shield against Aerial -> Shine -> WD/Grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "80\u00b0 U-Air / Rev B-Air / Sour D-Air",
-      "chain": [
-        "U-Air",
-        "B-Air",
-        "D-Air"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Away from Facing",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: DI Out (Away from facing) · R: Watch Cross-Ups – 80\u00b0 U-Air lets you create more space on good DI, but watch cross-up DI mixups; sour D-Air bounces higher (fewer U-Strong confirms). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Burn F-Throw / F-Strong / Sweet F-Air",
-      "chain": [
-        "F-Throw",
-        "F-Strong",
-        "F-Air"
-      ],
-      "windows": [
-        {
-          "pct": ">80% · Up & In",
-          "l": "up-in",
-          "r": "neutral",
-          "rule": "L: Up & In · R: Clear Burn >80% – F-Throw consumes Burn for huge KB; snap survival DI immediately. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Offstage Shine Spike & Wall-Tech Shine",
-      "chain": [
-        "N-Spec",
-        "B-Air"
-      ],
-      "windows": [
-        {
-          "pct": "Offstage · Wall Tech",
-          "l": "in",
-          "r": "in",
-          "rule": "L: Vary F-Spec/U-Spec Height · R: Buffer Wall Tech – Expect wall-tech Shine/B-Air counterhits near wall; vary recovery heights and wall tech. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))."
-        }
-      ]
-    }
-  ],
   "links": {
-    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay",
+    "dragdownCharacter": "https://dragdown.wiki/wiki/RoA2/Zetterburn",
     "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
-    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "dragdownClairenStrategy": "https://dragdown.wiki/wiki/RoA2/Clairen/Strategy",
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
-    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=zetterburn"
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=zetterburn",
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay"
   },
-  "drills": [
+  "moves": [
     {
-      "name": "D-Throw Mandatory DI Out",
-      "type": "Defensive Reaction",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Set CPU to Zetterburn D-Throw at 80%+ with Burn.",
-      "goal": "Hold clean DI Out to escape true Burn U-Strong confirm."
+      "code": "Jab",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes"
     },
     {
-      "name": "Wavedash OoS vs Aerial -> Shine Pressure",
-      "type": "Out of Shield",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Set Zetterburn to N-Air -> Shine on shield.",
-      "goal": "Wavedash backward or roll out rather than holding static shield."
+      "code": "F-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_2"
+    },
+    {
+      "code": "U-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_3"
+    },
+    {
+      "code": "D-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_4"
+    },
+    {
+      "code": "D-Atk",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_5"
+    },
+    {
+      "code": "N-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_9"
+    },
+    {
+      "code": "F-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_10"
+    },
+    {
+      "code": "B-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_11"
+    },
+    {
+      "code": "U-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_12"
+    },
+    {
+      "code": "D-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_13"
+    },
+    {
+      "code": "N-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_14",
+      "label": "Fire Pulse"
+    },
+    {
+      "code": "F-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_15",
+      "label": "Fire Ball"
+    },
+    {
+      "code": "U-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_16",
+      "label": "Fire Lion"
+    },
+    {
+      "code": "D-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_17",
+      "label": "Fire Slam"
+    },
+    {
+      "code": "Grab",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_18"
+    },
+    {
+      "code": "Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_19"
+    },
+    {
+      "code": "S-Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_20"
+    },
+    {
+      "code": "F-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_21"
+    },
+    {
+      "code": "B-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_22"
+    },
+    {
+      "code": "U-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_23"
+    },
+    {
+      "code": "D-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_24"
+    },
+    {
+      "code": "F-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_6"
+    },
+    {
+      "code": "U-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_7"
+    },
+    {
+      "code": "D-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Zetterburn#tabber-Hitboxes_8"
     }
-  ]
+  ],
+  "diChecks": [],
+  "throws": {
+    "source": {
+      "category": "sheet",
+      "label": "Community Throw Routes Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+      "patch": "1.6.0"
+    },
+    "uthrow": {
+      "noDi": [
+        {
+          "move": "U-Tilt",
+          "pct": "14–32%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Strong",
+          "pct": "24–47%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "B-Air",
+          "pct": "25–120%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Air",
+          "pct": "45–130%",
+          "note": "Tipper % window"
+        }
+      ],
+      "in": [
+        {
+          "move": "U-Tilt",
+          "pct": "3–20%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Strong",
+          "pct": "30–48%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "B-Air",
+          "pct": "10–130%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Air",
+          "pct": "50–130%",
+          "note": "Tipper % window"
+        }
+      ],
+      "out": [
+        {
+          "move": "NS1",
+          "pct": "0–12%",
+          "note": "Dash NS1 (U-Throw DI Out 0–60%)"
+        },
+        {
+          "move": "F-Air",
+          "pct": "0–60%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "NS1",
+          "pct": "15–39%",
+          "note": "sh NS1 neutral"
+        },
+        {
+          "move": "Tipper D-Atk",
+          "pct": "26–35%",
+          "note": "Tipper DA"
+        },
+        {
+          "move": "F-Strong",
+          "pct": "23–29%",
+          "note": "Dash -> F-Strong"
+        }
+      ]
+    },
+    "bthrow": {
+      "noDi": [
+        {
+          "move": "NS1",
+          "pct": "15–25%",
+          "note": "Tipper % window"
+        }
+      ],
+      "in": [
+        {
+          "move": "F-Air",
+          "pct": "0–230%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Air",
+          "pct": "60–210%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "D-Air",
+          "pct": "80–195%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Strong",
+          "pct": "16–140%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "D-Strong",
+          "pct": "0–120%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Strong",
+          "pct": "110–165%",
+          "note": "Tipper % window"
+        }
+      ]
+    },
+    "fthrow": {
+      "noDi": [
+        {
+          "move": "NS1",
+          "pct": "15–45%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Air",
+          "pct": "0–35%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "D-Atk",
+          "pct": "145–320%",
+          "note": "DA Tipper % window"
+        },
+        {
+          "move": "Jab",
+          "pct": "0–75%",
+          "note": "Babydash Jab"
+        }
+      ],
+      "in": [
+        {
+          "move": "NS1",
+          "pct": "0–485%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Air",
+          "pct": "0–150%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Air",
+          "pct": "115–340%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "D-Air",
+          "pct": "120–400%",
+          "note": "Tipper % window"
+        }
+      ]
+    }
+  },
+  "combos": [],
+  "drills": [],
+  "oos": [
+    {
+      "move": "F-Tilt",
+      "safety": "-20 to -18",
+      "punishes": [
+        "WD D-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "WD D-Strong punish."
+    },
+    {
+      "move": "F-Strong",
+      "safety": "-25 to -24",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Full punish."
+    },
+    {
+      "move": "U-Strong",
+      "safety": "-27 to -25",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "All 4."
+    },
+    {
+      "move": "D-Strong",
+      "safety": "-39 to -28 / -27 to -26",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "D-Strong 1 (-39 to -28) & D-Strong 2 (-27 to -26) – All 4."
+    },
+    {
+      "move": "D-Spec",
+      "safety": "-29 to -27",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "All 4."
+    }
+  ],
+  "stageBans": []
 }

@@ -3,346 +3,259 @@
   "code": "RA",
   "name": "Ranno",
   "elem": "Water",
-  "mu": "0",
   "wt": 90,
   "fall": 22.72,
   "ff": 32,
   "run": 19.25,
-  "phoneCard": {
-    "n": "Super Floorhug early pokes (0–40%+), bait & punish N-Air OoS whiffs, punish blocked D-Tilt (x0.5 pushback!), and wipe Darts with NFZ.",
-    "k": "Juggle his #18 air speed (8.54), Pummel/Parry to clear ALL 4 Poison Stacks, and intercept Tongue Sling to Bubble!",
-    "s": "Mix D-Throw DI at kill % (In dies to U-Strong); respect B-Throw -> Superjump F-Air (85–105%) at ledge; steer Bubble away & SSDI hits inside!"
+  "physicsSource": {
+    "category": "dragdown",
+    "label": "Dragdown · Ranno",
+    "url": "https://dragdown.wiki/wiki/RoA2/Ranno"
   },
-  "specials": {
-    "ns": "N-Spec (Darts / Poison – Max 4): Poison adds 1% self-damage per attack/grab & +30f per stack in Bubble (up to 150f!). NFZ deletes N-Special & U-Special Darts. Parrying or Pummeling clears ALL Poison! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))",
-    "fs": "F-Spec (Tongue / Bubble): Intercept Tongue Sling to Bubble offstage! Breaking his own bubble locks out making another until grounded. Steer Bubble away (8.5 cm/f) & SSDI hits inside. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))",
-    "us": "U-Spec (Divekick / Spin): Wait out Divekick edge-cancels and intercept U-Special startup offstage; NFZ deletes U-Special Darts. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))",
-    "ds": "D-Spec (Bubble) & halved D-Tilt shield pushback (x0.5) so lean-back D-Tilt is punishable OoS again (Ranno received no standing grab buff). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))"
-  },
-  "stages": [
-    {
-      "id": "af",
-      "score": 9,
-      "ban": false,
-      "cl": "Top pick: clean midrange + tighter horizontal kills exploit his #18 air speed (8.54).",
-      "opp": "Platforms still let Ranno set up Divekick edge-cancels."
-    },
-    {
-      "id": "gd",
-      "score": 9,
-      "ban": false,
-      "cl": "Top pick: open juggle airspace punishes Air Speed 8.54 relentlessly.",
-      "opp": "Top platform offers occasional Bubble landing mixups."
-    },
-    {
-      "id": "hd",
-      "score": 7,
-      "ban": false,
-      "cl": "Compact tri-plat rewards fast juggles and corner traps.",
-      "opp": "Compact corners increase ledge B-Throw -> Superjump F-Air danger."
-    },
-    {
-      "id": "jv",
-      "score": 7,
-      "ban": false,
-      "cl": "Flat center makes punishing N-Air OoS whiffs and blocked D-Tilt clean.",
-      "opp": "No top platform makes escaping Ranno juggles require sharp DI."
-    },
-    {
-      "id": "mr",
-      "score": 8,
-      "ban": false,
-      "cl": "Top pick: spacious floor forces Ranno to approach past disjoints.",
-      "opp": "Long runway still lets him use 21.25 dashdance if you whiff."
-    },
-    {
-      "id": "fc",
-      "score": 6,
-      "ban": false,
-      "cl": "Shrunk side BZ helps Clairen end stocks early.",
-      "opp": "Low plats assist Ranno tech-chase extensions."
-    },
-    {
-      "id": "hh",
-      "score": 4,
-      "ban": true,
-      "cl": "Extra survival room vs sweetspot F-Air.",
-      "opp": "Avoid: Hyperborean Harbor extends Ranno survival and aids offstage Bubble stalls."
-    },
-    {
-      "id": "mp",
-      "score": 7,
-      "ban": false,
-      "cl": "Quick edgeguards intercepting Tongue Sling to Bubble.",
-      "opp": "Tight ledge makes B-Throw -> Superjump F-Air (85–105%) lethal."
-    },
-    {
-      "id": "rw",
-      "score": 7,
-      "ban": false,
-      "cl": "Open floor limits Divekick edge-cancel mixups.",
-      "opp": "High ceiling slightly extends Ranno vertical survival."
-    },
-    {
-      "id": "tp",
-      "score": 3,
-      "ban": true,
-      "cl": "Only viable if you consistently intercept high Bubble stalls.",
-      "opp": "Avoid: Tempest Peak high platforms and wide BZ favor Ranno stalls and edge-cancels."
-    }
-  ],
-  "neutral": {
-    "plan": "Floorhug early pokes aggressively (Jab, F-Tilt 1, weak aerials, uncharged Darts; F-Tilt 2 Front KD ~32–40%) -> D-Tilt/Grab to force U-Tilt/Grab/tipper F-Air. Bait N-Air OoS hangtime and punish blocked D-Tilt ( x0.5 shield pushback!). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay)).",
-    "nfz": "NFZ deletes BOTH N-Special AND U-Special Darts! Parrying or Pummeling clears ALL 4 Poison Stacks immediately.",
-    "avoidApp": [
-      "Whiffing into his 21.25 dashdance Grab or F-Tilt.",
-      "Disrespecting F-Air or D-Air on shield."
-    ],
-    "avoidDef": [
-      "Eating Special Pummel (instant 4 Poison stacks!).",
-      "Getting grabbed at ledge >80% (B-Throw -> Superjump F-Air kills 85–105%) or holding static DI In on D-Throw."
-    ],
-    "tools": [
-      "Floorhug",
-      "D-Tilt",
-      "Grab",
-      "Pummel",
-      "Parry",
-      "D-Spec"
-    ],
-    "oos": [
-      {
-        "move": "F-Tilt",
-        "safety": "-27 to -24",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt"
-        ],
-        "note": "F-Tilt 1 – Watch 2nd hit spacing. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "U-Tilt",
-        "safety": "-21 to -20",
-        "punishes": [
-          "WD Grab"
-        ],
-        "note": "WD Grab punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "D-Atk",
-        "safety": "-24 to -21",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt"
-        ],
-        "note": "Shoulder -23 to -21, body -24 to -22. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "F-Strong",
-        "safety": "-32 to -27",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt"
-        ],
-        "note": "Sheet flags WD D/F-Strong no–verify spacing/hurtbox. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "U-Strong",
-        "safety": "-27 to -26",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt"
-        ],
-        "note": "Watch DACUS; sheet flags WD D/F-Strong no–verify spacing/hurtbox. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "D-Strong",
-        "safety": "-34 to -30",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt"
-        ],
-        "note": "Sheet flags WD D/F-Strong no–verify spacing/hurtbox. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      }
-    ]
-  },
-  "advantage": {
-    "plan": "Easiest Juggle Target (Air Speed 8.54 [#18]): Keep Ranno airborne with U-Tilt/U-Air, wait out Bubble stalls / Divekick edge-cancels, and Pummel to clear ALL Poison. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
-    "edgeguard": "Intercept Tongue Sling to Bubble or U-Special startup offstage; buffer Wall Tech against walljump B-Air/N-Air reversals. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay)).",
-    "throws": {
-      "uthrow": {
-        "noDi": [],
-        "in": [],
-        "out": [
-          {
-            "move": "F-Air",
-            "pct": "0–20%",
-            "note": "U-Throw DI Out (0–34%)"
-          },
-          {
-            "move": "NS1",
-            "pct": "15–34%",
-            "note": "sh NS1 neutral 15–34%"
-          }
-        ]
-      },
-      "bthrow": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      },
-      "fthrow": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      },
-      "spummel": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      }
-    },
-    "routes": [
-      {
-        "title": "Poison-Clear Grab & Air Speed 8.54 Juggle",
-        "seq": [
-          "Grab",
-          "Pummel",
-          "U-Throw",
-          "F-Air",
-          "Tipper U-Air"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "U-Tilt",
-              "Tipper U-Air"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "F-Air",
-              "NS1"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "Grab",
-              "Pummel"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "disadvantage": [
-    {
-      "threat": "Low–Mid % Pokes (0–40%+)",
-      "chain": [
-        "Jab",
-        "F-Tilt",
-        "N-Spec"
-      ],
-      "windows": [
-        {
-          "pct": "0–40%+ · Super FH",
-          "l": "down",
-          "r": "down",
-          "rule": "L: Down · R: Floorhug – Floorhug aggressively early; respect U-Tilt (breaks FH) and Grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "D-Throw Kill 50/50 (~90–120%+)",
-      "chain": [
-        "Grab",
-        "D-Throw",
-        "U-Strong",
-        "F-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "~90–120%+ · Mix Out vs In",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Mix In vs. Out · R: Mix Low-% Techs – DI In dies to U-Strong; DI Out chased by F-Strong/F-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "B-Throw -> Superjump F-Air (85–105%)",
-      "chain": [
-        "Grab",
-        "B-Throw",
-        "F-Air"
-      ],
-      "windows": [
-        {
-          "pct": "85–105% · Ledge Danger",
-          "l": "down-out",
-          "r": "neutral",
-          "rule": "L: Out / Down-Out · R: Avoid Ledge Grab >80% – Clairen (Wt 87) sits squarely in this kill window near ledge. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Trapped in Bubble",
-      "chain": [
-        "F-Spec",
-        "D-Spec",
-        "F-Air"
-      ],
-      "windows": [
-        {
-          "pct": "In Bubble · Steer & SSDI",
-          "l": "out",
-          "r": "out",
-          "rule": "L: Steer Away (8.5 cm/f) · R: SSDI Hits Inside – Steer out of kill lines, SSDI hits, and note Fastfall works Frame 3 of 10f pop-out (ready tech!). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Sweetspot F-Air / D-Air -> U-Strong",
-      "chain": [
-        "F-Air",
-        "D-Air",
-        "U-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "Sweetspot F-Air (Up & In)",
-          "l": "up-in",
-          "r": "neutral",
-          "rule": "L: Up & In (F-Air) · R: Neutral – Sweetspot F-Air kills midscreen ~100% on bad DI. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
-        },
-        {
-          "pct": "D-Air -> U-Strong (Out)",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Out (D-Air) · R: Neutral – DI Out escapes D-Air -> U-Strong confirms. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
-        }
-      ]
-    }
-  ],
   "links": {
-    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay",
+    "dragdownCharacter": "https://dragdown.wiki/wiki/RoA2/Ranno",
     "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
-    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "dragdownClairenStrategy": "https://dragdown.wiki/wiki/RoA2/Clairen/Strategy",
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
-    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=ranno"
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=ranno",
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay"
   },
-  "drills": [
+  "moves": [
     {
-      "name": "Ranno Spacing & Whiff Punish",
-      "type": "Neutral Spacing",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Set dummy to basic approach options.",
-      "goal": "Maintain tipper spacing and confirm D-Tilt or Grab on whiffed attacks."
+      "code": "Jab",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes"
+    },
+    {
+      "code": "F-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_2"
+    },
+    {
+      "code": "U-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_3"
+    },
+    {
+      "code": "D-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_4"
+    },
+    {
+      "code": "D-Atk",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_5"
+    },
+    {
+      "code": "N-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_9"
+    },
+    {
+      "code": "F-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_10"
+    },
+    {
+      "code": "B-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_11"
+    },
+    {
+      "code": "U-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_12"
+    },
+    {
+      "code": "D-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_13"
+    },
+    {
+      "code": "N-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_14",
+      "label": "Poison Darts"
+    },
+    {
+      "code": "F-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_15",
+      "label": "Tongue Pull"
+    },
+    {
+      "code": "U-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_16",
+      "label": "Poison Lunge"
+    },
+    {
+      "code": "D-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_17",
+      "label": "Toxic Trap"
+    },
+    {
+      "code": "Grab",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_18"
+    },
+    {
+      "code": "Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_19"
+    },
+    {
+      "code": "S-Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_20"
+    },
+    {
+      "code": "F-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_21"
+    },
+    {
+      "code": "B-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_22"
+    },
+    {
+      "code": "U-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_23"
+    },
+    {
+      "code": "D-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_24"
+    },
+    {
+      "code": "F-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_6"
+    },
+    {
+      "code": "U-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_7"
+    },
+    {
+      "code": "D-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Ranno#tabber-Hitboxes_8"
     }
-  ]
+  ],
+  "diChecks": [],
+  "throws": {
+    "source": {
+      "category": "sheet",
+      "label": "Community Throw Routes Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+      "patch": "1.6.0"
+    },
+    "uthrow": {
+      "out": [
+        {
+          "move": "F-Air",
+          "pct": "0–20%",
+          "note": "U-Throw DI Out (0–34%)"
+        },
+        {
+          "move": "NS1",
+          "pct": "15–34%",
+          "note": "sh NS1 neutral 15–34%"
+        }
+      ]
+    }
+  },
+  "combos": [],
+  "drills": [],
+  "oos": [
+    {
+      "move": "F-Tilt",
+      "safety": "-27 to -24",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "F-Tilt 1 – Watch 2nd hit spacing."
+    },
+    {
+      "move": "U-Tilt",
+      "safety": "-21 to -20",
+      "punishes": [
+        "WD Grab"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "WD Grab punish."
+    },
+    {
+      "move": "D-Atk",
+      "safety": "-24 to -21",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Shoulder -23 to -21, body -24 to -22."
+    },
+    {
+      "move": "F-Strong",
+      "safety": "-32 to -27",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Sheet flags WD D/F-Strong no–verify spacing/hurtbox."
+    },
+    {
+      "move": "U-Strong",
+      "safety": "-27 to -26",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Watch DACUS; sheet flags WD D/F-Strong no–verify spacing/hurtbox."
+    },
+    {
+      "move": "D-Strong",
+      "safety": "-34 to -30",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Sheet flags WD D/F-Strong no–verify spacing/hurtbox."
+    }
+  ],
+  "stageBans": []
 }

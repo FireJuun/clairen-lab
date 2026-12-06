@@ -6,6 +6,11 @@ import type {
   LinkPreviewPayload,
   MatrixSortKey,
   MoveDisplayMode,
+  PersonalDiCheck,
+  PersonalDiChecksByRival,
+  PersonalStagePref,
+  PersonalStagePrefsByRival,
+  PersonalStageTag,
   RivalMatchupDossier,
   SortDir,
   SortKey,
@@ -19,20 +24,35 @@ import type {
 export const STORAGE_KEYS = {
   MOVE_MODE: 'clairen_lab_move_mode_v1',
   NOTES: 'clairen_lab_notes_v1',
+  STAGE_PREFS: 'clairen_lab_stage_prefs_v1',
+  PERSONAL_DI: 'clairen_lab_personal_di_v1',
   LAST_RIVAL: 'clairen_lab_last_rival_v1',
   DIRECT_LINKS: 'clairen_lab_direct_links_v1',
 } as const;
 
-const VALID_TABS: ActiveTab[] = ['neutral', 'advantage', 'disadvantage'];
+const VALID_TABS: ActiveTab[] = ['di', 'oos', 'combos'];
+const LEGACY_TAB_MAP: Record<string, ActiveTab> = {
+  disadvantage: 'di',
+  neutral: 'oos',
+  reference: 'oos',
+  advantage: 'combos',
+};
 const VALID_MOVE_MODES: MoveDisplayMode[] = ['icon', 'both', 'text'];
+
+function normalizeTab(raw: string | null): ActiveTab | null {
+  if (!raw) return null;
+  const lower = raw.trim().toLowerCase();
+  if ((VALID_TABS as string[]).includes(lower)) return lower as ActiveTab;
+  if (LEGACY_TAB_MAP[lower]) return LEGACY_TAB_MAP[lower];
+  return null;
+}
 
 function readInitialQueryParams(): { rival: string | null; tab: ActiveTab | null } {
   if (typeof window === 'undefined') return { rival: null, tab: null };
   try {
     const params = new URLSearchParams(window.location.search);
     const rival = params.get('rival')?.trim().toLowerCase() || null;
-    const rawTab = params.get('tab')?.trim().toLowerCase() as ActiveTab | null;
-    const tab = rawTab && VALID_TABS.includes(rawTab) ? rawTab : null;
+    const tab = normalizeTab(params.get('tab'));
     return { rival, tab };
   } catch {
     return { rival: null, tab: null };
@@ -87,6 +107,77 @@ function loadInitialNotes(): Record<string, string> {
   return {};
 }
 
+function loadInitialStagePrefs(): PersonalStagePrefsByRival {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.STAGE_PREFS);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        return parsed as PersonalStagePrefsByRival;
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return {};
+}
+
+function persistStagePrefs(
+  nextPrefs: PersonalStagePrefsByRival,
+  onError: (msg: string, tone?: ToastTone) => void
+) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(STORAGE_KEYS.STAGE_PREFS, JSON.stringify(nextPrefs));
+  } catch {
+    onError('Could not save stage preferences to local storage.', 'error');
+  }
+}
+
+function loadInitialPersonalDiChecks(): PersonalDiChecksByRival {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.PERSONAL_DI);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        const clean: PersonalDiChecksByRival = {};
+        for (const [rivalId, list] of Object.entries(parsed as Record<string, unknown>)) {
+          if (Array.isArray(list)) {
+            const validItems = list.filter(
+              (item): item is PersonalDiCheck =>
+                Boolean(item) &&
+                typeof item === 'object' &&
+                typeof (item as PersonalDiCheck).id === 'string' &&
+                typeof (item as PersonalDiCheck).threat === 'string'
+            );
+            if (validItems.length > 0) {
+              clean[rivalId] = validItems;
+            }
+          }
+        }
+        return clean;
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return {};
+}
+
+function persistPersonalDiChecks(
+  nextChecks: PersonalDiChecksByRival,
+  onError: (msg: string, tone?: ToastTone) => void
+) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(STORAGE_KEYS.PERSONAL_DI, JSON.stringify(nextChecks));
+  } catch {
+    onError('Could not save local DI checks to local storage.', 'error');
+  }
+}
+
 function loadInitialRivalId(rosterMap: Record<string, RivalMatchupDossier>): string {
   const { rival: queryRival } = readInitialQueryParams();
   if (queryRival && rosterMap[queryRival]) return queryRival;
@@ -99,12 +190,12 @@ function loadInitialRivalId(rosterMap: Record<string, RivalMatchupDossier>): str
       // ignore
     }
   }
-  return rosterMap.absa ? 'absa' : Object.keys(rosterMap)[0] || 'absa';
+  return rosterMap.loxodont ? 'loxodont' : Object.keys(rosterMap)[0] || 'absa';
 }
 
 function loadInitialTab(): ActiveTab {
   const { tab } = readInitialQueryParams();
-  return tab ?? 'neutral';
+  return tab ?? 'di';
 }
 
 function getInitialMobileView(): 'roster' | 'detail' {
@@ -132,11 +223,9 @@ interface LabState {
   moveMode: MoveDisplayMode;
 
   selectedStageId: StageId | null;
-  movesOpen: boolean;
   stagesOpen: boolean;
-  phoneCardOpen: boolean;
-  oosOpen: boolean;
-  drillsOpen: boolean;
+  movesOpen: boolean;
+  activeMoveCode: string | null;
   notesOpen: boolean;
   notesModalOpen: boolean;
   matrixOpen: boolean;
@@ -156,6 +245,8 @@ interface LabState {
   activeLinkPreview: LinkPreviewPayload | null;
 
   notes: Record<string, string>;
+  stagePrefs: PersonalStagePrefsByRival;
+  personalDiChecks: PersonalDiChecksByRival;
   toasts: ToastItem[];
 
   // Actions
@@ -167,11 +258,24 @@ interface LabState {
   toggleSort: (id: SortKey) => void;
   setMoveMode: (mode: MoveDisplayMode) => void;
   toggleStage: (stageId: StageId | null) => void;
-  setMovesOpen: (open: boolean) => void;
   setStagesOpen: (open: boolean) => void;
-  setPhoneCardOpen: (open: boolean) => void;
-  setOosOpen: (open: boolean) => void;
-  setDrillsOpen: (open: boolean) => void;
+  setMovesOpen: (open: boolean) => void;
+  openMoveHitbox: (code: string) => void;
+  closeMoveHitbox: () => void;
+  setStageTag: (rivalId: string, stageId: StageId, tag: PersonalStageTag) => void;
+  setStageNote: (rivalId: string, stageId: StageId, note: string) => void;
+  importStagePrefs: (parsed: PersonalStagePrefsByRival) => void;
+  addPersonalDiCheck: (
+    rivalId: string,
+    check: Omit<PersonalDiCheck, 'id' | 'createdAt'>
+  ) => void;
+  updatePersonalDiCheck: (
+    rivalId: string,
+    id: string,
+    updates: Omit<PersonalDiCheck, 'id' | 'createdAt'>
+  ) => void;
+  deletePersonalDiCheck: (rivalId: string, id: string) => void;
+  importPersonalDiChecks: (parsed: PersonalDiChecksByRival) => void;
   setNotesOpen: (open: boolean) => void;
   setNotesModalOpen: (open: boolean) => void;
   setMatrixOpen: (open: boolean) => void;
@@ -179,7 +283,7 @@ interface LabState {
   setGouieBig: (big: boolean) => void;
   setThrowKey: (key: ThrowKey) => void;
   setThrowDi: (di: ThrowDiKey) => void;
-  setDiWindowIdx: (rivalId: string, cardIdx: number, winIdx: number) => void;
+  setDiWindowIdx: (rivalId: string, cardId: string, winIdx: number) => void;
   openInfoModal: (tab?: InfoModalTab) => void;
   closeInfoModal: () => void;
   setInfoModalTab: (tab: InfoModalTab) => void;
@@ -206,11 +310,9 @@ export const useLabStore = create<LabState>((set, get) => ({
   moveMode: loadInitialMoveMode(),
 
   selectedStageId: null,
-  movesOpen: false,
   stagesOpen: true,
-  phoneCardOpen: true,
-  oosOpen: false,
-  drillsOpen: false,
+  movesOpen: true,
+  activeMoveCode: null,
   notesOpen: false,
   notesModalOpen: false,
   matrixOpen: false,
@@ -230,6 +332,8 @@ export const useLabStore = create<LabState>((set, get) => ({
   activeLinkPreview: null,
 
   notes: loadInitialNotes(),
+  stagePrefs: loadInitialStagePrefs(),
+  personalDiChecks: loadInitialPersonalDiChecks(),
   toasts: [],
 
   selectRival: (rivalId, fromMobile = false) => {
@@ -240,13 +344,13 @@ export const useLabStore = create<LabState>((set, get) => ({
     } catch {
       // ignore
     }
-    syncUrlParams(rivalId, 'neutral');
+    syncUrlParams(rivalId, 'di');
     const isNarrow = typeof window !== 'undefined' && window.innerWidth < 1024;
     set({
       activeRivalId: rivalId,
       selectedStageId: null,
-      oosOpen: false,
-      activeTab: 'neutral',
+      activeMoveCode: null,
+      activeTab: 'di',
       mobileView: fromMobile || isNarrow ? 'detail' : get().mobileView,
     });
   },
@@ -270,7 +374,7 @@ export const useLabStore = create<LabState>((set, get) => ({
       }
       return {
         sortBy: id,
-        sortDir: id === 'mu' || id === 'wt' || id === 'fall' ? 'desc' : 'asc',
+        sortDir: id === 'wt' || id === 'fall' ? 'desc' : 'asc',
       };
     }),
 
@@ -288,11 +392,117 @@ export const useLabStore = create<LabState>((set, get) => ({
       selectedStageId: stageId === null || s.selectedStageId === stageId ? null : stageId,
     })),
 
-  setMovesOpen: (open) => set({ movesOpen: open }),
   setStagesOpen: (open) => set({ stagesOpen: open }),
-  setPhoneCardOpen: (open) => set({ phoneCardOpen: open }),
-  setOosOpen: (open) => set({ oosOpen: open }),
-  setDrillsOpen: (open) => set({ drillsOpen: open }),
+  setMovesOpen: (open) => set({ movesOpen: open }),
+  openMoveHitbox: (code) => set({ activeMoveCode: code }),
+  closeMoveHitbox: () => set({ activeMoveCode: null }),
+
+  setStageTag: (rivalId, stageId, tag) => {
+    const prev = get().stagePrefs;
+    const rivalMap = { ...(prev[rivalId] || {}) };
+    const current: PersonalStagePref = rivalMap[stageId] || {};
+    const nextNote = current.note?.trim() ? current.note : undefined;
+
+    if (!tag && !nextNote) {
+      delete rivalMap[stageId];
+    } else {
+      rivalMap[stageId] = {
+        ...(tag ? { tag } : {}),
+        ...(nextNote ? { note: current.note } : {}),
+      };
+    }
+
+    const nextPrefs: PersonalStagePrefsByRival = { ...prev };
+    if (Object.keys(rivalMap).length === 0) {
+      delete nextPrefs[rivalId];
+    } else {
+      nextPrefs[rivalId] = rivalMap;
+    }
+
+    persistStagePrefs(nextPrefs, get().showToast);
+    set({ stagePrefs: nextPrefs });
+  },
+
+  setStageNote: (rivalId, stageId, note) => {
+    const prev = get().stagePrefs;
+    const rivalMap = { ...(prev[rivalId] || {}) };
+    const current: PersonalStagePref = rivalMap[stageId] || {};
+    const nextTag = current.tag ?? null;
+
+    if (!nextTag && !note.trim()) {
+      delete rivalMap[stageId];
+    } else {
+      rivalMap[stageId] = {
+        ...(nextTag ? { tag: nextTag } : {}),
+        ...(note ? { note } : {}),
+      };
+    }
+
+    const nextPrefs: PersonalStagePrefsByRival = { ...prev };
+    if (Object.keys(rivalMap).length === 0) {
+      delete nextPrefs[rivalId];
+    } else {
+      nextPrefs[rivalId] = rivalMap;
+    }
+
+    persistStagePrefs(nextPrefs, get().showToast);
+    set({ stagePrefs: nextPrefs });
+  },
+
+  importStagePrefs: (parsed) => {
+    persistStagePrefs(parsed, get().showToast);
+    set({ stagePrefs: parsed });
+  },
+
+  addPersonalDiCheck: (rivalId, check) => {
+    const prev = get().personalDiChecks;
+    const existing = prev[rivalId] || [];
+    const entry: PersonalDiCheck = {
+      ...check,
+      id: `local-di-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      createdAt: Date.now(),
+    };
+    const next: PersonalDiChecksByRival = {
+      ...prev,
+      [rivalId]: [entry, ...existing],
+    };
+    persistPersonalDiChecks(next, get().showToast);
+    set({ personalDiChecks: next });
+  },
+
+  updatePersonalDiCheck: (rivalId, id, updates) => {
+    const prev = get().personalDiChecks;
+    const existing = prev[rivalId] || [];
+    const nextList = existing.map((item) =>
+      item.id === id ? { ...item, ...updates } : item
+    );
+    const next: PersonalDiChecksByRival = {
+      ...prev,
+      [rivalId]: nextList,
+    };
+    persistPersonalDiChecks(next, get().showToast);
+    set({ personalDiChecks: next });
+  },
+
+  deletePersonalDiCheck: (rivalId, id) => {
+    const prev = get().personalDiChecks;
+    const existing = prev[rivalId] || [];
+    const nextList = existing.filter((item) => item.id !== id);
+    const next: PersonalDiChecksByRival = { ...prev };
+    if (nextList.length === 0) {
+      delete next[rivalId];
+    } else {
+      next[rivalId] = nextList;
+    }
+    persistPersonalDiChecks(next, get().showToast);
+    set({ personalDiChecks: next });
+  },
+
+  importPersonalDiChecks: (parsed) => {
+    persistPersonalDiChecks(parsed, get().showToast);
+    set({ personalDiChecks: parsed });
+  },
+
   setNotesOpen: (open) => set({ notesOpen: open }),
   setNotesModalOpen: (open) => set({ notesModalOpen: open }),
   setMatrixOpen: (open) => set({ matrixOpen: open }),
@@ -312,11 +522,11 @@ export const useLabStore = create<LabState>((set, get) => ({
   setThrowKey: (key) => set({ throwKey: key }),
   setThrowDi: (di) => set({ throwDi: di }),
 
-  setDiWindowIdx: (rivalId, cardIdx, winIdx) =>
+  setDiWindowIdx: (rivalId, cardId, winIdx) =>
     set((s) => ({
       diWindowIdx: {
         ...s.diWindowIdx,
-        [`${rivalId}:${cardIdx}`]: winIdx,
+        [`${rivalId}:${cardId}`]: winIdx,
       },
     })),
 
@@ -369,16 +579,18 @@ export const useLabStore = create<LabState>((set, get) => ({
   clearAllNotes: () => {
     try {
       window.localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify({}));
+      window.localStorage.setItem(STORAGE_KEYS.STAGE_PREFS, JSON.stringify({}));
+      window.localStorage.setItem(STORAGE_KEYS.PERSONAL_DI, JSON.stringify({}));
     } catch {
       // ignore
     }
-    set({ notes: {}, clearConfirmStep: false });
+    set({ notes: {}, stagePrefs: {}, personalDiChecks: {}, clearConfirmStep: false });
   },
 
   showToast: (message, tone = 'info') => {
     const id = ++toastCounter;
     set((s) => ({ toasts: [...s.toasts, { id, message, tone }] }));
-    window.setTimeout(() => {
+    globalThis.setTimeout(() => {
       get().dismissToast(id);
     }, 2400);
   },

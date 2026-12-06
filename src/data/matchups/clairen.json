@@ -3,547 +3,451 @@
   "code": "CL",
   "name": "Clairen",
   "elem": "Fire",
-  "mu": "0",
   "wt": 87,
   "fall": 28.35,
   "ff": 32.3,
   "run": 20.1,
-  "phoneCard": {
-    "n": "Dash-dance outside tipper F-Tilt range; whiff punish D-Tilt & sloppy landing F-Air with Grab or WD OoS.",
-    "k": "Edgeguard: Full Up-Special beats passive ledge invulnerability; use timed ledge rolls or Hax Dash resets to punish onstage landing lag with Tipper Strongs!",
-    "s": "DI Out on sour combos & U-Throw mid-%; mix DI In/Out on B-Throw/F-Throw so opponent cannot auto-space tipper F-Strong."
+  "physicsSource": {
+    "category": "dragdown",
+    "label": "Dragdown · Clairen",
+    "url": "https://dragdown.wiki/wiki/RoA2/Clairen"
   },
-  "specials": {
-    "ns": "N-Spec (NS1/NS2): Uncharged NS1 combos on tipper; shield and WD punish (-22+ on close hit). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))",
-    "fs": "F-Spec: Burst recovery & horizontal mix; reactable startup, shield for guaranteed WD D-Strong / Grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))",
-    "us": "U-Spec: Two-hit vertical slash; punish sweetspot ledge snap or intercept startup below stage with D-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))",
-    "ds": "D-Spec (Counter/NFZ): Zero projectiles in ditto; only fear counter on predictable multi-hit N-Air or recovery. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))"
-  },
-  "stages": [
-    {
-      "id": "af",
-      "score": null,
-      "ban": false,
-      "cl": "Compact length (1280) rewards aggressive corner traps and ledge throw 50/50s.",
-      "opp": "Mirror: Equal volatility; stray whiffs lead to rapid offstage conversions."
-    },
-    {
-      "id": "gd",
-      "score": null,
-      "ban": false,
-      "cl": "Low 240-unit platforms allow tipper F-Strong & U-Tilt coverage; neutral platform spacing.",
-      "opp": "Mirror: Equal platform sharking and 2030 ceiling vertical kill potential."
-    },
-    {
-      "id": "hd",
-      "score": null,
-      "ban": false,
-      "cl": "Classic neutral spacing; tight 1.8.0 side blastzones reward corner tipper F-Strong & B-Air.",
-      "opp": "Compact tri-plat makes mirror juggles explosive off a single U-Throw."
-    },
-    {
-      "id": "jv",
-      "score": null,
-      "ban": false,
-      "cl": "Bi-plat open center maximizes ground whiff-punishing and clean grab conversions.",
-      "opp": "No top platform means landing from U-Air chains requires crisp drift."
-    },
-    {
-      "id": "mr",
-      "score": null,
-      "ban": false,
-      "cl": "Long neutral runway favors reactive footsies and corner carry.",
-      "opp": "Elevated outer platforms let opponent escape corner pressure safely."
-    },
-    {
-      "id": "fc",
-      "score": null,
-      "ban": false,
-      "cl": "Low platforms offer instant tipper U-Tilt ladders and waveland grabs.",
-      "opp": "1.8.0 side BZ shrink makes stray corner tippers lethal for both sides."
-    },
-    {
-      "id": "hh",
-      "score": null,
-      "ban": false,
-      "cl": "Extra room to reset neutral if you lead on footsies.",
-      "opp": "Wider unchanged side BZ drags out F-Strong & B-Air kill percents."
-    },
-    {
-      "id": "mp",
-      "score": null,
-      "ban": false,
-      "cl": "Tightest horizontal kills on 1.8.0; dominant if you win scrambles & ledge traps.",
-      "opp": "High volatility–one tipper F-Tilt at ledge swings the stock."
-    },
-    {
-      "id": "rw",
-      "score": null,
-      "ban": false,
-      "cl": "Open floor favors pure ground dash-dance and Grab whiff punishes.",
-      "opp": "Single high platform makes sharking predictable if opponent camps top."
-    },
-    {
-      "id": "tp",
-      "score": null,
-      "ban": false,
-      "cl": "High platforms help recover safely against mirror edgeguards.",
-      "opp": "Unchanged wide side BZ dulls horizontal tipper confirms."
-    }
-  ],
-  "neutral": {
-    "plan": "The ditto is a razor-thin spacing war around tipper F-Tilt and D-Tilt range. Stay grounded, micro-dash in and out of sword tip range to bait whiffed pokes, and convert every close-range shield contact into WD OoS Grab or U-Tilt. Never jump mindlessly at mid-range where opponent F-Air and U-Air beat your rise. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay)).",
-    "nfz": "No projectiles exist in the mirror, so D-Spec only triggers NFZ on direct counter activations. Watch for defensive D-Spec when sharking with obvious U-Air strings or hitting opponent recovery–empty land into Grab blows up counter habits.",
-    "avoidApp": [
-      "Full-hop raw F-Air from neutral (loses to dash-back D-Tilt or instant U-Tilt anti-air).",
-      "Auto-piloting D-Atk on shield (easily WD Grabbed or WD D-Stronged).",
-      "Over-extending grounded F-Spec in neutral without hit confirm."
-    ],
-    "avoidDef": [
-      "Holding Shield too long at tipper spacing (invites tomahawk Grab and shield-poke D-Tilt).",
-      "Immediate double-jump out of sour hitstun (gets clipped by tipper U-Air or F-Air).",
-      "Recovering high with predictable F-Spec onto stage without mixing ledge snap."
-    ],
-    "tools": [
-      "D-Tilt",
-      "Tipper F-Tilt",
-      "N-Air",
-      "Grab",
-      "WD OoS",
-      "U-Tilt",
-      "Dash Attack (tempo-breaker)"
-    ],
-    "oos": [
-      {
-        "move": "D-Atk",
-        "safety": "-26",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "Explode on block every time; crossup goes straight into WD D-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "F-Spec",
-        "safety": "-28",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "Massive endlag if clipped on shield–turn around WD F-Strong for stocks. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "F-Strong",
-        "safety": "-25",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "At max tipper pushback (), WD Grab/U-Tilt reaches cleanly; close hit gets F-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "D-Strong",
-        "safety": "-22",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong"
-        ],
-        "note": "Wait for both front and back hits before releasing shield, then WD in. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "N-Spec",
-        "safety": "-23",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong"
-        ],
-        "note": "Uncharged NS1 on close block is guaranteed WD U-Tilt or WD D-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "F-Tilt",
-        "safety": "-17",
-        "punishes": [
-          "Shield Grab"
-        ],
-        "note": "Only Shield Grab if spaced poorly inside sword hilt; spaced tipper is safe vs WD. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "U-Spec",
-        "safety": "-30",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "Landed on stage = full charge F-Strong punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      }
-    ]
-  },
-  "advantage": {
-    "plan": "At Wt 87 and Fall 28.35, Clairen sits right in the sweetspot for tipper U-Tilt juggles, N-Air extensions, and tech-chase grabs. Prioritize keeping her above you without platforms or pinned at the corner where sour F-Air into tipper F-Strong ends stocks at 80–95% on stages. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
-    "edgeguard": "In the ditto, full Up-Special's wide slash will beat passive ledge hang. Use timed ledge rolls or Hax Dash resets (ledge-dash waveland back) to force Clairen onstage into 30+ frames of landing lag, converted into guaranteed Tipper F-Strong or D-Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay)).",
-    "throws": {
-      "uthrow": {
-        "noDi": [
-          {
-            "move": "U-Tilt",
-            "pct": "0–45%",
-            "note": "Free sour or tipper juggle starter"
-          },
-          {
-            "move": "U-Air",
-            "pct": "40–95%",
-            "note": "Full-hop tipper U-Air chain"
-          },
-          {
-            "move": "Tipper F-Air",
-            "pct": "75–110%",
-            "note": "Leads to corner carry / edgeguard"
-          }
-        ],
-        "in": [
-          {
-            "move": "Tipper U-Tilt",
-            "pct": "0–55%",
-            "note": "Pivot U-Tilt hits tipper cleanly"
-          },
-          {
-            "move": "Tipper U-Air",
-            "pct": "50–105%",
-            "note": "Immediate jump catches DI In"
-          },
-          {
-            "move": "Tipper B-Air",
-            "pct": "85–120%",
-            "note": "RAR tipper kill near side BZ"
-          }
-        ],
-        "out": [
-          {
-            "move": "D-Tilt",
-            "pct": "0–35%",
-            "note": "Dash forward tipper D-Tilt extension"
-          },
-          {
-            "move": "F-Air",
-            "pct": "35–85%",
-            "note": "Dash jump catches drift away"
-          },
-          {
-            "move": "N-Air",
-            "pct": "20–70%",
-            "note": "Keeps corner pressure intact"
-          }
-        ]
-      },
-      "bthrow": {
-        "noDi": [
-          {
-            "move": "D-Atk",
-            "pct": "0–30%",
-            "note": "Tech chase setup on flat stage"
-          },
-          {
-            "move": "Tipper F-Tilt",
-            "pct": "55–95%",
-            "note": "Dash back-out spacing at ledge"
-          },
-          {
-            "move": "Tipper F-Strong",
-            "pct": "80–115%",
-            "note": "True punish if opponent misses DI"
-          }
-        ],
-        "in": [
-          {
-            "move": "U-Tilt",
-            "pct": "0–50%",
-            "note": "Turnaround U-Tilt catches DI In"
-          },
-          {
-            "move": "Tipper F-Strong",
-            "pct": "70–105%",
-            "note": "Step back + tipper F-Strong kills"
-          },
-          {
-            "move": "Tipper U-Strong",
-            "pct": "95–125%",
-            "note": "Clean anti-air kill read"
-          }
-        ],
-        "out": [
-          {
-            "move": "F-Spec",
-            "pct": "40–75%",
-            "note": "Burst chase into offstage position"
-          },
-          {
-            "move": "Tipper B-Air",
-            "pct": "75–110%",
-            "note": "Dash RAR catches away drift at ledge"
-          }
-        ]
-      },
-      "fthrow": {
-        "noDi": [
-          {
-            "move": "D-Tilt",
-            "pct": "0–35%",
-            "note": "Dash forward tech-chase starter"
-          },
-          {
-            "move": "Tipper F-Tilt",
-            "pct": "50–90%",
-            "note": "Sends straight offstage"
-          },
-          {
-            "move": "Tipper F-Strong",
-            "pct": "85–120%",
-            "note": "Punishes lazy neutral DI"
-          }
-        ],
-        "in": [
-          {
-            "move": "Tipper U-Tilt",
-            "pct": "0–50%",
-            "note": "Instant step-in tipper stun"
-          },
-          {
-            "move": "Tipper F-Strong",
-            "pct": "75–110%",
-            "note": "Micro-step back into tipper sweetspot"
-          }
-        ],
-        "out": [
-          {
-            "move": "F-Air",
-            "pct": "35–80%",
-            "note": "Dash jump F-Air pushes offstage"
-          },
-          {
-            "move": "Tipper D-Air",
-            "pct": "70–105%",
-            "note": "Offstage spike read at ledge"
-          }
-        ]
-      },
-      "spummel": {
-        "noDi": [
-          {
-            "move": "Tipper F-Strong",
-            "pct": "75–120%",
-            "note": "Raw tipper kill off special pummel break"
-          },
-          {
-            "move": "Tipper U-Tilt",
-            "pct": "0–65%",
-            "note": "Starts full pillar combo"
-          }
-        ],
-        "in": [
-          {
-            "move": "Tipper U-Strong",
-            "pct": "85–125%",
-            "note": "Instant vertical confirm"
-          },
-          {
-            "move": "Grab",
-            "pct": "0–45%",
-            "note": "Re-grab loop if they hold shield/in"
-          }
-        ],
-        "out": [
-          {
-            "move": "Tipper F-Tilt",
-            "pct": "45–95%",
-            "note": "Reaches drifting opponent cleanly"
-          },
-          {
-            "move": "F-Air",
-            "pct": "25–75%",
-            "note": "Follows drift into corner"
-          }
-        ]
-      }
-    },
-    "routes": [
-      {
-        "title": "Bread & Butter Tipper Pillar",
-        "seq": [
-          "D-Tilt",
-          "Tipper U-Tilt",
-          "N-Air",
-          "Tipper F-Air"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "Tipper U-Air",
-              "Tipper U-Strong"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "F-Air",
-              "Tipper B-Air"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "Grab",
-              "U-Throw"
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Sour Aerial Confirm (Kill Window 75–110%)",
-        "seq": [
-          "N-Air",
-          "Tipper F-Strong"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "Tipper U-Strong"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "Tipper F-Tilt",
-              "F-Spec"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "D-Tilt",
-              "Grab"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "disadvantage": [
-    {
-      "threat": "F-Throw / B-Throw Tipper F-Strong 50-50",
-      "chain": [
-        "Grab",
-        "F-Throw",
-        "Tipper F-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "0–50%",
-          "l": "out",
-          "r": "down",
-          "rule": "DI Out + ASDI Down to force tech-chase instead of direct U-Tilt juggle. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
-        },
-        {
-          "pct": "50–85%",
-          "l": "down-out",
-          "r": "out",
-          "rule": "DI Down-Out + SSDI Out to slip past grounded tipper F-Tilt/F-Strong range. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
-        },
-        {
-          "pct": "85%+",
-          "l": "up-in",
-          "r": "in",
-          "rule": "Survival DI Up-In on tipper F-Strong; mix throw DI so she whiffs the sweetspot. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Tipper U-Tilt -> U-Air / F-Strong Juggle",
-      "chain": [
-        "Tipper U-Tilt",
-        "U-Air",
-        "Tipper F-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "0–45%",
-          "l": "out",
-          "r": "down-out",
-          "rule": "DI Out + ASDI Down-Out to land fast and tech away from center. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
-        },
-        {
-          "pct": "45–90%",
-          "l": "out",
-          "r": "out",
-          "rule": "Full DI Out to escape second tipper U-Air; save double jump until drift clears sword. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
-        },
-        {
-          "pct": "90%+",
-          "l": "down-out",
-          "r": "out",
-          "rule": "DI Down-Out against horizontal finishers, or switch Up-In if she commits to U-Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Ledge Tipper D-Air Spike / Edgeguard",
-      "chain": [
-        "F-Tilt",
-        "Tipper D-Air"
-      ],
-      "windows": [
-        {
-          "pct": "0–70%",
-          "l": "in",
-          "r": "in",
-          "rule": "DI In + ASDI In toward stage wall to tech walljump if clipped near ledge. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
-        },
-        {
-          "pct": "70%+",
-          "l": "up-in",
-          "r": "in",
-          "rule": "Max Up-In to preserve U-Spec angle; avoid panicking F-Spec directly into her shield. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
-        }
-      ]
-    }
-  ],
   "links": {
-    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay",
+    "dragdownCharacter": "https://dragdown.wiki/wiki/RoA2/Clairen",
     "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
-    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "dragdownClairenStrategy": "https://dragdown.wiki/wiki/RoA2/Clairen/Strategy",
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
-    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=clairen"
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=clairen",
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay"
   },
-  "drills": [
+  "moves": [
     {
-      "name": "Mirror Spacing & Sour Poke Wavedash OoS",
-      "type": "Defensive Reaction",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Set Clairen CPU to U-Tilt or D-Tilt on shield.",
-      "goal": "React to -11 sour U-Tilt with WD Forward OoS -> Shield to beat f6 Jab and confirm Grab.",
-      "notes": "Spaced tippers are safe; punish poor spacing into sword hilt."
+      "code": "Jab",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes"
     },
     {
-      "name": "Hax Dash / Ledge Roll Refresh vs Full Up-B",
-      "type": "Edgeguard Timing",
-      "difficulty": "Advanced",
-      "estTimeMin": 5,
-      "setup": "Practice from ledge drop vs Up-B recovery.",
-      "goal": "Time ledge roll or Hax Dash waveland back onto stage to force 30f landing lag into Tipper F-Strong.",
-      "notes": "Full Up-B wide arc beats passive ledge hanging."
+      "code": "F-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_2"
+    },
+    {
+      "code": "U-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_3"
+    },
+    {
+      "code": "D-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_4"
+    },
+    {
+      "code": "D-Atk",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_5"
+    },
+    {
+      "code": "N-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_9"
+    },
+    {
+      "code": "F-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_10"
+    },
+    {
+      "code": "B-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_11"
+    },
+    {
+      "code": "U-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_12"
+    },
+    {
+      "code": "D-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_13"
+    },
+    {
+      "code": "N-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_14",
+      "label": "Laser Slice"
+    },
+    {
+      "code": "F-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_15",
+      "label": "Plasma Echo"
+    },
+    {
+      "code": "U-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_16",
+      "label": "Plasma Slash"
+    },
+    {
+      "code": "D-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_17",
+      "label": "Energy Field"
+    },
+    {
+      "code": "Grab",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_18"
+    },
+    {
+      "code": "Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_19"
+    },
+    {
+      "code": "S-Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_20"
+    },
+    {
+      "code": "F-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_21"
+    },
+    {
+      "code": "B-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_22"
+    },
+    {
+      "code": "U-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_23"
+    },
+    {
+      "code": "D-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_24"
+    },
+    {
+      "code": "F-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_6"
+    },
+    {
+      "code": "U-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_7"
+    },
+    {
+      "code": "D-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Clairen#tabber-Hitboxes_8"
     }
-  ]
+  ],
+  "diChecks": [],
+  "throws": {
+    "source": {
+      "category": "sheet",
+      "label": "Community Throw Routes Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+      "patch": "1.6.0"
+    },
+    "uthrow": {
+      "noDi": [
+        {
+          "move": "U-Tilt",
+          "pct": "0–45%",
+          "note": "Free sour or tipper juggle starter"
+        },
+        {
+          "move": "U-Air",
+          "pct": "40–95%",
+          "note": "Full-hop tipper U-Air chain"
+        },
+        {
+          "move": "Tipper F-Air",
+          "pct": "75–110%",
+          "note": "Leads to corner carry / edgeguard"
+        }
+      ],
+      "in": [
+        {
+          "move": "Tipper U-Tilt",
+          "pct": "0–55%",
+          "note": "Pivot U-Tilt hits tipper cleanly"
+        },
+        {
+          "move": "Tipper U-Air",
+          "pct": "50–105%",
+          "note": "Immediate jump catches DI In"
+        },
+        {
+          "move": "Tipper B-Air",
+          "pct": "85–120%",
+          "note": "RAR tipper kill near side BZ"
+        }
+      ],
+      "out": [
+        {
+          "move": "D-Tilt",
+          "pct": "0–35%",
+          "note": "Dash forward tipper D-Tilt extension"
+        },
+        {
+          "move": "F-Air",
+          "pct": "35–85%",
+          "note": "Dash jump catches drift away"
+        },
+        {
+          "move": "N-Air",
+          "pct": "20–70%",
+          "note": "Keeps corner pressure intact"
+        }
+      ]
+    },
+    "bthrow": {
+      "noDi": [
+        {
+          "move": "D-Atk",
+          "pct": "0–30%",
+          "note": "Tech chase setup on flat stage"
+        },
+        {
+          "move": "Tipper F-Tilt",
+          "pct": "55–95%",
+          "note": "Dash back-out spacing at ledge"
+        },
+        {
+          "move": "Tipper F-Strong",
+          "pct": "80–115%",
+          "note": "True punish if opponent misses DI"
+        }
+      ],
+      "in": [
+        {
+          "move": "U-Tilt",
+          "pct": "0–50%",
+          "note": "Turnaround U-Tilt catches DI In"
+        },
+        {
+          "move": "Tipper F-Strong",
+          "pct": "70–105%",
+          "note": "Step back + tipper F-Strong kills"
+        },
+        {
+          "move": "Tipper U-Strong",
+          "pct": "95–125%",
+          "note": "Clean anti-air kill read"
+        }
+      ],
+      "out": [
+        {
+          "move": "F-Spec",
+          "pct": "40–75%",
+          "note": "Burst chase into offstage position"
+        },
+        {
+          "move": "Tipper B-Air",
+          "pct": "75–110%",
+          "note": "Dash RAR catches away drift at ledge"
+        }
+      ]
+    },
+    "fthrow": {
+      "noDi": [
+        {
+          "move": "D-Tilt",
+          "pct": "0–35%",
+          "note": "Dash forward tech-chase starter"
+        },
+        {
+          "move": "Tipper F-Tilt",
+          "pct": "50–90%",
+          "note": "Sends straight offstage"
+        },
+        {
+          "move": "Tipper F-Strong",
+          "pct": "85–120%",
+          "note": "Punishes lazy neutral DI"
+        }
+      ],
+      "in": [
+        {
+          "move": "Tipper U-Tilt",
+          "pct": "0–50%",
+          "note": "Instant step-in tipper stun"
+        },
+        {
+          "move": "Tipper F-Strong",
+          "pct": "75–110%",
+          "note": "Micro-step back into tipper sweetspot"
+        }
+      ],
+      "out": [
+        {
+          "move": "F-Air",
+          "pct": "35–80%",
+          "note": "Dash jump F-Air pushes offstage"
+        },
+        {
+          "move": "Tipper D-Air",
+          "pct": "70–105%",
+          "note": "Offstage spike read at ledge"
+        }
+      ]
+    },
+    "spummel": {
+      "noDi": [
+        {
+          "move": "Tipper F-Strong",
+          "pct": "75–120%",
+          "note": "Raw tipper kill off special pummel break"
+        },
+        {
+          "move": "Tipper U-Tilt",
+          "pct": "0–65%",
+          "note": "Starts full pillar combo"
+        }
+      ],
+      "in": [
+        {
+          "move": "Tipper U-Strong",
+          "pct": "85–125%",
+          "note": "Instant vertical confirm"
+        },
+        {
+          "move": "Grab",
+          "pct": "0–45%",
+          "note": "Re-grab loop if they hold shield/in"
+        }
+      ],
+      "out": [
+        {
+          "move": "Tipper F-Tilt",
+          "pct": "45–95%",
+          "note": "Reaches drifting opponent cleanly"
+        },
+        {
+          "move": "F-Air",
+          "pct": "25–75%",
+          "note": "Follows drift into corner"
+        }
+      ]
+    }
+  },
+  "combos": [],
+  "drills": [],
+  "oos": [
+    {
+      "move": "D-Atk",
+      "safety": "-26",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Explode on block every time; crossup goes straight into WD D-Strong."
+    },
+    {
+      "move": "F-Spec",
+      "safety": "-28",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Massive endlag if clipped on shield–turn around WD F-Strong for stocks."
+    },
+    {
+      "move": "F-Strong",
+      "safety": "-25",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "At max tipper pushback, WD Grab/U-Tilt reaches cleanly; close hit gets F-Strong."
+    },
+    {
+      "move": "D-Strong",
+      "safety": "-22",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Wait for both front and back hits before releasing shield, then WD in."
+    },
+    {
+      "move": "N-Spec",
+      "safety": "-23",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Uncharged NS1 on close block is guaranteed WD U-Tilt or WD D-Strong."
+    },
+    {
+      "move": "F-Tilt",
+      "safety": "-17",
+      "punishes": [
+        "Shield Grab"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Only Shield Grab if spaced poorly inside sword hilt; spaced tipper is safe vs WD."
+    },
+    {
+      "move": "U-Spec",
+      "safety": "-30",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Landed on stage = full charge F-Strong punish."
+    }
+  ],
+  "stageBans": []
 }

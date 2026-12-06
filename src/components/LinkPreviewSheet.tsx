@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, ExternalLink, FileSpreadsheet, Play, Shield, X } from 'lucide-react';
+import { SOURCE_CATEGORY_META } from './SourceBadge';
 import { classifyLinkSource } from '../lib/markdownLinks';
 import { useLabStore } from '../store/useLabStore';
 import type { LinkAnchorRect } from '../types/matchup';
@@ -359,16 +360,42 @@ export function LinkPreviewSheet() {
             compact ? 'p-3.5 space-y-3' : 'p-4 space-y-3.5'
           } overflow-y-auto thin-scroll`}
         >
-          {/* Source Name & Domain Pill */}
+          {/* Source Name, Category & Patch Pills */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/30 max-w-full">
               <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" aria-hidden="true" />
               <span className="truncate">{providerPill}</span>
             </span>
-            <span className="text-[10.5px] font-mono text-slate-400 truncate">
-              {meta.sourceType}
-            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {active.category && (
+                <span className="text-[10.5px] font-mono font-bold px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-200">
+                  {SOURCE_CATEGORY_META[active.category].badge}
+                </span>
+              )}
+              {active.patch && (
+                <span className="text-[10.5px] font-mono font-bold px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/35 text-amber-200 tabular-nums">
+                  Patch {active.patch}
+                </span>
+              )}
+              {!active.category && (
+                <span className="text-[10.5px] font-mono text-slate-400 truncate">
+                  {meta.sourceType}
+                </span>
+              )}
+            </div>
           </div>
+
+          {(active.author || active.authorRank) && (
+            <div className="text-[11px] font-mono text-slate-300 flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800/80">
+              <span className="text-slate-400">Credit:</span>
+              <span className="font-bold text-slate-100">{active.author || 'Community'}</span>
+              {active.authorRank && (
+                <span className="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-200 border border-cyan-500/35 text-[10px]">
+                  {active.authorRank}
+                </span>
+              )}
+            </div>
+          )}
 
           {/* Rule Context */}
           {(active.contextTitle || active.contextExcerpt) && (

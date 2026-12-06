@@ -1,0 +1,210 @@
+{
+  "absa": {
+    "mu_removed": "+1",
+    "quarantined_throws": [
+      {
+        "throw": "spummel",
+        "di": "out",
+        "move": "Tipper U-Air",
+        "pct": "0–~80%",
+        "note": "Special Pummel -> U-Throw DI Out (purples at 53% from Godai ground)."
+      }
+    ]
+  },
+  "burnette": {
+    "mu_removed": "TBD",
+    "quarantined_throws": [
+      {
+        "throw": "uthrow",
+        "di": "noDi",
+        "move": "TBD",
+        "pct": "TBD",
+        "note": "New in Patch 1.8.0 – start with standard Weight ~92 fastfaller U-Throw -> B-Air/U-Air/NS1 routes."
+      },
+      {
+        "throw": "uthrow",
+        "di": "in",
+        "move": "TBD",
+        "pct": "TBD",
+        "note": "New in Patch 1.8.0 – start with standard Weight ~92 fastfaller U-Throw -> B-Air/U-Air/NS1 routes."
+      },
+      {
+        "throw": "uthrow",
+        "di": "out",
+        "move": "TBD",
+        "pct": "TBD",
+        "note": "New in Patch 1.8.0 – start with standard Weight ~92 fastfaller U-Throw -> B-Air/U-Air/NS1 routes."
+      },
+      {
+        "throw": "bthrow",
+        "di": "noDi",
+        "move": "TBD",
+        "pct": "TBD",
+        "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
+      },
+      {
+        "throw": "bthrow",
+        "di": "in",
+        "move": "TBD",
+        "pct": "TBD",
+        "note": "New in Patch 1.8.0 – start with standard Weight ~92 fastfaller B-Throw/F-Throw DI In -> F-Strong routes."
+      },
+      {
+        "throw": "bthrow",
+        "di": "out",
+        "move": "TBD",
+        "pct": "TBD",
+        "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
+      },
+      {
+        "throw": "fthrow",
+        "di": "noDi",
+        "move": "TBD",
+        "pct": "TBD",
+        "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
+      },
+      {
+        "throw": "fthrow",
+        "di": "in",
+        "move": "TBD",
+        "pct": "TBD",
+        "note": "New in Patch 1.8.0 – start with standard Weight ~92 fastfaller B-Throw/F-Throw DI In -> F-Strong routes."
+      },
+      {
+        "throw": "fthrow",
+        "di": "out",
+        "move": "TBD",
+        "pct": "TBD",
+        "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
+      },
+      {
+        "throw": "spummel",
+        "di": "noDi",
+        "move": "TBD",
+        "pct": "TBD",
+        "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
+      },
+      {
+        "throw": "spummel",
+        "di": "in",
+        "move": "TBD",
+        "pct": "TBD",
+        "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
+      },
+      {
+        "throw": "spummel",
+        "di": "out",
+        "move": "TBD",
+        "pct": "TBD",
+        "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
+      }
+    ],
+    "quarantined_oos": [
+      {
+        "move": "TBD",
+        "safety": "TBD",
+        "punishes": [
+          "WD OoS"
+        ],
+        "note": "New in – lab laggy D-Attack Power Dunk, F-Strong, and whiffs in Training Mode. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
+      }
+    ]
+  },
+  "clairen": {
+    "mu_removed": "0"
+  },
+  "etalus": {
+    "mu_removed": "+1"
+  },
+  "fleet": {
+    "mu_removed": "+1",
+    "quarantined_throws": [
+      {
+        "throw": "bthrow",
+        "di": "in",
+        "move": "Tipper F-Strong",
+        "pct": "~70%+",
+        "note": "Rely on B-Throw/F-Throw DI In -> F-Strong near ledge past ~70%."
+      },
+      {
+        "throw": "fthrow",
+        "di": "in",
+        "move": "Tipper F-Strong",
+        "pct": "~70%+",
+        "note": "Rely on B-Throw/F-Throw DI In -> F-Strong near ledge past ~70%."
+      },
+      {
+        "throw": "spummel",
+        "di": "out",
+        "move": "Tipper U-Air",
+        "pct": "0–~105%",
+        "note": "Special Pummel -> U-Throw DI Out (purples at 67% from Godai ground)."
+      }
+    ]
+  },
+  "forsburn": {
+    "mu_removed": "-1"
+  },
+  "galvan": {
+    "mu_removed": "0"
+  },
+  "gouie": {
+    "mu_removed": "+1"
+  },
+  "kragg": {
+    "mu_removed": "+1"
+  },
+  "la-reina": {
+    "mu_removed": "0"
+  },
+  "loxodont": {
+    "mu_removed": "-1",
+    "quarantined_stage_ban_draft": {
+      "id": "gd",
+      "score": 3,
+      "ban": true,
+      "cl": "Clean spacing floor to bait axe pokes and avoid horizontal scrap.",
+      "opp": "Primary Ban: Low 240-unit platforms allow Loxodont to cover all tech options beneath plat with U-Strong on reaction; lowest starter ceiling (2030) deletes Clairen early."
+    }
+  },
+  "maypul": {
+    "mu_removed": "0"
+  },
+  "olympia": {
+    "mu_removed": "+1"
+  },
+  "orcane": {
+    "mu_removed": "-1"
+  },
+  "ranno": {
+    "mu_removed": "0"
+  },
+  "slade": {
+    "mu_removed": "0",
+    "quarantined_oos": [
+      {
+        "move": "TBD",
+        "safety": "TBD",
+        "punishes": [
+          "WD OoS"
+        ],
+        "note": "Dragdown flags D-Tilt, Dash Attack, D-Strong, and U-Special as unsafe on shield. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
+      }
+    ]
+  },
+  "wrastor": {
+    "mu_removed": "+2",
+    "quarantined_throws": [
+      {
+        "throw": "spummel",
+        "di": "out",
+        "move": "Tipper U-Air",
+        "pct": "0–~115%",
+        "note": "S-Pummel U-Throw DI Out (purples at 66% on Godai ground!)."
+      }
+    ]
+  },
+  "zetterburn": {
+    "mu_removed": "0"
+  }
+}

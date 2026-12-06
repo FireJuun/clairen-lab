@@ -3,245 +3,155 @@
   "code": "LO",
   "name": "Loxodont",
   "elem": "Fire",
-  "mu": "-1",
   "wt": 110,
   "fall": 21,
   "ff": 28,
   "run": 15,
-  "phoneCard": {
-    "n": "Avoid horizontal scrap against Jab 1 / F-Air / B-Air; abuse vertical platform sharking (U-Tilt/U-Air) and waveland tech-chases!",
-    "k": "Parry/Pummel wipes Molten charges; punish raw axe whiffs with WD Strong; edgeguard linear recoveries with lingering B-Air.",
-    "s": "Exact U-Throw DI: 0–40% Mix, 50–80% DI In (not back-to-ledge), 80–110% DI In -> snap survival In on RAR B-Air, 120%+ Always DI In!"
+  "physicsSource": {
+    "category": "dragdown",
+    "label": "Dragdown · Loxodont",
+    "url": "https://dragdown.wiki/wiki/RoA2/Loxodont"
   },
-  "specials": {
-    "ns": "N-Spec (Meatball / Boulder): Hitting Meatball reflects it; NFZ deletes Meatball (past f6) AND Lava Pools! Stepping on Lava clears it. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))",
-    "fs": "F-Spec & Patches –Jab 1 sour 4->3 & Jab 2 startup 3->4 (timed shield-grab beats poorly-spaced Jab 1 even if Jab 2 is buffered!); D-Tilt sour 12->10; shorter DACUS (0.7->0.6); standing grab buffed & F-Tilt sweet pushback normalized (->, ). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))",
-    "us": "U-Spec: 4 \"Lox Killers\" – 1) Ledgehog (force onstage slam -> huge punish), 2) Parry slam (wipes all Molten Charges!), 3) Aerial OoS (N-Air/B-Air), 4) CC low-% clip. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))",
-    "ds": "D-Spec (Magma / Eruption): Parrying wipes ALL 3 Molten Charges; Pummeling removes 1. Steeper D-Special Lv2/3 (70\u00b0); wait out charged offstage D-Special Eruption. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))"
+  "links": {
+    "dragdownCharacter": "https://dragdown.wiki/wiki/RoA2/Loxodont",
+    "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
+    "dragdownClairenStrategy": "https://dragdown.wiki/wiki/RoA2/Clairen/Strategy",
+    "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+    "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=loxodont",
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay"
   },
-  "stages": [
+  "moves": [
     {
-      "id": "af",
-      "score": 9,
-      "ban": false,
-      "cl": "Top pick: open floor with fewer low-plat traps maximizes out-maneuvering his 15 run / 0.53 air accel.",
-      "opp": "Platforms still let Lox threaten occasional U-Air juggles."
+      "code": "Jab",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes"
     },
     {
-      "id": "gd",
-      "score": 3,
-      "ban": true,
-      "cl": "Clean spacing floor to bait axe pokes and avoid horizontal scrap.",
-      "opp": "Primary Ban: Low 240-unit platforms allow Loxodont to cover all tech options beneath plat with U-Strong on reaction; lowest starter ceiling (2030) deletes Clairen early."
+      "code": "F-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_2"
     },
     {
-      "id": "hd",
-      "score": 4,
-      "ban": true,
-      "cl": "Compact stage only helps if you hold permanent corner control.",
-      "opp": "Avoid: Low-plat tech traps heavily favor Loxodont axe coverage."
+      "code": "U-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_3"
     },
     {
-      "id": "jv",
-      "score": 8,
-      "ban": false,
-      "cl": "Open floor makes baiting axe pokes and reflecting Meatball clean.",
-      "opp": "No top platform makes escaping U-Throw chains rely strictly on crisp DI."
+      "code": "D-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_4"
     },
     {
-      "id": "mr",
-      "score": 9,
-      "ban": false,
-      "cl": "Top pick: open floor with fewer low plats forces sluggish 15 run / 0.53 air accel to overcommit.",
-      "opp": "Lox struggles to trap Clairen without giving up center stage."
+      "code": "D-Atk",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_5"
     },
     {
-      "id": "fc",
-      "score": 3,
-      "ban": true,
-      "cl": "Only viable if NFZ keeps Lava permanently erased.",
-      "opp": "Avoid: Fire Capital favors Lox Lava control and low-plat tech traps."
+      "code": "N-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_9"
     },
     {
-      "id": "hh",
-      "score": 7,
-      "ban": false,
-      "cl": "Unchanged wide side BZ extends survival against Molten B-Air/F-Strong.",
-      "opp": "High side platforms give Lox recovery mixups."
+      "code": "F-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_10"
     },
     {
-      "id": "mp",
-      "score": 3,
-      "ban": true,
-      "cl": "Short distance to offstage Lox Killers.",
-      "opp": "Avoid: Low-plat tech traps and tight side BZs heavily favor Loxodont."
+      "code": "B-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_11"
     },
     {
-      "id": "rw",
-      "score": 7,
-      "ban": false,
-      "cl": "Open floor with zero low platforms limits tech traps.",
-      "opp": "High ceiling drags out vertical kills against Wt 110."
+      "code": "U-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_12"
     },
     {
-      "id": "tp",
-      "score": 7,
-      "ban": false,
-      "cl": "Wide unchanged side BZ and open air blunt horizontal axe kills.",
-      "opp": "Harder to kill Wt 110 off the top–lean on offstage Lox Killers."
+      "code": "D-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_13"
+    },
+    {
+      "code": "N-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_14",
+      "label": "Molten Boulder"
+    },
+    {
+      "code": "F-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_15",
+      "label": "Stampede"
+    },
+    {
+      "code": "U-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_16",
+      "label": "Sky Scorcher"
+    },
+    {
+      "code": "D-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_17",
+      "label": "Eruption"
+    },
+    {
+      "code": "Grab",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_18"
+    },
+    {
+      "code": "Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_19"
+    },
+    {
+      "code": "S-Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_20"
+    },
+    {
+      "code": "F-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_21"
+    },
+    {
+      "code": "B-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_22"
+    },
+    {
+      "code": "U-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_23"
+    },
+    {
+      "code": "D-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_24"
+    },
+    {
+      "code": "F-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_6"
+    },
+    {
+      "code": "U-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_7"
+    },
+    {
+      "code": "D-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Loxodont#tabber-Hitboxes_8"
     }
   ],
-  "neutral": {
-    "plan": "Do NOT contest Loxodont horizontally with stationary grounded pokes–his Jab 1, F-Air, and B-Air will beat or trade favorably with Clairen's sword. Instead, utilize Clairen's superior mobility for vertical platform sharking (U-Tilt/U-Air) and waveland tech-chases, keeping outside his axe sweep. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay)).",
-    "nfz": "NFZ deletes Meatball (past f6) AND Lava Pools! Stepping on Lava clears it. Parrying wipes ALL 3 Molten Charges; Pummeling removes 1.",
-    "avoidApp": [
-      "Whiffing inside his huge Grab range.",
-      "Jumping recklessly into U-Tilt, F-Air, or magma U-Strong.",
-      "Contesting horizontally with stationary pokes against Jab 1 / F-Air / B-Air sweeps."
-    ],
-    "avoidDef": [
-      "Shielding on Lava.",
-      "Holding the same horizontal direction through U-Throw -> RAR B-Air at 80–110% (snap survival In on B-Air!)."
-    ],
-    "tools": [
-      "Shield Grab",
-      "Floorhug",
-      "Parry",
-      "D-Spec",
-      "Pummel",
-      "WD OoS"
-    ],
-    "oos": [
-      {
-        "move": "F-Tilt",
-        "safety": "-23 to -20",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong"
-        ],
-        "note": "F-Tilt 2 – Not punishable at max range. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "F-Strong",
-        "safety": "-25 to -22",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "All 4 (assuming no Magma charge). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "U-Strong",
-        "safety": "-23 to -20",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong"
-        ],
-        "note": "No WD F-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "D-Spec",
-        "safety": "-23 to -21",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong"
-        ],
-        "note": "D-Special 1 (D-Strong TBD; plus bad Jab 1 timed Shield Grab). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      }
-    ]
-  },
-  "advantage": {
-    "plan": "Heavy Floaty (Wt 110 / Fall 21 / Grav ): Chain Tipper N-Air/F-Air into Grab (Pummel to strip Magma!) and force him offstage. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
-    "edgeguard": "4 \"Lox Killers\" vs. U-Special: 1) Ledgehog (force onstage slam -> huge punish), 2) Parry slam (wipes all Molten Charges!), 3) Aerial OoS (N-Air/B-Air), 4) CC low-% clip. Wait out charged offstage D-Special Eruption. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay)).",
-    "throws": {
-      "uthrow": {
-        "noDi": [],
-        "in": [],
-        "out": [
-          {
-            "move": "NS1",
-            "pct": "15–33%",
-            "note": "sh NS1 neutral 15–33% (U-Throw DI Out 15–33%)"
-          },
-          {
-            "move": "NS1",
-            "pct": "16%",
-            "note": "sh NS1 up 16%"
-          }
-        ]
-      },
-      "bthrow": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      },
-      "fthrow": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      },
-      "spummel": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      }
-    },
-    "routes": [
-      {
-        "title": "Maddie/Landon Up-Throw Juggle (50% DI In)",
-        "startPct": "50%",
-        "di": "In",
-        "difficulty": "Core",
-        "seq": [
-          "Up Throw",
-          "Tipper U-Air",
-          "Tipper U-Strong"
-        ],
-        "video": "https://youtube.com/clip/UgkxRZOocDf7H24osHX92DhvmDoNXYfNVneM",
-        "notes": "True vertical cash-out on DI In; eliminates need for deep offstage chasing."
-      },
-      {
-        "title": "Up-Throw Offstage Extension (50% DI Away)",
-        "startPct": "50%",
-        "di": "Away",
-        "difficulty": "Core",
-        "seq": [
-          "Up Throw",
-          "NS1",
-          "N-Air",
-          "D-Air"
-        ],
-        "video": "https://youtube.com/clip/UgkxFcyPZfGzcnoKOsc6Sy2x6b16BQETnLtS",
-        "notes": "Sends Loxodont offstage into 4 'Lox Killers' edgeguard sequence."
-      },
-      {
-        "title": "Low-% Pillar Tech Chain (1% DI In)",
-        "startPct": "1%",
-        "di": "In",
-        "difficulty": "Advanced",
-        "seq": [
-          "Up Throw",
-          "B-Air",
-          "N-Air",
-          "U-Tilt",
-          "D-Air",
-          "U-Tilt",
-          "N-Air",
-          "U-Air"
-        ],
-        "video": "https://youtube.com/clip/Ugkxw4cJkvzv7wZCnPQLAQ9pxavcxZob_Bo-",
-        "notes": "Full pillar loop on heavy floaty physics before tumble threshold."
-      }
-    ]
-  },
-  "disadvantage": [
+  "diChecks": [
     {
-      "threat": "Loxodont U-Throw – 4-Window Exact DI Matrix",
+      "id": "lox-uthrow-rar-bair",
+      "threat": "Loxodont U-Throw → RAR B-Air",
+      "severity": "kill_check",
       "chain": [
         "Grab",
         "U-Throw",
@@ -249,74 +159,188 @@
       ],
       "windows": [
         {
-          "pct": "0–40% (Mix)",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Mix In & Away · R: Ready Escape – Both DIs yield fastfaller follow-ups; mix every grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))."
-        },
-        {
-          "pct": "50–80% (DI In)",
-          "l": "in",
-          "r": "neutral",
-          "rule": "L: DI In (unless back to ledge) · R: Watch B-Air – Hold In center stage; with back to ledge, B-Air sends you deep offstage. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))."
-        },
-        {
           "pct": "80–110% (Snap In!)",
           "l": "in",
           "r": "in",
-          "rule": "L: DI In -> Snap Survival In on B-Air! · R: Snap Fast – Sweetspot for U-Throw -> RAR B-Air; holding same horizontal direction kills you; snap stick IN toward stage on B-Air! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))."
+          "rule": "Hold DI In on U-Throw, then snap Left Stick In toward stage on RAR B-Air to survive. Holding the same horizontal direction through launch guarantees death."
+        }
+      ],
+      "source": {
+        "category": "top_player",
+        "label": "YouTube Clip · Loxodont U-Throw DI",
+        "url": "https://youtube.com/clip/Ugkx4C9YdlXbDgd1YJxRofXqLQ4gtIzH8k8V"
+      }
+    }
+  ],
+  "throws": {
+    "source": {
+      "category": "sheet",
+      "label": "Community Throw Routes Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+      "patch": "1.6.0"
+    },
+    "uthrow": {
+      "out": [
+        {
+          "move": "NS1",
+          "pct": "15–33%",
+          "note": "sh NS1 neutral 15–33% (U-Throw DI Out 15–33%)"
         },
         {
-          "pct": "120%+ (Always In)",
-          "l": "in",
-          "r": "neutral",
-          "rule": "L: Always DI In (watch ledge B-Throw) · R: Neutral – U-Throw -> B-Air kills anywhere on bad DI; always hold In. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "F-Tilt Mix & Magma Strongs",
-      "chain": [
-        "F-Tilt",
-        "F-Strong",
-        "U-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "All % · FH / Parry",
-          "l": "down",
-          "r": "down",
-          "rule": "L: Down (F-Tilt) · R: FH -> Shield / Parry – FH->Shield/Counterattack beats F-Tilt; Parrying Magma Strong wipes all Molten Charges. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))."
+          "move": "NS1",
+          "pct": "16%",
+          "note": "sh NS1 up 16%"
         }
       ]
     }
-  ],
-  "links": {
-    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay",
-    "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
-    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
-    "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
-    "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
-    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=loxodont"
   },
+  "combos": [
+    {
+      "id": "loxodont-combo-1-maddie-landon-up-throw-juggle-50-di-in",
+      "title": "Maddie/Landon Up-Throw Juggle (50% DI In)",
+      "seq": [
+        "U-Throw",
+        "Tipper U-Air",
+        "Tipper U-Strong"
+      ],
+      "isKillConfirm": true,
+      "source": {
+        "category": "top_player",
+        "label": "YouTube Clip · Maddie / Landon",
+        "url": "https://youtube.com/clip/UgkxRZOocDf7H24osHX92DhvmDoNXYfNVneM",
+        "author": "Maddie / Landon"
+      },
+      "startPct": "50%",
+      "di": "In",
+      "difficulty": "Core",
+      "notes": "True vertical cash-out on DI In; eliminates need for deep offstage chasing."
+    },
+    {
+      "id": "loxodont-combo-2-up-throw-offstage-extension-50-di-away",
+      "title": "Up-Throw Offstage Extension (50% DI Away)",
+      "seq": [
+        "U-Throw",
+        "NS1",
+        "N-Air",
+        "D-Air"
+      ],
+      "isKillConfirm": false,
+      "source": {
+        "category": "top_player",
+        "label": "YouTube Clip · Maddie / Landon",
+        "url": "https://youtube.com/clip/UgkxFcyPZfGzcnoKOsc6Sy2x6b16BQETnLtS",
+        "author": "Maddie / Landon"
+      },
+      "startPct": "50%",
+      "di": "Away",
+      "difficulty": "Core",
+      "notes": "Sends Loxodont offstage into 4 'Lox Killers' edgeguard sequence."
+    },
+    {
+      "id": "loxodont-combo-3-low-pillar-tech-chain-1-di-in",
+      "title": "Low-% Pillar Tech Chain (1% DI In)",
+      "seq": [
+        "U-Throw",
+        "B-Air",
+        "N-Air",
+        "U-Tilt",
+        "D-Air",
+        "U-Tilt",
+        "N-Air",
+        "U-Air"
+      ],
+      "isKillConfirm": false,
+      "source": {
+        "category": "top_player",
+        "label": "YouTube Clip · Maddie / Landon",
+        "url": "https://youtube.com/clip/Ugkxw4cJkvzv7wZCnPQLAQ9pxavcxZob_Bo-",
+        "author": "Maddie / Landon"
+      },
+      "startPct": "1%",
+      "di": "In",
+      "difficulty": "Advanced",
+      "notes": "Full pillar loop on heavy floaty physics before tumble threshold."
+    }
+  ],
   "drills": [
     {
+      "id": "loxodont-drill-1-loxodont-up-throw-4-window-di-reaction",
       "name": "Loxodont Up-Throw 4-Window DI Reaction",
       "type": "Defensive Reaction",
       "difficulty": "Core",
+      "source": {
+        "category": "top_player",
+        "label": "YouTube Clip · Matchup Drill",
+        "url": "https://youtube.com/clip/Ugkx4C9YdlXbDgd1YJxRofXqLQ4gtIzH8k8V"
+      },
       "estTimeMin": 5,
       "setup": "Set CPU to Grab -> Up-Throw at 80-110%.",
       "goal": "Hold DI In, then snap Left Stick In toward stage on RAR B-Air to survive.",
-      "notes": "Holding the same horizontal direction through launch guarantees death.",
-      "video": "https://youtube.com/clip/Ugkx4C9YdlXbDgd1YJxRofXqLQ4gtIzH8k8V"
+      "notes": "Holding the same horizontal direction through launch guarantees death."
+    }
+  ],
+  "oos": [
+    {
+      "move": "F-Tilt",
+      "safety": "-23 to -20",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "F-Tilt 2 – Not punishable at max range."
     },
     {
-      "name": "Shield-Grab Bad Jab 1 Timing",
-      "type": "Out of Shield",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Set Loxodont to Jab 1 -> Jab 2 on shield.",
-      "goal": "Shield-grab during the 4f gap between Jab 1 and Jab 2 on misspaced hits."
+      "move": "F-Strong",
+      "safety": "-25 to -22",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "All 4 (assuming no Magma charge)."
+    },
+    {
+      "move": "U-Strong",
+      "safety": "-23 to -20",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "No WD F-Strong."
+    },
+    {
+      "move": "D-Spec",
+      "safety": "-23 to -21",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "D-Special 1 (D-Strong TBD; plus bad Jab 1 timed Shield Grab)."
     }
-  ]
+  ],
+  "stageBans": []
 }

@@ -3,360 +3,256 @@
   "code": "OR",
   "name": "Orcane",
   "elem": "Water",
-  "mu": "-1",
   "wt": 95,
   "fall": 25,
   "ff": 28.9,
   "run": 19.8,
-  "phoneCard": {
-    "n": "Check slippery dash-dance with Frame 6 Jab & spaced D-Tilt; drop NFZ or Pummel on grab to instantly wipe Puddles across stage!",
-    "k": "Swat soft Up-B (puddleless Orcahop has ZERO hitbox!) with F-Air/B-Air or hold ledge; don't fish deep offstage with D-Air.",
-    "s": "ASDI Out on Bubble traps (cannot be teched and locks Parry for 10f; avoid SSDI); DI Out on D-Throw to escape Up-Strong confirms."
+  "physicsSource": {
+    "category": "dragdown",
+    "label": "Dragdown · Orcane",
+    "url": "https://dragdown.wiki/wiki/RoA2/Orcane"
   },
-  "specials": {
-    "ns": "N-Spec (Droplet / Puddle): Parry Droplet and drop NFZ (deletes Droplet AND Bubbles!). Pummeling Orcane destroys Puddle! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))",
-    "fs": "F-Spec (Swipe): Bait and punish reworked F-Special swipe endlag offstage and in midrange. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))",
-    "us": "U-Spec (Puddle Teleport / Orcahop): Holding Shield on U-Special (Orcahop) has NO hitbox and destroys Puddle ()–swing straight through it! Puddle Teleport is -41 to -28 on shield. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))",
-    "ds": "D-Spec (Bubbles) & Bubbles have 0 SSDI (hold pure Left-Stick DI + ASDI Out, do NOT mash SDI), cannot be teched, lock Parry 10f, and vanish if Orcane is hit. D-Tilt shield pushback halved (x0.5); standing grab buffed. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))"
-  },
-  "stages": [
-    {
-      "id": "af",
-      "score": 8,
-      "ban": false,
-      "cl": "Top pick: simpler layout limits 0.44 friction slideoffs and Orcaboost setups.",
-      "opp": "Puddle under side plats still needs Pummel clears."
-    },
-    {
-      "id": "gd",
-      "score": 9,
-      "ban": false,
-      "cl": "Top pick: simpler layout limits 0.44 friction slideoffs and gives clean open-air juggles.",
-      "opp": "Wide floor lets Orcane threaten Hydroplane Empowered Strongs if Puddle lives."
-    },
-    {
-      "id": "hd",
-      "score": 4,
-      "ban": true,
-      "cl": "Tight side BZs can score early corner tippers.",
-      "opp": "Avoid: Hodojo favors 0.44 friction platform slideoffs and Orcaboost."
-    },
-    {
-      "id": "jv",
-      "score": 7,
-      "ban": false,
-      "cl": "Open center helps keep Orcane off platforms during juggles.",
-      "opp": "Flat ground gives clean Hydroplane Strong runways."
-    },
-    {
-      "id": "mr",
-      "score": 7,
-      "ban": false,
-      "cl": "Open-air U-Tilt/U-Air juggles avoid platform slideoffs cleanly.",
-      "opp": "Long floor aids Puddle camping if you give up space."
-    },
-    {
-      "id": "fc",
-      "score": 5,
-      "ban": false,
-      "cl": "Shrunk side BZ helps corner kills.",
-      "opp": "Low platforms feed 0.44 friction slideoff escapes."
-    },
-    {
-      "id": "hh",
-      "score": 6,
-      "ban": false,
-      "cl": "Wide room to avoid active Puddle.",
-      "opp": "Unchanged wide side BZ extends Orcane survival."
-    },
-    {
-      "id": "mp",
-      "score": 3,
-      "ban": true,
-      "cl": "Short offstage distance for edgeguards.",
-      "opp": "Avoid: Merchant Port favors Orcane slideoffs, Orcaboost, and tight Bubble traps."
-    },
-    {
-      "id": "rw",
-      "score": 7,
-      "ban": false,
-      "cl": "Zero low platforms removes 0.44 friction slideoffs completely.",
-      "opp": "Open floor supports Hydroplane bursts across Puddle."
-    },
-    {
-      "id": "tp",
-      "score": 6,
-      "ban": false,
-      "cl": "High open airspace helps avoid Bubble walls.",
-      "opp": "Wide layout lets Orcane reset Puddle safely."
-    }
-  ],
-  "neutral": {
-    "plan": "Choke out point-blank range (inner D-Tilt, U-Tilt, N-Air, buffed Grab) with spaced tippers, Parry N-Special Droplet, and punish blocked D-Tilt ( x0.5 shield pushback!) and lean-forward F-Tilt (shield-grab cleanly). Utilize Frame 6 Jab as a premier grounded check against Orcane's low-profile burst approaches. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay)).",
-    "nfz": "NFZ deletes BOTH Droplet AND Bubbles! Combine NFZ with mandatory Pummels on every Grab to keep Puddle permanently off the stage.",
-    "avoidApp": [
-      "Running across active Puddle (feeds Hydroplane Empowered Strongs and Bubble Pop).",
-      "Disrespecting 0.44 friction Hydroplane bursts."
-    ],
-    "avoidDef": [
-      "Mashing Parry or SDI after hitting a Bubble (SSDI mult = 0, untechable, 10f Parry lockout–hold clean DI + ASDI Out instead).",
-      "Floorhugging inner D-Tilt sweetspot (tumbles super early–block & punish OoS)."
-    ],
-    "tools": [
-      "Jab",
-      "Tipper F-Tilt",
-      "Parry",
-      "D-Spec",
-      "Pummel",
-      "Shield Grab",
-      "WD OoS"
-    ],
-    "oos": [
-      {
-        "move": "D-Atk",
-        "safety": "-25 to -16",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "All 4 (early -25 to -23, late -23 to -16). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "F-Strong",
-        "safety": "-26 to -23",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "U-Strong",
-        "safety": "-26 to -21",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "All 4 (early -26 to -24, late -25 to -21). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "D-Strong",
-        "safety": "-38 to -35",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "U-Spec",
-        "safety": "-41 to -28",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "Puddle Teleport – All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      }
-    ]
-  },
-  "advantage": {
-    "plan": "Keep Him Off Platforms (Wt 95 / Fall 25): Open-air U-Tilt/U-Air juggles avoid 0.44 friction platform slideoffs. ALWAYS Pummel before throwing offstage to wipe Puddle! ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
-    "edgeguard": "Puddleless Up-B (Orcahop) has absolutely zero hitbox–swing freely with falling F-Air/B-Air or simply hold ledge to deny stage access. If puddle is placed, drop NFZ or grab and Pummel immediately to delete the puddle teleport target. Avoid deep D-Air fishing offstage. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay)).",
-    "throws": {
-      "uthrow": {
-        "noDi": [],
-        "in": [],
-        "out": [
-          {
-            "move": "F-Air",
-            "pct": "10–15%",
-            "note": "U-Throw DI Out (10–34%)"
-          },
-          {
-            "move": "NS1",
-            "pct": "15–34%",
-            "note": "sh NS1 neutral 15–34%"
-          }
-        ]
-      },
-      "bthrow": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      },
-      "fthrow": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      },
-      "spummel": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      }
-    },
-    "routes": [
-      {
-        "title": "Puddle-Wipe Grab & Open-Air Juggle (Wt 95 / Fall 25)",
-        "seq": [
-          "Grab",
-          "Pummel",
-          "U-Throw",
-          "F-Air",
-          "NS1"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "U-Tilt",
-              "Tipper U-Air"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "F-Air",
-              "NS1"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "Grab",
-              "Pummel"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "disadvantage": [
-    {
-      "threat": "Bubble Shield & Trap Lockout",
-      "chain": [
-        "Puddle D-Spec",
-        "Bubbles",
-        "U-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "All % · ASDI Out",
-          "l": "out",
-          "r": "out",
-          "rule": "L: Drift Out · R: ASDI Out – Bubbles cannot be ground or wall teched and lock Parry for 10 frames. Avoid SSDI; drift away immediately. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "D-Tilt Inner Sweetspot",
-      "chain": [
-        "D-Tilt",
-        "U-Air",
-        "B-Air"
-      ],
-      "windows": [
-        {
-          "pct": "Mid / High % · No FH",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Out (Mid/High %) · R: Do NOT FH Inner Hit – Tumbles super early; block & punish OoS ( x0.5 shield pushback!). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "U-Tilt / F-Tilt DI Trap",
-      "chain": [
-        "U-Tilt",
-        "F-Tilt"
-      ],
-      "windows": [
-        {
-          "pct": "U-Tilt (DI Out)",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Out (U-Tilt) · R: Shield-Grab F-Tilt – DI Out escapes U-Tilt chains cleanly. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
-        },
-        {
-          "pct": "F-Tilt (Up-In / Shield Grab)",
-          "l": "up-in",
-          "r": "neutral",
-          "rule": "L: Up-In (F-Tilt) · R: Shield-Grab F-Tilt – F-Tilt leans far forward; shield-grab cleanly on block. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "D-Throw Tech Chase",
-      "chain": [
-        "Grab",
-        "D-Throw",
-        "D-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Mix Techs",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Mix Rolls / TIP · R: Vary Tech Timing – Do not autopilot one tech option into D-Strong or regrab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "B-Air & N-Air Bounce",
-      "chain": [
-        "N-Air",
-        "B-Air"
-      ],
-      "windows": [
-        {
-          "pct": "N-Air Bounce (Down-Out)",
-          "l": "down-out",
-          "r": "neutral",
-          "rule": "L: Down-Out (N-Air) · R: Save DJ vs. Weak B-Air – Escape N-Air bounce chains cleanly and never panic-burn DJ offstage on weak B-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
-        },
-        {
-          "pct": "Strong B-Air (Up-In)",
-          "l": "up-in",
-          "r": "neutral",
-          "rule": "L: Up-In (B-Air) · R: Save DJ vs. Weak B-Air – Strong B-Air breaks FH early; snap Up-In on kill hits. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
-        }
-      ]
-    }
-  ],
   "links": {
-    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay",
+    "dragdownCharacter": "https://dragdown.wiki/wiki/RoA2/Orcane",
     "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
-    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "dragdownClairenStrategy": "https://dragdown.wiki/wiki/RoA2/Clairen/Strategy",
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
-    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=orcane"
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=orcane",
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay"
   },
-  "drills": [
+  "moves": [
     {
-      "name": "ASDI Out vs Bubble Strings",
-      "type": "Defensive Reaction",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Set Orcane to Bubble multihits.",
-      "goal": "Hold ASDI Out to pop out of 0 SSDI bubble strings before parry lockout."
+      "code": "Jab",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_2"
     },
     {
-      "name": "Pummel on Grab Puddle Wipe",
-      "type": "Advantage Execution",
-      "difficulty": "Core",
-      "estTimeMin": 3,
-      "setup": "Grab Orcane while Puddle is active.",
-      "goal": "Input regular Pummel immediately to delete Puddle from the stage."
+      "code": "F-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_3"
+    },
+    {
+      "code": "U-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_4"
+    },
+    {
+      "code": "D-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_5"
+    },
+    {
+      "code": "D-Atk",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_6"
+    },
+    {
+      "code": "N-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_10"
+    },
+    {
+      "code": "F-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_11"
+    },
+    {
+      "code": "B-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_12"
+    },
+    {
+      "code": "U-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_13"
+    },
+    {
+      "code": "D-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_14"
+    },
+    {
+      "code": "N-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_15",
+      "label": "Water Gun"
+    },
+    {
+      "code": "F-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_16",
+      "label": "Bouncing Whale"
+    },
+    {
+      "code": "U-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_17",
+      "label": "Waterport"
+    },
+    {
+      "code": "D-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_18",
+      "label": "Bubble Pillar"
+    },
+    {
+      "code": "Grab",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_19"
+    },
+    {
+      "code": "Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_20"
+    },
+    {
+      "code": "S-Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_21"
+    },
+    {
+      "code": "F-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_22"
+    },
+    {
+      "code": "B-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_23"
+    },
+    {
+      "code": "U-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_24"
+    },
+    {
+      "code": "D-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_25"
+    },
+    {
+      "code": "F-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_7"
+    },
+    {
+      "code": "U-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_8"
+    },
+    {
+      "code": "D-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Orcane#tabber-Hitboxes_9"
     }
-  ]
+  ],
+  "diChecks": [],
+  "throws": {
+    "source": {
+      "category": "sheet",
+      "label": "Community Throw Routes Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+      "patch": "1.6.0"
+    },
+    "uthrow": {
+      "out": [
+        {
+          "move": "F-Air",
+          "pct": "10–15%",
+          "note": "U-Throw DI Out (10–34%)"
+        },
+        {
+          "move": "NS1",
+          "pct": "15–34%",
+          "note": "sh NS1 neutral 15–34%"
+        }
+      ]
+    }
+  },
+  "combos": [],
+  "drills": [],
+  "oos": [
+    {
+      "move": "D-Atk",
+      "safety": "-25 to -16",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "All 4 (early -25 to -23, late -23 to -16)."
+    },
+    {
+      "move": "F-Strong",
+      "safety": "-26 to -23",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Full punish."
+    },
+    {
+      "move": "U-Strong",
+      "safety": "-26 to -21",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "All 4 (early -26 to -24, late -25 to -21)."
+    },
+    {
+      "move": "D-Strong",
+      "safety": "-38 to -35",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "All 4."
+    },
+    {
+      "move": "U-Spec",
+      "safety": "-41 to -28",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Puddle Teleport – All 4."
+    }
+  ],
+  "stageBans": []
 }

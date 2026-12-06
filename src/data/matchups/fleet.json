@@ -3,309 +3,230 @@
   "code": "FL",
   "name": "Fleet",
   "elem": "Air",
-  "mu": "+1",
   "wt": 85,
   "fall": 20.6,
   "ff": 24,
   "run": 17,
-  "phoneCard": {
-    "n": "Sword cuts her bow/arrows, but do not auto-Counter F-Special–Parry delayed arrows/tornado and hit Fleet to pass Wind Chime back!",
-    "k": "Grab is your #1 kill opener past ~70% (mix Special Pummel + throw 50/50); track her 1 Slow Fall and hold ledge invincibly vs. U-Special.",
-    "s": "Fleet's advantage & edgeguards on Clairen are lethal–DI Out U-Tilt (~13%+), vary offstage drift (never autopilot full-in), and buffer Wall Tech vs. D-Air."
+  "physicsSource": {
+    "category": "dragdown",
+    "label": "Dragdown · Fleet",
+    "url": "https://dragdown.wiki/wiki/RoA2/Fleet"
   },
-  "specials": {
-    "ns": "N-Spec (Wind Chime): Empowered arrows attach a 3-second countdown explosion; hitting Fleet transfers Wind Chime back to her! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))",
-    "fs": "F-Spec (Jet Stream Tornado): NFZ deletes F-Special arrow/tornado instantly. Hit tornado during its 5f pre-active window or Parry so she cannot Slow-Fall bounce over shield. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))",
-    "us": "U-Spec: Hold ledge invincibly to force U-Special onstage into heavy landing lag (Tipper F-Strong / Grab). Count her single Slow Fall (ISF f6, up to 60f; ledge does NOT restore it). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))",
-    "ds": "D-Spec & NFZ: Parry stuns Fleet on D-Special. NFZ deletes F-Spec, Getup Special, and B-Throw arrow instantly (F/U-Strong, D-Air, D-Special vanish after 3f; Ledge Special after 2f). increased Fleet's standing grab range. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))"
-  },
-  "stages": [
-    {
-      "id": "af",
-      "score": 8,
-      "ban": false,
-      "cl": "Compact / low-ceiling layout rewards early Grab -> F-Strong kills and limits tornado zoning.",
-      "opp": "Platforms still let Fleet set up U-Tilt -> U-Air juggles."
-    },
-    {
-      "id": "gd",
-      "score": 9,
-      "ban": false,
-      "cl": "Compact / low-ceiling stage ideal for early Grab -> Tipper F-Strong kills.",
-      "opp": "Top platform helps Fleet occasionally reset Slow Fall landings."
-    },
-    {
-      "id": "hd",
-      "score": 7,
-      "ban": false,
-      "cl": "Compact tri-plat rewards crowding Fleet's 17 run speed.",
-      "opp": "Platforms aid Fleet's explosive vertical U-Air / U-Strong advantage."
-    },
-    {
-      "id": "jv",
-      "score": 8,
-      "ban": false,
-      "cl": "Low ceiling and flat center help Clairen's disjoints cut her bow/arrows.",
-      "opp": "No top platform makes escaping Fleet juggles require crisp DI Out."
-    },
-    {
-      "id": "mr",
-      "score": 8,
-      "ban": false,
-      "cl": "Low ceiling accelerates Grab -> F-Strong and tipper confirms.",
-      "opp": "Long floor gives Fleet space to fire F-Special if unpressured."
-    },
-    {
-      "id": "fc",
-      "score": 4,
-      "ban": true,
-      "cl": "Low platforms offer occasional tipper follow-ups.",
-      "opp": "Avoid: Wide stage aids tornado zoning and lets Fleet play delayed arrow traps."
-    },
-    {
-      "id": "hh",
-      "score": 6,
-      "ban": false,
-      "cl": "Bi-plat neutral stays clean if you cut arrows with sword pokes.",
-      "opp": "Unchanged wide side BZ delays horizontal F-Strong kill percents."
-    },
-    {
-      "id": "mp",
-      "score": 8,
-      "ban": false,
-      "cl": "Compact floor and tight side BZ make ledge Grab -> F-Strong lethal past ~70%.",
-      "opp": "Fleet edgeguards on Clairen hit hard near tight blastzones."
-    },
-    {
-      "id": "rw",
-      "score": 7,
-      "ban": false,
-      "cl": "Open floor favors Clairen's midrange disjoints over Fleet's modest 17 run.",
-      "opp": "High ceiling delays vertical kills slightly."
-    },
-    {
-      "id": "tp",
-      "score": 5,
-      "ban": false,
-      "cl": "Disjoints still contest ISF N-Air well on platforms.",
-      "opp": "Wide unchanged side BZ and high platforms aid Slow Fall escapes."
-    }
-  ],
-  "neutral": {
-    "plan": "Own Midrange Without Getting Baited: Clairen wins neutral because disjoints beat Fleet's modest run (17), bow, and ISF N-Air. Good Fleets bait auto-Counter with whiffed F-Special–mix Parry (stuns Fleet on D-Special, reflects Wind Chime/Tornado), dash-under, and spaced pokes. Respect Fleet's increased standing grab range. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay)).",
-    "nfz": "NFZ deletes F-Special arrow/tornado, Getup Special, and B-Throw arrow instantly (F/U-Strong, D-Air, and D-Special vanish after 3f; Ledge Special after 2f). Never autopilot D-Spec Counter against obvious F-Special baits–mix Parry and dash-under.",
-    "avoidApp": [
-      "Auto-Countering whiffed F-Special baits instead of mixing Parry and dash-under.",
-      "Running into ISF N-Air or jumping into U-Tilt/F-Air anti-airs."
-    ],
-    "avoidDef": [
-      "Underestimating Fleet's explosive punish game once she gets in.",
-      "Floorhugging U-Tilt (~13%+) or holding pure inward drift offstage."
-    ],
-    "tools": [
-      "Grab",
-      "Parry",
-      "Tipper F-Tilt",
-      "D-Tilt",
-      "N-Air",
-      "WD OoS"
-    ],
-    "oos": [
-      {
-        "move": "D-Atk",
-        "safety": "-22 to -20",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong"
-        ],
-        "note": "No WD F-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "D-Strong",
-        "safety": "-24 to -12",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "Early portion of D-Strong is -24 to -22. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      }
-    ]
-  },
-  "advantage": {
-    "plan": "Floaty Cash-Out (Weight 85 / Grav 0.94): Long fastfaller juggles drop early–lean on Grab -> Special Pummel / F-Throw & B-Throw past ~70% (DI In dies to Tipper F-Strong near ledge) and tight Tipper N-Air 6 / F-Air 1 -> Grab / D-Strong / N-Special Lv2 confirms. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
-    "edgeguard": "Count her single Slow Fall (ISF active Frame 6, up to 60f; grabbing ledge does NOT restore it–must land onstage). Hold ledge invincibly to force U-Special onstage into heavy landing lag (Tipper F-Strong / Grab). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay)).",
-    "throws": {
-      "uthrow": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      },
-      "bthrow": {
-        "noDi": [],
-        "in": [
-          {
-            "move": "Tipper F-Strong",
-            "pct": "~70%+",
-            "note": "Rely on B-Throw/F-Throw DI In -> F-Strong near ledge past ~70%."
-          }
-        ],
-        "out": []
-      },
-      "fthrow": {
-        "noDi": [],
-        "in": [
-          {
-            "move": "Tipper F-Strong",
-            "pct": "~70%+",
-            "note": "Rely on B-Throw/F-Throw DI In -> F-Strong near ledge past ~70%."
-          }
-        ],
-        "out": []
-      },
-      "spummel": {
-        "noDi": [],
-        "in": [],
-        "out": [
-          {
-            "move": "Tipper U-Air",
-            "pct": "0–~105%",
-            "note": "Special Pummel -> U-Throw DI Out (purples at 67% from Godai ground)."
-          }
-        ]
-      }
-    },
-    "routes": [
-      {
-        "title": "Maddie/Landon Vertical Cash-Out (40% DI In)",
-        "startPct": "40%",
-        "di": "In",
-        "difficulty": "Core",
-        "seq": [
-          "Up Throw",
-          "U-Air",
-          "U-Strong"
-        ],
-        "video": "https://youtube.com/clip/UgkxUmIhYo8HbtEBCv5ngwlz8A_gHt4YUUf2",
-        "notes": "Direct kill confirm blunting Fleet's float recovery."
-      },
-      {
-        "title": "Floatie Platform Shark (25% No DI)",
-        "startPct": "25%",
-        "di": "None",
-        "difficulty": "Core",
-        "seq": [
-          "Up Throw",
-          "B-Air",
-          "NS1",
-          "D-Air",
-          "U-Tilt",
-          "U-Air"
-        ],
-        "video": "https://youtube.com/clip/Ugkxjl7OP_HDdInKyaQRnLgzcK-yy3MDuPkW",
-        "notes": "Platform tech-chase sequence."
-      }
-    ]
-  },
-  "disadvantage": [
-    {
-      "threat": "U-Tilt -> U-Air -> U-Strong",
-      "chain": [
-        "U-Tilt",
-        "U-Air",
-        "U-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "~13%+ · No FH",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Out Early · R: Do NOT Floorhug – U-Tilt beats FH ~13%+; DI Out immediately so Clairen's fastfall weight does not eat 40–50% vertical juggles. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "D-Throw / B-Throw 50/50",
-      "chain": [
-        "Grab",
-        "D-Throw",
-        "U-Air",
-        "U-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "D-Throw (DI Out)",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Out vs D-Throw · R: Hit Fleet to Pass Chime – D-Throw punishes DI In (U-Air -> U-Strong); vary throw DI and hit Fleet to pass Wind Chime back. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))."
-        },
-        {
-          "pct": "B-Throw (Mix In)",
-          "l": "in",
-          "r": "neutral",
-          "rule": "L: Mix In vs B-Throw · R: Hit Fleet to Pass Chime – B-Throw punishes DI Out (3 arrows + Chime); vary throw DI and hit Fleet to pass Wind Chime back. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "F-Special (Jet Stream Tornado)",
-      "chain": [
-        "F-Spec",
-        "N-Air",
-        "F-Air"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Parry / Hit 5f",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Away on Hit · R: Parry / Hit Early – Hit tornado during its 5f pre-active window or Parry so she cannot Slow-Fall bounce over shield. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Offstage D-Air Arrow & Edgeguards",
-      "chain": [
-        "F-Spec",
-        "D-Air",
-        "B-Air"
-      ],
-      "windows": [
-        {
-          "pct": "Offstage · Wall Tech",
-          "l": "up-in",
-          "r": "in",
-          "rule": "L: Vary Offstage Drift · R: Buffer Wall Tech – Never hold pure inward drift offstage (hands free D-Air/B-Air/F-Strong snipes); expect & wall-tech D-Air after F-Special. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))."
-        }
-      ]
-    }
-  ],
   "links": {
-    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay",
+    "dragdownCharacter": "https://dragdown.wiki/wiki/RoA2/Fleet",
     "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
-    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "dragdownClairenStrategy": "https://dragdown.wiki/wiki/RoA2/Clairen/Strategy",
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
-    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=fleet"
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=fleet",
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay"
   },
-  "drills": [
+  "moves": [
     {
-      "name": "Wind Chime Reversal Reaction",
-      "type": "Neutral Interaction",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Allow Fleet to attach Wind Chime.",
-      "goal": "Hit Fleet before the 3-second timer expires to transfer the explosion back to her."
+      "code": "Jab",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes"
     },
     {
-      "name": "Invincible Ledge Hold vs Up-B",
-      "type": "Edgeguarding",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Count Fleet's 1 Slow Fall.",
-      "goal": "Hold ledge invincibly to deny ledge snap and force 25f+ landing lag onstage into Tipper Strong."
+      "code": "F-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_2"
+    },
+    {
+      "code": "U-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_3"
+    },
+    {
+      "code": "D-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_4"
+    },
+    {
+      "code": "D-Atk",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_5"
+    },
+    {
+      "code": "N-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_9"
+    },
+    {
+      "code": "F-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_10"
+    },
+    {
+      "code": "B-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_11"
+    },
+    {
+      "code": "U-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_12"
+    },
+    {
+      "code": "D-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_13"
+    },
+    {
+      "code": "N-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_14",
+      "label": "Tornado Arrow"
+    },
+    {
+      "code": "F-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_15",
+      "label": "Jet Stream Shot"
+    },
+    {
+      "code": "U-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_16",
+      "label": "Wind Launch"
+    },
+    {
+      "code": "D-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_17",
+      "label": "Dodge Shot"
+    },
+    {
+      "code": "Grab",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_18"
+    },
+    {
+      "code": "Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_19"
+    },
+    {
+      "code": "S-Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_20"
+    },
+    {
+      "code": "F-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_21"
+    },
+    {
+      "code": "B-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_22"
+    },
+    {
+      "code": "U-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_23"
+    },
+    {
+      "code": "D-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_24"
+    },
+    {
+      "code": "F-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_6"
+    },
+    {
+      "code": "U-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_7"
+    },
+    {
+      "code": "D-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Fleet#tabber-Hitboxes_8"
     }
-  ]
+  ],
+  "diChecks": [],
+  "throws": {},
+  "combos": [
+    {
+      "id": "fleet-combo-1-maddie-landon-vertical-cash-out-40-di-in",
+      "title": "Maddie/Landon Vertical Cash-Out (40% DI In)",
+      "seq": [
+        "U-Throw",
+        "U-Air",
+        "U-Strong"
+      ],
+      "isKillConfirm": true,
+      "source": {
+        "category": "top_player",
+        "label": "YouTube Clip · Maddie / Landon",
+        "url": "https://youtube.com/clip/UgkxUmIhYo8HbtEBCv5ngwlz8A_gHt4YUUf2",
+        "author": "Maddie / Landon"
+      },
+      "startPct": "40%",
+      "di": "In",
+      "difficulty": "Core",
+      "notes": "Direct kill confirm blunting Fleet's float recovery."
+    },
+    {
+      "id": "fleet-combo-2-floatie-platform-shark-25-no-di",
+      "title": "Floatie Platform Shark (25% No DI)",
+      "seq": [
+        "U-Throw",
+        "B-Air",
+        "NS1",
+        "D-Air",
+        "U-Tilt",
+        "U-Air"
+      ],
+      "isKillConfirm": false,
+      "source": {
+        "category": "top_player",
+        "label": "YouTube Clip · Maddie / Landon",
+        "url": "https://youtube.com/clip/Ugkxjl7OP_HDdInKyaQRnLgzcK-yy3MDuPkW",
+        "author": "Maddie / Landon"
+      },
+      "startPct": "25%",
+      "di": "None",
+      "difficulty": "Core",
+      "notes": "Platform tech-chase sequence."
+    }
+  ],
+  "drills": [],
+  "oos": [
+    {
+      "move": "D-Atk",
+      "safety": "-22 to -20",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "No WD F-Strong."
+    },
+    {
+      "move": "D-Strong",
+      "safety": "-24 to -12",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Early portion of D-Strong is -24 to -22."
+    }
+  ],
+  "stageBans": []
 }

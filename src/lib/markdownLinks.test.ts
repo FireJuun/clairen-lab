@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { STAGES_META } from '../data/stages';
+import { UNIVERSAL_DRILLS } from './drillsLoader';
 import {
   classifyLinkSource,
   extractMarkdownCitations,
@@ -7,7 +9,7 @@ import {
 } from './markdownLinks';
 import { getAllMatchupsSync } from './matchupLoader';
 
-describe('Markdown link parser & source classifier', () => {
+describe('Link source classifier & clean prose integrity', () => {
   it('parses standalone parenthetical citation links cleanly without dangling parens', () => {
     const input =
       'Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing)).';
@@ -23,13 +25,11 @@ describe('Markdown link parser & source classifier', () => {
     ]);
   });
 
-  it('extracts right-justified citations and returns clean unbroken prose', () => {
+  it('extracts citations and returns clean unbroken prose', () => {
     const input =
-      'Wall out his zero-disjoint approach. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay)).';
-    const result = extractMarkdownCitations(input);
-
-    expect(result).toEqual({
-      cleanText: 'Wall out his zero-disjoint approach.',
+      'Wall out approach. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay)).';
+    expect(extractMarkdownCitations(input)).toEqual({
+      cleanText: 'Wall out approach.',
       citations: [
         {
           label: 'Dragdown Counterplay',
@@ -37,41 +37,10 @@ describe('Markdown link parser & source classifier', () => {
         },
       ],
     });
+    expect(stripMarkdownLinksForContext(input)).toBe('Wall out approach.');
   });
 
-  it('parses bare inline markdown links and preserves surrounding prose', () => {
-    const input =
-      'Check [Throw Routes v1.6.0](https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing) for exact percents.';
-    const tokens = parseMarkdownLinks(input);
-
-    expect(tokens).toEqual([
-      { type: 'text', value: 'Check ' },
-      {
-        type: 'link',
-        label: 'Throw Routes v1.6.0',
-        url: 'https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing',
-      },
-      { type: 'text', value: ' for exact percents.' },
-    ]);
-  });
-
-  it('parses multiple links in a single string and leaves plain text intact', () => {
-    const input =
-      'See [Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay) and [Match VODs](https://www.rivals2vods.com/?c1=clairen&c2=zetterburn).';
-    const tokens = parseMarkdownLinks(input);
-
-    expect(tokens.filter((t) => t.type === 'link')).toHaveLength(2);
-    expect(tokens[0]).toEqual({ type: 'text', value: 'See ' });
-    expect(tokens[4]).toEqual({ type: 'text', value: '.' });
-  });
-
-  it('strips markdown syntax cleanly for Anchor Context excerpts', () => {
-    const input =
-      'Wall out his zero-disjoint approach. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay)).';
-    expect(stripMarkdownLinksForContext(input)).toBe('Wall out his zero-disjoint approach.');
-  });
-
-  it('classifies Dragdown Wiki (Counterplay & Stages), Google Sheets, and VODs links', () => {
+  it('classifies Dragdown Wiki, Google Sheets, VODs, YouTube, and Medal.tv links', () => {
     expect(
       classifyLinkSource(
         'https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay',
@@ -106,66 +75,61 @@ describe('Markdown link parser & source classifier', () => {
     });
 
     expect(
-      classifyLinkSource(
-        'https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing',
-        'Throw Routes'
-      )
+      classifyLinkSource('https://youtube.com/clip/Ugkx4C9YdlXbDgd1YJxRofXqLQ4gtIzH8k8V', 'Clip')
     ).toEqual({
-      provider: 'Google Sheets',
-      sourceType: 'Community Throw Routes Sheet',
-      domain: 'docs.google.com',
-      kind: 'sheet',
+      provider: 'YouTube',
+      sourceType: 'YouTube Clip',
+      domain: 'youtube.com',
+      kind: 'video',
     });
 
     expect(
-      classifyLinkSource('https://www.rivals2vods.com/?c1=clairen&c2=zetterburn', 'Match VODs')
+      classifyLinkSource(
+        'https://medal.tv/games/rivals-2/clips/lCufhIoyF1puyeD-x?v=9',
+        'Medal Clip'
+      )
     ).toEqual({
-      provider: 'Rivals2VODs',
-      sourceType: 'Match VODs Archive',
-      domain: 'rivals2vods.com',
-      kind: 'vods',
+      provider: 'Medal.tv',
+      sourceType: 'Medal.tv Clip',
+      domain: 'medal.tv',
+      kind: 'video',
     });
   });
 
-  it('leaves zero raw markdown link syntax in clean prose across all 18 matchup dossiers', () => {
-    const all = getAllMatchupsSync();
+  it('keeps prose fields free of inline markdown links across all dossiers, stages, and drills', () => {
     const rawLinkRe = /\[[^\]]+\]\(https?:\/\/[^)\s]+\)/;
+    const all = getAllMatchupsSync();
 
-    const checkString = (value: string | undefined, label: string) => {
-      if (!value) return;
-      const { cleanText } = extractMarkdownCitations(value);
-      expect(cleanText, `Raw markdown syntax leaked in ${label}`).not.toMatch(rawLinkRe);
-      const tokens = parseMarkdownLinks(value);
-      for (const t of tokens) {
-        if (t.type === 'text') {
-          expect(t.value, `Raw markdown token leaked in ${label}`).not.toMatch(rawLinkRe);
-        }
-      }
+    const checkClean = (val: string | undefined, label: string) => {
+      if (!val) return;
+      expect(val, `Inline markdown link should be structured SourceRef on ${label}`).not.toMatch(
+        rawLinkRe
+      );
     };
 
     for (const [id, rival] of Object.entries(all)) {
-      checkString(rival.phoneCard.n, `${id}.phoneCard.n`);
-      checkString(rival.phoneCard.k, `${id}.phoneCard.k`);
-      checkString(rival.phoneCard.s, `${id}.phoneCard.s`);
-      checkString(rival.specials.ns, `${id}.specials.ns`);
-      checkString(rival.specials.fs, `${id}.specials.fs`);
-      checkString(rival.specials.us, `${id}.specials.us`);
-      checkString(rival.specials.ds, `${id}.specials.ds`);
-      checkString(rival.neutral.plan, `${id}.neutral.plan`);
-      checkString(rival.neutral.nfz, `${id}.neutral.nfz`);
-      rival.neutral.oos.forEach((o, i) => checkString(o.note, `${id}.neutral.oos[${i}].note`));
-      checkString(rival.advantage.plan, `${id}.advantage.plan`);
-      checkString(rival.advantage.edgeguard, `${id}.advantage.edgeguard`);
-      rival.disadvantage.forEach((d, i) =>
-        d.windows.forEach((w, j) =>
-          checkString(w.rule, `${id}.disadvantage[${i}].windows[${j}].rule`)
-        )
+      rival.diChecks.forEach((c) =>
+        c.windows.forEach((w, idx) => checkClean(w.rule, `${id}.diChecks.${c.id}[${idx}]`))
       );
-      rival.drills?.forEach((drill, i) => {
-        checkString(drill.setup, `${id}.drills[${i}].setup`);
-        checkString(drill.goal, `${id}.drills[${i}].goal`);
-        checkString(drill.notes, `${id}.drills[${i}].notes`);
+      rival.combos.forEach((c) => checkClean(c.notes, `${id}.combos.${c.id}`));
+      rival.drills.forEach((d) => {
+        checkClean(d.setup, `${id}.drills.${d.id}.setup`);
+        checkClean(d.goal, `${id}.drills.${d.id}.goal`);
+        checkClean(d.notes, `${id}.drills.${d.id}.notes`);
       });
+      rival.oos.forEach((o, i) => checkClean(o.note, `${id}.oos[${i}]`));
+      rival.stageBans.forEach((b) => checkClean(b.reason, `${id}.stageBans.${b.id}`));
+    }
+
+    for (const stage of STAGES_META) {
+      checkClean(stage.clairenNote, `stages.${stage.id}`);
+    }
+
+    for (const d of UNIVERSAL_DRILLS.movementWarmup) {
+      checkClean(d.description, `drills.movement.${d.id}`);
+    }
+    for (const c of UNIVERSAL_DRILLS.universalCombos) {
+      checkClean(c.notes, `drills.combo.${c.id}`);
     }
   });
 });

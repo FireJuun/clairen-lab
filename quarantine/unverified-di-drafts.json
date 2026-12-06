@@ -1,0 +1,1429 @@
+{
+  "absa": [
+    {
+      "threat": "F-Special Cloud / D-Special Bomb",
+      "chain": [
+        "F-Spec",
+        "D-Spec",
+        "U-Spec"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Parry Cloud",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Away from Cloud · R: Parry Cloud – Never DI stray hits into Cloud for Thunder Line; watch offstage D-Special time-bomb above ledge + U-Special trap. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Grounded U-Special Poke",
+      "chain": [
+        "U-Spec",
+        "N-Air",
+        "Grab"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Parry Zip 1",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out · R: Parry Zip 1 – Parrying Zip 1 locks out Zip 2 completely; stuff or parry U-Special 1 -> N-Air -> Grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Falling N-Air & Plat U-Air",
+      "chain": [
+        "N-Air",
+        "Grab",
+        "U-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Low–Mid % · No FH",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Mix / Out · R: Do NOT Floorhug – Downward N-Air flinches through CC/FH into Grab; shield/space N-Air and mix platform techs. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "D-Throw (0% Tumble) & Spec Pummel",
+      "chain": [
+        "Grab",
+        "D-Throw",
+        "U-Air"
+      ],
+      "windows": [
+        {
+          "pct": "0%+ · Mix Tech Rolls",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Mix Tech Rolls · R: Mash Special – D-Throw tumbles at 0%; mix tech options vs. U-Air/F-Tilt loops and deny Special Pummel Cloud attach. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Sweetspot F-Air / B-Air / U-Air",
+      "chain": [
+        "F-Air",
+        "B-Air",
+        "U-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Horiz (F-Air / B-Air)",
+          "l": "up-in",
+          "r": "neutral",
+          "rule": "L: Up & In (horiz) · R: Neutral – Wider sweetspots (12 -> 15) kill dramatically earlier; snap to survival DI away from closer BZ and Cloud. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay))."
+        },
+        {
+          "pct": "Vert (U-Air)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out (vert) · R: Neutral – Wider sweetspots (12 -> 15) kill dramatically earlier; snap to survival DI away from closer BZ and Cloud. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Absa/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "burnette": [
+    {
+      "threat": "Grounded F-Special Multihit",
+      "chain": [
+        "F-Spec"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Do NOT CC",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out / Jump · R: Do NOT CC – Crouch Canceling eats extra multihits; shield, jump, or parry instead. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "N-Special Afterimage & Spec Pummel",
+      "chain": [
+        "N-Spec",
+        "S-Pummel"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Track Ghost",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Track Ghost · R: Hit / Grab to Dispel – Rewinded tippers deal massive stun; grabbing or knocking her down erases Afterimage, and any hit clears Special Pummel. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Throws (D / B / U-Throw)",
+      "chain": [
+        "Grab",
+        "D-Throw",
+        "B-Throw",
+        "U-Throw"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Mix Throw DI",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Mix Throw DI · R: Hit Fast vs. Spec Pummel – All three throws form combo DI mixups (F-Throw sends offstage); never autopilot one throw DI. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Charged D-Special Shield Wall",
+      "chain": [
+        "D-Spec"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Parry to Steal",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Space Around · R: Parry to Steal – Parrying steals ownership (costs 1 HP); striking it disables the wall for ~1s. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Getup Special & Ledge Special",
+      "chain": [
+        "N-Spec",
+        "F-Spec"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Parry",
+          "l": "neutral",
+          "r": "neutral",
+          "rule": "L: Punish Whiff · R: Parry – Both collapse to Parry; parrying Getup Special prevents rewind and opens a full punish. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "clairen": [
+    {
+      "threat": "F-Throw / B-Throw Tipper F-Strong 50-50",
+      "chain": [
+        "Grab",
+        "F-Throw",
+        "Tipper F-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "0–50%",
+          "l": "out",
+          "r": "down",
+          "rule": "DI Out + ASDI Down to force tech-chase instead of direct U-Tilt juggle. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
+        },
+        {
+          "pct": "50–85%",
+          "l": "down-out",
+          "r": "out",
+          "rule": "DI Down-Out + SSDI Out to slip past grounded tipper F-Tilt/F-Strong range. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
+        },
+        {
+          "pct": "85%+",
+          "l": "up-in",
+          "r": "in",
+          "rule": "Survival DI Up-In on tipper F-Strong; mix throw DI so she whiffs the sweetspot. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Tipper U-Tilt -> U-Air / F-Strong Juggle",
+      "chain": [
+        "Tipper U-Tilt",
+        "U-Air",
+        "Tipper F-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "0–45%",
+          "l": "out",
+          "r": "down-out",
+          "rule": "DI Out + ASDI Down-Out to land fast and tech away from center. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
+        },
+        {
+          "pct": "45–90%",
+          "l": "out",
+          "r": "out",
+          "rule": "Full DI Out to escape second tipper U-Air; save double jump until drift clears sword. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
+        },
+        {
+          "pct": "90%+",
+          "l": "down-out",
+          "r": "out",
+          "rule": "DI Down-Out against horizontal finishers, or switch Up-In if she commits to U-Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Ledge Tipper D-Air Spike / Edgeguard",
+      "chain": [
+        "F-Tilt",
+        "Tipper D-Air"
+      ],
+      "windows": [
+        {
+          "pct": "0–70%",
+          "l": "in",
+          "r": "in",
+          "rule": "DI In + ASDI In toward stage wall to tech walljump if clipped near ledge. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
+        },
+        {
+          "pct": "70%+",
+          "l": "up-in",
+          "r": "in",
+          "rule": "Max Up-In to preserve U-Spec angle; avoid panicking F-Spec directly into her shield. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Clairen/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "etalus": [
+    {
+      "threat": "Dash Attack (Low–Mid %)",
+      "chain": [
+        "D-Atk"
+      ],
+      "windows": [
+        {
+          "pct": "Low–Mid % · CC / FH",
+          "l": "down",
+          "r": "down",
+          "rule": "L: Down (CC) · R: Down (Floorhug) – CC/Floorhug early to shut down jump-cancel and wavedash-cancel starter routes. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "F-Air Pressure (-2 on Shield)",
+      "chain": [
+        "F-Air",
+        "Grab"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Parry",
+          "l": "neutral",
+          "r": "neutral",
+          "rule": "L: Guard Grab · R: Parry – Normal OoS buttons lose/trade; Parry breaks pressure, unfreezes shield, and strips Ice Armor. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Frozen (D-Special / Spec Pummel)",
+      "chain": [
+        "D-Spec",
+        "S-Pummel",
+        "F-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "Lock < f65 / Tech f94",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Lock Tech Dir (< f65) · R: Auto-Tech f94 – Tech direction locks on Frame 65; mix Tech In Place vs. Rolls (F-Strong covers TIP + 1 roll; D-Strong covers both rolls). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Multi-Hit Strongs & D-Air on Shield",
+      "chain": [
+        "F-Strong",
+        "U-Strong",
+        "D-Air"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Hold Shield",
+          "l": "neutral",
+          "r": "neutral",
+          "rule": "L: Hold Shield · R: Punish Endlag – prevents dropping shield between F-Strong/U-Strong hits; halved D-Air 1–2 pushback (x0.5) makes blocked D-Air punishable. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Offstage Beargrab (U-Air) & Icicles",
+      "chain": [
+        "F-Spec",
+        "U-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Offstage · Wall Tech",
+          "l": "in",
+          "r": "in",
+          "rule": "L: Mix Timing · R: Wall Tech – Save double jump/F-Special timing so Icicles do not strip resources into U-Air spikes. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "fleet": [
+    {
+      "threat": "U-Tilt -> U-Air -> U-Strong",
+      "chain": [
+        "U-Tilt",
+        "U-Air",
+        "U-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "~13%+ · No FH",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out Early · R: Do NOT Floorhug – U-Tilt beats FH ~13%+; DI Out immediately so Clairen's fastfall weight does not eat 40–50% vertical juggles. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "D-Throw / B-Throw 50/50",
+      "chain": [
+        "Grab",
+        "D-Throw",
+        "U-Air",
+        "U-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "D-Throw (DI Out)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out vs D-Throw · R: Hit Fleet to Pass Chime – D-Throw punishes DI In (U-Air -> U-Strong); vary throw DI and hit Fleet to pass Wind Chime back. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))."
+        },
+        {
+          "pct": "B-Throw (Mix In)",
+          "l": "in",
+          "r": "neutral",
+          "rule": "L: Mix In vs B-Throw · R: Hit Fleet to Pass Chime – B-Throw punishes DI Out (3 arrows + Chime); vary throw DI and hit Fleet to pass Wind Chime back. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "F-Special (Jet Stream Tornado)",
+      "chain": [
+        "F-Spec",
+        "N-Air",
+        "F-Air"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Parry / Hit 5f",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Away on Hit · R: Parry / Hit Early – Hit tornado during its 5f pre-active window or Parry so she cannot Slow-Fall bounce over shield. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Offstage D-Air Arrow & Edgeguards",
+      "chain": [
+        "F-Spec",
+        "D-Air",
+        "B-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Offstage · Wall Tech",
+          "l": "up-in",
+          "r": "in",
+          "rule": "L: Vary Offstage Drift · R: Buffer Wall Tech – Never hold pure inward drift offstage (hands free D-Air/B-Air/F-Strong snipes); expect & wall-tech D-Air after F-Special. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Fleet/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "forsburn": [
+    {
+      "threat": "Low–Mid % Cape 1, Jab, F-Tilt, D-Tilt",
+      "chain": [
+        "Jab",
+        "F-Tilt",
+        "D-Tilt"
+      ],
+      "windows": [
+        {
+          "pct": "Low–Mid % · FH / Parry",
+          "l": "down",
+          "r": "down",
+          "rule": "L: Down · R: Floorhug / Parry Cape – Reverse early pokes with D-Tilt/Grab; force B-Air/D-Air/Grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Onstage Combos (N-Air 1 / F-Air / D-Tilt)",
+      "chain": [
+        "N-Air",
+        "F-Air",
+        "D-Tilt"
+      ],
+      "windows": [
+        {
+          "pct": "All % · DI Out",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: DI Out (Default) · R: Watch N-Air 1 Mix – DI Out cuts onstage Combust chains short; avoid getting carried into corner/plats. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "D-Throw / F-Throw Tech Chase -> D-Strong",
+      "chain": [
+        "Grab",
+        "D-Throw",
+        "D-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Mix Techs",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Mix Techs · R: Vary TIP / Rolls – Never autopilot missed tech or same-side roll into fast D-Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Offstage Ledge U-Spec + N-Air/D-Air",
+      "chain": [
+        "U-Spec",
+        "N-Air",
+        "D-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Offstage · Wall Tech",
+          "l": "in",
+          "r": "in",
+          "rule": "L: Mix Recovery · R: Buffer Wall Tech – Expect invincible downward U-Spec ledge steals, ledge-drop N-Air, and walljump D-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "galvan": [
+    {
+      "threat": "Low-% Up-Throw Drill / U-Air Ladder Trap",
+      "chain": [
+        "Grab",
+        "U-Throw",
+        "Drill",
+        "U-Air"
+      ],
+      "windows": [
+        {
+          "pct": "0–45% · Mandatory DI In",
+          "l": "in",
+          "r": "neutral",
+          "rule": "L: DI In (Mandatory at low %) · R: Neutral – DI Out is an inverse trap that drifts Clairen directly into Galvan's true vertical juggle/drill ladder. DI In breaks the string. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "U-Throw / F-Throw High-% Mix",
+      "chain": [
+        "Grab",
+        "U-Throw",
+        "F-Air",
+        "U-Air"
+      ],
+      "windows": [
+        {
+          "pct": "High % · Mix DI Out",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Mix DI Out (esp. Shiny) · R: Check Shiny – Both confirm into F-Air/U-Air on DI In (Shiny F-Air kills far earlier). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Jab 2 Pop-Up Cancel Tree",
+      "chain": [
+        "Jab",
+        "F-Air",
+        "D-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Mix Out (vs F-Air/D-Air)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Mix Out vs. In · R: Watch Tilt Cancel – DI In eats F-Air/D-Air; DI Out eats Tilts/Dash Attack; mix DI. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
+        },
+        {
+          "pct": "Mix In (vs Tilts/DA)",
+          "l": "in",
+          "r": "neutral",
+          "rule": "L: Mix Out vs. In · R: Watch Tilt Cancel – Switch DI In occasionally when he commits to Tilt/Dash Attack follow-ups. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Active Stage Drills",
+      "chain": [
+        "D-Spec",
+        "N-Spec"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Away from Drills",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Away from Drills · R: Break in Neutral – Drills ignore KB armor & trigger on hitstun/shieldstun; never DI or block into them. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Special Pummel (Magnetize 5s)",
+      "chain": [
+        "Grab",
+        "S-Pummel"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Mash Special",
+          "l": "neutral",
+          "r": "neutral",
+          "rule": "L: – · R: Mash Special – Grants Shiny + 5s pull toward Galvan; always break Special Pummel. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Ungalvanized U-Spec & Offstage UFO",
+      "chain": [
+        "U-Spec",
+        "D-Air",
+        "D-Spec"
+      ],
+      "windows": [
+        {
+          "pct": "U-Spec Spin (SDI Out)",
+          "l": "out",
+          "r": "out",
+          "rule": "L: SDI Out (U-Spec) · R: Wall Tech – SDI out of ungalvanized U-Special Spin easily. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
+        },
+        {
+          "pct": "Offstage Shiny UFO (Low)",
+          "l": "down-in",
+          "r": "in",
+          "rule": "L: Recover Low (UFO) · R: Wall Tech – Against offstage Shiny UFO (shield-grab / D-Air / D-Spec), recover low via F-Spec. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "gouie": [
+    {
+      "threat": "F-Throw / U-Throw / D-Throw",
+      "chain": [
+        "Grab",
+        "F-Throw",
+        "U-Throw",
+        "D-Throw"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Mix Unpredictably",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Mix Unpredictably (In/Out/Neutral) · R: Watch Big N-Spec – nerfed throw accel 2.2 -> ; unpredictable DI stops free confirms. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Offstage Wall of Pain (F-Air/B-Air)",
+      "chain": [
+        "F-Air",
+        "B-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Out DI (Break Chain)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out or Neutral DI · R: Save DJ / Mix Drift – Break his slow vertical carry at key chain points to exhaust his 5 jumps. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
+        },
+        {
+          "pct": "Neutral DI (Mix)",
+          "l": "neutral",
+          "r": "neutral",
+          "rule": "L: Out or Neutral DI · R: Save DJ / Mix Drift – Alternate Neutral DI to throw off his jump spacing and save double jump. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Hitfall D-Air -> U-Strong / Big F-Spec Lv3",
+      "chain": [
+        "D-Air",
+        "U-Strong",
+        "F-Spec"
+      ],
+      "windows": [
+        {
+          "pct": "Hitfall D-Air (Out)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out · R: Do Not Sit Underneath – Enlarged Big Gouie U-Strong hits grounded targets consistently; get out on D-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
+        },
+        {
+          "pct": "Big F-Spec Lv3 (Survival)",
+          "l": "up-in",
+          "r": "neutral",
+          "rule": "L: Up & In (Lv3) · R: Neutral – Respect buffed Big F-Spec Lv3 knockback (sweet 8+0.95 / sour 8+0.85). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "The Mire (D-Special Puddle)",
+      "chain": [
+        "D-Spec"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Parry",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Space Around · R: Parry Mire – Unblockable Mire cuts escape KB; always Parry or stay clear. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Gouie/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "kragg": [
+    {
+      "threat": "U-Tilt / U-Air / Grounded D-Air Chains",
+      "chain": [
+        "U-Tilt",
+        "U-Air",
+        "D-Air"
+      ],
+      "windows": [
+        {
+          "pct": "All % · DI Out",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: DI Out · R: Mix Plat Techs – DI Out stops heavy strings; D-Air bounces higher (fewer Strong confirms, watch aerial follow-ups). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Kargo Command Grab (Air N-Spec)",
+      "chain": [
+        "N-Spec",
+        "D-Throw"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Ready Tech",
+          "l": "out",
+          "r": "down",
+          "rule": "L: Mix DI · R: Ready Ground/Rock Tech – Do not static-shield full-hops; stay ready for downward throw tech mixes. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Rock Toss & Rock Shards",
+      "chain": [
+        "N-Spec",
+        "F-Tilt"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Parry / NFZ",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out on Hit · R: Parry / NFZ – Parry or NFZ-delete both; stationary Rock acts as a techable wall. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "High-% F-Air / F-Strong / Jab 3",
+      "chain": [
+        "Jab",
+        "F-Air",
+        "F-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "High % · Up & In",
+          "l": "up-in",
+          "r": "neutral",
+          "rule": "L: Up & In · R: Neutral – Even Jab 3 kills on bad DI; snap survival DI on every horizontal heavy hit. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Offstage Pillar & Shards",
+      "chain": [
+        "U-Spec",
+        "N-Spec"
+      ],
+      "windows": [
+        {
+          "pct": "Offstage · Wall Tech",
+          "l": "in",
+          "r": "in",
+          "rule": "L: Vary F-Spec/U-Spec · R: Wall Tech – Mix Shortened U-Special vs. Pillar traps and wall-tech Shards. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "la-reina": [
+    {
+      "threat": "Low-% Up-Throw Tipper F-Air Chain",
+      "chain": [
+        "Grab",
+        "U-Throw",
+        "F-Air",
+        "Combo"
+      ],
+      "windows": [
+        {
+          "pct": "0–30% · DI In",
+          "l": "in",
+          "r": "neutral",
+          "rule": "L: DI In (0–30%) · R: Neutral – Snapping DI In breaks the trajectory angle for her guaranteed tipper F-Air extensions. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "U-Air Carry – 3-Window DI Matrix",
+      "chain": [
+        "U-Air",
+        "U-Air"
+      ],
+      "windows": [
+        {
+          "pct": "0–55% (DI Out)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: DI Out · R: (No SDI on Grabs) – DI In chains U-Airs and No DI still combos; hold Out early. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
+        },
+        {
+          "pct": "~60%+ Mid–High (Neutral)",
+          "l": "neutral",
+          "r": "neutral",
+          "rule": "L: Neutral DI · R: (No SDI on Grabs) – DI In extends combos; DI Out carries straight into BZ; Neutral DI is the sweet spot! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
+        },
+        {
+          "pct": "Very High % (DI In)",
+          "l": "in",
+          "r": "neutral",
+          "rule": "L: DI In · R: (No SDI on Grabs) – Once DI In stops comboing, switch strictly to DI In for BZ survival. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Command Grabs & Throws",
+      "chain": [
+        "F-Spec",
+        "F-Strong",
+        "U-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Reactable DI",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Reactable DI · R: (No SDI on Grabs) – Long throw animations are reactable; watch BZ proximity & avoid DI-ing into stage edge vs. N-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Grappler's Gambit (3× Pummels)",
+      "chain": [
+        "Grab",
+        "Pummel",
+        "S-Pummel"
+      ],
+      "windows": [
+        {
+          "pct": "Pummel 1 / 2 Break",
+          "l": "neutral",
+          "r": "neutral",
+          "rule": "L: – · R: Guess Attack vs. Special – Breaking on Pummel 1 or 2 cancels her entire throw reward. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/La_Reina/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "loxodont": [
+    {
+      "threat": "Loxodont U-Throw – 4-Window Exact DI Matrix",
+      "chain": [
+        "Grab",
+        "U-Throw",
+        "B-Air"
+      ],
+      "windows": [
+        {
+          "pct": "0–40% (Mix)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Mix In & Away · R: Ready Escape – Both DIs yield fastfaller follow-ups; mix every grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))."
+        },
+        {
+          "pct": "50–80% (DI In)",
+          "l": "in",
+          "r": "neutral",
+          "rule": "L: DI In (unless back to ledge) · R: Watch B-Air – Hold In center stage; with back to ledge, B-Air sends you deep offstage. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))."
+        },
+        {
+          "pct": "80–110% (Snap In!)",
+          "l": "in",
+          "r": "in",
+          "rule": "L: DI In -> Snap Survival In on B-Air! · R: Snap Fast – Sweetspot for U-Throw -> RAR B-Air; holding same horizontal direction kills you; snap stick IN toward stage on B-Air! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))."
+        },
+        {
+          "pct": "120%+ (Always In)",
+          "l": "in",
+          "r": "neutral",
+          "rule": "L: Always DI In (watch ledge B-Throw) · R: Neutral – U-Throw -> B-Air kills anywhere on bad DI; always hold In. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "F-Tilt Mix & Magma Strongs",
+      "chain": [
+        "F-Tilt",
+        "F-Strong",
+        "U-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "All % · FH / Parry",
+          "l": "down",
+          "r": "down",
+          "rule": "L: Down (F-Tilt) · R: FH -> Shield / Parry – FH->Shield/Counterattack beats F-Tilt; Parrying Magma Strong wipes all Molten Charges. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Loxodont/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "maypul": [
+    {
+      "threat": "Tether -> U-Air vs. N-Air 50/50",
+      "chain": [
+        "U-Spec",
+        "U-Air",
+        "N-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Tether -> U-Air (BOTH UP!)",
+          "l": "up",
+          "r": "up",
+          "rule": "L: Up (U-Air) · R: HOLD UP (Double-Stick Up!) – Tether boosts U-Air ASDI; holding BOTH sticks UP pops you above the kill hit! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay))."
+        },
+        {
+          "pct": "Top N-Air Mix (Out-Down)",
+          "l": "down-out",
+          "r": "up",
+          "rule": "L: Out-Down (top N-Air) · R: HOLD UP – Shift Left Stick Out-Down if she goes for top N-Air mixup. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "U-Throw, U-Tilt, D-Tilt, U-Air",
+      "chain": [
+        "U-Throw",
+        "U-Tilt",
+        "D-Tilt",
+        "U-Air"
+      ],
+      "windows": [
+        {
+          "pct": "All % · DI Out",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: DI Out (mix U-Air) · R: Neutral – U-Throw has zero true combos on DI Out across most percents. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Dash Attack (2-Hit)",
+      "chain": [
+        "D-Atk"
+      ],
+      "windows": [
+        {
+          "pct": "All % · FH 1 -> Shield 2",
+          "l": "down",
+          "r": "down",
+          "rule": "L: Down (Hit 1) -> Shield Hit 2 · R: FH Hit 1 / Parry Hit 2 – Hit 1 never knocks down; Hit 2 is -21 on shield -> guaranteed Grab/Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Low % Scraps (0–30%) & Mark",
+      "chain": [
+        "Jab",
+        "N-Spec",
+        "D-Spec"
+      ],
+      "windows": [
+        {
+          "pct": "0–30% · CC / Clear Mark",
+          "l": "down",
+          "r": "down",
+          "rule": "L: Down (True CC) · R: Floorhug / Clear Mark – Reverse early pokes; actively clear Mark before kill % via Shield Strong/Lily, Grab, or Parry. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Maypul/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "olympia": [
+    {
+      "threat": "U-Strong / D-Strong Hit 1",
+      "chain": [
+        "U-Strong",
+        "D-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Untechable 1.7.5",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Shield / Space · R: Do NOT FH-Tech – Untechable in ; block/space instead of floorhugging into Hit 2. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Low–Mid % Jab / D-Tilt Scraps",
+      "chain": [
+        "Jab",
+        "D-Tilt"
+      ],
+      "windows": [
+        {
+          "pct": "Low–Mid % · True CC / FH",
+          "l": "down",
+          "r": "down",
+          "rule": "L: Down (True CC) · R: Floorhug – Reverse lazy Jab/D-Tilt chains early (respect Grab & Strongs). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Crystallized State (Pop)",
+      "chain": [
+        "N-Spec",
+        "U-Spec",
+        "F-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Pop Window · DI / ASDI Away",
+          "l": "out",
+          "r": "out",
+          "rule": "L: Optimal Pop DI · R: ASDI / SDI Pop – Triggers a 2nd pop when hitstun ends/lands; DI/ASDI away from U-Spec/F-Air lines. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "U-Throw -> U-Air / B-Air Cross-Ups",
+      "chain": [
+        "Grab",
+        "U-Throw",
+        "U-Air",
+        "B-Air"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Mix DI Hard",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Mix DI Hard (Out vs. In) · R: Watch Reverse – Never autopilot one direction or reverse hits carry into U-Spec/F-Air kills. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "U-Special on Shield & Finishers",
+      "chain": [
+        "U-Spec",
+        "F-Air"
+      ],
+      "windows": [
+        {
+          "pct": "U-Spec (Hold Shield / Out)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out (U-Spec) · R: Hold Shield – Hold shield through U-Special (+5 stun); snap perpendicular DI on kill hits. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
+        },
+        {
+          "pct": "F-Air Finisher (Up & In)",
+          "l": "up-in",
+          "r": "neutral",
+          "rule": "L: Up & In (F-Air) · R: Neutral – Snap survival DI Up & In against enlarged inner F-Air (30->40) kill hits. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Olympia/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "orcane": [
+    {
+      "threat": "Bubble Shield & Trap Lockout",
+      "chain": [
+        "Puddle D-Spec",
+        "Bubbles",
+        "U-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "All % · ASDI Out",
+          "l": "out",
+          "r": "out",
+          "rule": "L: Drift Out · R: ASDI Out – Bubbles cannot be ground or wall teched and lock Parry for 10 frames. Avoid SSDI; drift away immediately. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "D-Tilt Inner Sweetspot",
+      "chain": [
+        "D-Tilt",
+        "U-Air",
+        "B-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Mid / High % · No FH",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out (Mid/High %) · R: Do NOT FH Inner Hit – Tumbles super early; block & punish OoS ( x0.5 shield pushback!). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "U-Tilt / F-Tilt DI Trap",
+      "chain": [
+        "U-Tilt",
+        "F-Tilt"
+      ],
+      "windows": [
+        {
+          "pct": "U-Tilt (DI Out)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out (U-Tilt) · R: Shield-Grab F-Tilt – DI Out escapes U-Tilt chains cleanly. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
+        },
+        {
+          "pct": "F-Tilt (Up-In / Shield Grab)",
+          "l": "up-in",
+          "r": "neutral",
+          "rule": "L: Up-In (F-Tilt) · R: Shield-Grab F-Tilt – F-Tilt leans far forward; shield-grab cleanly on block. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "D-Throw Tech Chase",
+      "chain": [
+        "Grab",
+        "D-Throw",
+        "D-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Mix Techs",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Mix Rolls / TIP · R: Vary Tech Timing – Do not autopilot one tech option into D-Strong or regrab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "B-Air & N-Air Bounce",
+      "chain": [
+        "N-Air",
+        "B-Air"
+      ],
+      "windows": [
+        {
+          "pct": "N-Air Bounce (Down-Out)",
+          "l": "down-out",
+          "r": "neutral",
+          "rule": "L: Down-Out (N-Air) · R: Save DJ vs. Weak B-Air – Escape N-Air bounce chains cleanly and never panic-burn DJ offstage on weak B-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
+        },
+        {
+          "pct": "Strong B-Air (Up-In)",
+          "l": "up-in",
+          "r": "neutral",
+          "rule": "L: Up-In (B-Air) · R: Save DJ vs. Weak B-Air – Strong B-Air breaks FH early; snap Up-In on kill hits. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Orcane/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "ranno": [
+    {
+      "threat": "Low–Mid % Pokes (0–40%+)",
+      "chain": [
+        "Jab",
+        "F-Tilt",
+        "N-Spec"
+      ],
+      "windows": [
+        {
+          "pct": "0–40%+ · Super FH",
+          "l": "down",
+          "r": "down",
+          "rule": "L: Down · R: Floorhug – Floorhug aggressively early; respect U-Tilt (breaks FH) and Grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "D-Throw Kill 50/50 (~90–120%+)",
+      "chain": [
+        "Grab",
+        "D-Throw",
+        "U-Strong",
+        "F-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "~90–120%+ · Mix Out vs In",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Mix In vs. Out · R: Mix Low-% Techs – DI In dies to U-Strong; DI Out chased by F-Strong/F-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "B-Throw -> Superjump F-Air (85–105%)",
+      "chain": [
+        "Grab",
+        "B-Throw",
+        "F-Air"
+      ],
+      "windows": [
+        {
+          "pct": "85–105% · Ledge Danger",
+          "l": "down-out",
+          "r": "neutral",
+          "rule": "L: Out / Down-Out · R: Avoid Ledge Grab >80% – Clairen (Wt 87) sits squarely in this kill window near ledge. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Trapped in Bubble",
+      "chain": [
+        "F-Spec",
+        "D-Spec",
+        "F-Air"
+      ],
+      "windows": [
+        {
+          "pct": "In Bubble · Steer & SSDI",
+          "l": "out",
+          "r": "out",
+          "rule": "L: Steer Away (8.5 cm/f) · R: SSDI Hits Inside – Steer out of kill lines, SSDI hits, and note Fastfall works Frame 3 of 10f pop-out (ready tech!). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Sweetspot F-Air / D-Air -> U-Strong",
+      "chain": [
+        "F-Air",
+        "D-Air",
+        "U-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "Sweetspot F-Air (Up & In)",
+          "l": "up-in",
+          "r": "neutral",
+          "rule": "L: Up & In (F-Air) · R: Neutral – Sweetspot F-Air kills midscreen ~100% on bad DI. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
+        },
+        {
+          "pct": "D-Air -> U-Strong (Out)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out (D-Air) · R: Neutral – DI Out escapes D-Air -> U-Strong confirms. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Ranno/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "slade": [
+    {
+      "threat": "B-Throw / F-Throw / U-Throw",
+      "chain": [
+        "Grab",
+        "B-Throw",
+        "U-Spec",
+        "F-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Avoid DI In on B-Throw",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Avoid DI In on B-Throw · R: Mix Plat Techs – B-Throw DI In confirms into Grab, D/F-Strong, or U-Special kill! Avoid helpless plat landings vs. U-Throw -> U-Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "D-Throw Tech Chase -> D-Strong/DA",
+      "chain": [
+        "Grab",
+        "D-Throw",
+        "D-Strong",
+        "D-Atk"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Mix Rolls & TIP",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Mix Rolls & TIP · R: Vary Tech Timing – Missed tech / No DI feeds Pivot D-Strong; Tech Away feeds Dash Attack. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "D-Tilt & F-Special 2 Downward",
+      "chain": [
+        "D-Tilt",
+        "F-Spec"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Shield, No Auto-FH",
+          "l": "neutral",
+          "r": "neutral",
+          "rule": "L: Shield & Punish · R: Do NOT Auto-FH – Both beat floorhug cleanly; block and punish recovery instead. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Finishers (U-Spec, Bomb, F-Tilt Tip)",
+      "chain": [
+        "U-Spec",
+        "N-Spec",
+        "F-Tilt"
+      ],
+      "windows": [
+        {
+          "pct": "Horiz (F-Tilt Tip / Bomb)",
+          "l": "up-in",
+          "r": "neutral",
+          "rule": "L: Up & In (horiz) · R: Catch / Parry Items – Respect 15% Bomb, 9% @ 35° tipper F-Tilt, and grounded U-Special semi-spike. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
+        },
+        {
+          "pct": "Vert (U-Spec / Up Kill)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out (vert) · R: Catch / Parry Items – Snap Out on vertical finishers and catch/parry live items. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "wrastor": [
+    {
+      "threat": "Slipstream Carry (N/F/U-Air -> Clap)",
+      "chain": [
+        "F-Spec",
+        "F-Air",
+        "U-Air",
+        "F-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "Early Carry (DI In)",
+          "l": "in",
+          "r": "neutral",
+          "rule": "L: Mix Hard! (In early -> Down-Out) · R: Never Pure Out – Holding In early breaks horizontal carry. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
+        },
+        {
+          "pct": "Stage / Plat Tech (Down-Out)",
+          "l": "down-out",
+          "r": "down",
+          "rule": "L: Down-Out to Stage/Plat · R: Ready Tech – Switch Down-Out toward stage/platform to land and tech cleanly. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "D-Air Cross-Up vs. Claps",
+      "chain": [
+        "D-Air",
+        "F-Strong",
+        "U-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "D-Air Hit (DI Out)",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out on D-Air · R: Protect Closer BZ – D-Air sends BEHIND Wrastor; DI Out on D-Air itself drops the combo cleanly. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
+        },
+        {
+          "pct": "Aerial Claps (Up & In)",
+          "l": "up-in",
+          "r": "neutral",
+          "rule": "L: Up & In vs. Claps · R: Protect Closer BZ – Snap survival DI Up & In on F-Strong/U-Strong Clap finishers. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "U-Throw / B-Throw Mix",
+      "chain": [
+        "Grab",
+        "U-Throw",
+        "U-Air",
+        "U-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Out vs U-Throw",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: Out vs. U-Throw (mix B-Throw) · R: Never No/In DI – Never hold In/No DI on U-Throw (free U-Air -> U-Strong on Clairen's fall speed). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "D-Throw & D-Strong Spikes",
+      "chain": [
+        "D-Throw",
+        "D-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Always Tech",
+          "l": "down",
+          "r": "in",
+          "rule": "L: Ready Tech · R: Always Tech / Wall Tech – Mandatory tech check onstage/offstage ( D-Strong bounces higher onstage: 6+0.6 -> 6+0.7). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
+        }
+      ]
+    }
+  ],
+  "zetterburn": [
+    {
+      "threat": "D-Throw / U-Throw -> Burn U-Strong",
+      "chain": [
+        "Grab",
+        "D-Throw",
+        "U-Strong"
+      ],
+      "windows": [
+        {
+          "pct": "High % · Mandatory Out",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: DI Out (Mandatory vs. D-Throw!) · R: Clear Burn – At high %, D-Throw -> U-Strong is true on everything except DI Out. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Shine (N-Special) Shield Pressure",
+      "chain": [
+        "N-Air",
+        "N-Spec",
+        "Grab"
+      ],
+      "windows": [
+        {
+          "pct": "All % · WD OoS / Parry",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: WD OoS / Roll Mix · R: Parry Rhythm – Never hold static shield against Aerial -> Shine -> WD/Grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "80° U-Air / Rev B-Air / Sour D-Air",
+      "chain": [
+        "U-Air",
+        "B-Air",
+        "D-Air"
+      ],
+      "windows": [
+        {
+          "pct": "All % · Away from Facing",
+          "l": "out",
+          "r": "neutral",
+          "rule": "L: DI Out (Away from facing) · R: Watch Cross-Ups – 80° U-Air lets you create more space on good DI, but watch cross-up DI mixups; sour D-Air bounces higher (fewer U-Strong confirms). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Burn F-Throw / F-Strong / Sweet F-Air",
+      "chain": [
+        "F-Throw",
+        "F-Strong",
+        "F-Air"
+      ],
+      "windows": [
+        {
+          "pct": ">80% · Up & In",
+          "l": "up-in",
+          "r": "neutral",
+          "rule": "L: Up & In · R: Clear Burn >80% – F-Throw consumes Burn for huge KB; snap survival DI immediately. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))."
+        }
+      ]
+    },
+    {
+      "threat": "Offstage Shine Spike & Wall-Tech Shine",
+      "chain": [
+        "N-Spec",
+        "B-Air"
+      ],
+      "windows": [
+        {
+          "pct": "Offstage · Wall Tech",
+          "l": "in",
+          "r": "in",
+          "rule": "L: Vary F-Spec/U-Spec Height · R: Buffer Wall Tech – Expect wall-tech Shine/B-Air counterhits near wall; vary recovery heights and wall tech. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Zetterburn/Counterplay))."
+        }
+      ]
+    }
+  ]
+}

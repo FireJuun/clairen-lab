@@ -1,57 +1,64 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { registerSW } from 'virtual:pwa-register';
-import { AdvantageTab } from './components/AdvantageTab';
 import { CastMatrixAccordion } from './components/CastMatrixAccordion';
-import { DisadvantageTab } from './components/DisadvantageTab';
+import { CombosDrillsTab } from './components/CombosDrillsTab';
+import { DiChecksTab } from './components/DiChecksTab';
 import { Header } from './components/Header';
-import { HeroCard, SpecialMovesCard } from './components/HeroCard';
+import { HeroCard } from './components/HeroCard';
 import { InfoModal } from './components/InfoModal';
 import { LabNotesAccordion } from './components/LabNotesAccordion';
 import { LinkPreviewSheet } from './components/LinkPreviewSheet';
-import { MatchupDrillsAccordion } from './components/MatchupDrillsAccordion';
-import { NeutralTab } from './components/NeutralTab';
+import { MoveHitboxSheet } from './components/MoveHitboxSheet';
+import { MovesCard } from './components/MovesCard';
 import { NotesModal } from './components/NotesModal';
-import { PhoneCard } from './components/PhoneCard';
+import { OosTab } from './components/OosTab';
 import { DesktopRosterSidebar, MobileRosterGrid } from './components/RosterSidebar';
 import { StageBar } from './components/StageBar';
 import { ToastContainer } from './components/ToastContainer';
+import { getMatchupTabCounts } from './lib/rosterUtils';
 import { useLabStore } from './store/useLabStore';
 import type { ActiveTab } from './types/matchup';
 
-const TAB_ORDER: ActiveTab[] = ['neutral', 'advantage', 'disadvantage'];
+const TAB_ORDER: ActiveTab[] = ['di', 'oos', 'combos'];
 
-const SUBTABS: Array<{ id: ActiveTab; num: string; label: string }> = [
-  { id: 'neutral', num: '1 ·', label: 'Neutral' },
-  { id: 'advantage', num: '2 ·', label: 'Advantage' },
-  { id: 'disadvantage', num: '3 ·', label: 'Disadvantage' },
+const SUBTABS: Array<{ id: ActiveTab; num: string; label: string; shortLabel: string }> = [
+  { id: 'di', num: '1 ·', label: 'DI Checks', shortLabel: 'DI Checks' },
+  { id: 'oos', num: '2 ·', label: 'OOS', shortLabel: 'OOS' },
+  { id: 'combos', num: '3 ·', label: 'Combos & Drills', shortLabel: 'Combos' },
 ];
 
 const HEADER_HEIGHT = 54;
 const QUICK_BAR_HEIGHT = 46;
 
-type TopCardKey = 'moves' | 'stages' | 'phone';
+type TopCardKey = 'notes' | 'moves' | 'stages';
 
 export function App() {
   const rosterMap = useLabStore((s) => s.rosterMap);
   const activeRivalId = useLabStore((s) => s.activeRivalId);
   const activeTab = useLabStore((s) => s.activeTab);
   const mobileView = useLabStore((s) => s.mobileView);
+  const notesOpen = useLabStore((s) => s.notesOpen);
   const movesOpen = useLabStore((s) => s.movesOpen);
   const stagesOpen = useLabStore((s) => s.stagesOpen);
-  const phoneCardOpen = useLabStore((s) => s.phoneCardOpen);
+  const setNotesOpen = useLabStore((s) => s.setNotesOpen);
   const setMovesOpen = useLabStore((s) => s.setMovesOpen);
   const setStagesOpen = useLabStore((s) => s.setStagesOpen);
-  const setPhoneCardOpen = useLabStore((s) => s.setPhoneCardOpen);
   const setActiveTab = useLabStore((s) => s.setActiveTab);
   const setMobileView = useLabStore((s) => s.setMobileView);
   const setNotesModalOpen = useLabStore((s) => s.setNotesModalOpen);
+  const personalDiCount = useLabStore((s) => s.personalDiChecks[activeRivalId]?.length ?? 0);
 
   const desktopSearchRef = useRef<HTMLInputElement>(null);
   const mobileSearchRef = useRef<HTMLInputElement>(null);
+  const notesRef = useRef<HTMLDivElement>(null);
   const movesRef = useRef<HTMLDivElement>(null);
   const stagesRef = useRef<HTMLDivElement>(null);
-  const phoneCardRef = useRef<HTMLDivElement>(null);
   const tabsAnchorRef = useRef<HTMLDivElement>(null);
+  const tabButtonRefs = useRef<Record<ActiveTab, HTMLButtonElement | null>>({
+    di: null,
+    oos: null,
+    combos: null,
+  });
   const touchStartRef = useRef<{ x: number; y: number; ignored: boolean }>({
     x: 0,
     y: 0,
@@ -59,18 +66,23 @@ export function App() {
   });
 
   const [passedCards, setPassedCards] = useState<{
+    notes: boolean;
     moves: boolean;
     stages: boolean;
-    phone: boolean;
   }>({
+    notes: false,
     moves: false,
     stages: false,
-    phone: false,
   });
 
-  const showTopQuickBar = passedCards.moves || passedCards.stages || passedCards.phone;
+  const showTopQuickBar = passedCards.notes || passedCards.moves || passedCards.stages;
 
   const rival = rosterMap[activeRivalId] || Object.values(rosterMap)[0];
+
+  const counts = useMemo(
+    () => (rival ? getMatchupTabCounts(rival, personalDiCount) : null),
+    [rival, personalDiCount]
+  );
 
   // Register offline-first PWA Service Worker
   useEffect(() => {
@@ -78,25 +90,25 @@ export function App() {
     void updateSW;
   }, []);
 
-  // Track when user scrolls past top 3 cards to reveal the sticky [ Moves | Stages | 10-Sec ] row
+  // Track when user scrolls past top 3 cards to reveal the sticky [ Notes | Moves | Stages ] row
   useEffect(() => {
     let rafId = 0;
 
     const updatePassed = () => {
       rafId = 0;
       const threshold = HEADER_HEIGHT + 12;
+      const nRect = notesRef.current?.getBoundingClientRect();
       const mRect = movesRef.current?.getBoundingClientRect();
       const sRect = stagesRef.current?.getBoundingClientRect();
-      const pRect = phoneCardRef.current?.getBoundingClientRect();
 
+      const nextNotes = Boolean(nRect && nRect.height > 0 && nRect.bottom <= threshold);
       const nextMoves = Boolean(mRect && mRect.height > 0 && mRect.bottom <= threshold);
       const nextStages = Boolean(sRect && sRect.height > 0 && sRect.bottom <= threshold);
-      const nextPhone = Boolean(pRect && pRect.height > 0 && pRect.bottom <= threshold);
 
       setPassedCards((prev) =>
-        prev.moves === nextMoves && prev.stages === nextStages && prev.phone === nextPhone
+        prev.notes === nextNotes && prev.moves === nextMoves && prev.stages === nextStages
           ? prev
-          : { moves: nextMoves, stages: nextStages, phone: nextPhone }
+          : { notes: nextNotes, moves: nextMoves, stages: nextStages }
       );
     };
 
@@ -114,26 +126,26 @@ export function App() {
       window.removeEventListener('scroll', scheduleCheck);
       window.removeEventListener('resize', scheduleCheck);
     };
-  }, [activeRivalId, movesOpen, stagesOpen, phoneCardOpen, mobileView]);
+  }, [activeRivalId, notesOpen, movesOpen, stagesOpen, mobileView]);
 
   const jumpToTopCard = useCallback(
     (card: TopCardKey) => {
+      if (card === 'notes') setNotesOpen(true);
       if (card === 'moves') setMovesOpen(true);
       if (card === 'stages') setStagesOpen(true);
-      if (card === 'phone') setPhoneCardOpen(true);
 
       // Wait a frame so newly expanded card layout settles before computing scroll target
       window.requestAnimationFrame(() => {
-        const ref = card === 'phone' ? phoneCardRef : card === 'stages' ? stagesRef : movesRef;
+        const ref = card === 'notes' ? notesRef : card === 'moves' ? movesRef : stagesRef;
         const el = ref.current;
         if (!el) return;
         const offset =
-          card === 'phone' ? HEADER_HEIGHT + 12 : HEADER_HEIGHT + QUICK_BAR_HEIGHT + 10;
+          card === 'notes' ? HEADER_HEIGHT + 12 : HEADER_HEIGHT + QUICK_BAR_HEIGHT + 10;
         const y = el.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       });
     },
-    [setMovesOpen, setStagesOpen, setPhoneCardOpen]
+    [setNotesOpen, setMovesOpen, setStagesOpen]
   );
 
   const switchTab = useCallback(
@@ -148,23 +160,62 @@ export function App() {
     [setActiveTab]
   );
 
+  // Accessible arrow-key navigation inside tablist (selection by activation since tab changes URL)
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement | null;
+    const currentId = target?.getAttribute('data-tab-id') as ActiveTab | null;
+    if (!currentId) return;
+    const idx = TAB_ORDER.indexOf(currentId);
+    if (idx === -1) return;
+
+    let nextIdx: number | null = null;
+    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % TAB_ORDER.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + TAB_ORDER.length) % TAB_ORDER.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = TAB_ORDER.length - 1;
+
+    if (nextIdx !== null) {
+      e.preventDefault();
+      tabButtonRefs.current[TAB_ORDER[nextIdx]]?.focus();
+    }
+  };
+
   // Global Keyboard Hotkeys: / (search), 1/2/3 (tabs), n (notes), Escape (blur input)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const activeEl = document.activeElement as HTMLElement | null;
       const tag = (activeEl?.tagName || '').toLowerCase();
       const isTyping = tag === 'input' || tag === 'textarea';
-      const { notesModalOpen, infoModalOpen, activeLinkPreview, selectedStageId } =
+      const { notesModalOpen, infoModalOpen, activeLinkPreview, selectedStageId, activeMoveCode } =
         useLabStore.getState();
+      const hasOpenDialog = Boolean(document.querySelector('dialog[open]'));
 
       if (e.key === 'Escape') {
-        if (!notesModalOpen && !infoModalOpen && !activeLinkPreview && !selectedStageId && isTyping) {
+        if (
+          !hasOpenDialog &&
+          !notesModalOpen &&
+          !infoModalOpen &&
+          !activeLinkPreview &&
+          !selectedStageId &&
+          !activeMoveCode &&
+          isTyping
+        ) {
           activeEl?.blur();
         }
         return;
       }
 
-      if (isTyping || notesModalOpen || infoModalOpen || activeLinkPreview || selectedStageId) return;
+      if (
+        isTyping ||
+        hasOpenDialog ||
+        notesModalOpen ||
+        infoModalOpen ||
+        activeLinkPreview ||
+        selectedStageId ||
+        activeMoveCode
+      ) {
+        return;
+      }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       if (e.key === '/') {
@@ -176,11 +227,11 @@ export function App() {
           desktopSearchRef.current?.focus();
         }
       } else if (e.key === '1') {
-        switchTab('neutral', true);
+        switchTab('di', true);
       } else if (e.key === '2') {
-        switchTab('advantage', true);
+        switchTab('oos', true);
       } else if (e.key === '3') {
-        switchTab('disadvantage', true);
+        switchTab('combos', true);
       } else if (e.key === 'n' || e.key === 'N') {
         e.preventDefault();
         setNotesModalOpen(true);
@@ -223,32 +274,31 @@ export function App() {
     }
   };
 
-  if (!rival) return null;
+  if (!rival || !counts) return null;
 
   const quickJumpItems: Array<{
     key: TopCardKey;
     label: string;
-    shortLabel?: string;
     isOpen: boolean;
     passed: boolean;
   }> = [
-    { key: 'phone', label: '10-Sec', isOpen: phoneCardOpen, passed: passedCards.phone },
+    { key: 'notes', label: 'Notes', isOpen: notesOpen, passed: passedCards.notes },
+    { key: 'moves', label: 'Moves', isOpen: movesOpen, passed: passedCards.moves },
     { key: 'stages', label: 'Stages', isOpen: stagesOpen, passed: passedCards.stages },
-    {
-      key: 'moves',
-      label: 'Special Moves',
-      shortLabel: 'Moves',
-      isOpen: movesOpen,
-      passed: passedCards.moves,
-    },
   ];
+
+  const tabCounts: Record<ActiveTab, number> = {
+    di: counts.di,
+    oos: counts.oos,
+    combos: counts.cd,
+  };
 
   return (
     <>
       {/* Floating Toast Notification */}
       <ToastContainer />
 
-      {/* Top Fixed Main Header (54px, Single Line, Never Scrolls Away) */}
+      {/* Top Fixed Main Header (54px, Single Line) */}
       <Header rival={rival} />
 
       {/* Main Shell (Desktop 260px Sidebar + Content Area) */}
@@ -256,17 +306,15 @@ export function App() {
         {/* Desktop Persistent 260px Roster Sidebar */}
         <DesktopRosterSidebar searchInputRef={desktopSearchRef} />
 
-        {/* Right Workspace (Mobile Roster Grid OR Matchup Guide + Bottom Cast Matrix) */}
+        {/* Right Workspace (Mobile Roster Grid OR Matchup Guide) */}
         <main className="flex-1 min-w-0 w-full">
-          {/* Mobile Roster Grid View */}
           <MobileRosterGrid searchInputRef={mobileSearchRef} />
 
-          {/* Matchup Guide View (Always shown on lg+, toggled on mobile) */}
           <section
             id="matchupView"
             className={`${mobileView === 'roster' ? 'hidden lg:block' : 'block'} pb-16`}
           >
-            {/* Zero-Height Sticky Wrapper for Top 3-Card Quick-Jump Header (Zero Layout Shift) */}
+            {/* Zero-Height Sticky Wrapper for Top 3-Card Quick-Jump Header [ Notes | Moves | Stages ] */}
             <div className="sticky sticky-subtabs z-40 h-0 overflow-visible pointer-events-none">
               <nav
                 aria-label="Jump to Overview Sections"
@@ -284,7 +332,7 @@ export function App() {
                       type="button"
                       tabIndex={showTopQuickBar ? 0 : -1}
                       onClick={() => jumpToTopCard(item.key)}
-                      className={`h-full rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 px-2 border ${
+                      className={`h-full rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 px-2 border cursor-pointer ${
                         item.passed
                           ? 'bg-slate-900/90 text-slate-100 border-slate-700/80 hover:border-cyan-500/55 hover:text-cyan-200'
                           : 'bg-transparent text-slate-400 border-transparent hover:text-slate-100 hover:bg-slate-900'
@@ -295,14 +343,7 @@ export function App() {
                           ↑
                         </span>
                       )}
-                      {item.shortLabel ? (
-                        <>
-                          <span className="sm:hidden">{item.shortLabel}</span>
-                          <span className="hidden sm:inline">{item.label}</span>
-                        </>
-                      ) : (
-                        <span>{item.label}</span>
-                      )}
+                      <span>{item.label}</span>
                       {!item.isOpen && (
                         <span className="font-mono text-[10px] text-slate-400" aria-label="Collapsed">
                           +
@@ -314,83 +355,109 @@ export function App() {
               </nav>
             </div>
 
-            {/* Top Section: Identity/Physics -> 10-Sec -> Stages -> Special Moves */}
-            <div className="px-3 sm:px-5 pt-4 pb-3 space-y-4 max-w-5xl mx-auto">
+            {/* Top Overview: Character Identity/Physics -> Notes -> Moves -> Stages */}
+            <div className="px-3 sm:px-5 pt-4 pb-3 space-y-3.5 max-w-5xl mx-auto">
               <HeroCard rival={rival} />
-              <div ref={phoneCardRef}>
-                <PhoneCard rival={rival} />
+              <div ref={notesRef}>
+                <LabNotesAccordion rival={rival} />
+              </div>
+              <div ref={movesRef}>
+                <MovesCard rival={rival} />
               </div>
               <div ref={stagesRef}>
                 <StageBar rival={rival} />
               </div>
-              <div ref={movesRef}>
-                <SpecialMovesCard rival={rival} />
-              </div>
             </div>
 
-            {/* Sticky Footer until scrolled down, then docks directly under the Top Quick-Jump Bar */}
+            {/* Sticky Footer until scrolled down (tap to jump down), then docks directly under Quick-Jump Bar */}
             <div ref={tabsAnchorRef} id="tabsAnchor" className="h-0" />
-            <nav
+            <div
               id="subTabBar"
-              aria-label="Matchup Sections"
-              style={{ top: showTopQuickBar ? `${HEADER_HEIGHT + QUICK_BAR_HEIGHT}px` : `${HEADER_HEIGHT}px` }}
+              style={{
+                top: showTopQuickBar
+                  ? `${HEADER_HEIGHT + QUICK_BAR_HEIGHT}px`
+                  : `${HEADER_HEIGHT}px`,
+              }}
               className="sticky bottom-0 z-30 w-full bg-slate-950/95 backdrop-blur-md border-y border-slate-800/90 shadow-[0_-6px_20px_rgba(7,11,20,0.65)]"
             >
-              <div className="max-w-5xl mx-auto px-2 sm:px-5 grid grid-cols-3 gap-1 py-1">
+              <div
+                role="tablist"
+                aria-label="Matchup Sections"
+                onKeyDown={handleTabKeyDown}
+                className="max-w-5xl mx-auto px-2 sm:px-5 grid grid-cols-3 gap-1 py-1"
+              >
                 {SUBTABS.map((t) => {
                   const active = activeTab === t.id;
+                  const count = tabCounts[t.id];
                   return (
                     <button
                       key={t.id}
+                      ref={(el) => {
+                        tabButtonRefs.current[t.id] = el;
+                      }}
+                      id={`tab-${t.id}`}
                       type="button"
+                      role="tab"
+                      data-tab-id={t.id}
+                      aria-selected={active}
+                      tabIndex={active ? 0 : -1}
                       onClick={() => switchTab(t.id, true)}
-                      aria-current={active ? 'page' : undefined}
-                      className={`min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 px-1.5 sm:px-2 whitespace-nowrap ${
-                        active
-                          ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/55 shadow-sm'
-                          : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900 border border-transparent'
-                      }`}
+                      className="lab-tab min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 px-1.5 sm:px-2.5 whitespace-nowrap cursor-pointer"
                     >
-                      <span className="hidden sm:inline font-mono text-[11px] opacity-75">
+                      <span className="hidden sm:inline font-mono text-[11px] opacity-70">
                         {t.num}
                       </span>
-                      <span>{t.label}</span>
+                      <span className="sm:hidden">{t.shortLabel}</span>
+                      <span className="hidden sm:inline">{t.label}</span>
+                      {count > 0 && (
+                        <span
+                          className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md tabular-nums ${
+                            active
+                              ? 'bg-cyan-500/25 text-cyan-200'
+                              : 'bg-slate-800/90 text-slate-400'
+                          }`}
+                        >
+                          {count}
+                        </span>
+                      )}
                     </button>
                   );
                 })}
               </div>
-            </nav>
+            </div>
 
-            {/* Swipeable Tab Content Zone */}
+            {/* Swipeable Tab Panel Content */}
             <div
               id="tabSwipeZone"
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
               className="max-w-5xl mx-auto px-3 sm:px-5 pt-4 space-y-5"
             >
-              <div key={`${rival.id}-${activeTab}`} className="tab-animate space-y-5">
-                {activeTab === 'neutral' && <NeutralTab rival={rival} />}
-                {activeTab === 'advantage' && <AdvantageTab rival={rival} />}
-                {activeTab === 'disadvantage' && <DisadvantageTab rival={rival} />}
+              <div
+                key={`${rival.id}-${activeTab}`}
+                role="tabpanel"
+                aria-labelledby={`tab-${activeTab}`}
+                className="tab-animate space-y-5"
+              >
+                {activeTab === 'di' && <DiChecksTab rival={rival} />}
+                {activeTab === 'oos' && <OosTab rival={rival} />}
+                {activeTab === 'combos' && <CombosDrillsTab rival={rival} />}
               </div>
 
-              {/* Character-Specific Matchup Practice & Drills */}
-              <MatchupDrillsAccordion rival={rival} />
-
-              {/* Per-Character Lab Notes Accordion */}
-              <LabNotesAccordion rival={rival} />
-
-              {/* Bottom Collapsible Cast Matrix */}
+              {/* Bottom Collapsible Cast Physics Matrix */}
               <CastMatrixAccordion />
             </div>
           </section>
         </main>
       </div>
 
+      {/* Live Dragdown Hitboxes Bottom Sheet */}
+      <MoveHitboxSheet rival={rival} />
+
       {/* Quick Lab Notes Overlay Modal */}
       <NotesModal rival={rival} />
 
-      {/* ? Tabbed Info Modal (Key / Warmup Lab / Patch 1.8.0 / Backup) */}
+      {/* ? Tabbed Info Modal (Key / Warmup Lab / Trust & Sources / Backup) */}
       <InfoModal />
 
       {/* Mobile Bottom Sheet & Desktop Anchored Sources Popover */}

@@ -3,500 +3,405 @@
   "code": "FO",
   "name": "Forsburn",
   "elem": "Fire",
-  "mu": "-1",
   "wt": 95,
   "fall": 27,
   "ff": 34,
   "run": 17,
-  "phoneCard": {
-    "n": "Clear Smoke religiously with quick pokes or NFZ; Floorhug early grounded pokes (Cape 1, Jab, F-Tilt, D-Tilt) to force committal B-Air/D-Air/Grab.",
-    "k": "Pummel removes 1 Smoke Charge (Parry wipes ALL 3); clear offstage Smoke first, then fast-ledgehog U-Special.",
-    "s": "Default DI Out on onstage combos; mix tech rolls vs. fast D-Strong; watch ledge-drop N-Air / walljump D-Air edgeguards."
+  "physicsSource": {
+    "category": "dragdown",
+    "label": "Dragdown · Forsburn",
+    "url": "https://dragdown.wiki/wiki/RoA2/Forsburn"
   },
-  "specials": {
-    "ns": "N-Spec (Smoke / Inhale): Invisible in Smoke while actionable; any hitbox or NFZ clears Smoke. 3 Charges unlock Combust & autonomous Superclone. Parrying wipes ALL 3 charges; Pummeling strips 1 charge! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))",
-    "fs": "F-Spec (Clone): Autonomous Superclone at 3 charges; avoid swinging U-Tilt at Full-Hop Clone -> DJ baits or tunneling on Superclone. Do not swing early on held Clone Toss stalls offstage. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))",
-    "us": "U-Spec (Teleport): Downward angle grabs ledge invincibly; teleport into Smoke leaves him immediately actionable (Empowered Smoke restores DJ). Clear offstage Smoke first, then fast-ledgehog. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))",
-    "ds": "D-Spec (Combust) & 3 Charges unlock Combust (Parry wipes ALL 3; Pummel strips 1). Standing grab buffed in . ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))"
-  },
-  "stages": [
-    {
-      "id": "af",
-      "score": 8,
-      "ban": false,
-      "cl": "Smaller, cleaner floor limits Smoke coverage and 0.54 friction slideoffs.",
-      "opp": "Platforms still enable occasional Smoke recovery setups if left uncleared."
-    },
-    {
-      "id": "gd",
-      "score": 8,
-      "ban": false,
-      "cl": "Clean layout restricts Smoke camping and rewards overshooting his disengages.",
-      "opp": "Top platform gives Forsburn occasional landing mixes."
-    },
-    {
-      "id": "hd",
-      "score": 7,
-      "ban": false,
-      "cl": "Compact floor makes clearing Smoke and chasing 0.54 friction rolls manageable.",
-      "opp": "Low triplats can aid platform slideoffs if not overshot."
-    },
-    {
-      "id": "jv",
-      "score": 7,
-      "ban": false,
-      "cl": "Open center helps clear Smoke cleanly with sword pokes.",
-      "opp": "Flat ground gives Forsburn space to weave retreats with B-Air."
-    },
-    {
-      "id": "mr",
-      "score": 6,
-      "ban": false,
-      "cl": "Clean bi-plat geometry limits surprise Smoke traps.",
-      "opp": "Wider floor aids Smoke banking and retreating B-Air spacing."
-    },
-    {
-      "id": "fc",
-      "score": 3,
-      "ban": true,
-      "cl": "Compact kills only matter if you never lose center stage.",
-      "opp": "Avoid: Fire Capital favors Forsburn Smoke control and 0.54 friction platform slideoffs."
-    },
-    {
-      "id": "hh",
-      "score": 6,
-      "ban": false,
-      "cl": "Unchanged wide side BZ extends survival against Combust and Cape kills.",
-      "opp": "Wide layout lets Forsburn build Smoke Charges more safely."
-    },
-    {
-      "id": "mp",
-      "score": 7,
-      "ban": false,
-      "cl": "Tight floor denies long Smoke setups and speeds up offstage U-Special edgeguards.",
-      "opp": "Compact corner magnifies fast D-Strong tech-chase kills."
-    },
-    {
-      "id": "rw",
-      "score": 6,
-      "ban": false,
-      "cl": "No low platforms for 0.54 friction slideoff escapes.",
-      "opp": "Open floor allows Smoke banking if unpressured."
-    },
-    {
-      "id": "tp",
-      "score": 5,
-      "ban": false,
-      "cl": "Extra room to reset vs Combust.",
-      "opp": "High triplats help Forsburn stall with Smoke and Clone Toss."
-    }
-  ],
-  "neutral": {
-    "plan": "Forsburn has weak overshoots–clear Smoke religiously with quick pokes or NFZ, floorhug early grounded pokes (Cape 1, Jab, F-Tilt, early D-Tilt, N-Air), and force committal B-Air/D-Air/Grab. Respect his buffed standing grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay)).",
-    "nfz": "Any hitbox or NFZ clears Smoke cleanly, stripping his invisibility, actionable Smoke teleports, and Empowered Smoke double-jump restores. Parrying wipes ALL 3 Smoke Charges immediately.",
-    "avoidApp": [
-      "Running into retreating B-Air.",
-      "Swinging U-Tilt at Full-Hop Clone -> DJ baits or tunneling on Superclone."
-    ],
-    "avoidDef": [
-      "Autopiloting missed tech or same-side tech rolls into fast D-Strong.",
-      "Letting offstage Smoke remain active before attempting a fast-ledgehog on U-Special."
-    ],
-    "tools": [
-      "Floorhug",
-      "D-Spec",
-      "Parry",
-      "Pummel",
-      "D-Tilt",
-      "WD OoS"
-    ],
-    "oos": [
-      {
-        "move": "D-Atk",
-        "safety": "-24 to -22",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "F-Strong",
-        "safety": "-24 to -22",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "F-Cape 2 – Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "U-Strong",
-        "safety": "-22 to -20",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong"
-        ],
-        "note": "Up-Cape 2 – No WD F-Strong. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "D-Strong",
-        "safety": "-31 to -30",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      }
-    ]
-  },
-  "advantage": {
-    "plan": "Punish Disengages (Wt 95 / Fall 27): Overshoot his 0.54 friction wavedash OoS / roll-away / platform slideoffs, bait/grab fast D-Strong floorhug reversals, and Pummel to strip 1 Smoke Charge per grab. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
-    "edgeguard": "Wipe offstage Smoke first, then fast-ledgehog U-Special (watch downward invincible ledge grabs). Do not swing early on held Clone Toss stalls. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay)).",
-    "throws": {
-      "uthrow": {
-        "noDi": [
-          {
-            "move": "U-Tilt",
-            "pct": "8–22%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Strong",
-            "pct": "14–35%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "B-Air",
-            "pct": "0–110%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Air",
-            "pct": "45–120%",
-            "note": "Tipper % window"
-          }
-        ],
-        "in": [
-          {
-            "move": "U-Tilt",
-            "pct": "3–19%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Strong",
-            "pct": "14–42%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "B-Air",
-            "pct": "0–120%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Air",
-            "pct": "45–120%",
-            "note": "Tipper % window"
-          }
-        ],
-        "out": [
-          {
-            "move": "NS1",
-            "pct": "0–15%",
-            "note": "Dash NS1 (U-Throw DI Out 0–62%)"
-          },
-          {
-            "move": "F-Air",
-            "pct": "0–40%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "NS1",
-            "pct": "15–62%",
-            "note": "sh NS1 neutral"
-          },
-          {
-            "move": "Tipper D-Atk",
-            "pct": "25%",
-            "note": "Tipper DA"
-          }
-        ]
-      },
-      "bthrow": {
-        "noDi": [
-          {
-            "move": "NS1",
-            "pct": "0–28%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Air",
-            "pct": "0–21%",
-            "note": "Tipper % window"
-          }
-        ],
-        "in": [
-          {
-            "move": "NS1",
-            "pct": "65–235%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Tilt",
-            "pct": "0–150%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "B-Air",
-            "pct": "0–175%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Air",
-            "pct": "0–210%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Air",
-            "pct": "55–200%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "D-Air",
-            "pct": "65–205%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Strong",
-            "pct": "50–135%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "D-Strong",
-            "pct": "0–110%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Strong",
-            "pct": "115–158%",
-            "note": "Tipper % window"
-          }
-        ],
-        "out": []
-      },
-      "fthrow": {
-        "noDi": [
-          {
-            "move": "NS1",
-            "pct": "24–63%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Air",
-            "pct": "0–45%",
-            "note": "Tipper % window"
-          }
-        ],
-        "in": [
-          {
-            "move": "NS1",
-            "pct": "0–485%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Tilt",
-            "pct": "0–320%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Air",
-            "pct": "0–460%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Air",
-            "pct": "100–440%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "D-Air",
-            "pct": "100–425%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Strong",
-            "pct": "20–275%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "D-Strong",
-            "pct": "0–250%",
-            "note": "Tipper % window"
-          }
-        ],
-        "out": []
-      },
-      "spummel": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      }
-    },
-    "routes": [
-      {
-        "title": "Charge-Strip Grab & Throw Convert",
-        "seq": [
-          "Grab",
-          "Pummel",
-          "U-Throw",
-          "Tipper B-Air"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "Tipper U-Air",
-              "Tipper U-Strong"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "NS1",
-              "F-Air"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "Grab",
-              "B-Throw"
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Overshoot Disengage / D-Strong Bait",
-        "seq": [
-          "D-Tilt",
-          "Grab",
-          "F-Throw",
-          "Tipper F-Strong"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "Tipper F-Strong",
-              "D-Strong"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "Tipper F-Air",
-              "NS1"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "Grab",
-              "Pummel"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "disadvantage": [
-    {
-      "threat": "Low–Mid % Cape 1, Jab, F-Tilt, D-Tilt",
-      "chain": [
-        "Jab",
-        "F-Tilt",
-        "D-Tilt"
-      ],
-      "windows": [
-        {
-          "pct": "Low–Mid % · FH / Parry",
-          "l": "down",
-          "r": "down",
-          "rule": "L: Down · R: Floorhug / Parry Cape – Reverse early pokes with D-Tilt/Grab; force B-Air/D-Air/Grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Onstage Combos (N-Air 1 / F-Air / D-Tilt)",
-      "chain": [
-        "N-Air",
-        "F-Air",
-        "D-Tilt"
-      ],
-      "windows": [
-        {
-          "pct": "All % · DI Out",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: DI Out (Default) · R: Watch N-Air 1 Mix – DI Out cuts onstage Combust chains short; avoid getting carried into corner/plats. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "D-Throw / F-Throw Tech Chase -> D-Strong",
-      "chain": [
-        "Grab",
-        "D-Throw",
-        "D-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Mix Techs",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Mix Techs · R: Vary TIP / Rolls – Never autopilot missed tech or same-side roll into fast D-Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Offstage Ledge U-Spec + N-Air/D-Air",
-      "chain": [
-        "U-Spec",
-        "N-Air",
-        "D-Air"
-      ],
-      "windows": [
-        {
-          "pct": "Offstage · Wall Tech",
-          "l": "in",
-          "r": "in",
-          "rule": "L: Mix Recovery · R: Buffer Wall Tech – Expect invincible downward U-Spec ledge steals, ledge-drop N-Air, and walljump D-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay))."
-        }
-      ]
-    }
-  ],
   "links": {
-    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay",
+    "dragdownCharacter": "https://dragdown.wiki/wiki/RoA2/Forsburn",
     "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
-    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "dragdownClairenStrategy": "https://dragdown.wiki/wiki/RoA2/Clairen/Strategy",
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
-    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=forsburn"
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=forsburn",
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Forsburn/Counterplay"
   },
-  "drills": [
+  "moves": [
     {
-      "name": "Forsburn Spacing & Whiff Punish",
-      "type": "Neutral Spacing",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Set dummy to basic approach options.",
-      "goal": "Maintain tipper spacing and confirm D-Tilt or Grab on whiffed attacks."
+      "code": "Jab",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes"
+    },
+    {
+      "code": "F-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_2"
+    },
+    {
+      "code": "U-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_3"
+    },
+    {
+      "code": "D-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_4"
+    },
+    {
+      "code": "D-Atk",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_5"
+    },
+    {
+      "code": "N-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_9"
+    },
+    {
+      "code": "F-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_10"
+    },
+    {
+      "code": "B-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_11"
+    },
+    {
+      "code": "U-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_12"
+    },
+    {
+      "code": "D-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_13"
+    },
+    {
+      "code": "N-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_14",
+      "label": "Smoke Spewer"
+    },
+    {
+      "code": "F-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_15",
+      "label": "Decoy"
+    },
+    {
+      "code": "U-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_16",
+      "label": "Smoky Teleport"
+    },
+    {
+      "code": "D-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_17",
+      "label": "Consume"
+    },
+    {
+      "code": "Grab",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_18"
+    },
+    {
+      "code": "Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_19"
+    },
+    {
+      "code": "S-Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_20"
+    },
+    {
+      "code": "F-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_21"
+    },
+    {
+      "code": "B-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_22"
+    },
+    {
+      "code": "U-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_23"
+    },
+    {
+      "code": "D-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_24"
+    },
+    {
+      "code": "F-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_6"
+    },
+    {
+      "code": "U-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_7"
+    },
+    {
+      "code": "D-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Forsburn#tabber-Hitboxes_8"
     }
-  ]
+  ],
+  "diChecks": [],
+  "throws": {
+    "source": {
+      "category": "sheet",
+      "label": "Community Throw Routes Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+      "patch": "1.6.0"
+    },
+    "uthrow": {
+      "noDi": [
+        {
+          "move": "U-Tilt",
+          "pct": "8–22%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Strong",
+          "pct": "14–35%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "B-Air",
+          "pct": "0–110%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Air",
+          "pct": "45–120%",
+          "note": "Tipper % window"
+        }
+      ],
+      "in": [
+        {
+          "move": "U-Tilt",
+          "pct": "3–19%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Strong",
+          "pct": "14–42%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "B-Air",
+          "pct": "0–120%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Air",
+          "pct": "45–120%",
+          "note": "Tipper % window"
+        }
+      ],
+      "out": [
+        {
+          "move": "NS1",
+          "pct": "0–15%",
+          "note": "Dash NS1 (U-Throw DI Out 0–62%)"
+        },
+        {
+          "move": "F-Air",
+          "pct": "0–40%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "NS1",
+          "pct": "15–62%",
+          "note": "sh NS1 neutral"
+        },
+        {
+          "move": "Tipper D-Atk",
+          "pct": "25%",
+          "note": "Tipper DA"
+        }
+      ]
+    },
+    "bthrow": {
+      "noDi": [
+        {
+          "move": "NS1",
+          "pct": "0–28%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Air",
+          "pct": "0–21%",
+          "note": "Tipper % window"
+        }
+      ],
+      "in": [
+        {
+          "move": "NS1",
+          "pct": "65–235%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Tilt",
+          "pct": "0–150%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "B-Air",
+          "pct": "0–175%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Air",
+          "pct": "0–210%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Air",
+          "pct": "55–200%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "D-Air",
+          "pct": "65–205%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Strong",
+          "pct": "50–135%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "D-Strong",
+          "pct": "0–110%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Strong",
+          "pct": "115–158%",
+          "note": "Tipper % window"
+        }
+      ]
+    },
+    "fthrow": {
+      "noDi": [
+        {
+          "move": "NS1",
+          "pct": "24–63%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Air",
+          "pct": "0–45%",
+          "note": "Tipper % window"
+        }
+      ],
+      "in": [
+        {
+          "move": "NS1",
+          "pct": "0–485%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Tilt",
+          "pct": "0–320%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Air",
+          "pct": "0–460%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Air",
+          "pct": "100–440%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "D-Air",
+          "pct": "100–425%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Strong",
+          "pct": "20–275%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "D-Strong",
+          "pct": "0–250%",
+          "note": "Tipper % window"
+        }
+      ]
+    }
+  },
+  "combos": [],
+  "drills": [],
+  "oos": [
+    {
+      "move": "D-Atk",
+      "safety": "-24 to -22",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Full punish."
+    },
+    {
+      "move": "F-Strong",
+      "safety": "-24 to -22",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "F-Cape 2 – Full punish."
+    },
+    {
+      "move": "U-Strong",
+      "safety": "-22 to -20",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Up-Cape 2 – No WD F-Strong."
+    },
+    {
+      "move": "D-Strong",
+      "safety": "-31 to -30",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Full punish."
+    }
+  ],
+  "stageBans": []
 }

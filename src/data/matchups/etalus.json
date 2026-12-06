@@ -3,359 +3,238 @@
   "code": "ET",
   "name": "Etalus",
   "elem": "Water",
-  "mu": "+1",
   "wt": 106,
   "fall": 27.6,
   "ff": 37,
   "run": 14.2,
-  "phoneCard": {
-    "n": "CC/Floorhug Dash Attack, Parry -2 F-Air, and drop NFZ (deletes BOTH Icicles & Ice!). Respect his near-largest cast grab and armored N-Special.",
-    "k": "Intercept his straight-up inactionable U-Special offstage with F-Air/B-Air/D-Air; Grab/Parry strips Ice Armor.",
-    "s": "Do NOT drop shield mid-F-Strong/U-Strong ( shield-lock); when Frozen (94f), lock tech mixup before Frame 65."
+  "physicsSource": {
+    "category": "dragdown",
+    "label": "Dragdown · Etalus",
+    "url": "https://dragdown.wiki/wiki/RoA2/Etalus"
   },
-  "specials": {
-    "ns": "N-Spec (Hammer): Has 1 hit of Super Armor when Ice Armored (drops armor on recovery). Blocking N-Special stops shield regen until you hit, Pummel, or Parry him. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))",
-    "fs": "F-Spec (Icicles): Sets ice and controls space; Clairen NFZ deletes BOTH Icicles and Ice simultaneously! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))",
-    "us": "U-Spec: Launches straight up while inactionable offstage–meet him mid-rise with F-Air/B-Air/D-Air. Ice Armor U-Special super armor negates tipstun. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))",
-    "ds": "D-Spec (Freeze / Ice Armor): Iced D-Special freezes shield regen on block and freezes Clairen (94f; tech locks f65). Break Ice Armor via 30% damage, Grab, or Parry. Fully charged Strongs fire Ice Shards even WITHOUT Ice Armor (). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))"
-  },
-  "stages": [
-    {
-      "id": "af",
-      "score": 9,
-      "ban": false,
-      "cl": "Compact clean layout denies long ice runways and accelerates offstage edgeguards.",
-      "opp": "Watch 0.43 friction platform slideoffs during vertical juggles."
-    },
-    {
-      "id": "gd",
-      "score": 9,
-      "ban": false,
-      "cl": "Clean layout denies long ice runways while giving crisp sword footsies.",
-      "opp": "High top plat gives occasional landing mixups."
-    },
-    {
-      "id": "hd",
-      "score": 8,
-      "ban": false,
-      "cl": "Compact tri-plat starves ice momentum and rewards fastfaller juggles.",
-      "opp": "Watch 0.43 friction platform slideoffs on low triplats."
-    },
-    {
-      "id": "jv",
-      "score": 7,
-      "ban": false,
-      "cl": "Clean flat mid-lane helps contest space before he sets ice.",
-      "opp": "Flat center gives Etalus room to slide if he wins neutral."
-    },
-    {
-      "id": "mr",
-      "score": 6,
-      "ban": false,
-      "cl": "Spacious neutral lets Clairen out-run his 14.2 base speed when ice-free.",
-      "opp": "Long floor becomes dangerous if Etalus establishes an ice runway."
-    },
-    {
-      "id": "fc",
-      "score": 3,
-      "ban": true,
-      "cl": "Only effective if NFZ keeps the floor permanently clear.",
-      "opp": "Avoid: Wide floor + low-plat slideoff geometry strongly favors Etalus ice runways and escapes."
-    },
-    {
-      "id": "hh",
-      "score": 6,
-      "ban": false,
-      "cl": "Offstage edgeguards remain strong if you force low U-Special.",
-      "opp": "Wide floor + unchanged side BZ helps heavy Wt 106 live longer."
-    },
-    {
-      "id": "mp",
-      "score": 8,
-      "ban": false,
-      "cl": "Compact floor starves ice setup space and leads straight into edgeguards.",
-      "opp": "Tight corners let his massive Grab and -2 F-Air trap shields."
-    },
-    {
-      "id": "rw",
-      "score": 7,
-      "ban": false,
-      "cl": "No low platforms for slideoff escapes on ground combos.",
-      "opp": "Open floor allows long ice slides if you give up space."
-    },
-    {
-      "id": "tp",
-      "score": 6,
-      "ban": false,
-      "cl": "High platforms help Clairen reset against ground ice.",
-      "opp": "Wide floor aids ice setup and extends heavy survival."
-    }
-  ],
-  "neutral": {
-    "plan": "Starve Ice & Punish Burst: Without ice, Etalus is sluggish (14.2 run). Contest space before he sets ice (F-Tilt, F-Special, U-Special waveland), and use NFZ to erase ice and icicles simultaneously. Blow Up Dash Attack & Parry F-Air: CC/Floorhug Dash Attack at low–mid % to stop jump/wavedash-cancel combos. Parry is the primary counter to -2 F-Air (also unfreezes shield and shatters Ice Armor!). Respect his near-largest cast grab (#2 largest in , increased again in ). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay)).",
-    "nfz": "Clairen's No-Fun Zone deletes BOTH Icicles and Ice on the floor! Triggering NFZ strips Etalus's mobility engine, prevents Frozen Shield traps, and forces him into his sluggish 14.2 base run speed.",
-    "avoidApp": [
-      "Swinging lazily into armored N-Special or Ice-Armored Strongs/U-Special (super armor negates tipstun).",
-      "Running into anti-Floorhug D-Air."
-    ],
-    "avoidDef": [
-      "Sitting passively in shield on ice (feeds Freeze & his #2 largest standing Grab boosted in /).",
-      "Dropping shield between Hit 1 and Hit 2 of F-Strong or U-Strong ( +1 stun shield-lock)."
-    ],
-    "tools": [
-      "Floorhug",
-      "Parry",
-      "D-Spec",
-      "Grab",
-      "Tipper F-Tilt",
-      "WD OoS"
-    ],
-    "oos": [
-      {
-        "move": "F-Strong",
-        "safety": "-42 to -31",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "Hold through Hit 1 ( shield-lock). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "U-Strong",
-        "safety": "-42 to -29",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "Hold through Hit 1 ( shield-lock). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "D-Strong",
-        "safety": "-39 to -31",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      }
-    ]
-  },
-  "advantage": {
-    "plan": "Combo-Food Heavy (Weight 106 / Fall 27.6 / Grav ): Juggle relentlessly with U-Tilt/U-Air/F-Air/N-Special; watch 0.43 friction platform slideoffs. Break Ice Armor via 30% damage, Grab, or Parry. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
-    "edgeguard": "#1 Win Condition: Etalus has no fast horizontal move to reach the wall–U-Special launches him straight up while inactionable. Meet him mid-rise with F-Air/B-Air/D-Air to strip his jump and repeat. Stay spaced from wall/ledge against Falling Beargrab (U-Air spike hitgrab) and wall-tech U-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay)).",
-    "throws": {
-      "uthrow": {
-        "noDi": [],
-        "in": [],
-        "out": [
-          {
-            "move": "NS1",
-            "pct": "0–34%",
-            "note": "Dash NS1 (v1.6.0 Tipper range)"
-          },
-          {
-            "move": "F-Air",
-            "pct": "0–50%",
-            "note": "v1.6.0 Tipper range"
-          },
-          {
-            "move": "NS1",
-            "pct": "15–71%",
-            "note": "SH NS1 Neutral (v1.6.0 Tipper range)"
-          },
-          {
-            "move": "Tipper D-Atk",
-            "pct": "33–45%",
-            "note": "Tipper D-Attack (v1.6.0 Tipper range)"
-          },
-          {
-            "move": "F-Strong",
-            "pct": "23–40%",
-            "note": "Dash F-Strong (v1.6.0 Tipper range)"
-          }
-        ]
-      },
-      "bthrow": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      },
-      "fthrow": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      },
-      "spummel": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      }
-    },
-    "routes": [
-      {
-        "title": "Heavy Fastfaller Juggle -> Edgeguard Setup",
-        "seq": [
-          "Grab",
-          "U-Throw",
-          "NS1",
-          "F-Air",
-          "B-Air"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "U-Tilt",
-              "U-Air"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "NS1",
-              "F-Air"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "Grab",
-              "U-Throw"
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Offstage U-Special Intercept Loop",
-        "seq": [
-          "F-Air",
-          "B-Air",
-          "D-Air"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "Tipper D-Air"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "Tipper B-Air"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "Grab",
-              "U-Throw"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "disadvantage": [
-    {
-      "threat": "Dash Attack (Low–Mid %)",
-      "chain": [
-        "D-Atk"
-      ],
-      "windows": [
-        {
-          "pct": "Low–Mid % · CC / FH",
-          "l": "down",
-          "r": "down",
-          "rule": "L: Down (CC) · R: Down (Floorhug) – CC/Floorhug early to shut down jump-cancel and wavedash-cancel starter routes. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "F-Air Pressure (-2 on Shield)",
-      "chain": [
-        "F-Air",
-        "Grab"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Parry",
-          "l": "neutral",
-          "r": "neutral",
-          "rule": "L: Guard Grab · R: Parry – Normal OoS buttons lose/trade; Parry breaks pressure, unfreezes shield, and strips Ice Armor. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Frozen (D-Special / Spec Pummel)",
-      "chain": [
-        "D-Spec",
-        "S-Pummel",
-        "F-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "Lock < f65 / Tech f94",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Lock Tech Dir (< f65) · R: Auto-Tech f94 – Tech direction locks on Frame 65; mix Tech In Place vs. Rolls (F-Strong covers TIP + 1 roll; D-Strong covers both rolls). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Multi-Hit Strongs & D-Air on Shield",
-      "chain": [
-        "F-Strong",
-        "U-Strong",
-        "D-Air"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Hold Shield",
-          "l": "neutral",
-          "r": "neutral",
-          "rule": "L: Hold Shield · R: Punish Endlag – prevents dropping shield between F-Strong/U-Strong hits; halved D-Air 1–2 pushback (x0.5) makes blocked D-Air punishable. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Offstage Beargrab (U-Air) & Icicles",
-      "chain": [
-        "F-Spec",
-        "U-Air"
-      ],
-      "windows": [
-        {
-          "pct": "Offstage · Wall Tech",
-          "l": "in",
-          "r": "in",
-          "rule": "L: Mix Timing · R: Wall Tech – Save double jump/F-Special timing so Icicles do not strip resources into U-Air spikes. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay))."
-        }
-      ]
-    }
-  ],
   "links": {
-    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay",
+    "dragdownCharacter": "https://dragdown.wiki/wiki/RoA2/Etalus",
     "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
-    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "dragdownClairenStrategy": "https://dragdown.wiki/wiki/RoA2/Clairen/Strategy",
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
-    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=etalus"
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=etalus",
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Etalus/Counterplay"
   },
-  "drills": [
+  "moves": [
     {
-      "name": "Etalus Spacing & Whiff Punish",
-      "type": "Neutral Spacing",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Set dummy to basic approach options.",
-      "goal": "Maintain tipper spacing and confirm D-Tilt or Grab on whiffed attacks."
+      "code": "Jab",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes"
+    },
+    {
+      "code": "F-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_2"
+    },
+    {
+      "code": "U-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_3"
+    },
+    {
+      "code": "D-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_4"
+    },
+    {
+      "code": "D-Atk",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_5"
+    },
+    {
+      "code": "N-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_9"
+    },
+    {
+      "code": "F-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_10"
+    },
+    {
+      "code": "B-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_11"
+    },
+    {
+      "code": "U-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_12"
+    },
+    {
+      "code": "D-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_13"
+    },
+    {
+      "code": "N-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_14",
+      "label": "Ice Hammer"
+    },
+    {
+      "code": "F-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_15",
+      "label": "Icicles"
+    },
+    {
+      "code": "U-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_16"
+    },
+    {
+      "code": "D-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_17",
+      "label": "Avalanche"
+    },
+    {
+      "code": "Grab",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_18"
+    },
+    {
+      "code": "Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_19"
+    },
+    {
+      "code": "S-Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_20"
+    },
+    {
+      "code": "F-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_21"
+    },
+    {
+      "code": "B-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_22"
+    },
+    {
+      "code": "U-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_23"
+    },
+    {
+      "code": "D-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_24"
+    },
+    {
+      "code": "F-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_6"
+    },
+    {
+      "code": "U-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_7"
+    },
+    {
+      "code": "D-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Etalus#tabber-Hitboxes_8"
     }
-  ]
+  ],
+  "diChecks": [],
+  "throws": {
+    "source": {
+      "category": "sheet",
+      "label": "Community Throw Routes Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
+      "patch": "1.6.0"
+    },
+    "uthrow": {
+      "out": [
+        {
+          "move": "NS1",
+          "pct": "0–34%",
+          "note": "Dash NS1 (v1.6.0 Tipper range)"
+        },
+        {
+          "move": "F-Air",
+          "pct": "0–50%",
+          "note": "v1.6.0 Tipper range"
+        },
+        {
+          "move": "NS1",
+          "pct": "15–71%",
+          "note": "SH NS1 Neutral (v1.6.0 Tipper range)"
+        },
+        {
+          "move": "Tipper D-Atk",
+          "pct": "33–45%",
+          "note": "Tipper D-Attack (v1.6.0 Tipper range)"
+        },
+        {
+          "move": "F-Strong",
+          "pct": "23–40%",
+          "note": "Dash F-Strong (v1.6.0 Tipper range)"
+        }
+      ]
+    }
+  },
+  "combos": [],
+  "drills": [],
+  "oos": [
+    {
+      "move": "F-Strong",
+      "safety": "-42 to -31",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Hold through Hit 1 ( shield-lock)."
+    },
+    {
+      "move": "U-Strong",
+      "safety": "-42 to -29",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Hold through Hit 1 ( shield-lock)."
+    },
+    {
+      "move": "D-Strong",
+      "safety": "-39 to -31",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Full punish."
+    }
+  ],
+  "stageBans": []
 }

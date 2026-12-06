@@ -1,4 +1,4 @@
-import { ELEM_STYLES, muBadgeClass } from '../lib/rosterUtils';
+import { ELEM_STYLES } from '../lib/rosterUtils';
 import { useLabStore } from '../store/useLabStore';
 import type { MoveDisplayMode, RivalMatchupDossier } from '../types/matchup';
 
@@ -73,15 +73,11 @@ export function Header({ rival }: { rival: RivalMatchupDossier }) {
           <span className="font-bold text-sm sm:text-base tracking-tight text-slate-100 truncate">
             {rival.name}
           </span>
-          <span
-            className={`font-mono text-[11px] sm:text-xs font-bold px-1.5 py-0.5 rounded-md border shrink-0 ${muBadgeClass(
-              rival.mu
-            )}`}
-          >
-            {rival.mu}
+          <span className="hidden sm:inline-flex items-center text-[10.5px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 shrink-0">
+            Sourced Only
           </span>
           <span className="hidden xl:inline-flex items-center text-[11px] font-mono text-slate-500 ml-1 shrink-0">
-            RoA2 1.8.0 · Clairen Lab
+            Clairen Lab · RoA2
           </span>
         </button>
       </div>
@@ -152,7 +148,7 @@ export function Header({ rival }: { rival: RivalMatchupDossier }) {
           id="openInfoModalBtn"
           type="button"
           onClick={() => openInfoModal()}
-          aria-label="Guide Key, Patch 1.8.0 Notes & Backup"
+          aria-label="Guide Key, Warmup Lab, Sources & Backup"
           title="Reference & Settings"
           className="min-w-[44px] min-h-[44px] rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/60 hover:text-cyan-300 active:scale-95 text-slate-200 font-bold text-base flex items-center justify-center shrink-0 transition"
         >

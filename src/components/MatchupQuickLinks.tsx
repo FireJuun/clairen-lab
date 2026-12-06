@@ -26,11 +26,12 @@ export function MatchupQuickLinks({
     if (!links) return [];
     const list: QuickLinkItem[] = [];
 
-    if (links.dragdownCounterplay?.trim()) {
+    const wikiUrl = links.dragdownCounterplay?.trim() || links.dragdownCharacter?.trim();
+    if (wikiUrl) {
       list.push({
-        key: 'dragdownCounterplay',
-        label: 'Dragdown Wiki',
-        url: links.dragdownCounterplay.trim(),
+        key: links.dragdownCounterplay ? 'dragdownCounterplay' : 'dragdownCharacter',
+        label: links.dragdownCounterplay ? 'Dragdown Counterplay' : 'Dragdown Wiki',
+        url: wikiUrl,
         accentCls: 'text-sky-300 border-sky-500/35 hover:border-sky-400/70 hover:bg-sky-500/10',
         icon: <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
       });
@@ -50,7 +51,7 @@ export function MatchupQuickLinks({
     if (links.throwRoutesSheet?.trim()) {
       list.push({
         key: 'throwRoutesSheet',
-        label: 'Throw Routes (v1.6.0)',
+        label: 'Throw Sheet (v1.6.0)',
         url: links.throwRoutesSheet.trim(),
         accentCls:
           'text-emerald-300 border-emerald-500/35 hover:border-emerald-400/70 hover:bg-emerald-500/10',
@@ -61,7 +62,7 @@ export function MatchupQuickLinks({
     if (links.shieldExplodeSheet?.trim()) {
       list.push({
         key: 'shieldExplodeSheet',
-        label: 'Shield Safety',
+        label: 'Shield Sheet',
         url: links.shieldExplodeSheet.trim(),
         accentCls:
           'text-amber-300 border-amber-500/35 hover:border-amber-400/70 hover:bg-amber-500/10',
@@ -93,12 +94,9 @@ export function MatchupQuickLinks({
     <div className="flex items-center" data-no-swipe="">
       {/* Desktop & Tablet "Sources & VODs" Quick-Access Bar */}
       <div
-        aria-label={`${rivalName} Sources & VODs`}
+        aria-label={`${rivalName} Primary Sources & VODs`}
         className="hidden sm:flex flex-wrap items-center gap-1.5"
       >
-        <span className="hidden xl:inline text-[10px] font-mono uppercase tracking-wider text-slate-500 font-bold mr-0.5">
-          Sources &amp; VODs
-        </span>
         {items.map((item) => (
           <a
             key={item.key}
@@ -136,11 +134,11 @@ export function MatchupQuickLinks({
             id={popoverId}
             popover="auto"
             className="resources-popover"
-            aria-label={`${rivalName} Sources & VODs`}
+            aria-label={`${rivalName} Primary Sources & VODs`}
           >
             <div className="px-3.5 py-2.5 border-b border-slate-800 bg-slate-950/80 flex items-center justify-between gap-2">
               <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-300">
-                Sources &amp; VODs
+                Primary Sources
               </span>
               <span className="text-[11px] font-mono text-slate-400">{rivalName}</span>
             </div>
@@ -181,7 +179,7 @@ export function MatchupQuickLinks({
             <div className="absolute right-0 mt-1.5 z-50 w-64 rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden">
               <div className="px-3.5 py-2.5 border-b border-slate-800 bg-slate-950/80 flex items-center justify-between">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-300">
-                  Sources &amp; VODs
+                  Primary Sources
                 </span>
                 <button
                   type="button"
