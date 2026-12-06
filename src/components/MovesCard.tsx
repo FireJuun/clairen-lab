@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { Wifi } from 'lucide-react';
 import { useLabStore } from '../store/useLabStore';
 import type { MoveHitboxRef, MoveSectionKey, RivalMatchupDossier } from '../types/matchup';
 import { MoveChip } from './MoveChip';
@@ -98,16 +97,15 @@ export function MovesCard({ rival }: { rival: RivalMatchupDossier }) {
 
   return (
     <details
-      className="lab-accordion bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-md"
+      className="lab-accordion bg-slate-900 border border-slate-700/75 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
       open={movesOpen}
       onToggle={(e) => setMovesOpen((e.currentTarget as HTMLDetailsElement).open)}
     >
-      <summary className="w-full min-h-[50px] px-4 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-800/60 transition text-left select-none">
+      <summary className="w-full min-h-[50px] px-4 py-2.5 bg-slate-800/45 hover:bg-slate-800/70 flex items-center justify-between gap-2 transition text-left select-none">
         <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-slate-200">
-            Moves
-          </span>
-          <span className="font-mono text-[10.5px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 tabular-nums">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
+          <span className="text-sm sm:text-[15px] font-bold tracking-tight text-white">Moves</span>
+          <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-slate-200 tabular-nums">
             {rival.moves.length}
           </span>
           {isBigGouie && (
@@ -115,13 +113,6 @@ export function MovesCard({ rival }: { rival: RivalMatchupDossier }) {
               Big Stance
             </span>
           )}
-          <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/30">
-            <Wifi className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
-            <span>Live Hitboxes</span>
-          </span>
-          <span className="hidden sm:inline text-[11px] text-slate-400">
-            · Tap any move for real-time Dragdown hitboxes
-          </span>
         </div>
         <svg
           className="accordion-chevron w-5 h-5 text-slate-400 shrink-0"
@@ -135,7 +126,7 @@ export function MovesCard({ rival }: { rival: RivalMatchupDossier }) {
         </svg>
       </summary>
 
-      <div className="px-3.5 sm:px-4 pb-4 pt-3 border-t border-slate-800/80 space-y-3">
+      <div className="px-3.5 sm:px-4 pb-4 pt-3 border-t border-slate-700/60 space-y-3">
         {/* Big Color Section Swapper: All | Green | Red | Purple | Orange */}
         <div
           role="group"

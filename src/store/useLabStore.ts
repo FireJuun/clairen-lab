@@ -1,5 +1,20 @@
 import { create } from 'zustand';
+import {
+  applyExclusiveBinding,
+  assignSingleButtonExclusive,
+  createDefaultControllerState,
+  getResolvedControllerProfile,
+  sanitizeControllerState,
+} from '../data/controllerDefaults';
 import { getAllMatchupsSync } from '../lib/matchupLoader';
+import type {
+  AdvancedControlsConfig,
+  AnalogSettingsConfig,
+  BindingActionKey,
+  ControllerSettingsState,
+  ControllerType,
+  ControlsMenuConfig,
+} from '../types/controller';
 import type {
   ActiveTab,
   InfoModalTab,
@@ -26,11 +41,12 @@ export const STORAGE_KEYS = {
   NOTES: 'clairen_lab_notes_v1',
   STAGE_PREFS: 'clairen_lab_stage_prefs_v1',
   PERSONAL_DI: 'clairen_lab_personal_di_v1',
+  CONTROLLER: 'clairen_lab_controller_v1',
   LAST_RIVAL: 'clairen_lab_last_rival_v1',
   DIRECT_LINKS: 'clairen_lab_direct_links_v1',
 } as const;
 
-const VALID_TABS: ActiveTab[] = ['di', 'oos', 'combos'];
+const VALID_TABS: ActiveTab[] = ['oos', 'combos', 'di'];
 const LEGACY_TAB_MAP: Record<string, ActiveTab> = {
   disadvantage: 'di',
   neutral: 'oos',
@@ -178,6 +194,31 @@ function persistPersonalDiChecks(
   }
 }
 
+function loadInitialControllerSettings(): ControllerSettingsState {
+  if (typeof window === 'undefined') return createDefaultControllerState();
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.CONTROLLER);
+    if (raw) {
+      return sanitizeControllerState(JSON.parse(raw));
+    }
+  } catch {
+    // ignore
+  }
+  return createDefaultControllerState();
+}
+
+function persistControllerSettings(
+  nextState: ControllerSettingsState,
+  onError: (msg: string, tone?: ToastTone) => void
+) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(STORAGE_KEYS.CONTROLLER, JSON.stringify(nextState));
+  } catch {
+    onError('Could not save controller settings to local storage.', 'error');
+  }
+}
+
 function loadInitialRivalId(rosterMap: Record<string, RivalMatchupDossier>): string {
   const { rival: queryRival } = readInitialQueryParams();
   if (queryRival && rosterMap[queryRival]) return queryRival;
@@ -195,7 +236,7 @@ function loadInitialRivalId(rosterMap: Record<string, RivalMatchupDossier>): str
 
 function loadInitialTab(): ActiveTab {
   const { tab } = readInitialQueryParams();
-  return tab ?? 'di';
+  return tab ?? 'oos';
 }
 
 function getInitialMobileView(): 'roster' | 'detail' {
@@ -239,6 +280,7 @@ interface LabState {
 
   infoModalOpen: boolean;
   infoModalTab: InfoModalTab;
+  controllerModalOpen: boolean;
   clearConfirmStep: boolean;
 
   directLinks: boolean;
@@ -247,6 +289,7 @@ interface LabState {
   notes: Record<string, string>;
   stagePrefs: PersonalStagePrefsByRival;
   personalDiChecks: PersonalDiChecksByRival;
+  controllerSettings: ControllerSettingsState;
   toasts: ToastItem[];
 
   // Actions
@@ -287,6 +330,26 @@ interface LabState {
   openInfoModal: (tab?: InfoModalTab) => void;
   closeInfoModal: () => void;
   setInfoModalTab: (tab: InfoModalTab) => void;
+  setControllerModalOpen: (open: boolean) => void;
+  setActiveController: (type: ControllerType) => void;
+  setControllerSelected: (selected: boolean) => void;
+  setControllerChangesOnly: (changesOnly: boolean) => void;
+  setControllerBinding: (action: BindingActionKey, buttons: string[]) => void;
+  assignControllerButton: (button: string, action: BindingActionKey | null) => void;
+  setControllerControlValue: <K extends keyof ControlsMenuConfig>(
+    key: K,
+    value: ControlsMenuConfig[K]
+  ) => void;
+  setControllerAnalogValue: <K extends keyof AnalogSettingsConfig>(
+    key: K,
+    value: AnalogSettingsConfig[K]
+  ) => void;
+  setControllerAdvancedValue: <K extends keyof AdvancedControlsConfig>(
+    key: K,
+    value: AdvancedControlsConfig[K]
+  ) => void;
+  resetActiveControllerProfile: () => void;
+  importControllerSettings: (parsed: ControllerSettingsState) => void;
   setClearConfirmStep: (step: boolean) => void;
   setDirectLinks: (enabled: boolean) => void;
   openLinkPreview: (payload: LinkPreviewPayload) => void;
@@ -310,10 +373,10 @@ export const useLabStore = create<LabState>((set, get) => ({
   moveMode: loadInitialMoveMode(),
 
   selectedStageId: null,
-  stagesOpen: true,
-  movesOpen: true,
+  stagesOpen: false,
+  movesOpen: false,
   activeMoveCode: null,
-  notesOpen: false,
+  notesOpen: true,
   notesModalOpen: false,
   matrixOpen: false,
   matrixSortBy: 'name',
@@ -325,7 +388,8 @@ export const useLabStore = create<LabState>((set, get) => ({
   diWindowIdx: {},
 
   infoModalOpen: false,
-  infoModalTab: 'key',
+  infoModalTab: 'warmup',
+  controllerModalOpen: false,
   clearConfirmStep: false,
 
   directLinks: loadInitialDirectLinks(),
@@ -334,6 +398,7 @@ export const useLabStore = create<LabState>((set, get) => ({
   notes: loadInitialNotes(),
   stagePrefs: loadInitialStagePrefs(),
   personalDiChecks: loadInitialPersonalDiChecks(),
+  controllerSettings: loadInitialControllerSettings(),
   toasts: [],
 
   selectRival: (rivalId, fromMobile = false) => {
@@ -344,13 +409,13 @@ export const useLabStore = create<LabState>((set, get) => ({
     } catch {
       // ignore
     }
-    syncUrlParams(rivalId, 'di');
+    syncUrlParams(rivalId, 'oos');
     const isNarrow = typeof window !== 'undefined' && window.innerWidth < 1024;
     set({
       activeRivalId: rivalId,
       selectedStageId: null,
       activeMoveCode: null,
-      activeTab: 'di',
+      activeTab: 'oos',
       mobileView: fromMobile || isNarrow ? 'detail' : get().mobileView,
     });
   },
@@ -540,6 +605,155 @@ export const useLabStore = create<LabState>((set, get) => ({
   closeInfoModal: () => set({ infoModalOpen: false, clearConfirmStep: false }),
 
   setInfoModalTab: (tab) => set({ infoModalTab: tab, clearConfirmStep: false }),
+
+  setControllerModalOpen: (open) => set({ controllerModalOpen: open }),
+
+  setActiveController: (type) => {
+    const next: ControllerSettingsState = {
+      ...get().controllerSettings,
+      activeController: type,
+      controllerSelected: true,
+    };
+    persistControllerSettings(next, get().showToast);
+    set({ controllerSettings: next });
+  },
+
+  setControllerSelected: (selected) => {
+    const next: ControllerSettingsState = {
+      ...get().controllerSettings,
+      controllerSelected: selected,
+    };
+    persistControllerSettings(next, get().showToast);
+    set({ controllerSettings: next });
+  },
+
+  setControllerChangesOnly: (changesOnly) => {
+    const next: ControllerSettingsState = {
+      ...get().controllerSettings,
+      changesOnly,
+    };
+    persistControllerSettings(next, get().showToast);
+    set({ controllerSettings: next });
+  },
+
+  setControllerBinding: (action, buttons) => {
+    const prev = get().controllerSettings;
+    const type = prev.activeController;
+    const resolved = getResolvedControllerProfile(prev, type);
+    const nextBindings = applyExclusiveBinding(resolved.bindings, action, buttons, type);
+    const next: ControllerSettingsState = {
+      ...prev,
+      profiles: {
+        ...prev.profiles,
+        [type]: {
+          ...resolved,
+          bindings: nextBindings,
+        },
+      },
+    };
+    persistControllerSettings(next, get().showToast);
+    set({ controllerSettings: next });
+  },
+
+  assignControllerButton: (button, action) => {
+    const prev = get().controllerSettings;
+    const type = prev.activeController;
+    const resolved = getResolvedControllerProfile(prev, type);
+    const nextBindings = assignSingleButtonExclusive(resolved.bindings, button, action, type);
+    const next: ControllerSettingsState = {
+      ...prev,
+      profiles: {
+        ...prev.profiles,
+        [type]: {
+          ...resolved,
+          bindings: nextBindings,
+        },
+      },
+    };
+    persistControllerSettings(next, get().showToast);
+    set({ controllerSettings: next });
+  },
+
+  setControllerControlValue: (key, value) => {
+    const prev = get().controllerSettings;
+    const type = prev.activeController;
+    const resolved = getResolvedControllerProfile(prev, type);
+    const next: ControllerSettingsState = {
+      ...prev,
+      profiles: {
+        ...prev.profiles,
+        [type]: {
+          ...resolved,
+          controls: {
+            ...resolved.controls,
+            [key]: value,
+          },
+        },
+      },
+    };
+    persistControllerSettings(next, get().showToast);
+    set({ controllerSettings: next });
+  },
+
+  setControllerAnalogValue: (key, value) => {
+    const prev = get().controllerSettings;
+    const type = prev.activeController;
+    const resolved = getResolvedControllerProfile(prev, type);
+    const next: ControllerSettingsState = {
+      ...prev,
+      profiles: {
+        ...prev.profiles,
+        [type]: {
+          ...resolved,
+          analog: {
+            ...resolved.analog,
+            [key]: value,
+          },
+        },
+      },
+    };
+    persistControllerSettings(next, get().showToast);
+    set({ controllerSettings: next });
+  },
+
+  setControllerAdvancedValue: (key, value) => {
+    const prev = get().controllerSettings;
+    const type = prev.activeController;
+    const resolved = getResolvedControllerProfile(prev, type);
+    const next: ControllerSettingsState = {
+      ...prev,
+      profiles: {
+        ...prev.profiles,
+        [type]: {
+          ...resolved,
+          advanced: {
+            ...resolved.advanced,
+            [key]: value,
+          },
+        },
+      },
+    };
+    persistControllerSettings(next, get().showToast);
+    set({ controllerSettings: next });
+  },
+
+  resetActiveControllerProfile: () => {
+    const prev = get().controllerSettings;
+    const nextProfiles = { ...prev.profiles };
+    delete nextProfiles[prev.activeController];
+    const next: ControllerSettingsState = {
+      ...prev,
+      profiles: nextProfiles,
+    };
+    persistControllerSettings(next, get().showToast);
+    set({ controllerSettings: next });
+  },
+
+  importControllerSettings: (parsed) => {
+    const clean = sanitizeControllerState(parsed);
+    persistControllerSettings(clean, get().showToast);
+    set({ controllerSettings: clean });
+  },
 
   setClearConfirmStep: (step) => set({ clearConfirmStep: step }),
 

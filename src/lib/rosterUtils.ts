@@ -150,9 +150,9 @@ export function getRosterSubtitle(
   const counts = getMatchupTabCounts(r, personalDiCount);
 
   const parts: string[] = [];
-  if (counts.di > 0) parts.push(`${counts.di} DI`);
   if (counts.oos > 0) parts.push(`${counts.oos} OOS`);
   if (counts.cd > 0) parts.push(`${counts.cd} C&D`);
+  if (counts.di > 0) parts.push(`${counts.di} DI`);
 
   return parts.join(' · ');
 }

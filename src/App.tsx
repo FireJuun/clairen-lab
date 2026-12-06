@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { registerSW } from 'virtual:pwa-register';
-import { CastMatrixAccordion } from './components/CastMatrixAccordion';
 import { CombosDrillsTab } from './components/CombosDrillsTab';
+import { ControllerModal } from './components/ControllerModal';
 import { DiChecksTab } from './components/DiChecksTab';
 import { Header } from './components/Header';
 import { HeroCard } from './components/HeroCard';
@@ -19,12 +19,12 @@ import { getMatchupTabCounts } from './lib/rosterUtils';
 import { useLabStore } from './store/useLabStore';
 import type { ActiveTab } from './types/matchup';
 
-const TAB_ORDER: ActiveTab[] = ['di', 'oos', 'combos'];
+const TAB_ORDER: ActiveTab[] = ['oos', 'combos', 'di'];
 
 const SUBTABS: Array<{ id: ActiveTab; num: string; label: string; shortLabel: string }> = [
-  { id: 'di', num: '1 ·', label: 'DI Checks', shortLabel: 'DI Checks' },
-  { id: 'oos', num: '2 ·', label: 'OOS', shortLabel: 'OOS' },
-  { id: 'combos', num: '3 ·', label: 'Combos & Drills', shortLabel: 'Combos' },
+  { id: 'oos', num: '1 ·', label: 'OOS', shortLabel: 'OOS' },
+  { id: 'combos', num: '2 ·', label: 'Combos & Drills', shortLabel: 'Combos' },
+  { id: 'di', num: '3 ·', label: 'DI Checks', shortLabel: 'DI Checks' },
 ];
 
 const HEADER_HEIGHT = 54;
@@ -46,6 +46,7 @@ export function App() {
   const setActiveTab = useLabStore((s) => s.setActiveTab);
   const setMobileView = useLabStore((s) => s.setMobileView);
   const setNotesModalOpen = useLabStore((s) => s.setNotesModalOpen);
+  const setControllerModalOpen = useLabStore((s) => s.setControllerModalOpen);
   const personalDiCount = useLabStore((s) => s.personalDiChecks[activeRivalId]?.length ?? 0);
 
   const desktopSearchRef = useRef<HTMLInputElement>(null);
@@ -186,8 +187,14 @@ export function App() {
       const activeEl = document.activeElement as HTMLElement | null;
       const tag = (activeEl?.tagName || '').toLowerCase();
       const isTyping = tag === 'input' || tag === 'textarea';
-      const { notesModalOpen, infoModalOpen, activeLinkPreview, selectedStageId, activeMoveCode } =
-        useLabStore.getState();
+      const {
+        notesModalOpen,
+        infoModalOpen,
+        controllerModalOpen,
+        activeLinkPreview,
+        selectedStageId,
+        activeMoveCode,
+      } = useLabStore.getState();
       const hasOpenDialog = Boolean(document.querySelector('dialog[open]'));
 
       if (e.key === 'Escape') {
@@ -195,6 +202,7 @@ export function App() {
           !hasOpenDialog &&
           !notesModalOpen &&
           !infoModalOpen &&
+          !controllerModalOpen &&
           !activeLinkPreview &&
           !selectedStageId &&
           !activeMoveCode &&
@@ -210,6 +218,7 @@ export function App() {
         hasOpenDialog ||
         notesModalOpen ||
         infoModalOpen ||
+        controllerModalOpen ||
         activeLinkPreview ||
         selectedStageId ||
         activeMoveCode
@@ -227,20 +236,23 @@ export function App() {
           desktopSearchRef.current?.focus();
         }
       } else if (e.key === '1') {
-        switchTab('di', true);
-      } else if (e.key === '2') {
         switchTab('oos', true);
-      } else if (e.key === '3') {
+      } else if (e.key === '2') {
         switchTab('combos', true);
+      } else if (e.key === '3') {
+        switchTab('di', true);
       } else if (e.key === 'n' || e.key === 'N') {
         e.preventDefault();
         setNotesModalOpen(true);
+      } else if (e.key === 'c' || e.key === 'C') {
+        e.preventDefault();
+        setControllerModalOpen(true);
       }
     };
 
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [setMobileView, setNotesModalOpen, switchTab]);
+  }, [setControllerModalOpen, setMobileView, setNotesModalOpen, switchTab]);
 
   // Horizontal Touch-Swipe inside Matchup Content
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
@@ -248,11 +260,31 @@ export function App() {
       touchStartRef.current = { x: 0, y: 0, ignored: true };
       return;
     }
-    const target = e.target as HTMLElement;
-    if (target.closest('[data-no-swipe]') || target.closest('textarea') || target.closest('input')) {
+    const target = e.target as HTMLElement | null;
+    if (
+      !target ||
+      target.closest('[data-no-swipe]') ||
+      target.closest('textarea') ||
+      target.closest('input') ||
+      target.closest('select')
+    ) {
       touchStartRef.current = { x: 0, y: 0, ignored: true };
       return;
     }
+
+    // Only block swipe if an ancestor inside the swipe zone actually scrolls horizontally
+    let node: HTMLElement | null = target;
+    while (node && node.id !== 'tabSwipeZone') {
+      if (node.scrollWidth > node.clientWidth + 4) {
+        const overflowX = window.getComputedStyle(node).overflowX;
+        if (overflowX === 'auto' || overflowX === 'scroll') {
+          touchStartRef.current = { x: 0, y: 0, ignored: true };
+          return;
+        }
+      }
+      node = node.parentElement;
+    }
+
     touchStartRef.current = {
       x: e.touches[0].clientX,
       y: e.touches[0].clientY,
@@ -264,7 +296,7 @@ export function App() {
     if (touchStartRef.current.ignored || !e.changedTouches.length) return;
     const dx = e.changedTouches[0].clientX - touchStartRef.current.x;
     const dy = e.changedTouches[0].clientY - touchStartRef.current.y;
-    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.55) {
+    if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.15) {
       const curIdx = TAB_ORDER.indexOf(activeTab);
       if (dx < 0 && curIdx < TAB_ORDER.length - 1) {
         switchTab(TAB_ORDER[curIdx + 1], false);
@@ -312,7 +344,7 @@ export function App() {
 
           <section
             id="matchupView"
-            className={`${mobileView === 'roster' ? 'hidden lg:block' : 'block'} pb-16`}
+            className={`${mobileView === 'roster' ? 'hidden lg:block' : 'block'} pb-24 lg:pb-16`}
           >
             {/* Zero-Height Sticky Wrapper for Top 3-Card Quick-Jump Header [ Notes | Moves | Stages ] */}
             <div className="sticky sticky-subtabs z-40 h-0 overflow-visible pointer-events-none">
@@ -431,7 +463,7 @@ export function App() {
               id="tabSwipeZone"
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="max-w-5xl mx-auto px-3 sm:px-5 pt-4 space-y-5"
+              className="max-w-5xl mx-auto px-3 sm:px-5 pt-4 min-h-[45vh] touch-pan-y space-y-5"
             >
               <div
                 key={`${rival.id}-${activeTab}`}
@@ -443,19 +475,50 @@ export function App() {
                 {activeTab === 'oos' && <OosTab rival={rival} />}
                 {activeTab === 'combos' && <CombosDrillsTab rival={rival} />}
               </div>
-
-              {/* Bottom Collapsible Cast Physics Matrix */}
-              <CastMatrixAccordion />
             </div>
           </section>
         </main>
       </div>
+
+      {/* Mobile Bottom-Right Floating "All Characters" Button (mirrors top-left #mobileGridBtn) */}
+      {mobileView === 'detail' && (
+        <button
+          id="mobileGridFab"
+          type="button"
+          onClick={() => {
+            setMobileView('roster');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          aria-label="All Characters"
+          title="All Characters"
+          className="lg:hidden fixed bottom-5 right-4 z-40 w-[52px] h-[52px] rounded-2xl bg-slate-900/95 backdrop-blur-md border border-cyan-500/55 hover:border-cyan-400 active:scale-95 text-cyan-300 shadow-xl shadow-slate-950/90 flex items-center justify-center transition cursor-pointer"
+        >
+          <svg
+            className="w-5 h-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+        </button>
+      )}
 
       {/* Live Dragdown Hitboxes Bottom Sheet */}
       <MoveHitboxSheet rival={rival} />
 
       {/* Quick Lab Notes Overlay Modal */}
       <NotesModal rival={rival} />
+
+      {/* Local RoA2 Controller Settings Modal */}
+      <ControllerModal />
 
       {/* ? Tabbed Info Modal (Key / Warmup Lab / Trust & Sources / Backup) */}
       <InfoModal />

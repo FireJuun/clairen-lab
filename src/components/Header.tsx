@@ -1,3 +1,6 @@
+import { useMemo } from 'react';
+import { Gamepad2 } from 'lucide-react';
+import { getControllerDiffs } from '../data/controllerDefaults';
 import { ELEM_STYLES } from '../lib/rosterUtils';
 import { useLabStore } from '../store/useLabStore';
 import type { MoveDisplayMode, RivalMatchupDossier } from '../types/matchup';
@@ -13,8 +16,15 @@ export function Header({ rival }: { rival: RivalMatchupDossier }) {
   const setMoveMode = useLabStore((s) => s.setMoveMode);
   const toggleMobileView = useLabStore((s) => s.toggleMobileView);
   const setNotesModalOpen = useLabStore((s) => s.setNotesModalOpen);
+  const setControllerModalOpen = useLabStore((s) => s.setControllerModalOpen);
   const openInfoModal = useLabStore((s) => s.openInfoModal);
   const hasNote = useLabStore((s) => Boolean(s.notes[rival.id] && s.notes[rival.id].trim()));
+  const controllerSettings = useLabStore((s) => s.controllerSettings);
+
+  const controllerDiffCount = useMemo(
+    () => getControllerDiffs(controllerSettings).length,
+    [controllerSettings]
+  );
 
   const es = ELEM_STYLES[rival.elem];
 
@@ -145,12 +155,26 @@ export function Header({ rival }: { rival: RivalMatchupDossier }) {
         </button>
 
         <button
+          id="openControllerModalBtn"
+          type="button"
+          onClick={() => setControllerModalOpen(true)}
+          aria-label="Open Controller Settings"
+          title="Controller Settings (c)"
+          className="relative min-w-[44px] min-h-[44px] rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/60 hover:text-cyan-300 active:scale-95 text-slate-200 flex items-center justify-center shrink-0 transition cursor-pointer"
+        >
+          <Gamepad2 className="w-5 h-5" aria-hidden="true" />
+          {controllerDiffCount > 0 && (
+            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-cyan-400 ring-2 ring-slate-900" />
+          )}
+        </button>
+
+        <button
           id="openInfoModalBtn"
           type="button"
           onClick={() => openInfoModal()}
-          aria-label="Guide Key, Warmup Lab, Sources & Backup"
+          aria-label="Warmup Lab, Icon Key, Cast Physics & Backup"
           title="Reference & Settings"
-          className="min-w-[44px] min-h-[44px] rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/60 hover:text-cyan-300 active:scale-95 text-slate-200 font-bold text-base flex items-center justify-center shrink-0 transition"
+          className="min-w-[44px] min-h-[44px] rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/60 hover:text-cyan-300 active:scale-95 text-slate-200 font-bold text-base flex items-center justify-center shrink-0 transition cursor-pointer"
         >
           ?
         </button>

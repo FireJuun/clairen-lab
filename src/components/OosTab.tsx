@@ -21,14 +21,14 @@ export function OosTab({ rival }: { rival: RivalMatchupDossier }) {
   return (
     <div className="space-y-5">
       {/* 1. Shield Punish (OoS Explode Sheet) */}
-      <section className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <section className="bg-slate-900 border border-slate-700/75 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45">
+        <div className="px-4 py-3 bg-slate-800/45 border-b border-slate-700/60 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <Shield className="w-4 h-4 text-amber-300 shrink-0" aria-hidden="true" />
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-200 truncate">
-              Shield Punish (OoS Explode)
+            <h2 className="text-sm sm:text-[15px] font-bold tracking-tight text-white truncate">
+              Shield Punish (OoS)
             </h2>
-            <span className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 shrink-0 tabular-nums">
+            <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-slate-200 shrink-0 tabular-nums">
               {rival.oos.length}
             </span>
           </div>
@@ -39,15 +39,16 @@ export function OosTab({ rival }: { rival: RivalMatchupDossier }) {
           />
         </div>
 
+        <div className="p-4 space-y-3.5">
         {/* Clairen OoS Frame Reference Bar */}
-        <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-3 py-2 flex flex-wrap items-center gap-x-2 gap-y-1.5">
-          <span className="text-[10.5px] font-mono font-extrabold uppercase tracking-wider text-cyan-300 mr-1">
+        <div className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+          <span className="text-[11px] font-mono font-extrabold uppercase tracking-wider text-cyan-300 mr-1">
             Clairen OoS:
           </span>
           {OOS_THRESHOLDS.map((t) => (
             <span
               key={t.label}
-              className="inline-flex items-center gap-1 font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300 tabular-nums"
+              className="inline-flex items-center gap-1 font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-200 tabular-nums"
             >
               <span>{t.label}</span>
               <strong className="text-amber-300 font-bold">{t.frames}</strong>
@@ -60,7 +61,6 @@ export function OosTab({ rival }: { rival: RivalMatchupDossier }) {
             tabIndex={0}
             role="region"
             aria-label={`${rival.name} Out of Shield Punishes`}
-            data-no-swipe=""
             className="lab-table-wrap thin-scroll"
           >
             <table className="lab-table text-left">
@@ -148,7 +148,7 @@ export function OosTab({ rival }: { rival: RivalMatchupDossier }) {
                             ))}
                           </div>
                           {row.note && (
-                            <div className="text-xs text-slate-300 leading-relaxed pt-1.5 border-t border-cyan-500/15">
+                            <div className="text-[13px] text-slate-200 leading-relaxed pt-1.5 border-t border-cyan-500/20">
                               <ProseWithMoves text={row.note} />
                             </div>
                           )}
@@ -177,6 +177,7 @@ export function OosTab({ rival }: { rival: RivalMatchupDossier }) {
             </a>
           </div>
         )}
+        </div>
       </section>
     </div>
   );

@@ -268,8 +268,9 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
       {(hasVerified || hasPersonal) && (
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-rose-300">
-              DI Knowledge Checks
+            <span className="w-2 h-2 rounded-full bg-rose-400 shrink-0" aria-hidden="true" />
+            <h2 className="text-sm sm:text-[15px] font-bold tracking-tight text-white">
+              DI Checks
             </h2>
             {hasVerified && (
               <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-200 border border-rose-500/35 tabular-nums">
@@ -305,11 +306,11 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
             return (
               <article
                 key={card.id}
-                className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3.5 shadow-md"
+                className="bg-slate-900 border border-slate-700/75 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
               >
-                <div className="space-y-2">
+                <div className="px-4 py-3 bg-slate-800/40 border-b border-slate-700/55 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-extrabold text-base text-slate-100">{card.threat}</h3>
+                    <h3 className="font-bold text-base text-white">{card.threat}</h3>
                     <span
                       className={`text-[10.5px] font-mono uppercase font-extrabold px-2 py-0.5 rounded-md border ${sev.cls}`}
                     >
@@ -331,41 +332,44 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
                   </div>
                 </div>
 
-                <div data-no-swipe="" className="flex flex-wrap gap-1.5">
-                  {card.windows.map((w, wIdx) => {
-                    const isAct = wIdx === activeWinIdx;
-                    return (
-                      <button
-                        key={`${w.pct}-${wIdx}`}
-                        type="button"
-                        onClick={() => setDiWindowIdx(rival.id, card.id, wIdx)}
-                        aria-pressed={isAct}
-                        className={`min-h-[44px] px-3.5 rounded-xl font-mono text-xs sm:text-sm font-bold border transition ${isAct
-                          ? 'bg-rose-500/20 text-rose-200 border-rose-400'
-                          : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-100'
+                <div className="p-4 space-y-3.5">
+                  <div className="flex flex-wrap gap-1.5">
+                    {card.windows.map((w, wIdx) => {
+                      const isAct = wIdx === activeWinIdx;
+                      return (
+                        <button
+                          key={`${w.pct}-${wIdx}`}
+                          type="button"
+                          onClick={() => setDiWindowIdx(rival.id, card.id, wIdx)}
+                          aria-pressed={isAct}
+                          className={`min-h-[44px] px-3.5 rounded-xl font-mono text-xs sm:text-sm font-bold border transition ${
+                            isAct
+                              ? 'bg-rose-500/20 text-rose-200 border-rose-400'
+                              : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-100'
                           }`}
-                      >
-                        {w.pct}
-                      </button>
-                    );
-                  })}
-                </div>
+                        >
+                          {w.pct}
+                        </button>
+                      );
+                    })}
+                  </div>
 
-                <DualStickVisualizer lDir={win.l} rDir={win.r} />
+                  <DualStickVisualizer lDir={win.l} rDir={win.r} />
 
-                <div className="bg-slate-950/75 border-l-4 border-cyan-400 rounded-r-xl px-3.5 py-2.5 text-sm text-slate-100 leading-relaxed">
-                  <ProseWithMoves text={win.rule} />
-                </div>
+                  <div className="bg-slate-950 border-l-4 border-cyan-400 rounded-r-xl px-3.5 py-2.5 text-sm text-slate-100 leading-relaxed">
+                    <ProseWithMoves text={win.rule} />
+                  </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
-                  <span className="text-[11px] font-mono text-slate-400">
-                    {card.source.author ? `Credit: ${card.source.author}` : 'Verified Direct Source'}
-                  </span>
-                  <SourceBadge
-                    source={card.source}
-                    contextTitle={`${rival.name} · ${card.threat} (${win.pct})`}
-                    contextExcerpt={win.rule}
-                  />
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+                    <span className="text-[11px] font-mono text-slate-400">
+                      {card.source.author ? `Credit: ${card.source.author}` : 'Verified Direct Source'}
+                    </span>
+                    <SourceBadge
+                      source={card.source}
+                      contextTitle={`${rival.name} · ${card.threat} (${win.pct})`}
+                      contextExcerpt={win.rule}
+                    />
+                  </div>
                 </div>
               </article>
             );
@@ -379,7 +383,7 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
           {hasVerified && (
             <div className="flex items-center gap-2 px-1 pt-1">
               <UserCheck className="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true" />
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
+              <h3 className="text-sm font-bold tracking-tight text-cyan-200">
                 Your Local DI Checks vs {rival.name}
               </h3>
             </div>
@@ -392,18 +396,18 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
             return (
               <article
                 key={card.id}
-                className="bg-slate-900/90 border border-cyan-500/35 rounded-2xl p-4 space-y-3.5 shadow-md"
+                className="bg-slate-900 border border-cyan-500/40 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
               >
-                <div className="space-y-2">
+                <div className="px-4 py-3 bg-slate-800/40 border-b border-slate-700/55 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2 min-w-0">
-                      <h3 className="font-extrabold text-base text-slate-100">{card.threat}</h3>
+                      <h3 className="font-bold text-base text-white">{card.threat}</h3>
                       <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-200 border border-cyan-500/40">
                         Personal · Local
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-slate-950 text-slate-300 border border-slate-700">
+                      <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-slate-950 text-slate-200 border border-slate-700">
                         {card.pct}
                       </span>
                       <span
@@ -430,51 +434,54 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
                   )}
                 </div>
 
-                <DualStickVisualizer lDir={card.l} rDir={card.r} />
+                <div className="p-4 space-y-3.5">
+                  <DualStickVisualizer lDir={card.l} rDir={card.r} />
 
-                <div className="bg-slate-950/75 border-l-4 border-cyan-400 rounded-r-xl px-3.5 py-2.5 text-sm text-slate-100 leading-relaxed">
-                  <ProseWithMoves text={card.rule} />
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-800/80">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {card.sourceUrl ? (
-                      <a
-                        href={card.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-mono text-sky-300 hover:text-sky-200 inline-flex items-center gap-1 underline underline-offset-2"
-                      >
-                        <span>Reference Link</span>
-                        <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <span className="text-[11px] font-mono text-slate-500">
-                        Saved in this browser
-                      </span>
-                    )}
+                  <div className="bg-slate-950 border-l-4 border-cyan-400 rounded-r-xl px-3.5 py-2.5 text-sm text-slate-100 leading-relaxed">
+                    <ProseWithMoves text={card.rule} />
                   </div>
 
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => openEditModal(card)}
-                      className="min-h-[36px] px-2.5 rounded-lg bg-slate-800/90 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer"
-                    >
-                      <Pencil className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>Edit</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDelete(card.id)}
-                      className={`min-h-[36px] px-2.5 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer ${confirmingDelete
-                        ? 'bg-rose-600 border-rose-400 text-white'
-                        : 'bg-rose-500/10 hover:bg-rose-500/20 border-rose-500/35 text-rose-300'
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {card.sourceUrl ? (
+                        <a
+                          href={card.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-mono text-sky-300 hover:text-sky-200 inline-flex items-center gap-1 underline underline-offset-2"
+                        >
+                          <span>Reference Link</span>
+                          <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <span className="text-[11px] font-mono text-slate-400">
+                          Saved in this browser
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => openEditModal(card)}
+                        className="min-h-[36px] px-2.5 rounded-lg bg-slate-800/90 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer"
+                      >
+                        <Pencil className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>Edit</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(card.id)}
+                        className={`min-h-[36px] px-2.5 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer ${
+                          confirmingDelete
+                            ? 'bg-rose-600 border-rose-400 text-white'
+                            : 'bg-rose-500/10 hover:bg-rose-500/20 border-rose-500/35 text-rose-300'
                         }`}
-                    >
-                      <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>{confirmingDelete ? 'Confirm?' : 'Delete'}</span>
-                    </button>
+                      >
+                        <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{confirmingDelete ? 'Confirm?' : 'Delete'}</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -485,18 +492,18 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
 
       {/* Empty-State Card (full when 0 verified + 0 personal; compact footer when personal checks exist) */}
       {!hasVerified && !hasPersonal && (
-        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4 shadow-md">
+        <div className="bg-slate-900 border border-slate-700/75 rounded-2xl p-5 sm:p-6 space-y-4 shadow-md shadow-slate-950/45">
           <div className="flex items-start gap-3">
             <span className="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 flex items-center justify-center shrink-0">
               <ShieldAlert className="w-5 h-5" aria-hidden="true" />
             </span>
             <div className="space-y-1 min-w-0">
-              <h2 className="text-base font-extrabold text-slate-100">
+              <h2 className="text-base font-bold text-white">
                 No verified DI checks yet for {rival.name}
               </h2>
-              <p className="text-sm text-slate-400 leading-relaxed">
-                Add your own local
-                DI checks below (saved in your browser &amp; JSON backup) or check primary sources.
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Add your own local DI checks below (saved in your browser &amp; JSON backup) or
+                check primary sources.
               </p>
             </div>
           </div>

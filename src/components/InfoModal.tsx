@@ -1,8 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ExternalLink, ShieldCheck } from 'lucide-react';
-import { DRAGDOWN_CLAIREN_STAGES_URL, DRAGDOWN_STAGES_URL } from '../data/stages';
-import { UNIVERSAL_DRILLS } from '../lib/drillsLoader';
-import { countThrowEntries } from '../lib/rosterUtils';
+import { getControllerDiffs, sanitizeControllerState } from '../data/controllerDefaults';
 import { useLabStore } from '../store/useLabStore';
 import type {
   DiSeverity,
@@ -14,15 +11,16 @@ import type {
   StageId,
   StickDirection,
 } from '../types/matchup';
+import { CastPhysicsTable } from './CastMatrixAccordion';
 import { DualStickVisualizer } from './DualStickVisualizer';
 import { ModalDialog } from './ModalDialog';
 import { MoveChip } from './MoveChip';
 import { WarmupLabTab } from './WarmupLabTab';
 
 const MODAL_TABS: Array<{ id: InfoModalTab; label: string }> = [
-  { id: 'key', label: 'Icon & DI Key' },
   { id: 'warmup', label: 'Warmup Lab' },
-  { id: 'sources', label: 'Trust & Sources' },
+  { id: 'key', label: 'Icon & DI Key' },
+  { id: 'physics', label: 'Cast Physics' },
   { id: 'backup', label: 'Notes Backup' },
 ];
 
@@ -31,13 +29,14 @@ export function InfoModal() {
   const infoModalTab = useLabStore((s) => s.infoModalTab);
   const closeInfoModal = useLabStore((s) => s.closeInfoModal);
   const setInfoModalTab = useLabStore((s) => s.setInfoModalTab);
-  const rosterMap = useLabStore((s) => s.rosterMap);
   const notes = useLabStore((s) => s.notes);
   const stagePrefs = useLabStore((s) => s.stagePrefs);
   const personalDiChecks = useLabStore((s) => s.personalDiChecks);
+  const controllerSettings = useLabStore((s) => s.controllerSettings);
   const importNotes = useLabStore((s) => s.importNotes);
   const importStagePrefs = useLabStore((s) => s.importStagePrefs);
   const importPersonalDiChecks = useLabStore((s) => s.importPersonalDiChecks);
+  const importControllerSettings = useLabStore((s) => s.importControllerSettings);
   const clearAllNotes = useLabStore((s) => s.clearAllNotes);
   const clearConfirmStep = useLabStore((s) => s.clearConfirmStep);
   const setClearConfirmStep = useLabStore((s) => s.setClearConfirmStep);
@@ -49,9 +48,11 @@ export function InfoModal() {
 
   useEffect(() => {
     if (infoModalOpen && infoModalTab === 'backup') {
-      setBackupJsonText(JSON.stringify({ notes, stagePrefs, personalDiChecks }, null, 2));
+      setBackupJsonText(
+        JSON.stringify({ notes, stagePrefs, personalDiChecks, controllerSettings }, null, 2)
+      );
     }
-  }, [infoModalOpen, infoModalTab, notes, stagePrefs, personalDiChecks]);
+  }, [infoModalOpen, infoModalTab, notes, stagePrefs, personalDiChecks, controllerSettings]);
 
   const noteCount = Object.values(notes).filter((v) => v && v.trim()).length;
   const stagePrefCount = useMemo(() => {
@@ -69,22 +70,10 @@ export function InfoModal() {
     }
     return count;
   }, [personalDiChecks]);
-
-  const rosterTotals = useMemo(() => {
-    const rivals = Object.values(rosterMap);
-    return {
-      rivals: rivals.length,
-      diChecks: rivals.reduce((acc, r) => acc + r.diChecks.length, 0),
-      combos: rivals.reduce((acc, r) => acc + r.combos.length, 0),
-      drills:
-        rivals.reduce((acc, r) => acc + r.drills.length, 0) +
-        UNIVERSAL_DRILLS.movementWarmup.length +
-        UNIVERSAL_DRILLS.universalCombos.length,
-      throws: rivals.reduce((acc, r) => acc + countThrowEntries(r.throws), 0),
-      oos: rivals.reduce((acc, r) => acc + r.oos.length, 0),
-      stageBans: rivals.reduce((acc, r) => acc + r.stageBans.length, 0),
-    };
-  }, [rosterMap]);
+  const controllerDiffCount = useMemo(
+    () => getControllerDiffs(controllerSettings).length,
+    [controllerSettings]
+  );
 
   const parseBackupPayload = (parsed: unknown) => {
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
@@ -118,8 +107,13 @@ export function InfoModal() {
       'down-in',
     ]);
 
-    // Support both structured { notes, stagePrefs, personalDiChecks } and legacy flat Record<string, string> backups
-    if ('notes' in obj || 'stagePrefs' in obj || 'personalDiChecks' in obj) {
+    // Support both structured { notes, stagePrefs, personalDiChecks, controllerSettings } and legacy flat backups
+    if (
+      'notes' in obj ||
+      'stagePrefs' in obj ||
+      'personalDiChecks' in obj ||
+      'controllerSettings' in obj
+    ) {
       if (obj.notes && typeof obj.notes === 'object' && !Array.isArray(obj.notes)) {
         const sanitizedNotes: Record<string, string> = {};
         for (const [k, v] of Object.entries(obj.notes as Record<string, unknown>)) {
@@ -213,6 +207,9 @@ export function InfoModal() {
         }
         importPersonalDiChecks(sanitizedDi);
       }
+      if (obj.controllerSettings && typeof obj.controllerSettings === 'object') {
+        importControllerSettings(sanitizeControllerState(obj.controllerSettings));
+      }
       return;
     }
 
@@ -224,16 +221,19 @@ export function InfoModal() {
   };
 
   const handleDownloadJson = () => {
-    const blob = new Blob([JSON.stringify({ notes, stagePrefs, personalDiChecks }, null, 2)], {
-      type: 'application/json',
-    });
+    const blob = new Blob(
+      [JSON.stringify({ notes, stagePrefs, personalDiChecks, controllerSettings }, null, 2)],
+      {
+        type: 'application/json',
+      }
+    );
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = 'clairen_lab_backup.json';
     a.click();
     URL.revokeObjectURL(url);
-    showToast('Exported local notes, stage plans & DI checks.');
+    showToast('Exported notes, stage plans, DI checks & controller settings.');
   };
 
   const handleCopyJson = async () => {
@@ -248,7 +248,7 @@ export function InfoModal() {
   const handleImportJson = () => {
     try {
       parseBackupPayload(JSON.parse(backupJsonText));
-      showToast('Imported local notes, stage plans & DI checks.');
+      showToast('Imported local notes, stage plans, DI checks & controller settings.');
     } catch {
       showToast('Invalid JSON format. Check syntax and try again.', 'error');
     }
@@ -451,7 +451,7 @@ export function InfoModal() {
               <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
                 Keyboard Shortcuts
               </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono text-xs">
                 <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between">
                   <span className="text-slate-400">Search</span>
                   <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-bold">/</kbd>
@@ -459,12 +459,16 @@ export function InfoModal() {
                 <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between">
                   <span className="text-slate-400">Tabs</span>
                   <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-bold">
-                    1 / 2 / 3
+                    1/2/3
                   </kbd>
                 </div>
                 <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between">
                   <span className="text-slate-400">Notes</span>
                   <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-bold">n</kbd>
+                </div>
+                <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between">
+                  <span className="text-slate-400">Controls</span>
+                  <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-bold">c</kbd>
                 </div>
                 <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between">
                   <span className="text-slate-400">Close</span>
@@ -479,130 +483,26 @@ export function InfoModal() {
 
         {infoModalTab === 'warmup' && <WarmupLabTab />}
 
-        {infoModalTab === 'sources' && (
-          <div className="space-y-4 text-sm text-slate-200">
-            <div className="bg-emerald-950/25 border border-emerald-500/35 rounded-xl p-3.5 space-y-2">
-              <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase text-emerald-300">
-                <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Zero-Hallucination Trust Policy</span>
-              </div>
-              <p className="text-xs text-slate-200 leading-relaxed">
-                Every DI check, combo route, kill confirm, practice drill, shield punish, and stage
-                ban displayed in Clairen Lab must link directly to a primary source:{' '}
-                <strong>Dragdown.wiki</strong>, <strong>Clairen Discord resources</strong>,{' '}
-                <strong>high-level Clairen player clips</strong>,{' '}
-                <strong>VOD review notes (e.g., Zeke)</strong>, or{' '}
-                <strong>verified community frame/throw sheets</strong>. Uncited AI summaries,
-                unattributed MU ratings, and fake stage scores are strictly excluded.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-xs">
-              <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
-                <div className="text-[10.5px] text-slate-400 uppercase">Verified DI Clips</div>
-                <div className="text-lg font-extrabold text-rose-300 tabular-nums">
-                  {rosterTotals.diChecks}
-                </div>
-              </div>
-              <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
-                <div className="text-[10.5px] text-slate-400 uppercase">Clipped Combos</div>
-                <div className="text-lg font-extrabold text-cyan-300 tabular-nums">
-                  {rosterTotals.combos}
-                </div>
-              </div>
-              <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
-                <div className="text-[10.5px] text-slate-400 uppercase">Clipped Drills</div>
-                <div className="text-lg font-extrabold text-emerald-300 tabular-nums">
-                  {rosterTotals.drills}
-                </div>
-              </div>
-              <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
-                <div className="text-[10.5px] text-slate-400 uppercase">Throw Sheet Rows</div>
-                <div className="text-lg font-extrabold text-purple-300 tabular-nums">
-                  {rosterTotals.throws}
-                </div>
-              </div>
-              <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
-                <div className="text-[10.5px] text-slate-400 uppercase">OoS Explode Rows</div>
-                <div className="text-lg font-extrabold text-amber-300 tabular-nums">
-                  {rosterTotals.oos}
-                </div>
-              </div>
-              <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
-                <div className="text-[10.5px] text-slate-400 uppercase">Cited Stage Bans</div>
-                <div className="text-lg font-extrabold text-sky-300 tabular-nums">
-                  {rosterTotals.stageBans}
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                Primary External References
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {[
-                  {
-                    label: 'Dragdown Wiki · Clairen',
-                    url: 'https://dragdown.wiki/wiki/RoA2/Clairen',
-                    cls: 'bg-sky-500/15 border-sky-500/40 text-sky-200 hover:bg-sky-500/25',
-                  },
-                  {
-                    label: 'Dragdown · Clairen Strategy & Stages',
-                    url: DRAGDOWN_CLAIREN_STAGES_URL,
-                    cls: 'bg-sky-500/15 border-sky-500/40 text-sky-200 hover:bg-sky-500/25',
-                  },
-                  {
-                    label: 'Dragdown · RoA2 Stages',
-                    url: DRAGDOWN_STAGES_URL,
-                    cls: 'bg-sky-500/15 border-sky-500/40 text-sky-200 hover:bg-sky-500/25',
-                  },
-                  {
-                    label: 'Throw Routes Sheet (v1.6.0)',
-                    url: 'https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing',
-                    cls: 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200 hover:bg-emerald-500/25',
-                  },
-                  {
-                    label: 'Shield Explode Sheet',
-                    url: 'https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing',
-                    cls: 'bg-amber-500/15 border-amber-500/40 text-amber-200 hover:bg-amber-500/25',
-                  },
-                  {
-                    label: 'Rivals2VODs Archive',
-                    url: 'https://www.rivals2vods.com/',
-                    cls: 'bg-purple-500/15 border-purple-500/40 text-purple-200 hover:bg-purple-500/25',
-                  },
-                ].map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`min-h-[42px] px-3.5 rounded-xl border text-xs font-bold flex items-center justify-between gap-2 transition ${link.cls}`}
-                  >
-                    <span className="truncate">{link.label}</span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-80" aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
+        {infoModalTab === 'physics' && <CastPhysicsTable onSelectRival={closeInfoModal} />}
 
         {infoModalTab === 'backup' && (
           <div className="space-y-4">
             <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="font-bold text-sm text-slate-100">
-                  Local Notes, Stage Plans &amp; DI Checks Backup
+                  Local Notes, Stage Plans, DI &amp; Controller Backup
                 </div>
                 <div className="text-xs text-slate-400">
-                  <span className="font-mono text-cyan-300 tabular-nums">{noteCount}</span> matchup
-                  note(s) ·{' '}
+                  <span className="font-mono text-cyan-300 tabular-nums">{noteCount}</span> note(s)
+                  {' · '}
                   <span className="font-mono text-emerald-300 tabular-nums">{stagePrefCount}</span>{' '}
                   stage plan(s) ·{' '}
                   <span className="font-mono text-rose-300 tabular-nums">{personalDiCount}</span>{' '}
-                  local DI check(s).
+                  local DI ·{' '}
+                  <span className="font-mono text-amber-300 tabular-nums">
+                    {controllerDiffCount}
+                  </span>{' '}
+                  controller change(s).
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">

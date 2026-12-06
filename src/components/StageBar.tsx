@@ -83,12 +83,12 @@ const PLAN_OPTIONS: Array<{
   label: string;
   Icon: typeof Check;
 }> = [
-  { tag: 'pick', label: 'Pick', Icon: Check },
-  { tag: 'prefer', label: 'Prefer', Icon: ThumbsUp },
-  { tag: null, label: 'None', Icon: Minus },
-  { tag: 'avoid', label: 'Avoid', Icon: ThumbsDown },
-  { tag: 'ban', label: 'Ban', Icon: Ban },
-];
+    { tag: 'ban', label: 'Ban', Icon: Ban },
+    { tag: 'avoid', label: 'Avoid', Icon: ThumbsDown },
+    { tag: null, label: 'None', Icon: Minus },
+    { tag: 'prefer', label: 'Prefer', Icon: ThumbsUp },
+    { tag: 'pick', label: 'Pick', Icon: Check },
+  ];
 
 export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
   const selectedStageId = useLabStore((s) => s.selectedStageId);
@@ -320,13 +320,14 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
   return (
     <>
       <details
-        className="lab-accordion bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-md"
+        className="lab-accordion bg-slate-900 border border-slate-700/75 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
         open={stagesOpen}
         onToggle={(e) => setStagesOpen((e.currentTarget as HTMLDetailsElement).open)}
       >
-        <summary className="w-full min-h-[50px] px-4 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-800/60 transition text-left select-none">
+        <summary className="w-full min-h-[50px] px-4 py-2.5 bg-slate-800/45 hover:bg-slate-800/70 flex items-center justify-between gap-2 transition text-left select-none">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-200">
+            <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0" aria-hidden="true" />
+            <span className="text-sm sm:text-[15px] font-bold tracking-tight text-white">
               Stages
             </span>
             {personalCounts.picks > 0 && (
@@ -367,9 +368,6 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
                 {rival.stageBans.length} Cited Ban{rival.stageBans.length === 1 ? '' : 's'}
               </span>
             )}
-            <span className="hidden sm:inline text-[11px] text-slate-400">
-              · Tap stage for Plan &amp; Notes
-            </span>
           </div>
           <svg
             className="accordion-chevron w-5 h-5 text-slate-400 shrink-0"
@@ -383,7 +381,7 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
           </svg>
         </summary>
 
-        <div className="px-3.5 sm:px-4 pb-3.5 pt-2.5 border-t border-slate-800/80 space-y-3">
+        <div className="px-3.5 sm:px-4 pb-3.5 pt-3 border-t border-slate-700/60 space-y-3">
           {/* Cited Matchup-Specific Bans (if any) */}
           {rival.stageBans.length > 0 && (
             <div className="space-y-2">
@@ -572,9 +570,8 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
                       ? style
                         ? style.activeBtnCls
                         : 'bg-slate-800 text-slate-100 border-slate-600'
-                      : `bg-slate-900 text-slate-400 border-slate-800 ${
-                          style ? style.hoverBtnCls : 'hover:text-slate-200'
-                        }`;
+                      : `bg-slate-900 text-slate-400 border-slate-800 ${style ? style.hoverBtnCls : 'hover:text-slate-200'
+                      }`;
 
                     return (
                       <button
@@ -610,7 +607,7 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
                     onChange={(e) =>
                       setStageNote(rival.id, activeSelection.meta.id, e.target.value)
                     }
-                    placeholder={`Write your personal notes for ${activeSelection.meta.name} vs ${rival.name}...`}
+                    placeholder={`Custom notes: ${rival.name} at ${activeSelection.meta.name}`}
                     className="w-full rounded-xl bg-slate-900 border border-slate-800 focus:border-cyan-500/70 focus:outline-none p-2.5 text-sm sm:text-xs text-slate-100 placeholder:text-slate-500 leading-relaxed"
                   />
                 </div>

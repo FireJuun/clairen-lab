@@ -69,7 +69,8 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <div className="flex items-center gap-2">
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 shrink-0" aria-hidden="true" />
+            <h2 className="text-sm sm:text-[15px] font-bold tracking-tight text-white">
               Combo Routes &amp; Kill Confirms
             </h2>
             <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-200 border border-cyan-500/35 tabular-nums">
@@ -113,12 +114,12 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
             {visibleCombos.map((rt) => (
               <article
                 key={rt.id}
-                className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md"
+                className="bg-slate-900 border border-slate-700/75 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
               >
-                <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="px-4 py-3 bg-slate-800/40 border-b border-slate-700/55 flex flex-wrap items-start justify-between gap-2">
                   <div className="space-y-1.5 min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <h3 className="font-bold text-sm sm:text-base text-slate-100">{rt.title}</h3>
+                      <h3 className="font-bold text-sm sm:text-[15px] text-white">{rt.title}</h3>
                       {rt.isKillConfirm && (
                         <span className="inline-flex items-center gap-1 font-mono text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-orange-500/20 text-orange-200 border border-orange-500/45">
                           <Flame className="w-3 h-3" aria-hidden="true" />
@@ -142,7 +143,7 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
                         </span>
                       )}
                       {rt.di && (
-                        <span className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-slate-300">
+                        <span className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-slate-200">
                           DI {rt.di}
                         </span>
                       )}
@@ -156,36 +157,38 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {rt.seq.map((m, idx) => (
-                    <React.Fragment key={`${m}-${idx}`}>
-                      <MoveChip code={m} />
-                      {idx < rt.seq.length - 1 && (
-                        <span className="text-slate-500 font-mono text-xs px-0.5" aria-hidden="true">
-                          →
-                        </span>
-                      )}
-                    </React.Fragment>
-                  ))}
-                </div>
-
-                {rt.notes && (
-                  <div className="text-xs text-slate-300 leading-relaxed bg-slate-950/65 border border-slate-800/80 rounded-xl px-3 py-2">
-                    <ProseWithMoves text={rt.notes} />
+                <div className="p-4 space-y-3">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {rt.seq.map((m, idx) => (
+                      <React.Fragment key={`${m}-${idx}`}>
+                        <MoveChip code={m} />
+                        {idx < rt.seq.length - 1 && (
+                          <span className="text-slate-500 font-mono text-xs px-0.5" aria-hidden="true">
+                            →
+                          </span>
+                        )}
+                      </React.Fragment>
+                    ))}
                   </div>
-                )}
+
+                  {rt.notes && (
+                    <div className="text-[13px] text-slate-200 leading-relaxed bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5">
+                      <ProseWithMoves text={rt.notes} />
+                    </div>
+                  )}
+                </div>
               </article>
             ))}
           </div>
         ) : (
-          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div className="bg-slate-900 border border-slate-700/75 rounded-2xl p-4 sm:p-5 space-y-3 shadow-md shadow-slate-950/45">
             <div className="space-y-1">
-              <div className="text-sm font-bold text-slate-100">
+              <div className="text-sm font-bold text-white">
                 No verified character-specific combo clips yet for {rival.name}
               </div>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Generic AI combo routes have been removed. Use the confirmed Throw Routes below, the
-                clipped universal kill confirms in Warmup Lab, or check live match VODs.
+              <p className="text-[13px] text-slate-300 leading-relaxed">
+                Use the confirmed Throw Routes below, the clipped universal kill confirms in Warmup
+                Lab, or live match VODs.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -215,11 +218,13 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
       </section>
 
       {/* 2. Confirmed Throw Routes Lookup (Community Sheet v1.6.0) */}
-      <section className="bg-slate-900/90 border border-purple-500/35 rounded-2xl p-4 space-y-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <section className="bg-slate-900 border border-purple-500/40 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45">
+        <div className="px-4 py-3 bg-slate-800/45 border-b border-slate-700/60 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <Target className="w-4 h-4 text-purple-300 shrink-0" aria-hidden="true" />
-            <h2 className="text-sm font-extrabold text-slate-100">Throw Route Lookup</h2>
+            <h2 className="text-sm sm:text-[15px] font-bold tracking-tight text-white">
+              Throw Route Lookup
+            </h2>
             {totalThrowCount > 0 && (
               <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-200 border border-amber-500/35 tabular-nums">
                 Sheet v1.6.0 · {totalThrowCount} windows
@@ -245,6 +250,8 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
           )}
         </div>
 
+        <div className="p-4 space-y-3.5">
+
         {totalThrowCount === 0 ? (
           <div className="bg-slate-950/70 border border-slate-800/90 rounded-xl p-3.5 text-xs text-slate-400 leading-relaxed">
             No confirmed entries for {rival.name} in the Community Throw Routes Sheet (v1.6.0) yet.
@@ -254,7 +261,7 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
           <>
             <div className="space-y-1.5">
               <div className="text-[11px] font-mono uppercase text-purple-300 font-bold">Throw</div>
-              <div data-no-swipe="" className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1.5">
                 {THROW_OPTIONS.map((o) => {
                   const active = throwKey === o.key;
                   const count = getThrowCount(o.key);
@@ -286,7 +293,7 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
               <div className="text-[11px] font-mono uppercase text-cyan-300 font-bold">
                 Opponent DI
               </div>
-              <div data-no-swipe="" className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1.5">
                 {DI_OPTIONS.map((o) => {
                   const active = throwDi === o.key;
                   const count = getDiCount(o.key);
@@ -319,7 +326,6 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
                 tabIndex={0}
                 role="region"
                 aria-label={`${rival.name} ${activeThrowLabel} (${activeDiLabel}) Follow-ups`}
-                data-no-swipe=""
                 className="lab-table-wrap thin-scroll pt-1"
               >
                 <table className="lab-table text-left">
@@ -399,14 +405,16 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
             )}
           </>
         )}
+        </div>
       </section>
 
       {/* 3. Verified Practice Drills & Universal Warmup Lab */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <div className="flex items-center gap-2">
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-emerald-300">
-              Verified Practice Drills
+            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
+            <h2 className="text-sm sm:text-[15px] font-bold tracking-tight text-white">
+              Practice Drills
             </h2>
             <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-200 border border-emerald-500/35 tabular-nums">
               {rival.drills.length}
@@ -430,11 +438,13 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
             {rival.drills.map((drill) => (
               <article
                 key={drill.id}
-                className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3"
+                className="bg-slate-900 border border-slate-700/75 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
               >
-                <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="px-4 py-3 bg-slate-800/40 border-b border-slate-700/55 flex flex-wrap items-start justify-between gap-2">
                   <div className="space-y-1.5 min-w-0 flex-1">
-                    <h3 className="font-bold text-sm text-slate-100 leading-snug">{drill.name}</h3>
+                    <h3 className="font-bold text-sm sm:text-[15px] text-white leading-snug">
+                      {drill.name}
+                    </h3>
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span
                         className={`font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-md border ${difficultyBadgeClass(
@@ -444,11 +454,11 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
                         {drill.difficulty}
                       </span>
                       {drill.estTimeMin !== undefined && (
-                        <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-slate-300 tabular-nums">
+                        <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-slate-200 tabular-nums">
                           {drill.estTimeMin} min
                         </span>
                       )}
-                      <span className="font-mono text-[10.5px] px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-slate-400">
+                      <span className="font-mono text-[10.5px] px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-slate-300">
                         {drill.type}
                       </span>
                     </div>
@@ -461,42 +471,44 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
                   />
                 </div>
 
-                {(drill.setup || drill.goal) && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                    {drill.setup && (
-                      <div className="bg-slate-950/75 border border-slate-800/85 rounded-xl p-2.5">
-                        <div className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                          Setup
+                <div className="p-4 space-y-3">
+                  {(drill.setup || drill.goal) && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[13px]">
+                      {drill.setup && (
+                        <div className="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                          <div className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                            Setup
+                          </div>
+                          <div className="text-slate-200 leading-relaxed">
+                            <ProseWithMoves text={drill.setup} />
+                          </div>
                         </div>
-                        <div className="text-slate-200 leading-relaxed">
-                          <ProseWithMoves text={drill.setup} />
+                      )}
+                      {drill.goal && (
+                        <div className="bg-slate-950 border border-cyan-500/30 rounded-xl p-3">
+                          <div className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-cyan-300 mb-1">
+                            Goal
+                          </div>
+                          <div className="text-slate-100 leading-relaxed">
+                            <ProseWithMoves text={drill.goal} />
+                          </div>
                         </div>
-                      </div>
-                    )}
-                    {drill.goal && (
-                      <div className="bg-slate-950/75 border border-cyan-500/25 rounded-xl p-2.5">
-                        <div className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-cyan-400 mb-1">
-                          Goal
-                        </div>
-                        <div className="text-slate-100 leading-relaxed">
-                          <ProseWithMoves text={drill.goal} />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
+                      )}
+                    </div>
+                  )}
 
-                {drill.notes && (
-                  <div className="text-xs text-slate-400 leading-relaxed pt-1 border-t border-slate-800/70">
-                    <ProseWithMoves text={drill.notes} />
-                  </div>
-                )}
+                  {drill.notes && (
+                    <div className="text-[13px] text-slate-300 leading-relaxed pt-1 border-t border-slate-800/80">
+                      <ProseWithMoves text={drill.notes} />
+                    </div>
+                  )}
+                </div>
               </article>
             ))}
           </div>
         ) : (
-          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="text-xs text-slate-400 leading-relaxed">
+          <div className="bg-slate-900 border border-slate-700/75 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-md shadow-slate-950/45">
+            <div className="text-[13px] text-slate-300 leading-relaxed">
               No character-specific clipped drills recorded for {rival.name} yet. Universal
               Medal.tv &amp; YouTube warmup drills are always available in the Warmup Lab.
             </div>

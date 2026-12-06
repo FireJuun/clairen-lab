@@ -17,7 +17,7 @@ export function HeroCard({ rival }: { rival: RivalMatchupDossier }) {
   const kbFactor = (255 / (wt + 150)).toFixed(3);
 
   return (
-    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-3 shadow-lg">
+    <div className="bg-slate-900 border border-slate-700/80 rounded-2xl p-4 space-y-3.5 shadow-lg shadow-slate-950/60">
       <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <div
@@ -73,29 +73,33 @@ export function HeroCard({ rival }: { rival: RivalMatchupDossier }) {
         </div>
       </div>
 
-      <div className="space-y-1.5">
-        <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
-          <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2">
-            <div className="text-[10px] sm:text-[11px] font-mono uppercase text-slate-400">Wt</div>
-            <div className="text-sm sm:text-base font-mono font-bold text-slate-100 tabular-nums">
+      <div className="space-y-2">
+        <div className="grid grid-cols-4 gap-2">
+          <div className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2">
+            <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">Wt</div>
+            <div className="text-sm sm:text-base font-mono font-extrabold text-white tabular-nums mt-0.5">
               {wt}
             </div>
           </div>
-          <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2">
-            <div className="text-[10px] sm:text-[11px] font-mono uppercase text-slate-400">Fall</div>
-            <div className="text-sm sm:text-base font-mono font-bold text-slate-100 tabular-nums">
+          <div className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2">
+            <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">
+              Fall
+            </div>
+            <div className="text-sm sm:text-base font-mono font-extrabold text-white tabular-nums mt-0.5">
               {fall}
             </div>
           </div>
-          <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2">
-            <div className="text-[10px] sm:text-[11px] font-mono uppercase text-slate-400">FF</div>
-            <div className="text-sm sm:text-base font-mono font-bold text-slate-100 tabular-nums">
+          <div className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2">
+            <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">FF</div>
+            <div className="text-sm sm:text-base font-mono font-extrabold text-white tabular-nums mt-0.5">
               {ff}
             </div>
           </div>
-          <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2">
-            <div className="text-[10px] sm:text-[11px] font-mono uppercase text-slate-400">Run</div>
-            <div className="text-sm sm:text-base font-mono font-bold text-slate-100 tabular-nums">
+          <div className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2">
+            <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">
+              Run
+            </div>
+            <div className="text-sm sm:text-base font-mono font-extrabold text-white tabular-nums mt-0.5">
               {run}
             </div>
           </div>

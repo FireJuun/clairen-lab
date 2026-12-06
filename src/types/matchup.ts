@@ -52,7 +52,7 @@ export type ThrowKey = 'uthrow' | 'bthrow' | 'fthrow' | 'spummel';
 
 export type ThrowDiKey = 'noDi' | 'in' | 'out';
 
-export type InfoModalTab = 'key' | 'warmup' | 'sources' | 'backup';
+export type InfoModalTab = 'warmup' | 'key' | 'physics' | 'backup';
 
 export type ToastTone = 'info' | 'error';
 

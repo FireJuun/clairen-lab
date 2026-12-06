@@ -2,8 +2,17 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it } from 'vitest';
 import App from './App';
+import { ControllerModal } from './components/ControllerModal';
 import { DiChecksTab } from './components/DiChecksTab';
+import { InfoModal } from './components/InfoModal';
 import { StageBar } from './components/StageBar';
+import {
+  CONTROLLER_DEFAULTS,
+  createDefaultControllerState,
+  formatControllerSummaryText,
+  getControllerDiffs,
+  sanitizeControllerState,
+} from './data/controllerDefaults';
 import { loadMatchup } from './lib/matchupLoader';
 import { useLabStore } from './store/useLabStore';
 
@@ -26,22 +35,59 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
       selectedStageId: null,
       activeMoveCode: null,
       infoModalOpen: false,
+      controllerModalOpen: false,
       notesModalOpen: false,
       stagePrefs: {},
       personalDiChecks: {},
+      controllerSettings: createDefaultControllerState(),
       notes: {},
     });
   });
 
-  it('renders App cleanly with full stage names, L/T/S dims, and no Verified sort pill', () => {
+  it('defaults Notes open, Moves/Stages collapsed, and OOS as first tab', () => {
+    const initial = useLabStore.getInitialState();
+    expect(initial.notesOpen).toBe(true);
+    expect(initial.movesOpen).toBe(false);
+    expect(initial.stagesOpen).toBe(false);
+    expect(initial.activeTab).toBe('oos');
+  });
+
+  it('renders App with OOS -> Combos & Drills -> DI Checks tab order, clean Notes/Moves headers, bottom-right FAB, and no page-bottom Cast Matrix', () => {
     const html = renderToStaticMarkup(React.createElement(App));
 
     expect(html).toContain('Fire Capital');
     expect(html).toContain('Merchant Port');
     expect(html).toContain('Aetherian Forest');
     expect(html).toContain('L:2020 · T:2254 · S:1450');
-    expect(html).toContain('Add Local DI Check');
+    expect(html).toContain('id="mobileGridFab"');
     expect(html).not.toContain('>Verified<');
+    expect(html).not.toContain('Live Hitboxes');
+    expect(html).not.toContain('Notes – ');
+    expect(html).not.toContain('Cast Physics Matrix');
+
+    const oosIdx = html.indexOf('id="tab-oos"');
+    const combosIdx = html.indexOf('id="tab-combos"');
+    const diIdx = html.indexOf('id="tab-di"');
+    expect(oosIdx).toBeGreaterThan(-1);
+    expect(oosIdx).toBeLessThan(combosIdx);
+    expect(combosIdx).toBeLessThan(diIdx);
+  });
+
+  it('orders ? InfoModal tabs Warmup Lab -> Icon & DI Key -> Cast Physics -> Notes Backup without Trust & Sources', () => {
+    expect(useLabStore.getInitialState().infoModalTab).toBe('warmup');
+    const html = renderToStaticMarkup(React.createElement(InfoModal));
+
+    expect(html).not.toContain('Trust &amp; Sources');
+    expect(html).not.toContain('Trust & Sources');
+
+    const warmupIdx = html.indexOf('Warmup Lab');
+    const keyIdx = html.indexOf('Icon &amp; DI Key');
+    const physicsIdx = html.indexOf('Cast Physics');
+    const backupIdx = html.indexOf('Notes Backup');
+    expect(warmupIdx).toBeGreaterThan(-1);
+    expect(warmupIdx).toBeLessThan(keyIdx);
+    expect(keyIdx).toBeLessThan(physicsIdx);
+    expect(physicsIdx).toBeLessThan(backupIdx);
   });
 
   it('renders DiChecksTab and StageBar cleanly for rivals with 0 verified DI checks (Galvan)', async () => {
@@ -107,6 +153,71 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
 
     store.deletePersonalDiCheck('galvan', checks[0].id);
     expect(useLabStore.getState().personalDiChecks.galvan).toBeUndefined();
+  });
+
+  it('enforces controller picker first, strict single-button exclusivity, visual diagram, and diffs', () => {
+    // Verify per-controller verified RoA2 defaults
+    expect(CONTROLLER_DEFAULTS.gamecube.analog.leftStickSensitivity).toBe(130);
+    expect(CONTROLLER_DEFAULTS.xbox.analog.leftStickSensitivity).toBe(100);
+    expect(CONTROLLER_DEFAULTS.switch_pro.analog.leftStickSensitivity).toBe(120);
+    expect(CONTROLLER_DEFAULTS.switch_pro.analog.leftStickDeadzone).toBe(10);
+    expect(CONTROLLER_DEFAULTS.gamecube.advanced.suppressDashAttack).toBe(true);
+    expect(CONTROLLER_DEFAULTS.gamecube.advanced.diAssist).toBe(true);
+    expect(CONTROLLER_DEFAULTS.gamecube.advanced.airdodgeRoundingAngle).toBe(20);
+
+    // Picker renders first before a controller is chosen (and has no Tag field)
+    const pickerHtml = renderToStaticMarkup(React.createElement(ControllerModal));
+    expect(pickerHtml).toContain('Choose your controller');
+    expect(pickerHtml).not.toContain('controllerProfileTag');
+
+    const store = useLabStore.getState();
+    store.setActiveController('gamecube');
+    expect(useLabStore.getState().controllerSettings.controllerSelected).toBe(true);
+
+    // Strict exclusivity: binding L to Jump automatically removes L from Shield (L+R -> R)
+    store.setControllerBinding('jump', ['L']);
+    let gcProfile = useLabStore.getState().controllerSettings.profiles.gamecube;
+    expect(gcProfile?.bindings.jump).toEqual(['L']);
+    expect(gcProfile?.bindings.shield).toEqual(['R']);
+
+    // Reset and apply Juun's GameCube layout using exclusive diagram assignment + analog edits
+    store.resetActiveControllerProfile();
+    store.assignControllerButton('Z / RB', 'jump');
+    store.assignControllerButton('Y', 'special');
+    store.assignControllerButton('B', 'grab');
+    store.assignControllerButton('X', 'shortHop');
+    store.assignControllerButton('L', 'modY');
+    store.assignControllerButton('LB', 'parry');
+    store.assignControllerButton('C-Stick', 'strong');
+    store.setControllerControlValue('rightStick', 'ADAPTIVE');
+    store.setControllerAnalogValue('leftStickSensitivity', 128);
+    store.setControllerAnalogValue('leftStickDeadzone', 22);
+
+    gcProfile = useLabStore.getState().controllerSettings.profiles.gamecube;
+    expect(gcProfile?.bindings.jump).toEqual(['Z / RB']);
+    expect(gcProfile?.bindings.special).toEqual(['Y']);
+    expect(gcProfile?.bindings.grab).toEqual(['B']);
+    expect(gcProfile?.bindings.shield).toEqual(['R']);
+    expect(gcProfile?.bindings.shortHop).toEqual(['X']);
+    expect(gcProfile?.bindings.modY).toEqual(['L']);
+    expect(gcProfile?.bindings.parry).toEqual(['LB']);
+    expect(gcProfile?.bindings.strong).toEqual(['C-Stick']);
+
+    const state = useLabStore.getState().controllerSettings;
+    const diffs = getControllerDiffs(state, 'gamecube');
+    expect(diffs).toHaveLength(11);
+
+    const summary = formatControllerSummaryText(state);
+    expect(summary).toContain('Controls > Customize Controls');
+    expect(summary).toContain('Advanced Controls > Analog Settings');
+    expect(summary).not.toContain('Tag:');
+
+    const sanitized = sanitizeControllerState(JSON.parse(JSON.stringify(state)));
+    expect(sanitized.controllerSelected).toBe(true);
+    expect(getControllerDiffs(sanitized, 'gamecube')).toHaveLength(11);
+
+    store.resetActiveControllerProfile();
+    expect(getControllerDiffs(useLabStore.getState().controllerSettings, 'gamecube')).toHaveLength(0);
   });
 
   it('guards every Zustand selector against unstable inline object/array fallbacks', () => {

@@ -128,7 +128,7 @@ describe('Clairen Lab Sourced-Only Trust & Integrity Tests', () => {
     const galvan = await loadMatchup('galvan');
 
     expect(getMatchupTabCounts(lox)).toEqual({ di: 1, oos: 4, cd: 5 });
-    expect(getRosterSubtitle(lox, 'name')).toBe('1 DI · 4 OOS · 5 C&D');
+    expect(getRosterSubtitle(lox, 'name')).toBe('4 OOS · 5 C&D · 1 DI');
 
     expect(getMatchupTabCounts(slade)).toEqual({ di: 0, oos: 0, cd: 1 });
     expect(getRosterSubtitle(slade, 'name')).toBe('1 C&D');
