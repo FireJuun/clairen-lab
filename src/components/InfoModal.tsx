@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { getControllerDiffs, sanitizeControllerState } from '../data/controllerDefaults';
-import { useLabStore } from '../store/useLabStore';
+import { sanitizePersonalCombos, useLabStore } from '../store/useLabStore';
 import type {
   DiSeverity,
   InfoModalTab,
@@ -39,10 +39,12 @@ export function InfoModal() {
   const notes = useLabStore((s) => s.notes);
   const stagePrefs = useLabStore((s) => s.stagePrefs);
   const personalDiChecks = useLabStore((s) => s.personalDiChecks);
+  const personalCombos = useLabStore((s) => s.personalCombos);
   const controllerSettings = useLabStore((s) => s.controllerSettings);
   const importNotes = useLabStore((s) => s.importNotes);
   const importStagePrefs = useLabStore((s) => s.importStagePrefs);
   const importPersonalDiChecks = useLabStore((s) => s.importPersonalDiChecks);
+  const importPersonalCombos = useLabStore((s) => s.importPersonalCombos);
   const importControllerSettings = useLabStore((s) => s.importControllerSettings);
   const clearAllNotes = useLabStore((s) => s.clearAllNotes);
   const clearConfirmStep = useLabStore((s) => s.clearConfirmStep);
@@ -60,10 +62,14 @@ export function InfoModal() {
   useEffect(() => {
     if (infoModalOpen && infoModalTab === 'backup') {
       setBackupJsonText(
-        JSON.stringify({ notes, stagePrefs, personalDiChecks, controllerSettings }, null, 2)
+        JSON.stringify(
+          { notes, stagePrefs, personalDiChecks, personalCombos, controllerSettings },
+          null,
+          2
+        )
       );
     }
-  }, [infoModalOpen, infoModalTab, notes, stagePrefs, personalDiChecks, controllerSettings]);
+  }, [infoModalOpen, infoModalTab, notes, stagePrefs, personalDiChecks, personalCombos, controllerSettings]);
 
   const noteCount = Object.values(notes).filter((v) => v && v.trim()).length;
   const stagePrefCount = useMemo(() => {
@@ -81,6 +87,7 @@ export function InfoModal() {
     }
     return count;
   }, [personalDiChecks]);
+  const personalComboCount = personalCombos.length;
   const controllerDiffCount = useMemo(
     () => getControllerDiffs(controllerSettings).length,
     [controllerSettings]
@@ -118,11 +125,12 @@ export function InfoModal() {
       'down-in',
     ]);
 
-    // Support both structured { notes, stagePrefs, personalDiChecks, controllerSettings } and legacy flat backups
+    // Support both structured { notes, stagePrefs, personalDiChecks, personalCombos, controllerSettings } and legacy flat backups
     if (
       'notes' in obj ||
       'stagePrefs' in obj ||
       'personalDiChecks' in obj ||
+      'personalCombos' in obj ||
       'controllerSettings' in obj
     ) {
       if (obj.notes && typeof obj.notes === 'object' && !Array.isArray(obj.notes)) {
@@ -218,6 +226,9 @@ export function InfoModal() {
         }
         importPersonalDiChecks(sanitizedDi);
       }
+      if (Array.isArray(obj.personalCombos)) {
+        importPersonalCombos(sanitizePersonalCombos(obj.personalCombos));
+      }
       if (obj.controllerSettings && typeof obj.controllerSettings === 'object') {
         importControllerSettings(sanitizeControllerState(obj.controllerSettings));
       }
@@ -233,7 +244,13 @@ export function InfoModal() {
 
   const handleDownloadJson = () => {
     const blob = new Blob(
-      [JSON.stringify({ notes, stagePrefs, personalDiChecks, controllerSettings }, null, 2)],
+      [
+        JSON.stringify(
+          { notes, stagePrefs, personalDiChecks, personalCombos, controllerSettings },
+          null,
+          2
+        ),
+      ],
       {
         type: 'application/json',
       }
@@ -244,7 +261,7 @@ export function InfoModal() {
     a.download = 'clairen_lab_backup.json';
     a.click();
     URL.revokeObjectURL(url);
-    showToast('Exported notes, stage plans, DI checks & controller settings.');
+    showToast('Exported notes, stage plans, combos, DI checks & controller settings.');
   };
 
   const handleCopyJson = async () => {
@@ -259,7 +276,7 @@ export function InfoModal() {
   const handleImportJson = () => {
     try {
       parseBackupPayload(JSON.parse(backupJsonText));
-      showToast('Imported local notes, stage plans, DI checks & controller settings.');
+      showToast('Imported local notes, stage plans, combos, DI checks & controller settings.');
     } catch {
       showToast('Invalid JSON format. Check syntax and try again.', 'error');
     }
@@ -286,7 +303,7 @@ export function InfoModal() {
       setClearConfirmStep(true);
     } else {
       clearAllNotes();
-      showToast('All local notes, stage plans & DI checks cleared.');
+      showToast('All local notes, stage plans, combos & DI checks cleared.');
     }
   };
 
@@ -567,13 +584,15 @@ export function InfoModal() {
             <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="font-bold text-sm text-slate-100">
-                  Local Notes, Stage Plans, DI &amp; Controller Backup
+                  Local Notes, Stage Plans, Combos, DI &amp; Controller Backup
                 </div>
                 <div className="text-xs text-slate-400">
                   <span className="font-mono text-cyan-300 tabular-nums">{noteCount}</span> note(s)
                   {' · '}
                   <span className="font-mono text-emerald-300 tabular-nums">{stagePrefCount}</span>{' '}
                   stage plan(s) ·{' '}
+                  <span className="font-mono text-sky-300 tabular-nums">{personalComboCount}</span>{' '}
+                  local combo(s) ·{' '}
                   <span className="font-mono text-rose-300 tabular-nums">{personalDiCount}</span>{' '}
                   local DI ·{' '}
                   <span className="font-mono text-amber-300 tabular-nums">

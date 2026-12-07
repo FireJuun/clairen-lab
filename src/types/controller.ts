@@ -102,6 +102,7 @@ export interface ControllerSettingsState {
   activeController: ControllerType;
   controllerSelected: boolean;
   changesOnly: boolean;
+  locked: boolean;
   profiles: Partial<Record<ControllerType, ControllerProfileConfig>>;
 }
 

@@ -128,26 +128,28 @@ export function getSortedRivals(
 
 export function getMatchupTabCounts(
   rival: RivalMatchupDossier,
-  personalDiCount = 0
+  personalDiCount = 0,
+  personalComboCount = 0
 ): { di: number; oos: number; cd: number } {
   const cov = getVerifiedCoverage(rival);
   return {
     di: cov.diChecks + personalDiCount,
     oos: cov.oos,
-    cd: cov.combos + cov.drills + (cov.throws > 0 ? 1 : 0),
+    cd: cov.combos + personalComboCount + cov.drills + (cov.throws > 0 ? 1 : 0),
   };
 }
 
 export function getRosterSubtitle(
   r: RivalMatchupDossier,
   sortBy: SortKey,
-  personalDiCount = 0
+  personalDiCount = 0,
+  personalComboCount = 0
 ): string {
   if (sortBy === 'wt') return `Wt ${r.wt}`;
   if (sortBy === 'fall') return `Fall ${r.fall}`;
   if (sortBy === 'elem') return r.elem;
 
-  const counts = getMatchupTabCounts(r, personalDiCount);
+  const counts = getMatchupTabCounts(r, personalDiCount, personalComboCount);
 
   const parts: string[] = [];
   if (counts.oos > 0) parts.push(`${counts.oos} OOS`);

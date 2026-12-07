@@ -6,6 +6,8 @@ import {
   Copy,
   ExternalLink,
   Gamepad2,
+  Lock,
+  LockOpen,
   Plus,
   RotateCcw,
   X,
@@ -108,12 +110,14 @@ function OnOffRow({
   label,
   value,
   defaultValue,
+  locked = false,
   onChange,
   onReset,
 }: {
   label: string;
   value: boolean;
   defaultValue: boolean;
+  locked?: boolean;
   onChange: (next: boolean) => void;
   onReset: () => void;
 }) {
@@ -139,10 +143,15 @@ function OnOffRow({
         {changed && (
           <button
             type="button"
-            onClick={onReset}
+            disabled={locked}
+            onClick={() => !locked && onReset()}
             aria-label={`Reset ${label} to ${formatOnOff(defaultValue)}`}
             title={`Reset to ${formatOnOff(defaultValue)}`}
-            className="min-w-[32px] min-h-[32px] rounded-lg text-slate-400 hover:text-cyan-200 hover:bg-slate-800 flex items-center justify-center transition cursor-pointer"
+            className={`min-w-[32px] min-h-[32px] rounded-lg text-slate-400 flex items-center justify-center transition ${
+              locked
+                ? 'opacity-30 pointer-events-none cursor-not-allowed'
+                : 'hover:text-cyan-200 hover:bg-slate-800 cursor-pointer'
+            }`}
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
@@ -150,12 +159,17 @@ function OnOffRow({
         <button
           type="button"
           role="switch"
+          disabled={locked}
           aria-checked={value}
           aria-labelledby={labelId}
-          onClick={() => onChange(!value)}
-          className={`min-h-[36px] min-w-[74px] px-2.5 rounded-xl border font-mono text-xs font-extrabold flex items-center justify-between gap-2 transition cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${value
+          onClick={() => !locked && onChange(!value)}
+          className={`min-h-[36px] min-w-[74px] px-2.5 rounded-xl border font-mono text-xs font-extrabold flex items-center justify-between gap-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${
+            locked ? 'pointer-events-none cursor-not-allowed opacity-75' : 'cursor-pointer'
+          } ${value
               ? 'bg-cyan-500/20 border-cyan-400/70 text-cyan-100'
-              : 'bg-slate-950 border-slate-700 text-slate-400 hover:text-slate-200'
+              : locked
+                ? 'bg-slate-950 border-slate-700 text-slate-400'
+                : 'bg-slate-950 border-slate-700 text-slate-400 hover:text-slate-200'
             }`}
         >
           <span>{value ? 'ON' : 'OFF'}</span>
@@ -179,6 +193,7 @@ function NumericSettingRow({
   step,
   unit,
   warning,
+  locked = false,
   onChange,
   onReset,
   onInteractStart,
@@ -192,6 +207,7 @@ function NumericSettingRow({
   step: number;
   unit: string;
   warning?: string;
+  locked?: boolean;
   onChange: (next: number) => void;
   onReset: () => void;
   onInteractStart?: () => void;
@@ -233,24 +249,33 @@ function NumericSettingRow({
         <div className="flex items-center gap-1 shrink-0">
           <button
             type="button"
-            onClick={onReset}
-            disabled={!changed}
-            tabIndex={changed ? 0 : -1}
+            onClick={() => !locked && onReset()}
+            disabled={!changed || locked}
+            tabIndex={changed && !locked ? 0 : -1}
             aria-hidden={!changed}
             aria-label={`Reset ${label} to ${defaultValue}${unit}`}
             title={`Reset to ${defaultValue}${unit}`}
-            className={`w-8 h-8 rounded-lg text-slate-400 hover:text-cyan-200 hover:bg-slate-800 flex items-center justify-center transition cursor-pointer shrink-0 ${changed ? 'opacity-100' : 'invisible pointer-events-none'
-              }`}
+            className={`w-8 h-8 rounded-lg text-slate-400 flex items-center justify-center transition shrink-0 ${
+              !changed
+                ? 'invisible pointer-events-none'
+                : locked
+                  ? 'opacity-30 pointer-events-none cursor-not-allowed'
+                  : 'opacity-100 hover:text-cyan-200 hover:bg-slate-800 cursor-pointer'
+            }`}
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
           <div className="inline-flex items-center bg-slate-950 border border-slate-800 rounded-xl p-0.5 shrink-0">
             <button
               type="button"
-              onClick={() => onChange(clamp(value - step))}
-              disabled={value <= min}
+              onClick={() => !locked && onChange(clamp(value - step))}
+              disabled={locked || value <= min}
               aria-label={`Decrease ${label}`}
-              className="w-8 h-8 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-35 font-mono text-sm font-bold flex items-center justify-center transition cursor-pointer"
+              className={`w-8 h-8 rounded-lg text-slate-300 disabled:opacity-30 font-mono text-sm font-bold flex items-center justify-center transition ${
+                locked
+                  ? 'pointer-events-none cursor-not-allowed'
+                  : 'hover:bg-slate-800 hover:text-white cursor-pointer'
+              }`}
             >
               −
             </button>
@@ -263,10 +288,14 @@ function NumericSettingRow({
             </span>
             <button
               type="button"
-              onClick={() => onChange(clamp(value + step))}
-              disabled={value >= max}
+              onClick={() => !locked && onChange(clamp(value + step))}
+              disabled={locked || value >= max}
               aria-label={`Increase ${label}`}
-              className="w-8 h-8 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-35 font-mono text-sm font-bold flex items-center justify-center transition cursor-pointer"
+              className={`w-8 h-8 rounded-lg text-slate-300 disabled:opacity-30 font-mono text-sm font-bold flex items-center justify-center transition ${
+                locked
+                  ? 'pointer-events-none cursor-not-allowed'
+                  : 'hover:bg-slate-800 hover:text-white cursor-pointer'
+              }`}
             >
               +
             </button>
@@ -286,11 +315,13 @@ function NumericSettingRow({
           max={max}
           step={step}
           value={value}
+          disabled={locked}
           aria-valuetext={`${value}${unit}`}
           style={sliderStyle}
-          onPointerDown={() => onInteractStart?.()}
-          onTouchStart={() => onInteractStart?.()}
+          onPointerDown={() => !locked && onInteractStart?.()}
+          onTouchStart={() => !locked && onInteractStart?.()}
           onKeyDown={(e) => {
+            if (locked) return;
             if (
               [
                 'ArrowLeft',
@@ -308,7 +339,7 @@ function NumericSettingRow({
           }}
           onKeyUp={() => onInteractEnd?.()}
           onBlur={() => onInteractEnd?.()}
-          onChange={(e) => onChange(clamp(Number(e.target.value)))}
+          onChange={(e) => !locked && onChange(clamp(Number(e.target.value)))}
           className="lab-slider flex-1"
         />
         <span className="font-mono text-[10px] text-slate-500 tabular-nums w-9 text-right shrink-0">
@@ -334,6 +365,7 @@ export function ControllerModal() {
   const setActiveController = useLabStore((s) => s.setActiveController);
   const setControllerSelected = useLabStore((s) => s.setControllerSelected);
   const setChangesOnly = useLabStore((s) => s.setControllerChangesOnly);
+  const setLocked = useLabStore((s) => s.setControllerLocked);
   const setBinding = useLabStore((s) => s.setControllerBinding);
   const assignControllerButton = useLabStore((s) => s.assignControllerButton);
   const setControlVal = useLabStore((s) => s.setControllerControlValue);
@@ -352,11 +384,19 @@ export function ControllerModal() {
   const [sheetDragOffsetY, setSheetDragOffsetY] = useState(0);
 
   const actionSheetRef = useRef<HTMLDialogElement>(null);
+  const bodyScrollRef = useRef<HTMLDivElement>(null);
   const sheetDragStartYRef = useRef<number | null>(null);
+  const tabButtonRefs = useRef<Partial<Record<ControllerSectionTab, HTMLButtonElement | null>>>({});
+  const bodySwipeStartRef = useRef<{ x: number; y: number; ignored: boolean }>({
+    x: 0,
+    y: 0,
+    ignored: true,
+  });
 
   const controller = settings.activeController;
   const controllerSelected = settings.controllerSelected;
   const changesOnly = settings.changesOnly;
+  const locked = settings.locked;
 
   const defaults = CONTROLLER_DEFAULTS[controller];
   const resolved = useMemo(
@@ -392,6 +432,18 @@ export function ControllerModal() {
       setActiveTab('visual');
     }
   }, [controller, open]);
+
+  // Clear transient edit states when locking editing
+  useEffect(() => {
+    if (!locked) return;
+    setEditingAction(null);
+    setShowCustomInput(false);
+    setCustomBtnInput('');
+    setActionResetConfirm(false);
+    setResetConfirm(false);
+    setActiveSliderKey(null);
+    setSheetDragOffsetY(0);
+  }, [locked]);
 
   // Clear active slider tracking when Changes Only toggles or pointer/touch ends anywhere
   useEffect(() => {
@@ -478,11 +530,101 @@ export function ControllerModal() {
   );
 
   const openActionSheet = (action: BindingActionKey) => {
+    if (locked) return;
     setEditingAction(action);
     setShowCustomInput(false);
     setCustomBtnInput('');
     setActionResetConfirm(false);
     setSheetDragOffsetY(0);
+  };
+
+  const selectSectionTab = (nextTab: ControllerSectionTab) => {
+    setActiveTab(nextTab);
+    bodyScrollRef.current?.scrollTo({ top: 0 });
+  };
+
+  const handleTabListKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement | null;
+    const currentId = target?.getAttribute('data-ctrl-tab') as ControllerSectionTab | null;
+    if (!currentId) return;
+    const idx = visibleTabs.findIndex((t) => t.id === currentId);
+    if (idx === -1) return;
+
+    let nextIdx: number | null = null;
+    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % visibleTabs.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + visibleTabs.length) % visibleTabs.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = visibleTabs.length - 1;
+
+    if (nextIdx !== null) {
+      e.preventDefault();
+      const nextTab = visibleTabs[nextIdx].id;
+      selectSectionTab(nextTab);
+      tabButtonRefs.current[nextTab]?.focus();
+    }
+  };
+
+  // Horizontal touch swipe inside controller modal body to switch between Visual / Customize / Controls / Analog / Advanced
+  const handleBodyTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!controllerSelected || changesOnly || e.touches.length !== 1) {
+      bodySwipeStartRef.current = { x: 0, y: 0, ignored: true };
+      return;
+    }
+    const target = e.target as HTMLElement | null;
+    if (!target || target.closest('[data-no-swipe]')) {
+      bodySwipeStartRef.current = { x: 0, y: 0, ignored: true };
+      return;
+    }
+
+    const inputEl = target.closest('input, textarea, select') as
+      | HTMLInputElement
+      | HTMLTextAreaElement
+      | HTMLSelectElement
+      | null;
+    if (inputEl && !inputEl.disabled) {
+      bodySwipeStartRef.current = { x: 0, y: 0, ignored: true };
+      return;
+    }
+
+    // Do not hijack swipe if an ancestor inside the modal body scrolls horizontally
+    let node: HTMLElement | null = target;
+    while (node && node !== bodyScrollRef.current) {
+      if (node.scrollWidth > node.clientWidth + 4) {
+        const overflowX = window.getComputedStyle(node).overflowX;
+        if (overflowX === 'auto' || overflowX === 'scroll') {
+          bodySwipeStartRef.current = { x: 0, y: 0, ignored: true };
+          return;
+        }
+      }
+      node = node.parentElement;
+    }
+
+    bodySwipeStartRef.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+      ignored: false,
+    };
+  };
+
+  const handleBodyTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (bodySwipeStartRef.current.ignored || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - bodySwipeStartRef.current.x;
+    const dy = e.changedTouches[0].clientY - bodySwipeStartRef.current.y;
+    bodySwipeStartRef.current = { x: 0, y: 0, ignored: true };
+
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      const curIdx = visibleTabs.findIndex((t) => t.id === activeTab);
+      if (curIdx === -1) return;
+      if (dx < 0 && curIdx < visibleTabs.length - 1) {
+        selectSectionTab(visibleTabs[curIdx + 1].id);
+      } else if (dx > 0 && curIdx > 0) {
+        selectSectionTab(visibleTabs[curIdx - 1].id);
+      }
+    }
+  };
+
+  const handleBodyTouchCancel = () => {
+    bodySwipeStartRef.current = { x: 0, y: 0, ignored: true };
   };
 
   const closeActionSheet = () => {
@@ -577,6 +719,7 @@ export function ControllerModal() {
   };
 
   const handleReset = () => {
+    if (locked) return;
     if (!resetConfirm) {
       setResetConfirm(true);
       return;
@@ -623,13 +766,20 @@ export function ControllerModal() {
               <button
                 key={row.key}
                 type="button"
+                disabled={locked}
                 aria-expanded={active}
                 onClick={() => openActionSheet(row.key)}
-                className={`min-h-[44px] px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2 transition cursor-pointer ${active
+                className={`min-h-[44px] px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2 transition ${
+                  locked ? 'pointer-events-none cursor-default' : 'cursor-pointer'
+                } ${active
                     ? 'bg-cyan-500/20 border-cyan-400 text-cyan-100 shadow-sm'
                     : changed
-                      ? 'bg-cyan-500/[0.09] border-cyan-500/50 text-slate-100 hover:border-cyan-400'
-                      : 'bg-slate-950 border-slate-800 text-slate-200 hover:border-slate-600 hover:text-white'
+                      ? locked
+                        ? 'bg-cyan-500/[0.09] border-cyan-500/50 text-slate-100'
+                        : 'bg-cyan-500/[0.09] border-cyan-500/50 text-slate-100 hover:border-cyan-400'
+                      : locked
+                        ? 'bg-slate-950 border-slate-800 text-slate-200'
+                        : 'bg-slate-950 border-slate-800 text-slate-200 hover:border-slate-600 hover:text-white'
                   }`}
               >
                 <span className="text-xs font-bold truncate">{row.label}</span>
@@ -672,6 +822,7 @@ export function ControllerModal() {
               label="Tap Jump"
               value={resolved.controls.tapJump}
               defaultValue={defaults.controls.tapJump}
+              locked={locked}
               onChange={(v) => setControlVal('tapJump', v)}
               onReset={() => setControlVal('tapJump', defaults.controls.tapJump)}
             />
@@ -681,6 +832,7 @@ export function ControllerModal() {
               label="Tap Walljump"
               value={resolved.controls.tapWalljump}
               defaultValue={defaults.controls.tapWalljump}
+              locked={locked}
               onChange={(v) => setControlVal('tapWalljump', v)}
               onReset={() => setControlVal('tapWalljump', defaults.controls.tapWalljump)}
             />
@@ -690,6 +842,7 @@ export function ControllerModal() {
               label="Tap Strong"
               value={resolved.controls.tapStrong}
               defaultValue={defaults.controls.tapStrong}
+              locked={locked}
               onChange={(v) => setControlVal('tapStrong', v)}
               onReset={() => setControlVal('tapStrong', defaults.controls.tapStrong)}
             />
@@ -715,10 +868,15 @@ export function ControllerModal() {
                 {resolved.controls.rightStick !== defaults.controls.rightStick && (
                   <button
                     type="button"
-                    onClick={() => setControlVal('rightStick', defaults.controls.rightStick)}
+                    disabled={locked}
+                    onClick={() => !locked && setControlVal('rightStick', defaults.controls.rightStick)}
                     aria-label="Reset Right Stick to default"
                     title={`Reset to ${defaults.controls.rightStick}`}
-                    className="min-w-[32px] min-h-[32px] rounded-lg text-slate-400 hover:text-cyan-200 hover:bg-slate-800 flex items-center justify-center transition cursor-pointer"
+                    className={`min-w-[32px] min-h-[32px] rounded-lg text-slate-400 flex items-center justify-center transition ${
+                      locked
+                        ? 'opacity-30 pointer-events-none cursor-not-allowed'
+                        : 'hover:text-cyan-200 hover:bg-slate-800 cursor-pointer'
+                    }`}
                   >
                     <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
@@ -735,11 +893,16 @@ export function ControllerModal() {
                     <button
                       key={opt}
                       type="button"
+                      disabled={locked}
                       aria-pressed={active}
-                      onClick={() => setControlVal('rightStick', opt)}
-                      className={`min-h-[36px] px-2 rounded-lg border font-mono text-[11px] font-extrabold transition cursor-pointer ${active
+                      onClick={() => !locked && setControlVal('rightStick', opt)}
+                      className={`min-h-[36px] px-2 rounded-lg border font-mono text-[11px] font-extrabold transition ${
+                        locked ? 'pointer-events-none cursor-not-allowed' : 'cursor-pointer'
+                      } ${active
                           ? 'bg-amber-500/20 border-amber-400 text-amber-100 shadow-sm'
-                          : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+                          : locked
+                            ? 'bg-slate-900 border-slate-800 text-slate-500 opacity-65'
+                            : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
                         }`}
                     >
                       {opt}
@@ -754,6 +917,7 @@ export function ControllerModal() {
               label="Rumble"
               value={resolved.controls.rumble}
               defaultValue={defaults.controls.rumble}
+              locked={locked}
               onChange={(v) => setControlVal('rumble', v)}
               onReset={() => setControlVal('rumble', defaults.controls.rumble)}
             />
@@ -801,6 +965,7 @@ export function ControllerModal() {
                 step={meta.step}
                 unit={meta.unit}
                 warning={warn}
+                locked={locked}
                 onChange={(next) => setAnalogVal(meta.key, next)}
                 onReset={() => setAnalogVal(meta.key, defVal)}
                 onInteractStart={() => setActiveSliderKey(sliderKey)}
@@ -834,6 +999,7 @@ export function ControllerModal() {
               label="Dpad Movement"
               value={resolved.advanced.dpadMovement}
               defaultValue={defaults.advanced.dpadMovement}
+              locked={locked}
               onChange={(v) => setAdvancedVal('dpadMovement', v)}
               onReset={() => setAdvancedVal('dpadMovement', defaults.advanced.dpadMovement)}
             />
@@ -843,6 +1009,7 @@ export function ControllerModal() {
               label="Auto Walk"
               value={resolved.advanced.autoWalk}
               defaultValue={defaults.advanced.autoWalk}
+              locked={locked}
               onChange={(v) => setAdvancedVal('autoWalk', v)}
               onReset={() => setAdvancedVal('autoWalk', defaults.advanced.autoWalk)}
             />
@@ -852,6 +1019,7 @@ export function ControllerModal() {
               label="Double Tap Dash"
               value={resolved.advanced.doubleTapDash}
               defaultValue={defaults.advanced.doubleTapDash}
+              locked={locked}
               onChange={(v) => setAdvancedVal('doubleTapDash', v)}
               onReset={() => setAdvancedVal('doubleTapDash', defaults.advanced.doubleTapDash)}
             />
@@ -881,18 +1049,26 @@ export function ControllerModal() {
                 {resolved.advanced.airGrab !== defaults.advanced.airGrab && (
                   <button
                     type="button"
-                    onClick={() => setAdvancedVal('airGrab', defaults.advanced.airGrab)}
+                    disabled={locked}
+                    onClick={() => !locked && setAdvancedVal('airGrab', defaults.advanced.airGrab)}
                     aria-label="Reset Air Grab to default"
-                    className="min-w-[32px] min-h-[32px] rounded-lg text-slate-400 hover:text-cyan-200 hover:bg-slate-800 flex items-center justify-center transition cursor-pointer"
+                    className={`min-w-[32px] min-h-[32px] rounded-lg text-slate-400 flex items-center justify-center transition ${
+                      locked
+                        ? 'opacity-30 pointer-events-none cursor-not-allowed'
+                        : 'hover:text-cyan-200 hover:bg-slate-800 cursor-pointer'
+                    }`}
                   >
                     <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 )}
                 <select
                   id="ctrlAirGrab"
+                  disabled={locked}
                   value={resolved.advanced.airGrab}
-                  onChange={(e) => setAdvancedVal('airGrab', e.target.value as AirActionOption)}
-                  className="min-h-[38px] px-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none font-mono text-xs font-bold text-slate-100 cursor-pointer"
+                  onChange={(e) => !locked && setAdvancedVal('airGrab', e.target.value as AirActionOption)}
+                  className={`min-h-[38px] px-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none font-mono text-xs font-bold text-slate-100 ${
+                    locked ? 'pointer-events-none cursor-not-allowed opacity-75' : 'cursor-pointer'
+                  }`}
                 >
                   {AIR_ACTION_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -928,18 +1104,26 @@ export function ControllerModal() {
                 {resolved.advanced.airParry !== defaults.advanced.airParry && (
                   <button
                     type="button"
-                    onClick={() => setAdvancedVal('airParry', defaults.advanced.airParry)}
+                    disabled={locked}
+                    onClick={() => !locked && setAdvancedVal('airParry', defaults.advanced.airParry)}
                     aria-label="Reset Air Parry to default"
-                    className="min-w-[32px] min-h-[32px] rounded-lg text-slate-400 hover:text-cyan-200 hover:bg-slate-800 flex items-center justify-center transition cursor-pointer"
+                    className={`min-w-[32px] min-h-[32px] rounded-lg text-slate-400 flex items-center justify-center transition ${
+                      locked
+                        ? 'opacity-30 pointer-events-none cursor-not-allowed'
+                        : 'hover:text-cyan-200 hover:bg-slate-800 cursor-pointer'
+                    }`}
                   >
                     <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 )}
                 <select
                   id="ctrlAirParry"
+                  disabled={locked}
                   value={resolved.advanced.airParry}
-                  onChange={(e) => setAdvancedVal('airParry', e.target.value as AirActionOption)}
-                  className="min-h-[38px] px-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none font-mono text-xs font-bold text-slate-100 cursor-pointer"
+                  onChange={(e) => !locked && setAdvancedVal('airParry', e.target.value as AirActionOption)}
+                  className={`min-h-[38px] px-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none font-mono text-xs font-bold text-slate-100 ${
+                    locked ? 'pointer-events-none cursor-not-allowed opacity-75' : 'cursor-pointer'
+                  }`}
                 >
                   {AIR_ACTION_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -975,18 +1159,28 @@ export function ControllerModal() {
                 {resolved.advanced.itemGrabToss !== defaults.advanced.itemGrabToss && (
                   <button
                     type="button"
-                    onClick={() => setAdvancedVal('itemGrabToss', defaults.advanced.itemGrabToss)}
+                    disabled={locked}
+                    onClick={() => !locked && setAdvancedVal('itemGrabToss', defaults.advanced.itemGrabToss)}
                     aria-label="Reset Item Grab/Toss to default"
-                    className="min-w-[32px] min-h-[32px] rounded-lg text-slate-400 hover:text-cyan-200 hover:bg-slate-800 flex items-center justify-center transition cursor-pointer"
+                    className={`min-w-[32px] min-h-[32px] rounded-lg text-slate-400 flex items-center justify-center transition ${
+                      locked
+                        ? 'opacity-30 pointer-events-none cursor-not-allowed'
+                        : 'hover:text-cyan-200 hover:bg-slate-800 cursor-pointer'
+                    }`}
                   >
                     <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 )}
                 <select
                   id="ctrlItemGrab"
+                  disabled={locked}
                   value={resolved.advanced.itemGrabToss}
-                  onChange={(e) => setAdvancedVal('itemGrabToss', e.target.value as ItemGrabOption)}
-                  className="min-h-[38px] px-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none font-mono text-xs font-bold text-slate-100 cursor-pointer"
+                  onChange={(e) =>
+                    !locked && setAdvancedVal('itemGrabToss', e.target.value as ItemGrabOption)
+                  }
+                  className={`min-h-[38px] px-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none font-mono text-xs font-bold text-slate-100 ${
+                    locked ? 'pointer-events-none cursor-not-allowed opacity-75' : 'cursor-pointer'
+                  }`}
                 >
                   {ITEM_GRAB_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -1005,6 +1199,7 @@ export function ControllerModal() {
                 label="Disable Attack Item Pickup"
                 value={resolved.advanced.disableAttackItemPickup}
                 defaultValue={defaults.advanced.disableAttackItemPickup}
+                locked={locked}
                 onChange={(v) => setAdvancedVal('disableAttackItemPickup', v)}
                 onReset={() =>
                   setAdvancedVal('disableAttackItemPickup', defaults.advanced.disableAttackItemPickup)
@@ -1016,6 +1211,7 @@ export function ControllerModal() {
               label="Auto Shorthop Aerial"
               value={resolved.advanced.autoShorthopAerial}
               defaultValue={defaults.advanced.autoShorthopAerial}
+              locked={locked}
               onChange={(v) => setAdvancedVal('autoShorthopAerial', v)}
               onReset={() =>
                 setAdvancedVal('autoShorthopAerial', defaults.advanced.autoShorthopAerial)
@@ -1027,6 +1223,7 @@ export function ControllerModal() {
               label="No Airdodge in Tumble"
               value={resolved.advanced.noAirdodgeInTumble}
               defaultValue={defaults.advanced.noAirdodgeInTumble}
+              locked={locked}
               onChange={(v) => setAdvancedVal('noAirdodgeInTumble', v)}
               onReset={() =>
                 setAdvancedVal('noAirdodgeInTumble', defaults.advanced.noAirdodgeInTumble)
@@ -1038,6 +1235,7 @@ export function ControllerModal() {
               label="Suppress Dash Attack"
               value={resolved.advanced.suppressDashAttack}
               defaultValue={defaults.advanced.suppressDashAttack}
+              locked={locked}
               onChange={(v) => setAdvancedVal('suppressDashAttack', v)}
               onReset={() =>
                 setAdvancedVal('suppressDashAttack', defaults.advanced.suppressDashAttack)
@@ -1066,9 +1264,14 @@ export function ControllerModal() {
                 {resolved.advanced.rollSetting !== defaults.advanced.rollSetting && (
                   <button
                     type="button"
-                    onClick={() => setAdvancedVal('rollSetting', defaults.advanced.rollSetting)}
+                    disabled={locked}
+                    onClick={() => !locked && setAdvancedVal('rollSetting', defaults.advanced.rollSetting)}
                     aria-label="Reset Roll Setting to default"
-                    className="min-w-[32px] min-h-[32px] rounded-lg text-slate-400 hover:text-cyan-200 hover:bg-slate-800 flex items-center justify-center transition cursor-pointer"
+                    className={`min-w-[32px] min-h-[32px] rounded-lg text-slate-400 flex items-center justify-center transition ${
+                      locked
+                        ? 'opacity-30 pointer-events-none cursor-not-allowed'
+                        : 'hover:text-cyan-200 hover:bg-slate-800 cursor-pointer'
+                    }`}
                   >
                     <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
@@ -1085,11 +1288,16 @@ export function ControllerModal() {
                     <button
                       key={opt}
                       type="button"
+                      disabled={locked}
                       aria-pressed={active}
-                      onClick={() => setAdvancedVal('rollSetting', opt)}
-                      className={`min-h-[36px] px-2 rounded-lg border font-mono text-[10.5px] font-extrabold leading-tight transition cursor-pointer ${active
+                      onClick={() => !locked && setAdvancedVal('rollSetting', opt)}
+                      className={`min-h-[36px] px-2 rounded-lg border font-mono text-[10.5px] font-extrabold leading-tight transition ${
+                        locked ? 'pointer-events-none cursor-not-allowed' : 'cursor-pointer'
+                      } ${active
                           ? 'bg-rose-500/20 border-rose-400 text-rose-100 shadow-sm'
-                          : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+                          : locked
+                            ? 'bg-slate-900 border-slate-800 text-slate-500 opacity-65'
+                            : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
                         }`}
                     >
                       {opt}
@@ -1105,6 +1313,7 @@ export function ControllerModal() {
               label="DI Assist"
               value={resolved.advanced.diAssist}
               defaultValue={defaults.advanced.diAssist}
+              locked={locked}
               onChange={(v) => setAdvancedVal('diAssist', v)}
               onReset={() => setAdvancedVal('diAssist', defaults.advanced.diAssist)}
             />
@@ -1114,6 +1323,7 @@ export function ControllerModal() {
               label="Wavedash Assist"
               value={resolved.advanced.wavedashAssist}
               defaultValue={defaults.advanced.wavedashAssist}
+              locked={locked}
               onChange={(v) => setAdvancedVal('wavedashAssist', v)}
               onReset={() => setAdvancedVal('wavedashAssist', defaults.advanced.wavedashAssist)}
             />
@@ -1130,6 +1340,7 @@ export function ControllerModal() {
                 max={45}
                 step={1}
                 unit="°"
+                locked={locked}
                 onChange={(v) => setAdvancedVal('airdodgeRoundingAngle', v)}
                 onReset={() =>
                   setAdvancedVal('airdodgeRoundingAngle', defaults.advanced.airdodgeRoundingAngle)
@@ -1143,6 +1354,7 @@ export function ControllerModal() {
               label="Hold to Taunt"
               value={resolved.advanced.holdToTaunt}
               defaultValue={defaults.advanced.holdToTaunt}
+              locked={locked}
               onChange={(v) => setAdvancedVal('holdToTaunt', v)}
               onReset={() => setAdvancedVal('holdToTaunt', defaults.advanced.holdToTaunt)}
             />
@@ -1194,14 +1406,14 @@ export function ControllerModal() {
         </div>
       </div>
 
-      {/* Sub-Bar Directly Below Title: Changes Only (left) + Controller Picker (right-justified) */}
+      {/* Sub-Bar Directly Below Title: Changes Only (left) + Lock Toggle (center) + Controller Picker (right) */}
       {controllerSelected && (
-        <div className="px-4 py-2 border-b border-slate-800 bg-slate-900/65 flex items-center justify-between gap-2 shrink-0">
+        <div className="px-3 sm:px-4 py-2 border-b border-slate-800 bg-slate-900/65 grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             aria-pressed={changesOnly}
             onClick={() => setChangesOnly(!changesOnly)}
-            className={`min-h-[36px] px-2.5 sm:px-3 rounded-xl border text-xs font-extrabold inline-flex items-center gap-1.5 transition whitespace-nowrap cursor-pointer ${changesOnly
+            className={`justify-self-start min-h-[36px] px-2 sm:px-3 rounded-xl border text-xs font-extrabold inline-flex items-center gap-1.5 transition whitespace-nowrap cursor-pointer ${changesOnly
                 ? 'bg-cyan-500/20 border-cyan-400 text-cyan-100 shadow-sm'
                 : 'bg-slate-950/90 border-slate-700 text-slate-300 hover:text-white hover:border-slate-500'
               }`}
@@ -1218,10 +1430,29 @@ export function ControllerModal() {
           </button>
 
           <button
+            id="controllerLockBtn"
+            type="button"
+            aria-pressed={locked}
+            aria-label={locked ? 'Unlock controller settings' : 'Lock controller settings'}
+            title={locked ? 'Locked (read-only) — tap to unlock editing' : 'Lock settings (read-only)'}
+            onClick={() => setLocked(!locked)}
+            className={`justify-self-center min-w-[36px] min-h-[36px] px-2 rounded-xl border inline-flex items-center justify-center transition cursor-pointer ${locked
+                ? 'bg-amber-500/20 border-amber-400/80 text-amber-200 shadow-sm shadow-amber-950/50'
+                : 'bg-slate-950/90 border-slate-700 text-slate-400 hover:text-slate-100 hover:border-slate-500'
+              }`}
+          >
+            {locked ? (
+              <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
+            ) : (
+              <LockOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
             type="button"
             onClick={() => setControllerSelected(false)}
             title="Switch controller type"
-            className="ml-auto min-h-[36px] px-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-cyan-200 font-mono text-xs font-bold inline-flex items-center gap-1.5 transition whitespace-nowrap shrink-0 cursor-pointer"
+            className="justify-self-end min-h-[36px] px-2.5 sm:px-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-cyan-200 font-mono text-xs font-bold inline-flex items-center gap-1.5 transition whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>{controllerLabel}</span>
             <ArrowLeftRight className="w-3.5 h-3.5 opacity-75 shrink-0" aria-hidden="true" />
@@ -1234,6 +1465,7 @@ export function ControllerModal() {
         <div
           role="tablist"
           aria-label="Controller setting groups"
+          onKeyDown={handleTabListKeyDown}
           className={`px-3 py-2 border-b border-slate-800 bg-slate-950/75 grid gap-1.5 shrink-0 ${visibleTabs.length === 4 ? 'grid-cols-4' : 'grid-cols-5'
             }`}
         >
@@ -1253,11 +1485,17 @@ export function ControllerModal() {
             return (
               <button
                 key={t.id}
+                ref={(el) => {
+                  tabButtonRefs.current[t.id] = el;
+                }}
+                id={`ctrl-tab-${t.id}`}
                 type="button"
                 role="tab"
+                data-ctrl-tab={t.id}
                 aria-selected={active}
-                onClick={() => setActiveTab(t.id)}
-                className={`relative h-[38px] px-1 sm:px-2.5 rounded-xl text-[11px] sm:text-xs font-extrabold border transition flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap cursor-pointer ${active ? t.activeCls : t.idleCls
+                tabIndex={active ? 0 : -1}
+                onClick={() => selectSectionTab(t.id)}
+                className={`controller-tab relative h-[38px] px-1 sm:px-2.5 rounded-xl text-[11px] sm:text-xs font-extrabold border transition flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap cursor-pointer ${active ? t.activeCls : t.idleCls
                   }`}
               >
                 <span
@@ -1277,8 +1515,14 @@ export function ControllerModal() {
         </div>
       )}
 
-      {/* Modal Scrollable Body */}
-      <div className="flex-1 overflow-y-auto thin-scroll p-4 space-y-4">
+      {/* Modal Scrollable Body (Swipe left/right to switch views) */}
+      <div
+        ref={bodyScrollRef}
+        onTouchStart={handleBodyTouchStart}
+        onTouchEnd={handleBodyTouchEnd}
+        onTouchCancel={handleBodyTouchCancel}
+        className="flex-1 overflow-y-auto thin-scroll touch-pan-y p-4 space-y-4"
+      >
         {!controllerSelected ? (
           /* STEP 1: Choose Your Controller First */
           <div className="space-y-4">
@@ -1356,14 +1600,21 @@ export function ControllerModal() {
           )
         ) : activeTab === 'visual' ? (
           /* TAB 1: VISUAL CONTROLLER OVERVIEW */
-          <div className="space-y-3.5">
+          <div
+            key="visual"
+            role="tabpanel"
+            aria-labelledby="ctrl-tab-visual"
+            className="tab-animate space-y-3.5"
+          >
             <ControllerDiagram
               controller={controller}
               profile={resolved}
+              locked={locked}
               onAssignButton={(btn, action) => assignControllerButton(btn, action)}
               onChangeRightStick={(mode) => setControlVal('rightStick', mode)}
               onOpenCustomizeAction={(action) => {
-                setActiveTab('customize');
+                if (locked) return;
+                selectSectionTab('customize');
                 openActionSheet(action);
               }}
             />
@@ -1401,7 +1652,7 @@ export function ControllerModal() {
                       <button
                         key={`${d.section}-${d.key}`}
                         type="button"
-                        onClick={() => setActiveTab(targetTab)}
+                        onClick={() => selectSectionTab(targetTab)}
                         className={`px-2.5 py-1 rounded-lg border font-mono text-[11px] font-bold inline-flex items-center gap-1.5 transition hover:brightness-110 cursor-pointer ${badgeCls}`}
                       >
                         <span className="opacity-80">{d.label}:</span>
@@ -1414,13 +1665,21 @@ export function ControllerModal() {
             )}
           </div>
         ) : activeTab === 'customize' ? (
-          renderCustomizeList(false)
+          <div key="customize" role="tabpanel" aria-labelledby="ctrl-tab-customize" className="tab-animate">
+            {renderCustomizeList(false)}
+          </div>
         ) : activeTab === 'controls' ? (
-          renderControlsList(false)
+          <div key="controls" role="tabpanel" aria-labelledby="ctrl-tab-controls" className="tab-animate">
+            {renderControlsList(false)}
+          </div>
         ) : activeTab === 'analog' ? (
-          renderAnalogList(false)
+          <div key="analog" role="tabpanel" aria-labelledby="ctrl-tab-analog" className="tab-animate">
+            {renderAnalogList(false)}
+          </div>
         ) : (
-          renderAdvancedList(false)
+          <div key="advanced" role="tabpanel" aria-labelledby="ctrl-tab-advanced" className="tab-animate">
+            {renderAdvancedList(false)}
+          </div>
         )}
       </div>
 
@@ -1440,8 +1699,8 @@ export function ControllerModal() {
           <button
             type="button"
             onClick={handleReset}
-            disabled={diffs.length === 0}
-            className={`min-h-[38px] px-3 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${resetConfirm
+            disabled={locked || diffs.length === 0}
+            className={`min-h-[38px] px-3 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed ${resetConfirm
                 ? 'bg-rose-600 border-rose-400 text-white'
                 : 'bg-rose-500/10 hover:bg-rose-500/20 border-rose-500/35 text-rose-300'
               }`}

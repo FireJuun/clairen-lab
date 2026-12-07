@@ -183,6 +183,29 @@ export interface PersonalDiCheck {
 
 export type PersonalDiChecksByRival = Record<string, PersonalDiCheck[]>;
 
+export type CastCategoryId =
+  | 'fastfaller'
+  | 'mid_faller'
+  | 'floaty'
+  | 'heavy'
+  | 'midweight'
+  | 'lightweight';
+
+export interface PersonalCombo {
+  id: string;
+  title: string;
+  seq: string[];
+  pct: string;
+  l: StickDirection | null;
+  r: StickDirection | null;
+  isTrueCombo: boolean;
+  isKillConfirm?: boolean;
+  targetRivals: string[];
+  notes?: string;
+  sourceUrl?: string;
+  createdAt: number;
+}
+
 export type MoveSectionKey = 'attacks' | 'specials' | 'grabs' | 'strongs';
 
 export interface MoveHitboxRef {

@@ -19,6 +19,7 @@ import { DualStickVisualizer } from './DualStickVisualizer';
 import { ModalDialog } from './ModalDialog';
 import { MoveChip, ProseWithMoves } from './MoveChip';
 import { SourceBadge } from './SourceBadge';
+import { PCT_WINDOW_EXAMPLES, STICK_GRID, StickPadPicker } from './StickPadPicker';
 
 const SEVERITY_META: Record<DiSeverity, { label: string; cls: string; activeBtnCls: string }> = {
   kill_check: {
@@ -37,18 +38,6 @@ const SEVERITY_META: Record<DiSeverity, { label: string; cls: string; activeBtnC
     activeBtnCls: 'bg-cyan-500/25 text-cyan-200 border-cyan-400',
   },
 };
-
-const STICK_GRID: Array<{ dir: StickDirection; arrow: string; short: string; full: string }> = [
-  { dir: 'up-in', arrow: '↖', short: 'Up-In', full: 'Up-In' },
-  { dir: 'up', arrow: '↑', short: 'Up', full: 'Up' },
-  { dir: 'up-out', arrow: '↗', short: 'Up-Out', full: 'Up-Out' },
-  { dir: 'in', arrow: '←', short: 'In', full: 'In (Toward)' },
-  { dir: 'neutral', arrow: '●', short: 'Neutral', full: 'Neutral' },
-  { dir: 'out', arrow: '→', short: 'Out', full: 'Out (Away)' },
-  { dir: 'down-in', arrow: '↙', short: 'Dn-In', full: 'Down-In' },
-  { dir: 'down', arrow: '↓', short: 'Down', full: 'Down' },
-  { dir: 'down-out', arrow: '↘', short: 'Dn-Out', full: 'Down-Out' },
-];
 
 const QUICK_MOVE_GROUPS: Array<{
   id: string;
@@ -87,8 +76,6 @@ const QUICK_MOVE_GROUPS: Array<{
     },
   ];
 
-const PCT_WINDOW_EXAMPLES = ['All %', '0–40%', '40–80%', '80%+'];
-
 function formatDefaultDiRule(l: StickDirection, r: StickDirection): string {
   const lLabel = STICK_GRID.find((s) => s.dir === l)?.full ?? 'Neutral';
   const rLabel =
@@ -102,59 +89,6 @@ function formatDefaultDiRule(l: StickDirection, r: StickDirection): string {
   if (l === 'neutral') return `Hold ${rLabel}.`;
   if (!rLabel) return `Hold DI ${lLabel}.`;
   return `Hold DI ${lLabel} + ${rLabel}.`;
-}
-
-function StickPadPicker({
-  label,
-  hint,
-  accent,
-  value,
-  onChange,
-}: {
-  label: string;
-  hint: string;
-  accent: 'cyan' | 'amber';
-  value: StickDirection;
-  onChange: (dir: StickDirection) => void;
-}) {
-  const activeCls =
-    accent === 'cyan'
-      ? 'bg-cyan-500/25 border-cyan-400 text-cyan-100 shadow-sm'
-      : 'bg-amber-500/25 border-amber-400 text-amber-100 shadow-sm';
-  const headingCls = accent === 'cyan' ? 'text-cyan-300' : 'text-amber-300';
-
-  return (
-    <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 space-y-2">
-      <div className="flex items-center justify-between gap-2">
-        <span className={`font-mono text-[11px] font-bold uppercase tracking-wider ${headingCls}`}>
-          {label}
-        </span>
-        <span className="font-mono text-[10px] text-slate-500">{hint}</span>
-      </div>
-      <div className="grid grid-cols-3 gap-1" role="group" aria-label={label}>
-        {STICK_GRID.map((cell) => {
-          const active = value === cell.dir;
-          return (
-            <button
-              key={cell.dir}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onChange(cell.dir)}
-              className={`min-h-[40px] rounded-lg border px-1 py-1 flex flex-col items-center justify-center leading-tight transition cursor-pointer ${active
-                ? activeCls
-                : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
-                }`}
-            >
-              <span className="text-sm leading-none" aria-hidden="true">
-                {cell.arrow}
-              </span>
-              <span className="font-mono text-[9.5px] font-bold mt-0.5">{cell.short}</span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
 }
 
 const EMPTY_PERSONAL_CHECKS: PersonalDiCheck[] = [];
@@ -768,14 +702,14 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
                 hint="Opp ← · → Away"
                 accent="cyan"
                 value={lDir}
-                onChange={setLDir}
+                onChange={(dir) => setLDir(dir ?? 'neutral')}
               />
               <StickPadPicker
                 label="R · ASDI / Floorhug"
                 hint="Optional C-Stick"
                 accent="amber"
                 value={rDir}
-                onChange={setRDir}
+                onChange={(dir) => setRDir(dir ?? 'neutral')}
               />
             </div>
 

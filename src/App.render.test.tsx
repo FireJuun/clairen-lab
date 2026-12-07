@@ -2,12 +2,15 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it } from 'vitest';
 import App from './App';
+import { CombosDrillsTab, PersonalComboCard } from './components/CombosDrillsTab';
 import { ControllerDiagram } from './components/ControllerDiagram';
 import { ControllerModal } from './components/ControllerModal';
 import { DiChecksTab } from './components/DiChecksTab';
+import { DualStickVisualizer, formatCompactDiBadge } from './components/DualStickVisualizer';
 import { InfoModal } from './components/InfoModal';
 import { StageBar } from './components/StageBar';
 import {
+  BUTTON_PALETTES,
   CONTROLLER_DEFAULTS,
   createDefaultControllerState,
   formatControllerSummaryText,
@@ -15,7 +18,7 @@ import {
   sanitizeControllerState,
 } from './data/controllerDefaults';
 import { loadMatchup } from './lib/matchupLoader';
-import { useLabStore } from './store/useLabStore';
+import { sanitizePersonalCombos, useLabStore } from './store/useLabStore';
 
 const sourceFiles = import.meta.glob<string>(['./**/*.ts', './**/*.tsx', '!./**/*.test.*'], {
   query: '?raw',
@@ -40,6 +43,7 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
       notesModalOpen: false,
       stagePrefs: {},
       personalDiChecks: {},
+      personalCombos: [],
       controllerSettings: createDefaultControllerState(),
       notes: {},
     });
@@ -180,6 +184,141 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(useLabStore.getState().personalDiChecks.galvan).toBeUndefined();
   });
 
+  it('renders CombosDrillsTab with DI-check-style empty card, bottom sheet editor, optional DI, true combo toggle, and cast/category targeting', async () => {
+    const clairen = await loadMatchup('clairen');
+    const emptyHtml = renderToStaticMarkup(React.createElement(CombosDrillsTab, { rival: clairen }));
+
+    // Empty state matches Add DI Check layout without Universal Clipped Combos / Match VODs links
+    expect(emptyHtml).toContain('Clairen - No combos yet');
+    expect(emptyHtml).toContain('Add your own here, saves locally');
+    expect(emptyHtml).toContain('Add Combo');
+    expect(emptyHtml).not.toContain('No verified character-specific combo clips yet');
+    expect(emptyHtml).not.toContain('Universal Clipped Combos');
+    expect(emptyHtml).not.toContain('Match VODs');
+
+    // Bottom sheet editor renders move chips, True Combo switch, optional DI (unset by default), % window examples, and cast categories with character codes
+    expect(emptyHtml).toContain('class="lab-sheet lab-sheet-wide w-full"');
+    expect(emptyHtml).toContain('True Combo');
+    expect(emptyHtml).toContain('role="switch"');
+    expect(emptyHtml).toContain('No DI selected');
+    expect(emptyHtml).toContain('Fastfallers');
+    expect(emptyHtml).toContain('Floaties');
+    expect(emptyHtml).toContain('Heavies');
+    expect(emptyHtml).toContain('BU · CL · ET · FO · KR · MA · OL · ZE');
+    expect(emptyHtml).toContain('AB · FL · GO · LO · WR');
+
+    // DualStickVisualizer returns empty when neither stick is selected, and renders single stick cleanly
+    expect(renderToStaticMarkup(React.createElement(DualStickVisualizer, { lDir: null, rDir: null }))).toBe('');
+    expect(formatCompactDiBadge(null, null)).toBeNull();
+    expect(formatCompactDiBadge('in', null)).toBe('DI In');
+    expect(formatCompactDiBadge('out', 'down')).toBe('DI Out + FH');
+
+    // Store CRUD: add a multi-rival Fastfaller true combo with NO DI selected
+    const store = useLabStore.getState();
+    store.addPersonalCombo({
+      title: 'Up-Throw Juggle',
+      seq: ['U-Throw', 'Tipper U-Air', 'Tipper U-Strong'],
+      pct: '40–80%',
+      l: null,
+      r: null,
+      isTrueCombo: true,
+      isKillConfirm: true,
+      targetRivals: ['clairen', 'olympia', 'kragg'],
+      notes: 'Catch double jump with Tipper U-Air.',
+    });
+
+    const combos = useLabStore.getState().personalCombos;
+    expect(combos).toHaveLength(1);
+    expect(combos[0].l).toBeNull();
+    expect(combos[0].isTrueCombo).toBe(true);
+    expect(combos[0].targetRivals).toEqual(['clairen', 'olympia', 'kragg']);
+
+    const rosterMap = useLabStore.getState().rosterMap;
+
+    // PersonalComboCard renders True Combo, Kill Confirm, cast summary, and omits DualStickVisualizer when DI is unselected
+    const cardNoDiHtml = renderToStaticMarkup(
+      React.createElement(PersonalComboCard, {
+        card: combos[0],
+        rival: clairen,
+        rosterMap,
+        confirmingDelete: false,
+        onEdit: () => {},
+        onDelete: () => {},
+      })
+    );
+    expect(cardNoDiHtml).toContain('Up-Throw Juggle');
+    expect(cardNoDiHtml).toContain('True Combo');
+    expect(cardNoDiHtml).toContain('Kill Confirm');
+    expect(cardNoDiHtml).toContain('40–80%');
+    expect(cardNoDiHtml).toContain('Applies to:');
+    expect(cardNoDiHtml).toContain('Clairen, Kragg, Olympia');
+    expect(cardNoDiHtml).not.toContain('L · Opponent DI');
+    expect(cardNoDiHtml).not.toContain('R · Opponent ASDI');
+
+    // Update combo to add Opponent DI In (L-only) and verify stick visualizer renders only L-stick
+    store.updatePersonalCombo(combos[0].id, {
+      ...combos[0],
+      l: 'in',
+    });
+    const updatedCombo = useLabStore.getState().personalCombos[0];
+    const cardWithDiHtml = renderToStaticMarkup(
+      React.createElement(PersonalComboCard, {
+        card: updatedCombo,
+        rival: clairen,
+        rosterMap,
+        confirmingDelete: false,
+        onEdit: () => {},
+        onDelete: () => {},
+      })
+    );
+    expect(cardWithDiHtml).toContain('L · Opponent DI');
+    expect(cardWithDiHtml).toContain('DI In');
+    expect(cardWithDiHtml).not.toContain('R · Opponent ASDI');
+
+    // Single-rival combo omits the multi-rival "Applies to:" row
+    const singleRivalCardHtml = renderToStaticMarkup(
+      React.createElement(PersonalComboCard, {
+        card: { ...updatedCombo, targetRivals: ['clairen'] },
+        rival: clairen,
+        rosterMap,
+        confirmingDelete: false,
+        onEdit: () => {},
+        onDelete: () => {},
+      })
+    );
+    expect(singleRivalCardHtml).not.toContain('Applies to:');
+
+    // Backup sanitization preserves optional DI (null), true combo flag, and target rivals
+    const sanitized = sanitizePersonalCombos([
+      {
+        id: 'c1',
+        title: '',
+        seq: ['U-Throw', 'U-Air'],
+        pct: '20–50%',
+        l: null,
+        r: null,
+        isTrueCombo: true,
+        targetRivals: ['clairen', 'olympia', 'clairen'],
+      },
+      {
+        id: 'invalid-empty',
+        title: '',
+        seq: [],
+        targetRivals: ['clairen'],
+      },
+    ]);
+    expect(sanitized).toHaveLength(1);
+    expect(sanitized[0].title).toBe('U-Throw → U-Air');
+    expect(sanitized[0].l).toBeNull();
+    expect(sanitized[0].r).toBeNull();
+    expect(sanitized[0].isTrueCombo).toBe(true);
+    expect(sanitized[0].targetRivals).toEqual(['clairen', 'olympia']);
+
+    // Delete removes across all targeted matchups
+    store.deletePersonalCombo(combos[0].id);
+    expect(useLabStore.getState().personalCombos).toHaveLength(0);
+  });
+
   it('enforces controller picker first, strict single-button exclusivity, visual diagram, and diffs', () => {
     // Verify per-controller verified RoA2 defaults
     expect(CONTROLLER_DEFAULTS.gamecube.analog.leftStickSensitivity).toBe(130);
@@ -200,6 +339,7 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(useLabStore.getState().controllerSettings.controllerSelected).toBe(true);
 
     // ControllerDiagram uses native <dialog class="lab-sheet"> bottom-sheet/popup for button rebinding
+    // and includes On Click sub-items under L-Stick and C-Stick (or L3/R3 on PlayStation)
     const diagramHtml = renderToStaticMarkup(
       React.createElement(ControllerDiagram, {
         controller: 'gamecube',
@@ -212,16 +352,47 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(diagramHtml).toContain('class="lab-sheet"');
     expect(diagramHtml).toContain('Z / RB');
     expect(diagramHtml).toContain('C-Stick');
+    expect(diagramHtml).toContain('L-Stick');
+    expect(diagramHtml).toContain('On Click');
 
-    // ControllerModal header keeps "My Controller Settings" above the inline Changes Only + controller switcher bar,
-    // defers Changes Only slider filtering during drag, and renders Buttons tab as 2-col grid + confirmed-reset sheet
+    const psDiagramHtml = renderToStaticMarkup(
+      React.createElement(ControllerDiagram, {
+        controller: 'playstation',
+        profile: CONTROLLER_DEFAULTS.playstation,
+        onAssignButton: () => {},
+        onChangeRightStick: () => {},
+        onOpenCustomizeAction: () => {},
+      })
+    );
+    expect(psDiagramHtml).toContain('L3');
+    expect(psDiagramHtml).toContain('R3');
+
+    // Every gamepad palette includes Left & Right Stick Click without duplicative R-Stick/C-Stick entries
+    expect(BUTTON_PALETTES.gamecube).toContain('L-Click');
+    expect(BUTTON_PALETTES.gamecube).toContain('C-Click');
+    expect(BUTTON_PALETTES.gamecube).not.toContain('C-Stick');
+    expect(BUTTON_PALETTES.playstation).toContain('L3');
+    expect(BUTTON_PALETTES.playstation).toContain('R3');
+    expect(BUTTON_PALETTES.playstation).not.toContain('R-Stick');
+    for (const type of ['xbox', 'switch_pro', 'other'] as const) {
+      expect(BUTTON_PALETTES[type]).toContain('L-Click');
+      expect(BUTTON_PALETTES[type]).toContain('R-Click');
+      expect(BUTTON_PALETTES[type]).not.toContain('R-Stick');
+    }
+
+    // ControllerModal header keeps "My Controller Settings" above the inline Changes Only + Lock + controller switcher bar,
+    // supports swipe tab switching, defers Changes Only slider filtering during drag, and renders Buttons tab as 2-col grid + confirmed-reset sheet
     const modalSource = sourceFiles['./components/ControllerModal.tsx'];
     const titleIdx = modalSource.indexOf('My Controller Settings');
     const changesIdx = modalSource.indexOf('<span>Changes Only</span>');
+    const lockIdx = modalSource.indexOf('id="controllerLockBtn"');
     const switchIdx = modalSource.indexOf('title="Switch controller type"');
     expect(titleIdx).toBeGreaterThan(-1);
     expect(changesIdx).toBeGreaterThan(titleIdx);
-    expect(switchIdx).toBeGreaterThan(changesIdx);
+    expect(lockIdx).toBeGreaterThan(changesIdx);
+    expect(switchIdx).toBeGreaterThan(lockIdx);
+    expect(modalSource).toContain('handleBodyTouchStart');
+    expect(modalSource).toContain('handleBodyTouchEnd');
     expect(modalSource).toContain('className="lab-slider flex-1"');
     expect(modalSource).toContain('activeSliderKey');
     expect(modalSource).toContain('id="actionBindSheetTitle"');
@@ -241,7 +412,7 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     store.assignControllerButton('X', 'shortHop');
     store.assignControllerButton('L', 'modY');
     store.assignControllerButton('LB', 'parry');
-    store.assignControllerButton('C-Stick', 'strong');
+    store.assignControllerButton('C-Click', 'strong');
     store.setControllerControlValue('rightStick', 'ADAPTIVE');
     store.setControllerAnalogValue('leftStickSensitivity', 128);
     store.setControllerAnalogValue('leftStickDeadzone', 22);
@@ -254,11 +425,36 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(gcProfile?.bindings.shortHop).toEqual(['X']);
     expect(gcProfile?.bindings.modY).toEqual(['L']);
     expect(gcProfile?.bindings.parry).toEqual(['LB']);
-    expect(gcProfile?.bindings.strong).toEqual(['C-Stick']);
+    expect(gcProfile?.bindings.strong).toEqual(['C-Click']);
 
     const state = useLabStore.getState().controllerSettings;
     const diffs = getControllerDiffs(state, 'gamecube');
     expect(diffs).toHaveLength(11);
+
+    // Lock mode blocks all controller mutations while allowing read-only viewing (Changes Only / switching views)
+    store.setControllerLocked(true);
+    expect(useLabStore.getState().controllerSettings.locked).toBe(true);
+    store.setControllerAnalogValue('leftStickSensitivity', 150);
+    store.setControllerControlValue('tapJump', true);
+    store.assignControllerButton('A', 'parry');
+    store.resetActiveControllerProfile();
+    expect(useLabStore.getState().controllerSettings.profiles.gamecube?.analog.leftStickSensitivity).toBe(128);
+    expect(useLabStore.getState().controllerSettings.profiles.gamecube?.controls.tapJump).toBe(false);
+    expect(getControllerDiffs(useLabStore.getState().controllerSettings, 'gamecube')).toHaveLength(11);
+
+    const lockedDiagramHtml = renderToStaticMarkup(
+      React.createElement(ControllerDiagram, {
+        controller: 'gamecube',
+        profile: CONTROLLER_DEFAULTS.gamecube,
+        locked: true,
+        onAssignButton: () => {},
+        onChangeRightStick: () => {},
+        onOpenCustomizeAction: () => {},
+      })
+    );
+    expect(lockedDiagramHtml).toContain('Locked · Read-only view');
+
+    store.setControllerLocked(false);
 
     const summary = formatControllerSummaryText(state);
     expect(summary).toContain('Controls > Customize Controls');
@@ -269,8 +465,39 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(sanitized.controllerSelected).toBe(true);
     expect(getControllerDiffs(sanitized, 'gamecube')).toHaveLength(11);
 
+    // Legacy C-Stick / R-Stick bindings migrate cleanly and deduplicate against R3
+    const migrated = sanitizeControllerState({
+      activeController: 'playstation',
+      controllerSelected: true,
+      locked: true,
+      profiles: {
+        playstation: { bindings: { parry: ['R3', 'R-Stick'], walkMod: ['L-Stick'] } },
+        gamecube: { bindings: { strong: ['C-Stick'], parry: ['L3'] } },
+        xbox: { bindings: { parry: ['R-Stick'], walkMod: ['L3'] } },
+      },
+    });
+    expect(migrated.locked).toBe(true);
+    expect(migrated.profiles.playstation?.bindings.parry).toEqual(['R3']);
+    expect(migrated.profiles.playstation?.bindings.walkMod).toEqual(['L3']);
+    expect(migrated.profiles.gamecube?.bindings.strong).toEqual(['C-Click']);
+    expect(migrated.profiles.gamecube?.bindings.parry).toEqual(['L-Click']);
+    expect(migrated.profiles.xbox?.bindings.parry).toEqual(['R-Click']);
+    expect(migrated.profiles.xbox?.bindings.walkMod).toEqual(['L-Click']);
+
     store.resetActiveControllerProfile();
     expect(getControllerDiffs(useLabStore.getState().controllerSettings, 'gamecube')).toHaveLength(0);
+  });
+
+  it('supports long-press rival selection without leaving roster and renders mobile exit confirmation dialog', () => {
+    useLabStore.setState({ mobileView: 'roster', activeRivalId: 'loxodont' });
+    useLabStore.getState().selectRivalOnly('zetterburn');
+    expect(useLabStore.getState().activeRivalId).toBe('zetterburn');
+    expect(useLabStore.getState().mobileView).toBe('roster');
+
+    const html = renderToStaticMarkup(React.createElement(App));
+    expect(html).toContain('id="exitConfirmDialog"');
+    expect(html).toContain('Exit Clairen Lab?');
+    expect(html).toContain('Long-press to select for notes');
   });
 
   it('guards every Zustand selector against unstable inline object/array fallbacks', () => {

@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import {
   ELEM_STYLES,
   SORT_PILLS,
@@ -49,7 +49,18 @@ export function DesktopRosterSidebar({
   const sortDir = useLabStore((s) => s.sortDir);
   const notes = useLabStore((s) => s.notes);
   const personalDiChecks = useLabStore((s) => s.personalDiChecks);
+  const personalCombos = useLabStore((s) => s.personalCombos);
   const selectRival = useLabStore((s) => s.selectRival);
+
+  const personalComboCountsByRival = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const combo of personalCombos) {
+      for (const id of combo.targetRivals) {
+        counts[id] = (counts[id] || 0) + 1;
+      }
+    }
+    return counts;
+  }, [personalCombos]);
 
   const rosterList = useMemo(() => Object.values(rosterMap), [rosterMap]);
   const rivals = useMemo(
@@ -122,7 +133,8 @@ export function DesktopRosterSidebar({
             const active = r.id === activeRivalId;
             const es = ELEM_STYLES[r.elem];
             const personalDiCount = personalDiChecks[r.id]?.length ?? 0;
-            const sub = getRosterSubtitle(r, sortBy, personalDiCount);
+            const personalComboCount = personalComboCountsByRival[r.id] ?? 0;
+            const sub = getRosterSubtitle(r, sortBy, personalDiCount, personalComboCount);
             const hasNote = Boolean(notes[r.id] && notes[r.id].trim());
 
             return (
@@ -163,6 +175,9 @@ export function DesktopRosterSidebar({
   );
 }
 
+const LONG_PRESS_MS = 420;
+const LONG_PRESS_MOVE_PX = 10;
+
 export function MobileRosterGrid({
   searchInputRef,
 }: {
@@ -175,8 +190,36 @@ export function MobileRosterGrid({
   const setSearch = useLabStore((s) => s.setSearch);
   const sortBy = useLabStore((s) => s.sortBy);
   const sortDir = useLabStore((s) => s.sortDir);
+  const notes = useLabStore((s) => s.notes);
   const personalDiChecks = useLabStore((s) => s.personalDiChecks);
+  const personalCombos = useLabStore((s) => s.personalCombos);
   const selectRival = useLabStore((s) => s.selectRival);
+  const selectRivalOnly = useLabStore((s) => s.selectRivalOnly);
+  const showToast = useLabStore((s) => s.showToast);
+
+  const personalComboCountsByRival = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const combo of personalCombos) {
+      for (const id of combo.targetRivals) {
+        counts[id] = (counts[id] || 0) + 1;
+      }
+    }
+    return counts;
+  }, [personalCombos]);
+
+  const longPressTimerRef = useRef<number | null>(null);
+  const pressOriginRef = useRef<{ x: number; y: number } | null>(null);
+  const suppressClickRivalRef = useRef<string | null>(null);
+
+  const clearLongPress = () => {
+    if (longPressTimerRef.current !== null) {
+      window.clearTimeout(longPressTimerRef.current);
+      longPressTimerRef.current = null;
+    }
+    pressOriginRef.current = null;
+  };
+
+  useEffect(() => () => clearLongPress(), []);
 
   const rosterList = useMemo(() => Object.values(rosterMap), [rosterMap]);
   const rivals = useMemo(
@@ -187,6 +230,50 @@ export function MobileRosterGrid({
   const handleSelect = (id: string) => {
     selectRival(id, true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handlePointerDown = (
+    e: React.PointerEvent<HTMLButtonElement>,
+    rivalId: string,
+    rivalName: string
+  ) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    clearLongPress();
+    suppressClickRivalRef.current = null;
+    pressOriginRef.current = { x: e.clientX, y: e.clientY };
+
+    longPressTimerRef.current = window.setTimeout(() => {
+      longPressTimerRef.current = null;
+      pressOriginRef.current = null;
+      suppressClickRivalRef.current = rivalId;
+      selectRivalOnly(rivalId);
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try {
+          navigator.vibrate(15);
+        } catch {
+          // Ignore vibration errors in restricted contexts
+        }
+      }
+      showToast(`Selected ${rivalName} — tap notes to edit.`);
+    }, LONG_PRESS_MS);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (longPressTimerRef.current === null || !pressOriginRef.current) return;
+    const dx = e.clientX - pressOriginRef.current.x;
+    const dy = e.clientY - pressOriginRef.current.y;
+    if (Math.hypot(dx, dy) > LONG_PRESS_MOVE_PX) {
+      clearLongPress();
+    }
+  };
+
+  const handleCardClick = (e: React.MouseEvent<HTMLButtonElement>, rivalId: string) => {
+    if (suppressClickRivalRef.current === rivalId) {
+      e.preventDefault();
+      suppressClickRivalRef.current = null;
+      return;
+    }
+    handleSelect(rivalId);
   };
 
   return (
@@ -201,7 +288,7 @@ export function MobileRosterGrid({
               Clairen Lab
             </h1>
             <p className="text-xs text-slate-400">
-              Select an opponent. Write custom notes
+              Tap to open · Long-press to select for notes
             </p>
           </div>
           <span className="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-bold">
@@ -256,23 +343,40 @@ export function MobileRosterGrid({
             const active = r.id === activeRivalId;
             const es = ELEM_STYLES[r.elem];
             const personalDiCount = personalDiChecks[r.id]?.length ?? 0;
-            const sub = getRosterSubtitle(r, sortBy, personalDiCount);
+            const personalComboCount = personalComboCountsByRival[r.id] ?? 0;
+            const sub = getRosterSubtitle(r, sortBy, personalDiCount, personalComboCount);
+            const hasNote = Boolean(notes[r.id] && notes[r.id].trim());
 
             return (
               <button
                 key={r.id}
                 type="button"
-                onClick={() => handleSelect(r.id)}
-                className={`relative min-h-[96px] p-2.5 rounded-2xl border text-left flex flex-col justify-between transition active:scale-[0.98] cursor-pointer ${active
+                aria-pressed={active}
+                onPointerDown={(e) => handlePointerDown(e, r.id, r.name)}
+                onPointerMove={handlePointerMove}
+                onPointerUp={clearLongPress}
+                onPointerCancel={clearLongPress}
+                onPointerLeave={clearLongPress}
+                onContextMenu={(e) => e.preventDefault()}
+                onClick={(e) => handleCardClick(e, r.id)}
+                className={`relative min-h-[96px] p-2.5 rounded-2xl border text-left flex flex-col justify-between transition active:scale-[0.98] cursor-pointer select-none [-webkit-touch-callout:none] ${active
                     ? 'bg-slate-800/95 border-cyan-500/70 ring-1 ring-cyan-500/30'
                     : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'
                   }`}
               >
-                <span
-                  className={`w-10 h-10 rounded-xl font-mono font-extrabold text-sm flex items-center justify-center border ${es.mono}`}
-                >
-                  {r.code}
-                </span>
+                <div className="flex items-start justify-between gap-1 w-full">
+                  <span
+                    className={`w-10 h-10 rounded-xl font-mono font-extrabold text-sm flex items-center justify-center border ${es.mono}`}
+                  >
+                    {r.code}
+                  </span>
+                  {hasNote && (
+                    <span
+                      className="w-2 h-2 rounded-full bg-cyan-400 shrink-0 mt-1"
+                      title="Has saved lab notes"
+                    />
+                  )}
+                </div>
                 <div className="mt-2 min-w-0">
                   <div className="font-bold text-sm text-slate-100 truncate leading-tight">
                     {r.name}

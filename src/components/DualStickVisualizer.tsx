@@ -1,16 +1,36 @@
 import type { StickDirection } from '../types/matchup';
 
-const STICK_VECTORS: Record<StickDirection, { x: number; y: number; label: string }> = {
-  neutral: { x: 0, y: 0, label: 'Neutral' },
-  out: { x: 1, y: 0, label: 'Out (Away)' },
-  in: { x: -1, y: 0, label: 'In (Toward)' },
-  up: { x: 0, y: -1, label: 'Up' },
-  down: { x: 0, y: 1, label: 'Down' },
-  'up-out': { x: 0.72, y: -0.72, label: 'Up-Out' },
-  'down-out': { x: 0.72, y: 0.72, label: 'Down-Out' },
-  'up-in': { x: -0.72, y: -0.72, label: 'Up-In' },
-  'down-in': { x: -0.72, y: 0.72, label: 'Down-In' },
+const STICK_VECTORS: Record<StickDirection, { x: number; y: number; label: string; short: string }> = {
+  neutral: { x: 0, y: 0, label: 'Neutral', short: 'No DI' },
+  out: { x: 1, y: 0, label: 'Out (Away)', short: 'Out' },
+  in: { x: -1, y: 0, label: 'In (Toward)', short: 'In' },
+  up: { x: 0, y: -1, label: 'Up', short: 'Up' },
+  down: { x: 0, y: 1, label: 'Down', short: 'Down' },
+  'up-out': { x: 0.72, y: -0.72, label: 'Up-Out', short: 'Up-Out' },
+  'down-out': { x: 0.72, y: 0.72, label: 'Down-Out', short: 'Dn-Out' },
+  'up-in': { x: -0.72, y: -0.72, label: 'Up-In', short: 'Up-In' },
+  'down-in': { x: -0.72, y: 0.72, label: 'Down-In', short: 'Dn-In' },
 };
+
+export function formatCompactDiBadge(
+  lDir: StickDirection | null | undefined,
+  rDir: StickDirection | null | undefined
+): string | null {
+  const parts: string[] = [];
+  if (lDir) {
+    parts.push(lDir === 'neutral' ? 'No DI' : `DI ${STICK_VECTORS[lDir].short}`);
+  }
+  if (rDir) {
+    if (rDir === 'down') {
+      parts.push('FH');
+    } else if (rDir === 'neutral') {
+      parts.push('Neutral C');
+    } else {
+      parts.push(`ASDI ${STICK_VECTORS[rDir].short}`);
+    }
+  }
+  return parts.length > 0 ? parts.join(' + ') : null;
+}
 
 function SingleStickSvg({ dirKey, type }: { dirKey: StickDirection; type: 'L' | 'R' }) {
   const vec = STICK_VECTORS[dirKey] || STICK_VECTORS.neutral;
@@ -98,15 +118,26 @@ function SingleStickSvg({ dirKey, type }: { dirKey: StickDirection; type: 'L' | 
 export function DualStickVisualizer({
   lDir,
   rDir,
+  mode = 'defensive',
 }: {
-  lDir: StickDirection;
-  rDir: StickDirection;
+  lDir?: StickDirection | null;
+  rDir?: StickDirection | null;
+  mode?: 'defensive' | 'opponent';
 }) {
-  const lVec = STICK_VECTORS[lDir] || STICK_VECTORS.neutral;
-  const rVec = STICK_VECTORS[rDir] || STICK_VECTORS.neutral;
+  if (!lDir && !rDir) return null;
 
-  const rMeaning =
-    rDir === 'down'
+  const isOpponent = mode === 'opponent';
+  const lVec = lDir ? STICK_VECTORS[lDir] || STICK_VECTORS.neutral : null;
+  const rVec = rDir ? STICK_VECTORS[rDir] || STICK_VECTORS.neutral : null;
+
+  const lDisplayLabel = lVec
+    ? isOpponent && lDir === 'neutral'
+      ? 'No DI (Neutral)'
+      : lVec.label
+    : null;
+
+  const rMeaning = rDir
+    ? rDir === 'down'
       ? 'Floorhug / ASDI Down'
       : rDir === 'down-out'
         ? 'ASDI Down-Out'
@@ -118,33 +149,38 @@ export function DualStickVisualizer({
               ? 'ASDI In (Tech)'
               : rDir === 'neutral'
                 ? 'Neutral C-Stick'
-                : `ASDI ${rVec.label}`;
+                : `ASDI ${rVec?.label ?? rDir}`
+    : null;
 
   return (
     <div className="flex flex-wrap items-center gap-3 sm:gap-5 bg-slate-950/75 border border-slate-800 rounded-xl p-3">
-      <div className="flex items-center gap-2.5">
-        <SingleStickSvg dirKey={lDir} type="L" />
-        <div>
-          <div className="text-[11px] font-mono uppercase tracking-wider text-cyan-400 font-bold">
-            L · Trajectory DI
+      {lDir && lDisplayLabel && (
+        <div className="flex items-center gap-2.5">
+          <SingleStickSvg dirKey={lDir} type="L" />
+          <div>
+            <div className="text-[11px] font-mono uppercase tracking-wider text-cyan-400 font-bold">
+              {isOpponent ? 'L · Opponent DI' : 'L · Trajectory DI'}
+            </div>
+            <div className="text-sm font-bold text-slate-100">{lDisplayLabel}</div>
+            <div className="text-[11px] text-slate-400">Opp ← · → Away</div>
           </div>
-          <div className="text-sm font-bold text-slate-100">{lVec.label}</div>
-          <div className="text-[11px] text-slate-400">Opp ← · → Away</div>
         </div>
-      </div>
+      )}
 
-      <div className="hidden sm:block w-px h-12 bg-slate-800" />
+      {lDir && rDir && <div className="hidden sm:block w-px h-12 bg-slate-800" />}
 
-      <div className="flex items-center gap-2.5">
-        <SingleStickSvg dirKey={rDir} type="R" />
-        <div>
-          <div className="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-bold">
-            R · ASDI / FH
+      {rDir && rMeaning && (
+        <div className="flex items-center gap-2.5">
+          <SingleStickSvg dirKey={rDir} type="R" />
+          <div>
+            <div className="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-bold">
+              {isOpponent ? 'R · Opponent ASDI / FH' : 'R · ASDI / FH'}
+            </div>
+            <div className="text-sm font-bold text-slate-100">{rMeaning}</div>
+            <div className="text-[11px] text-slate-400">C-Stick / Floorhug</div>
           </div>
-          <div className="text-sm font-bold text-slate-100">{rMeaning}</div>
-          <div className="text-[11px] text-slate-400">C-Stick / Floorhug</div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

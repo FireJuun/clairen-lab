@@ -116,11 +116,11 @@ export const ANALOG_SETTING_META: Array<{
   ];
 
 export const BUTTON_PALETTES: Record<ControllerType, string[]> = {
-  gamecube: ['A', 'B', 'X', 'Y', 'L', 'R', 'LB', 'Z / RB', 'C-Stick'],
-  xbox: ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'L3', 'R3', 'R-Stick'],
-  playstation: ['✕', '○', '□', '△', 'L1', 'R1', 'L2', 'R2', 'L3', 'R3', 'R-Stick'],
-  switch_pro: ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'L3', 'R3', 'R-Stick'],
-  other: ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'L3', 'R3', 'R-Stick'],
+  gamecube: ['A', 'B', 'X', 'Y', 'L', 'R', 'LB', 'Z / RB', 'L-Click', 'C-Click'],
+  xbox: ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'L-Click', 'R-Click'],
+  playstation: ['✕', '○', '□', '△', 'L1', 'R1', 'L2', 'R2', 'L3', 'R3'],
+  switch_pro: ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'L-Click', 'R-Click'],
+  other: ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'L-Click', 'R-Click'],
   keyboard: [
     'Space',
     'L-Shift',
@@ -334,8 +334,52 @@ export function createDefaultControllerState(): ControllerSettingsState {
     activeController: 'gamecube',
     controllerSelected: false,
     changesOnly: false,
+    locked: false,
     profiles: {},
   };
+}
+
+export function normalizeButtonTokenForController(type: ControllerType, raw: string): string {
+  const clean = raw.trim().slice(0, 16);
+  if (!clean || type === 'keyboard') return clean;
+  const lower = clean.toLowerCase();
+  if (type === 'playstation') {
+    if (lower === 'l3' || lower === 'l-stick' || lower === 'l-click') return 'L3';
+    if (
+      lower === 'r3' ||
+      lower === 'r-stick' ||
+      lower === 'r-click' ||
+      lower === 'c-stick' ||
+      lower === 'c-click'
+    ) {
+      return 'R3';
+    }
+    return clean;
+  }
+  if (type === 'gamecube') {
+    if (lower === 'l3' || lower === 'l-stick' || lower === 'l-click') return 'L-Click';
+    if (
+      lower === 'r3' ||
+      lower === 'c-stick' ||
+      lower === 'c-click' ||
+      lower === 'r-stick' ||
+      lower === 'r-click'
+    ) {
+      return 'C-Click';
+    }
+    return clean;
+  }
+  if (lower === 'l3' || lower === 'l-stick' || lower === 'l-click') return 'L-Click';
+  if (
+    lower === 'r3' ||
+    lower === 'r-stick' ||
+    lower === 'r-click' ||
+    lower === 'c-stick' ||
+    lower === 'c-click'
+  ) {
+    return 'R-Click';
+  }
+  return clean;
 }
 
 function normBtn(btn: string): string {
@@ -653,6 +697,7 @@ export function sanitizeControllerState(raw: unknown): ControllerSettingsState {
       : 'gamecube';
 
   const changesOnly = Boolean(obj.changesOnly);
+  const locked = Boolean(obj.locked);
 
   const validRightStick = new Set<RightStickMode>(RIGHT_STICK_OPTIONS);
   const validAir = new Set<AirActionOption>(AIR_ACTION_OPTIONS);
@@ -675,10 +720,19 @@ export function sanitizeControllerState(raw: unknown): ControllerSettingsState {
         for (const [bKey, rawBtns] of Object.entries(pObj.bindings as Record<string, unknown>)) {
           if (!allowedRows.has(bKey as BindingActionKey)) continue;
           if (Array.isArray(rawBtns)) {
-            bindings[bKey as BindingActionKey] = rawBtns
-              .filter((v): v is string => typeof v === 'string' && Boolean(v.trim()))
-              .map((v) => v.trim().slice(0, 16))
-              .slice(0, 4);
+            const seenBtns = new Set<string>();
+            const cleaned: string[] = [];
+            for (const rawBtn of rawBtns) {
+              if (typeof rawBtn !== 'string' || !rawBtn.trim()) continue;
+              const normalized = normalizeButtonTokenForController(t, rawBtn);
+              if (!normalized) continue;
+              const key = normBtn(normalized);
+              if (seenBtns.has(key)) continue;
+              seenBtns.add(key);
+              cleaned.push(normalized);
+              if (cleaned.length >= 4) break;
+            }
+            bindings[bKey as BindingActionKey] = cleaned;
           }
         }
       }
@@ -802,6 +856,7 @@ export function sanitizeControllerState(raw: unknown): ControllerSettingsState {
     activeController,
     controllerSelected,
     changesOnly,
+    locked,
     profiles,
   };
 }

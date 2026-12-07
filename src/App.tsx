@@ -3,6 +3,7 @@ import { registerSW } from 'virtual:pwa-register';
 import { CombosDrillsTab } from './components/CombosDrillsTab';
 import { ControllerModal } from './components/ControllerModal';
 import { DiChecksTab } from './components/DiChecksTab';
+import { ExitConfirmDialog } from './components/ExitConfirmDialog';
 import { Header } from './components/Header';
 import { HeroCard } from './components/HeroCard';
 import { InfoModal } from './components/InfoModal';
@@ -16,6 +17,14 @@ import { DesktopRosterSidebar, MobileRosterGrid } from './components/RosterSideb
 import { StageBar } from './components/StageBar';
 import { ToastContainer } from './components/ToastContainer';
 import { getMatchupTabCounts } from './lib/rosterUtils';
+import {
+  armMobileHistoryGuard,
+  getLabHistoryState,
+  goBackToMobileRoster,
+  initMobileHistory,
+  isMobileViewport,
+  replaceWithExitSentinel,
+} from './lib/mobileHistory';
 import { useLabStore } from './store/useLabStore';
 import type { ActiveTab } from './types/matchup';
 
@@ -48,6 +57,7 @@ export function App() {
   const setNotesModalOpen = useLabStore((s) => s.setNotesModalOpen);
   const setControllerModalOpen = useLabStore((s) => s.setControllerModalOpen);
   const personalDiCount = useLabStore((s) => s.personalDiChecks[activeRivalId]?.length ?? 0);
+  const personalCombos = useLabStore((s) => s.personalCombos);
 
   const desktopSearchRef = useRef<HTMLInputElement>(null);
   const mobileSearchRef = useRef<HTMLInputElement>(null);
@@ -66,6 +76,11 @@ export function App() {
     ignored: true,
   });
 
+  const [exitConfirmOpen, setExitConfirmOpen] = useState(false);
+  const exitConfirmOpenRef = useRef(false);
+  const allowExitRef = useRef(false);
+  const exitFallbackTimerRef = useRef<number | null>(null);
+
   const [passedCards, setPassedCards] = useState<{
     notes: boolean;
     moves: boolean;
@@ -80,15 +95,152 @@ export function App() {
 
   const rival = rosterMap[activeRivalId] || Object.values(rosterMap)[0];
 
+  const personalComboCount = useMemo(
+    () => personalCombos.filter((c) => c.targetRivals.includes(activeRivalId)).length,
+    [personalCombos, activeRivalId]
+  );
+
   const counts = useMemo(
-    () => (rival ? getMatchupTabCounts(rival, personalDiCount) : null),
-    [rival, personalDiCount]
+    () => (rival ? getMatchupTabCounts(rival, personalDiCount, personalComboCount) : null),
+    [rival, personalDiCount, personalComboCount]
   );
 
   // Register offline-first PWA Service Worker
   useEffect(() => {
     const updateSW = registerSW({ immediate: true });
     void updateSW;
+  }, []);
+
+  // Mobile Back Button Navigation:
+  // - Character page -> Back returns to Character Select (Main page)
+  // - Main page -> Back opens Exit Confirmation Dialog
+  useEffect(() => {
+    const { mobileView: initialView, activeRivalId: initialRival } = useLabStore.getState();
+    initMobileHistory(initialView, initialRival);
+
+    const onUserInteraction = () => {
+      if (exitConfirmOpenRef.current || allowExitRef.current) return;
+      const { mobileView: curView, activeRivalId: curRival } = useLabStore.getState();
+      armMobileHistoryGuard(curView, curRival);
+    };
+
+    const onPopState = (event: PopStateEvent) => {
+      if (allowExitRef.current) return;
+      if (!isMobileViewport()) return;
+
+      // Fallback for mobile browsers without native <dialog> CloseWatcher: close topmost open modal/sheet first
+      const openDialogs = Array.from(
+        document.querySelectorAll<HTMLDialogElement>('dialog[open]:not([data-exit-confirm])')
+      );
+      if (openDialogs.length > 0) {
+        openDialogs[openDialogs.length - 1].close();
+        try {
+          window.history.forward();
+        } catch {
+          // ignore
+        }
+        return;
+      }
+
+      const state = getLabHistoryState(event.state);
+      const prevView = useLabStore.getState().mobileView;
+
+      if (state?.view === 'detail') {
+        exitConfirmOpenRef.current = false;
+        setExitConfirmOpen(false);
+        useLabStore.getState().restoreFromHistory('detail', state.rivalId);
+        return;
+      }
+
+      if (state?.view === 'roster') {
+        exitConfirmOpenRef.current = false;
+        setExitConfirmOpen(false);
+        useLabStore.getState().restoreFromHistory('roster');
+        if (prevView === 'detail') {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        return;
+      }
+
+      if (state?.view === 'detail-deep-base') {
+        exitConfirmOpenRef.current = false;
+        setExitConfirmOpen(false);
+        useLabStore.getState().restoreFromHistory('roster');
+        replaceWithExitSentinel();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
+
+      if (prevView === 'detail') {
+        exitConfirmOpenRef.current = false;
+        setExitConfirmOpen(false);
+        useLabStore.getState().restoreFromHistory('roster');
+        replaceWithExitSentinel();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
+
+      // Main page Back -> confirm app exit
+      exitConfirmOpenRef.current = true;
+      setExitConfirmOpen(true);
+    };
+
+    const capturePassive: AddEventListenerOptions = { capture: true, passive: true };
+    window.addEventListener('touchend', onUserInteraction, capturePassive);
+    window.addEventListener('pointerup', onUserInteraction, capturePassive);
+    window.addEventListener('keydown', onUserInteraction, capturePassive);
+    window.addEventListener('click', onUserInteraction, capturePassive);
+    window.addEventListener('popstate', onPopState);
+
+    return () => {
+      if (exitFallbackTimerRef.current !== null) {
+        window.clearTimeout(exitFallbackTimerRef.current);
+      }
+      window.removeEventListener('touchend', onUserInteraction, capturePassive);
+      window.removeEventListener('pointerup', onUserInteraction, capturePassive);
+      window.removeEventListener('keydown', onUserInteraction, capturePassive);
+      window.removeEventListener('click', onUserInteraction, capturePassive);
+      window.removeEventListener('popstate', onPopState);
+    };
+  }, []);
+
+  const handleStayInApp = useCallback(() => {
+    exitConfirmOpenRef.current = false;
+    setExitConfirmOpen(false);
+    if (getLabHistoryState()?.view === 'exit-sentinel') {
+      try {
+        window.history.forward();
+      } catch {
+        // ignore
+      }
+    }
+  }, []);
+
+  const handleConfirmExit = useCallback(() => {
+    allowExitRef.current = true;
+    exitConfirmOpenRef.current = false;
+    setExitConfirmOpen(false);
+
+    try {
+      window.history.back();
+    } catch {
+      // ignore
+    }
+
+    if (exitFallbackTimerRef.current !== null) {
+      window.clearTimeout(exitFallbackTimerRef.current);
+    }
+    exitFallbackTimerRef.current = window.setTimeout(() => {
+      try {
+        window.close();
+      } catch {
+        // ignore
+      }
+      exitFallbackTimerRef.current = window.setTimeout(() => {
+        allowExitRef.current = false;
+        useLabStore.getState().showToast('Press Back again to exit.');
+      }, 120);
+    }, 150);
   }, []);
 
   // Track when user scrolls past top 3 cards to reveal the sticky [ Notes | Moves | Stages ] row
@@ -230,7 +382,7 @@ export function App() {
       if (e.key === '/') {
         e.preventDefault();
         if (window.innerWidth < 1024) {
-          setMobileView('roster');
+          goBackToMobileRoster(() => setMobileView('roster'));
           window.setTimeout(() => mobileSearchRef.current?.focus(), 20);
         } else {
           desktopSearchRef.current?.focus();
@@ -486,7 +638,7 @@ export function App() {
           id="mobileGridFab"
           type="button"
           onClick={() => {
-            setMobileView('roster');
+            goBackToMobileRoster(() => setMobileView('roster'));
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           aria-label="All Characters"
@@ -525,6 +677,13 @@ export function App() {
 
       {/* Mobile Bottom Sheet & Desktop Anchored Sources Popover */}
       <LinkPreviewSheet />
+
+      {/* Mobile Main-Page Back Exit Confirmation Dialog */}
+      <ExitConfirmDialog
+        open={exitConfirmOpen}
+        onStay={handleStayInApp}
+        onConfirmExit={handleConfirmExit}
+      />
     </>
   );
 }

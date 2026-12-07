@@ -7,6 +7,11 @@ import {
   sanitizeControllerState,
 } from '../data/controllerDefaults';
 import { getAllMatchupsSync } from '../lib/matchupLoader';
+import {
+  goBackToMobileRoster,
+  isMobileViewport,
+  pushMobileDetailHistory,
+} from '../lib/mobileHistory';
 import type {
   AdvancedControlsConfig,
   AnalogSettingsConfig,
@@ -21,6 +26,7 @@ import type {
   LinkPreviewPayload,
   MatrixSortKey,
   MoveDisplayMode,
+  PersonalCombo,
   PersonalDiCheck,
   PersonalDiChecksByRival,
   PersonalStagePref,
@@ -30,6 +36,7 @@ import type {
   SortDir,
   SortKey,
   StageId,
+  StickDirection,
   ThrowDiKey,
   ThrowKey,
   ToastItem,
@@ -42,6 +49,7 @@ export const STORAGE_KEYS = {
   NOTES: 'clairen_lab_notes_v1',
   STAGE_PREFS: 'clairen_lab_stage_prefs_v1',
   PERSONAL_DI: 'clairen_lab_personal_di_v1',
+  PERSONAL_COMBOS: 'clairen_lab_personal_combos_v1',
   CONTROLLER: 'clairen_lab_controller_v1',
   LAST_RIVAL: 'clairen_lab_last_rival_v1',
   DIRECT_LINKS: 'clairen_lab_direct_links_v1',
@@ -82,7 +90,7 @@ function syncUrlParams(rivalId: string, tab: ActiveTab) {
     const url = new URL(window.location.href);
     url.searchParams.set('rival', rivalId);
     url.searchParams.set('tab', tab);
-    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
   } catch {
     // Ignore history errors in restricted contexts
   }
@@ -204,6 +212,108 @@ function persistPersonalDiChecks(
   }
 }
 
+const VALID_STICK_DIRS = new Set<StickDirection>([
+  'neutral',
+  'out',
+  'in',
+  'up',
+  'down',
+  'up-out',
+  'down-out',
+  'up-in',
+  'down-in',
+]);
+
+export function sanitizePersonalCombos(raw: unknown): PersonalCombo[] {
+  if (!Array.isArray(raw)) return [];
+  const clean: PersonalCombo[] = [];
+  for (const entry of raw) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+    const item = entry as Record<string, unknown>;
+    const seq = Array.isArray(item.seq)
+      ? item.seq
+          .filter((c): c is string => typeof c === 'string' && Boolean(c.trim()))
+          .map((c) => c.trim())
+      : [];
+    const title =
+      typeof item.title === 'string' && item.title.trim()
+        ? item.title.trim()
+        : seq.length > 0
+          ? seq.join(' → ')
+          : '';
+    if (!title) continue;
+
+    const targetRivals = Array.isArray(item.targetRivals)
+      ? Array.from(
+          new Set(
+            item.targetRivals
+              .filter((r): r is string => typeof r === 'string' && Boolean(r.trim()))
+              .map((r) => r.trim().toLowerCase())
+          )
+        )
+      : [];
+    if (targetRivals.length === 0) continue;
+
+    const l: StickDirection | null =
+      typeof item.l === 'string' && VALID_STICK_DIRS.has(item.l as StickDirection)
+        ? (item.l as StickDirection)
+        : null;
+    const r: StickDirection | null =
+      typeof item.r === 'string' && VALID_STICK_DIRS.has(item.r as StickDirection)
+        ? (item.r as StickDirection)
+        : null;
+    const notes = typeof item.notes === 'string' && item.notes.trim() ? item.notes.trim() : undefined;
+    const sourceUrl =
+      typeof item.sourceUrl === 'string' && /^https?:\/\/\S+/i.test(item.sourceUrl.trim())
+        ? item.sourceUrl.trim()
+        : undefined;
+
+    clean.push({
+      id:
+        typeof item.id === 'string' && item.id.trim()
+          ? item.id.trim()
+          : `local-combo-${Date.now()}-${clean.length}`,
+      title,
+      seq,
+      pct: typeof item.pct === 'string' && item.pct.trim() ? item.pct.trim() : 'All %',
+      l,
+      r,
+      isTrueCombo: Boolean(item.isTrueCombo),
+      ...(item.isKillConfirm ? { isKillConfirm: true } : {}),
+      targetRivals,
+      ...(notes ? { notes } : {}),
+      ...(sourceUrl ? { sourceUrl } : {}),
+      createdAt: typeof item.createdAt === 'number' ? item.createdAt : Date.now(),
+    });
+  }
+  return clean;
+}
+
+function loadInitialPersonalCombos(): PersonalCombo[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.PERSONAL_COMBOS);
+    if (raw) {
+      return sanitizePersonalCombos(JSON.parse(raw));
+    }
+  } catch {
+    // ignore
+  }
+  return [];
+}
+
+function persistPersonalCombos(
+  nextCombos: PersonalCombo[],
+  onError: (msg: string, tone?: ToastTone) => void
+) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(STORAGE_KEYS.PERSONAL_COMBOS, JSON.stringify(nextCombos));
+  } catch {
+    onError('Could not save local combos to local storage.', 'error');
+  }
+}
+
 function loadInitialControllerSettings(): ControllerSettingsState {
   if (typeof window === 'undefined') return createDefaultControllerState();
   try {
@@ -300,11 +410,14 @@ interface LabState {
   notes: Record<string, string>;
   stagePrefs: PersonalStagePrefsByRival;
   personalDiChecks: PersonalDiChecksByRival;
+  personalCombos: PersonalCombo[];
   controllerSettings: ControllerSettingsState;
   toasts: ToastItem[];
 
   // Actions
   selectRival: (rivalId: string, fromMobile?: boolean) => void;
+  selectRivalOnly: (rivalId: string) => void;
+  restoreFromHistory: (view: 'roster' | 'detail', rivalId?: string) => void;
   setActiveTab: (tab: ActiveTab) => void;
   toggleMobileView: () => void;
   setMobileView: (view: 'roster' | 'detail') => void;
@@ -331,6 +444,10 @@ interface LabState {
   ) => void;
   deletePersonalDiCheck: (rivalId: string, id: string) => void;
   importPersonalDiChecks: (parsed: PersonalDiChecksByRival) => void;
+  addPersonalCombo: (combo: Omit<PersonalCombo, 'id' | 'createdAt'>) => void;
+  updatePersonalCombo: (id: string, updates: Omit<PersonalCombo, 'id' | 'createdAt'>) => void;
+  deletePersonalCombo: (id: string) => void;
+  importPersonalCombos: (parsed: PersonalCombo[]) => void;
   setNotesOpen: (open: boolean) => void;
   setNotesModalOpen: (open: boolean) => void;
   setMatrixOpen: (open: boolean) => void;
@@ -346,6 +463,7 @@ interface LabState {
   setActiveController: (type: ControllerType) => void;
   setControllerSelected: (selected: boolean) => void;
   setControllerChangesOnly: (changesOnly: boolean) => void;
+  setControllerLocked: (locked: boolean) => void;
   setControllerBinding: (action: BindingActionKey, buttons: string[]) => void;
   assignControllerButton: (button: string, action: BindingActionKey | null) => void;
   setControllerControlValue: <K extends keyof ControlsMenuConfig>(
@@ -411,6 +529,7 @@ export const useLabStore = create<LabState>((set, get) => ({
   notes: loadInitialNotes(),
   stagePrefs: loadInitialStagePrefs(),
   personalDiChecks: loadInitialPersonalDiChecks(),
+  personalCombos: loadInitialPersonalCombos(),
   controllerSettings: loadInitialControllerSettings(),
   toasts: [],
 
@@ -422,8 +541,12 @@ export const useLabStore = create<LabState>((set, get) => ({
     } catch {
       // ignore
     }
-    syncUrlParams(rivalId, 'oos');
-    const isNarrow = typeof window !== 'undefined' && window.innerWidth < 1024;
+    const isNarrow = isMobileViewport();
+    if (fromMobile || isNarrow) {
+      pushMobileDetailHistory(rivalId, 'oos');
+    } else {
+      syncUrlParams(rivalId, 'oos');
+    }
     set({
       activeRivalId: rivalId,
       selectedStageId: null,
@@ -433,13 +556,55 @@ export const useLabStore = create<LabState>((set, get) => ({
     });
   },
 
+  selectRivalOnly: (rivalId) => {
+    const { rosterMap } = get();
+    if (!rosterMap[rivalId]) return;
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.LAST_RIVAL, rivalId);
+    } catch {
+      // ignore
+    }
+    set({
+      activeRivalId: rivalId,
+      selectedStageId: null,
+      activeMoveCode: null,
+    });
+  },
+
+  restoreFromHistory: (view, rivalId) => {
+    const { rosterMap } = get();
+    if (rivalId && rosterMap[rivalId]) {
+      set({
+        activeRivalId: rivalId,
+        selectedStageId: null,
+        activeMoveCode: null,
+        mobileView: view,
+      });
+    } else {
+      set({
+        selectedStageId: null,
+        activeMoveCode: null,
+        mobileView: view,
+      });
+    }
+  },
+
   setActiveTab: (tab) => {
     syncUrlParams(get().activeRivalId, tab);
     set({ activeTab: tab });
   },
 
-  toggleMobileView: () =>
-    set((s) => ({ mobileView: s.mobileView === 'roster' ? 'detail' : 'roster' })),
+  toggleMobileView: () => {
+    const { mobileView, activeRivalId, activeTab } = get();
+    if (mobileView === 'detail') {
+      goBackToMobileRoster(() => set({ mobileView: 'roster' }));
+    } else {
+      if (isMobileViewport()) {
+        pushMobileDetailHistory(activeRivalId, activeTab);
+      }
+      set({ mobileView: 'detail' });
+    }
+  },
 
   setMobileView: (view) => set({ mobileView: view }),
 
@@ -590,6 +755,38 @@ export const useLabStore = create<LabState>((set, get) => ({
     set({ personalDiChecks: parsed });
   },
 
+  addPersonalCombo: (combo) => {
+    const prev = get().personalCombos;
+    const entry: PersonalCombo = {
+      ...combo,
+      id: `local-combo-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      createdAt: Date.now(),
+    };
+    const next = [entry, ...prev];
+    persistPersonalCombos(next, get().showToast);
+    set({ personalCombos: next });
+  },
+
+  updatePersonalCombo: (id, updates) => {
+    const prev = get().personalCombos;
+    const next = prev.map((item) => (item.id === id ? { ...item, ...updates } : item));
+    persistPersonalCombos(next, get().showToast);
+    set({ personalCombos: next });
+  },
+
+  deletePersonalCombo: (id) => {
+    const prev = get().personalCombos;
+    const next = prev.filter((item) => item.id !== id);
+    persistPersonalCombos(next, get().showToast);
+    set({ personalCombos: next });
+  },
+
+  importPersonalCombos: (parsed) => {
+    const clean = sanitizePersonalCombos(parsed);
+    persistPersonalCombos(clean, get().showToast);
+    set({ personalCombos: clean });
+  },
+
   setNotesOpen: (open) => set({ notesOpen: open }),
   setNotesModalOpen: (open) => set({ notesModalOpen: open }),
   setMatrixOpen: (open) => set({ matrixOpen: open }),
@@ -658,8 +855,18 @@ export const useLabStore = create<LabState>((set, get) => ({
     set({ controllerSettings: next });
   },
 
+  setControllerLocked: (locked) => {
+    const next: ControllerSettingsState = {
+      ...get().controllerSettings,
+      locked,
+    };
+    persistControllerSettings(next, get().showToast);
+    set({ controllerSettings: next });
+  },
+
   setControllerBinding: (action, buttons) => {
     const prev = get().controllerSettings;
+    if (prev.locked) return;
     const type = prev.activeController;
     const resolved = getResolvedControllerProfile(prev, type);
     const nextBindings = applyExclusiveBinding(resolved.bindings, action, buttons, type);
@@ -679,6 +886,7 @@ export const useLabStore = create<LabState>((set, get) => ({
 
   assignControllerButton: (button, action) => {
     const prev = get().controllerSettings;
+    if (prev.locked) return;
     const type = prev.activeController;
     const resolved = getResolvedControllerProfile(prev, type);
     const nextBindings = assignSingleButtonExclusive(resolved.bindings, button, action, type);
@@ -698,6 +906,7 @@ export const useLabStore = create<LabState>((set, get) => ({
 
   setControllerControlValue: (key, value) => {
     const prev = get().controllerSettings;
+    if (prev.locked) return;
     const type = prev.activeController;
     const resolved = getResolvedControllerProfile(prev, type);
     const next: ControllerSettingsState = {
@@ -719,6 +928,7 @@ export const useLabStore = create<LabState>((set, get) => ({
 
   setControllerAnalogValue: (key, value) => {
     const prev = get().controllerSettings;
+    if (prev.locked) return;
     const type = prev.activeController;
     const resolved = getResolvedControllerProfile(prev, type);
     const next: ControllerSettingsState = {
@@ -740,6 +950,7 @@ export const useLabStore = create<LabState>((set, get) => ({
 
   setControllerAdvancedValue: (key, value) => {
     const prev = get().controllerSettings;
+    if (prev.locked) return;
     const type = prev.activeController;
     const resolved = getResolvedControllerProfile(prev, type);
     const next: ControllerSettingsState = {
@@ -761,6 +972,7 @@ export const useLabStore = create<LabState>((set, get) => ({
 
   resetActiveControllerProfile: () => {
     const prev = get().controllerSettings;
+    if (prev.locked) return;
     const nextProfiles = { ...prev.profiles };
     delete nextProfiles[prev.activeController];
     const next: ControllerSettingsState = {
@@ -817,10 +1029,17 @@ export const useLabStore = create<LabState>((set, get) => ({
       window.localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify({}));
       window.localStorage.setItem(STORAGE_KEYS.STAGE_PREFS, JSON.stringify({}));
       window.localStorage.setItem(STORAGE_KEYS.PERSONAL_DI, JSON.stringify({}));
+      window.localStorage.setItem(STORAGE_KEYS.PERSONAL_COMBOS, JSON.stringify([]));
     } catch {
       // ignore
     }
-    set({ notes: {}, stagePrefs: {}, personalDiChecks: {}, clearConfirmStep: false });
+    set({
+      notes: {},
+      stagePrefs: {},
+      personalDiChecks: {},
+      personalCombos: [],
+      clearConfirmStep: false,
+    });
   },
 
   showToast: (message, tone = 'info') => {

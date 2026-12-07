@@ -1,9 +1,30 @@
-import React, { useMemo, useState } from 'react';
-import { BookOpen, Dumbbell, ExternalLink, Flame, Target, Video } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  BookOpen,
+  Check,
+  Dumbbell,
+  ExternalLink,
+  Flame,
+  Pencil,
+  Plus,
+  Swords,
+  Target,
+  Trash2,
+  UserCheck,
+  Users,
+} from 'lucide-react';
+import { summarizeTargetRivals } from '../lib/castCategories';
 import { UNIVERSAL_DRILLS } from '../lib/drillsLoader';
 import { countThrowEntries } from '../lib/rosterUtils';
 import { useLabStore } from '../store/useLabStore';
-import type { RivalMatchupDossier, ThrowDiKey, ThrowKey } from '../types/matchup';
+import type {
+  PersonalCombo,
+  RivalMatchupDossier,
+  ThrowDiKey,
+  ThrowKey,
+} from '../types/matchup';
+import { ComboEditorSheet } from './ComboEditorSheet';
+import { DualStickVisualizer, formatCompactDiBadge } from './DualStickVisualizer';
 import { MoveChip, ProseWithMoves } from './MoveChip';
 import { SourceBadge } from './SourceBadge';
 
@@ -28,26 +49,244 @@ function difficultyBadgeClass(difficulty: string): string {
   return 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40';
 }
 
+export function PersonalComboCard({
+  card,
+  rival,
+  rosterMap,
+  confirmingDelete,
+  onEdit,
+  onDelete,
+}: {
+  card: PersonalCombo;
+  rival: RivalMatchupDossier;
+  rosterMap: Record<string, RivalMatchupDossier>;
+  confirmingDelete: boolean;
+  onEdit: () => void;
+  onDelete: () => void;
+}) {
+  const diBadge = formatCompactDiBadge(card.l, card.r);
+  const castSummary = summarizeTargetRivals(card.targetRivals, rosterMap);
+  const showCastRow =
+    castSummary.rivals.length > 1 ||
+    (castSummary.rivals.length === 1 && castSummary.rivals[0].id !== rival.id);
+
+  return (
+    <article className="bg-slate-900 border border-cyan-500/40 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45">
+      <div className="px-4 py-3 bg-slate-800/40 border-b border-slate-700/55 space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <h3 className="font-bold text-base text-white">{card.title}</h3>
+            <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-200 border border-cyan-500/40">
+              Personal · Local
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+            {card.isTrueCombo && (
+              <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-200 border border-emerald-500/45">
+                <Check className="w-3 h-3" aria-hidden="true" />
+                <span>True Combo</span>
+              </span>
+            )}
+            {card.isKillConfirm && (
+              <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-orange-500/20 text-orange-200 border border-orange-500/45">
+                <Flame className="w-3 h-3" aria-hidden="true" />
+                <span>Kill Confirm</span>
+              </span>
+            )}
+            <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-slate-950 text-amber-300 border border-slate-700 tabular-nums">
+              {card.pct}
+            </span>
+            {diBadge && (
+              <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-slate-950 text-cyan-200 border border-cyan-500/35">
+                {diBadge}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {card.seq.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {card.seq.map((m, i) => (
+              <React.Fragment key={`${m}-${i}`}>
+                <MoveChip code={m} />
+                {i < card.seq.length - 1 && (
+                  <span className="text-slate-500 font-mono text-xs" aria-hidden="true">
+                    →
+                  </span>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="p-4 space-y-3.5">
+        {(card.l || card.r) && (
+          <DualStickVisualizer lDir={card.l} rDir={card.r} mode="opponent" />
+        )}
+
+        {showCastRow && (
+          <div className="flex flex-wrap items-center gap-1.5 bg-slate-950/75 border border-slate-800 rounded-xl px-3 py-2">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold text-slate-300 mr-1">
+              <Users className="w-3.5 h-3.5 text-cyan-400 shrink-0" aria-hidden="true" />
+              <span>Applies to:</span>
+              <span className="text-cyan-200">{castSummary.label}</span>
+            </span>
+            {!castSummary.isAllCast && (
+              <div className="flex flex-wrap items-center gap-1">
+                {castSummary.rivals.map((member) => {
+                  const isCurrent = member.id === rival.id;
+                  return (
+                    <span
+                      key={member.id}
+                      title={member.name}
+                      className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border ${
+                        isCurrent
+                          ? 'bg-cyan-500/20 border-cyan-400/70 text-cyan-100'
+                          : 'bg-slate-900 border-slate-800 text-slate-400'
+                      }`}
+                    >
+                      {member.code}
+                    </span>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {card.notes && (
+          <div className="bg-slate-950 border-l-4 border-cyan-400 rounded-r-xl px-3.5 py-2.5 text-sm text-slate-100 leading-relaxed">
+            <ProseWithMoves text={card.notes} />
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+          <div className="flex flex-wrap items-center gap-2">
+            {card.sourceUrl ? (
+              <a
+                href={card.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-mono text-sky-300 hover:text-sky-200 inline-flex items-center gap-1 underline underline-offset-2"
+              >
+                <span>Reference Link</span>
+                <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+              </a>
+            ) : (
+              <span className="text-[11px] font-mono text-slate-400">Saved in this browser</span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onEdit}
+              className="min-h-[36px] px-2.5 rounded-lg bg-slate-800/90 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer"
+            >
+              <Pencil className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Edit</span>
+            </button>
+            <button
+              type="button"
+              onClick={onDelete}
+              className={`min-h-[36px] px-2.5 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer ${
+                confirmingDelete
+                  ? 'bg-rose-600 border-rose-400 text-white'
+                  : 'bg-rose-500/10 hover:bg-rose-500/20 border-rose-500/35 text-rose-300'
+              }`}
+            >
+              <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>
+                {confirmingDelete
+                  ? card.targetRivals.length > 1
+                    ? `Confirm (all ${card.targetRivals.length})?`
+                    : 'Confirm?'
+                  : 'Delete'}
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
+  const rosterMap = useLabStore((s) => s.rosterMap);
   const throwKey = useLabStore((s) => s.throwKey);
   const throwDi = useLabStore((s) => s.throwDi);
   const setThrowKey = useLabStore((s) => s.setThrowKey);
   const setThrowDi = useLabStore((s) => s.setThrowDi);
   const openInfoModal = useLabStore((s) => s.openInfoModal);
+  const personalCombos = useLabStore((s) => s.personalCombos);
+  const deletePersonalCombo = useLabStore((s) => s.deletePersonalCombo);
+  const showToast = useLabStore((s) => s.showToast);
 
   const [killOnly, setKillOnly] = useState(false);
+  const [editorOpen, setEditorOpen] = useState(false);
+  const [editingCombo, setEditingCombo] = useState<PersonalCombo | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setConfirmDeleteId(null);
+    setEditorOpen(false);
+    setEditingCombo(null);
+    setKillOnly(false);
+  }, [rival.id]);
+
+  const rivalPersonalCombos = useMemo(
+    () => personalCombos.filter((c) => c.targetRivals.includes(rival.id)),
+    [personalCombos, rival.id]
+  );
 
   const totalThrowCount = useMemo(() => countThrowEntries(rival.throws), [rival.throws]);
 
+  const totalComboCount = rival.combos.length + rivalPersonalCombos.length;
+
   const killConfirmCount = useMemo(
-    () => rival.combos.filter((c) => c.isKillConfirm).length,
-    [rival.combos]
+    () =>
+      rival.combos.filter((c) => c.isKillConfirm).length +
+      rivalPersonalCombos.filter((c) => c.isKillConfirm).length,
+    [rival.combos, rivalPersonalCombos]
   );
 
-  const visibleCombos = useMemo(
+  const visibleVerifiedCombos = useMemo(
     () => (killOnly ? rival.combos.filter((c) => c.isKillConfirm) : rival.combos),
     [rival.combos, killOnly]
   );
+
+  const visiblePersonalCombos = useMemo(
+    () =>
+      killOnly
+        ? rivalPersonalCombos.filter((c) => c.isKillConfirm)
+        : rivalPersonalCombos,
+    [rivalPersonalCombos, killOnly]
+  );
+
+  const hasVerified = rival.combos.length > 0;
+  const hasPersonal = rivalPersonalCombos.length > 0;
+
+  const openAddSheet = () => {
+    setEditingCombo(null);
+    setEditorOpen(true);
+  };
+
+  const openEditSheet = (combo: PersonalCombo) => {
+    setEditingCombo(combo);
+    setEditorOpen(true);
+  };
+
+  const handleDeleteCombo = (combo: PersonalCombo) => {
+    if (confirmDeleteId !== combo.id) {
+      setConfirmDeleteId(combo.id);
+      return;
+    }
+    deletePersonalCombo(combo.id);
+    setConfirmDeleteId(null);
+    showToast('Deleted local combo.');
+  };
 
   const rawThrowEntries = rival.throws?.[throwKey]?.[throwDi] || [];
   const validThrowEntries = rawThrowEntries.filter((e) => e && e.move && e.pct);
@@ -65,53 +304,74 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
 
   return (
     <div className="space-y-5">
-      {/* 1. Character-Specific Clipped Combos & Kill Confirms */}
-      <section className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 shrink-0" aria-hidden="true" />
-            <h2 className="text-sm sm:text-[15px] font-bold tracking-tight text-white">
-              Combo Routes &amp; Kill Confirms
-            </h2>
-            <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-200 border border-cyan-500/35 tabular-nums">
-              {rival.combos.length}
-            </span>
-          </div>
+      {/* 1. Character-Specific Clipped Combos, Kill Confirms & Local Custom Combos */}
+      <section className="space-y-4">
+        {(hasVerified || hasPersonal) && (
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-cyan-400 shrink-0" aria-hidden="true" />
+              <h2 className="text-sm sm:text-[15px] font-bold tracking-tight text-white">
+                Combo Routes &amp; Kill Confirms
+              </h2>
+              {hasVerified && (
+                <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-200 border border-cyan-500/35 tabular-nums">
+                  {rival.combos.length} Verified
+                </span>
+              )}
+              {hasPersonal && (
+                <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-200 border border-sky-500/35 tabular-nums">
+                  {rivalPersonalCombos.length} Local
+                </span>
+              )}
+            </div>
 
-          {killConfirmCount > 0 && killConfirmCount < rival.combos.length && (
-            <div className="inline-flex items-center bg-slate-900 border border-slate-800 rounded-xl p-0.5">
+            <div className="flex flex-wrap items-center gap-2">
+              {killConfirmCount > 0 && killConfirmCount < totalComboCount && (
+                <div className="inline-flex items-center bg-slate-900 border border-slate-800 rounded-xl p-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setKillOnly(false)}
+                    aria-pressed={!killOnly}
+                    className={`min-h-[34px] px-2.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                      !killOnly
+                        ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/45'
+                        : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                    }`}
+                  >
+                    All ({totalComboCount})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setKillOnly(true)}
+                    aria-pressed={killOnly}
+                    className={`min-h-[34px] px-2.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1 cursor-pointer ${
+                      killOnly
+                        ? 'bg-orange-500/20 text-orange-200 border border-orange-500/45'
+                        : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                    }`}
+                  >
+                    <Flame className="w-3 h-3" aria-hidden="true" />
+                    <span>Kill Confirms ({killConfirmCount})</span>
+                  </button>
+                </div>
+              )}
+
               <button
                 type="button"
-                onClick={() => setKillOnly(false)}
-                aria-pressed={!killOnly}
-                className={`min-h-[34px] px-2.5 rounded-lg text-[11px] font-bold transition ${
-                  !killOnly
-                    ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/45'
-                    : 'text-slate-400 hover:text-slate-200 border border-transparent'
-                }`}
+                onClick={openAddSheet}
+                className="min-h-[38px] px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/50 text-cyan-200 text-xs font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer"
               >
-                All ({rival.combos.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setKillOnly(true)}
-                aria-pressed={killOnly}
-                className={`min-h-[34px] px-2.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1 ${
-                  killOnly
-                    ? 'bg-orange-500/20 text-orange-200 border border-orange-500/45'
-                    : 'text-slate-400 hover:text-slate-200 border border-transparent'
-                }`}
-              >
-                <Flame className="w-3 h-3" aria-hidden="true" />
-                <span>Kill Confirms ({killConfirmCount})</span>
+                <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Add Local Combo</span>
               </button>
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
-        {visibleCombos.length > 0 ? (
+        {/* Verified Community Combo Clips */}
+        {visibleVerifiedCombos.length > 0 && (
           <div className="space-y-3">
-            {visibleCombos.map((rt) => (
+            {visibleVerifiedCombos.map((rt) => (
               <article
                 key={rt.id}
                 className="bg-slate-900 border border-slate-700/75 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
@@ -180,38 +440,60 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
               </article>
             ))}
           </div>
-        ) : (
-          <div className="bg-slate-900 border border-slate-700/75 rounded-2xl p-4 sm:p-5 space-y-3 shadow-md shadow-slate-950/45">
-            <div className="space-y-1">
-              <div className="text-sm font-bold text-white">
-                No verified character-specific combo clips yet for {rival.name}
+        )}
+
+        {/* Personal Local Combos */}
+        {visiblePersonalCombos.length > 0 && (
+          <div className="space-y-3.5">
+            {hasVerified && (
+              <div className="flex items-center gap-2 px-1 pt-1">
+                <UserCheck className="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true" />
+                <h3 className="text-sm font-bold tracking-tight text-cyan-200">
+                  Your Local Combos vs {rival.name}
+                </h3>
               </div>
-              <p className="text-[13px] text-slate-300 leading-relaxed">
-                Use the confirmed Throw Routes below, the clipped universal kill confirms in Warmup
-                Lab, or live match VODs.
-              </p>
+            )}
+
+            {visiblePersonalCombos.map((card) => (
+              <PersonalComboCard
+                key={card.id}
+                card={card}
+                rival={rival}
+                rosterMap={rosterMap}
+                confirmingDelete={confirmDeleteId === card.id}
+                onEdit={() => openEditSheet(card)}
+                onDelete={() => handleDeleteCombo(card)}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* Empty-State Card (mirrors DI Check empty-state layout) */}
+        {!hasVerified && !hasPersonal && (
+          <div className="bg-slate-900 border border-slate-700/75 rounded-2xl p-5 sm:p-6 space-y-4 shadow-md shadow-slate-950/45">
+            <div className="flex items-start gap-3">
+              <span className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 flex items-center justify-center shrink-0">
+                <Swords className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <div className="space-y-1 min-w-0">
+                <h2 className="text-base font-bold text-white">
+                  {rival.name} - No combos yet
+                </h2>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  Add your own here, saves locally
+                </p>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-2">
+
+            <div className="flex flex-wrap justify-end gap-2 pt-1">
               <button
                 type="button"
-                onClick={() => openInfoModal('warmup')}
-                className="min-h-[40px] px-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-200 text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+                onClick={openAddSheet}
+                className="min-h-[42px] px-3.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/50 text-cyan-200 text-xs font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer"
               >
-                <Dumbbell className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>
-                  Universal Clipped Combos ({UNIVERSAL_DRILLS.universalCombos.length})
-                </span>
+                <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Add Combo</span>
               </button>
-              <a
-                href={rival.links.vods}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[40px] px-3 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-purple-200 text-xs font-bold inline-flex items-center gap-1.5 transition"
-              >
-                <Video className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Match VODs</span>
-                <ExternalLink className="w-3 h-3 opacity-75 shrink-0" aria-hidden="true" />
-              </a>
             </div>
           </div>
         )}
@@ -524,6 +806,13 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
           </div>
         )}
       </section>
+      {/* Add / Edit Personal Local Combo Bottom Sheet */}
+      <ComboEditorSheet
+        open={editorOpen}
+        rival={rival}
+        editingCombo={editingCombo}
+        onClose={() => setEditorOpen(false)}
+      />
     </div>
   );
 }
