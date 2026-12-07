@@ -12,11 +12,20 @@ export interface DragdownFrameStat {
   value: string;
 }
 
+export interface DragdownHitRow {
+  hit: string;
+  damage: string;
+  knockdown: string;
+  shieldSafety: string;
+  subTab?: string;
+}
+
 export interface DragdownMoveHitboxData {
   anchor: string;
   hitboxes: DragdownMediaImage[];
   visuals: DragdownMediaImage[];
   frameStats: DragdownFrameStat[];
+  hits: DragdownHitRow[];
 }
 
 export interface ParsedDragdownUrl {
@@ -28,16 +37,27 @@ const DRAGDOWN_API_BASE = 'https://dragdown.wiki/w/api.php';
 
 /**
  * In-memory session cache keyed by Dragdown page title (e.g. "RoA2/Clairen").
- * Intentionally NOT stored in localStorage/SW cache so hitbox loads are always live per session.
+ * Shared by MoveHitboxSheet and ShieldSafetyCard so each character page is fetched at most once per session.
+ * Intentionally NOT stored in localStorage/SW cache so loads stay live per session.
  */
 const sessionPageCache = new Map<string, Promise<Record<string, DragdownMoveHitboxData>>>();
 
-export function parseDragdownHitboxUrl(url: string): ParsedDragdownUrl | null {
+export function parseDragdownPageTitle(url: string): string | null {
   try {
     const parsed = new URL(url);
     const match = parsed.pathname.match(/\/wiki\/(.+)$/);
     if (!match) return null;
     const page = decodeURIComponent(match[1]);
+    return page || null;
+  } catch {
+    return null;
+  }
+}
+
+export function parseDragdownHitboxUrl(url: string): ParsedDragdownUrl | null {
+  try {
+    const parsed = new URL(url);
+    const page = parseDragdownPageTitle(url);
     const anchor = parsed.hash.replace(/^#/, '');
     if (!page || !anchor) return null;
     return { page, anchor };
@@ -67,6 +87,16 @@ function extractBest2xFromSrcset(srcset: string | null | undefined): string | un
     }
   }
   return undefined;
+}
+
+function extractCleanCellText(el: Element | null): string {
+  if (!el) return '';
+  const clone = el.cloneNode(true) as Element;
+  clone.querySelectorAll('.tooltiptext').forEach((node) => node.remove());
+  clone.querySelectorAll('br').forEach((br) => {
+    br.replaceWith(' ');
+  });
+  return (clone.textContent || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function extractImagesFromPanel(panel: Element | null): DragdownMediaImage[] {
@@ -117,11 +147,8 @@ function extractFrameStats(attackContainer: Element | null): DragdownFrameStat[]
     const td = row.querySelector('td.value');
     if (!th || !td) return;
 
-    // Clone header cell and strip tooltip explanatory text so only the crisp stat label remains
-    const clone = th.cloneNode(true) as Element;
-    clone.querySelectorAll('.tooltiptext').forEach((el) => el.remove());
-    const label = clone.textContent?.replace(/\s+/g, ' ').trim() || '';
-    const value = td.textContent?.replace(/\s+/g, ' ').trim() || '';
+    const label = extractCleanCellText(th);
+    const value = extractCleanCellText(td);
 
     if (label && value) {
       stats.push({ label, value });
@@ -131,9 +158,101 @@ function extractFrameStats(attackContainer: Element | null): DragdownFrameStat[]
   return stats;
 }
 
+function getSubTabLabelForTable(hitsTable: Element, attackContainer: Element): string {
+  const panel = hitsTable.closest('article.tabber__panel');
+  if (!panel || !attackContainer.contains(panel)) return '';
+  const dataTitle = panel.getAttribute('data-title')?.trim();
+  if (dataTitle) return dataTitle;
+
+  const panelId = panel.getAttribute('id');
+  if (!panelId) return '';
+  const tabs = attackContainer.querySelectorAll('a.tabber__tab');
+  for (const tab of Array.from(tabs)) {
+    if (
+      tab.getAttribute('id') === `${panelId}-label` ||
+      tab.getAttribute('aria-controls') === panelId
+    ) {
+      return extractCleanCellText(tab);
+    }
+  }
+  return '';
+}
+
+function formatHitLabel(rawHit: string, subTab: string, hasMultipleTables: boolean): string {
+  const cleanHit = rawHit || subTab || 'Hit';
+  if (!hasMultipleTables || !subTab) return cleanHit;
+  const hitLower = cleanHit.toLowerCase();
+  const tabLower = subTab.toLowerCase();
+  if (hitLower === tabLower || hitLower.includes(tabLower)) {
+    return cleanHit;
+  }
+  return `${subTab} · ${cleanHit}`;
+}
+
+function extractHitRows(attackContainer: Element | null): DragdownHitRow[] {
+  if (!attackContainer) return [];
+  const tables = Array.from(attackContainer.querySelectorAll('table.hits-window'));
+  if (tables.length === 0) return [];
+
+  const hasMultipleTables = tables.length > 1;
+  const hits: DragdownHitRow[] = [];
+
+  for (const table of tables) {
+    const subTab = hasMultipleTables ? getSubTabLabelForTable(table, attackContainer) : '';
+
+    // Map column indices dynamically from header row
+    const headerRow = table.querySelector('tr');
+    const headerCells = headerRow ? Array.from(headerRow.querySelectorAll('th')) : [];
+    let hitIdx = 0;
+    let damageIdx = 1;
+    let knockdownIdx = 5;
+    let shieldIdx = 6;
+
+    if (headerCells.length > 0) {
+      headerCells.forEach((th, idx) => {
+        const text = extractCleanCellText(th).toLowerCase();
+        if (text.includes('hit')) hitIdx = idx;
+        else if (text.includes('damage')) damageIdx = idx;
+        else if (text.includes('knockdown')) knockdownIdx = idx;
+        else if (text.includes('shield')) shieldIdx = idx;
+      });
+    }
+
+    let dataRows = Array.from(table.querySelectorAll('tr.hit-row'));
+    if (dataRows.length === 0) {
+      dataRows = Array.from(table.querySelectorAll('tr')).filter((tr) => {
+        const tds = tr.querySelectorAll(':scope > td');
+        if (tds.length < 4) return false;
+        const firstColSpan = Number(tds[0]?.getAttribute('colspan') || '1');
+        return firstColSpan <= 1;
+      });
+    }
+
+    for (const row of dataRows) {
+      const cells = Array.from(row.querySelectorAll(':scope > td'));
+      if (cells.length === 0) continue;
+
+      const rawHit = extractCleanCellText(cells[hitIdx] ?? null);
+      const damage = extractCleanCellText(cells[damageIdx] ?? null) || '—';
+      const knockdown = extractCleanCellText(cells[knockdownIdx] ?? null) || '—';
+      const shieldSafety = extractCleanCellText(cells[shieldIdx] ?? null) || '—';
+
+      hits.push({
+        hit: formatHitLabel(rawHit, subTab, hasMultipleTables),
+        damage,
+        knockdown,
+        shieldSafety,
+        ...(subTab ? { subTab } : {}),
+      });
+    }
+  }
+
+  return hits;
+}
+
 /**
  * Safely parses a Dragdown character page HTML string (from MediaWiki API) into an anchor-keyed map
- * of hitbox images, move visuals, and live frame stats using DOMParser (no HTML injection).
+ * of hitbox images, move visuals, live frame stats, and shield safety hit rows using DOMParser.
  */
 export function parseDragdownPageHtml(html: string): Record<string, DragdownMoveHitboxData> {
   const result: Record<string, DragdownMoveHitboxData> = {};
@@ -161,6 +280,7 @@ export function parseDragdownPageHtml(html: string): Record<string, DragdownMove
       hitboxes: extractImagesFromPanel(panel),
       visuals: extractImagesFromPanel(visualsPanel),
       frameStats: extractFrameStats(attackContainer),
+      hits: extractHitRows(attackContainer),
     };
   });
 
@@ -168,8 +288,8 @@ export function parseDragdownPageHtml(html: string): Record<string, DragdownMove
 }
 
 /**
- * Fetches and parses a character's live Dragdown Wiki page in real time via MediaWiki CORS API.
- * Deduplicates and caches per-page in memory during the current session.
+ * Fetches and parses a character's live Dragdown Wiki main page in real time via MediaWiki CORS API.
+ * Deduplicates and caches per-page in memory during the current session (never fetches per-subsection).
  */
 export function fetchCharacterDragdownHitboxes(
   page: string,

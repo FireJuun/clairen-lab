@@ -658,6 +658,130 @@ input[type='checkbox'].lab-switch:disabled {
   }
 }
 
+/* Live Dragdown Shield Safety Sortable & Horizontally Scrollable Table — Modern Web Guidance */
+.shield-table-wrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(36rem, 72dvh);
+  border-radius: 0.875rem;
+  border: 1px solid rgb(30 41 59 / 0.95);
+  background: rgb(7 11 20 / 0.72);
+}
+
+.shield-table {
+  --shield-move-col-w: 7.5rem;
+  width: 100%;
+  min-inline-size: 34rem;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.shield-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: #070b14;
+  border-bottom: 1px solid rgb(51 65 85 / 0.85);
+}
+
+.shield-table thead th.shield-sticky-col {
+  inset-inline-start: 0;
+  z-index: 4;
+  box-shadow: inset -1px 0 0 rgb(30 41 59 / 0.75);
+}
+
+.shield-table thead th.shield-sticky-col-2 {
+  inset-inline-start: var(--shield-move-col-w);
+  z-index: 3;
+  box-shadow: 1px 0 0 rgb(30 41 59 / 0.95), 4px 0 10px -4px rgb(0 0 0 / 0.55);
+}
+
+.shield-table thead th:has(> button) {
+  padding: 0;
+}
+
+.shield-table thead th > button {
+  width: 100%;
+  min-block-size: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.shield-table thead th > button:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: -2px;
+  border-radius: 0.375rem;
+}
+
+.shield-table thead th .shield-sort-icon {
+  opacity: 0.35;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.shield-table thead th[aria-sort] .shield-sort-icon {
+  opacity: 1;
+}
+
+.shield-table thead th[aria-sort='ascending'] .shield-sort-icon {
+  transform: rotate(0deg);
+}
+
+.shield-table thead th[aria-sort='descending'] .shield-sort-icon {
+  transform: rotate(180deg);
+}
+
+.shield-table tbody.shield-move-group {
+  background: rgb(11 18 32 / 0.72);
+  transition: background-color 0.12s ease;
+}
+
+.shield-table tbody.shield-move-group:nth-of-type(even) {
+  background: rgb(15 23 42 / 0.58);
+}
+
+.shield-table tbody.shield-move-group:hover {
+  background: rgb(30 41 59 / 0.45);
+}
+
+.shield-table tbody.shield-move-group th.shield-sticky-col {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+  background: #0b1220;
+  box-shadow: inset -1px 0 0 rgb(30 41 59 / 0.75);
+}
+
+.shield-table tbody.shield-move-group td.shield-sticky-col-2 {
+  position: sticky;
+  inset-inline-start: var(--shield-move-col-w);
+  z-index: 1;
+  background: #0b1220;
+  box-shadow: 1px 0 0 rgb(30 41 59 / 0.95), 4px 0 10px -4px rgb(0 0 0 / 0.55);
+}
+
+.shield-table tbody.shield-move-group:nth-of-type(even) th.shield-sticky-col,
+.shield-table tbody.shield-move-group:nth-of-type(even) td.shield-sticky-col-2 {
+  background: #0e1627;
+}
+
+.shield-table tbody.shield-move-group:hover th.shield-sticky-col,
+.shield-table tbody.shield-move-group:hover td.shield-sticky-col-2 {
+  background: #172236;
+}
+
+.shield-table tbody.shield-move-group + tbody.shield-move-group tr:first-child > th,
+.shield-table tbody.shield-move-group + tbody.shield-move-group tr:first-child > td {
+  border-top: 1px solid rgb(51 65 85 / 0.75);
+}
+
+.shield-table tbody.shield-move-group tr + tr > td {
+  border-top: 1px dashed rgb(30 41 59 / 0.85);
+}
+
 input[type='range'].lab-slider:disabled {
   cursor: not-allowed;
   opacity: 0.58;

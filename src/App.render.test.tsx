@@ -8,6 +8,8 @@ import { ControllerModal } from './components/ControllerModal';
 import { DiChecksTab } from './components/DiChecksTab';
 import { DualStickVisualizer, formatCompactDiBadge } from './components/DualStickVisualizer';
 import { InfoModal } from './components/InfoModal';
+import { OosTab } from './components/OosTab';
+import { ShieldSafetyTable } from './components/ShieldSafetyCard';
 import { StageBar } from './components/StageBar';
 import {
   BUTTON_PALETTES,
@@ -317,6 +319,90 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     // Delete removes across all targeted matchups
     store.deletePersonalCombo(combos[0].id);
     expect(useLabStore.getState().personalCombos).toHaveLength(0);
+  });
+
+  it('renders collapsed Shield Safety card below Shield Punish (OoS) with sortable grouped table and move category toggles', async () => {
+    const fleet = await loadMatchup('fleet');
+    const oosHtml = renderToStaticMarkup(React.createElement(OosTab, { rival: fleet }));
+
+    // Shield Punish (OoS) is collapsible (open by default) and mirrors MoveChip + Shield Safety badge visuals;
+    // Shield Safety card appears directly below and starts collapsed initially
+    const punishIdx = oosHtml.indexOf('Shield Punish (OoS)');
+    const safetyIdx = oosHtml.indexOf('Shield Safety');
+    expect(punishIdx).toBeGreaterThan(-1);
+    expect(safetyIdx).toBeGreaterThan(punishIdx);
+
+    const detailsTags = [...oosHtml.matchAll(/<details[^>]*class="lab-accordion[^"]*"[^>]*>/g)].map(
+      (m) => m[0]
+    );
+    expect(detailsTags).toHaveLength(2);
+    expect(detailsTags[0]).toContain(' open');
+    expect(detailsTags[1]).not.toContain(' open');
+
+    // Shield Punish (OoS) renders clickable MoveChip for Their Attack and matching Shield Safety pill for On Shield
+    expect(oosHtml).toContain('bg-rose-500/15 text-rose-200 border-rose-500/45">-22 to -20</span>');
+
+    // Category toggle pills above the table match Moves card categories (+ None & right-aligned refresh/Dragdown links)
+    expect(oosHtml).toContain('All (24)');
+    expect(oosHtml).toContain('>None<');
+    expect(oosHtml).toContain('Attacks');
+    expect(oosHtml).toContain('Strongs');
+    expect(oosHtml).toContain('Specials');
+    expect(oosHtml).toContain('Grabs');
+    expect(oosHtml).toContain('justify-end gap-1.5 shrink-0 ml-auto');
+
+    // ShieldSafetyTable orders columns Move -> Hit / Hitbox -> Shield Safety -> Knockdown % -> Damage,
+    // groups multi-hit moves (e.g., Fleet F-Strong Early/Mid/Late) via rowSpan, and marks only active column with aria-sort
+    const fStrong = fleet.moves.find((m) => m.code === 'F-Strong')!;
+    const tableHtml = renderToStaticMarkup(
+      React.createElement(ShieldSafetyTable, {
+        groups: [
+          {
+            move: fStrong,
+            hits: [
+              { hit: 'Early', damage: '11%', knockdown: '0%', shieldSafety: '-20 to -18' },
+              { hit: 'Mid', damage: '8%', knockdown: '18 - 23%', shieldSafety: '-20 to -16' },
+              { hit: 'Late', damage: '5%', knockdown: '61 - 73%', shieldSafety: 'Stun: 6' },
+            ],
+          },
+        ],
+        rivalName: fleet.name,
+        captionId: 'fleet-shield-safety-caption',
+        sortBy: 'shieldSafety',
+        sortDir: 'asc',
+        sortAnnouncement: '',
+        activeMoveCode: null,
+        onSort: () => {},
+        onSelectMove: () => {},
+      })
+    );
+
+    expect(tableHtml).toContain('aria-sort="ascending"');
+    expect(tableHtml.match(/aria-sort=/g)).toHaveLength(1);
+    expect(tableHtml).toContain('aria-description="Sortable"');
+    expect(tableHtml).toContain('scope="rowgroup" rowSpan="3"');
+    expect(tableHtml).toContain('shield-sticky-col-2');
+
+    const hitHeaderIdx = tableHtml.indexOf('<span>Hit / Hitbox</span>');
+    const shieldHeaderIdx = tableHtml.indexOf('<span>Shield Safety</span>');
+    const kdHeaderIdx = tableHtml.indexOf('<span>Knockdown %</span>');
+    const dmgHeaderIdx = tableHtml.indexOf('<span>Damage</span>');
+    expect(hitHeaderIdx).toBeLessThan(shieldHeaderIdx);
+    expect(shieldHeaderIdx).toBeLessThan(kdHeaderIdx);
+    expect(kdHeaderIdx).toBeLessThan(dmgHeaderIdx);
+
+    const earlyHitIdx = tableHtml.indexOf('>Early<');
+    const earlyShieldIdx = tableHtml.indexOf('>-20 to -18<');
+    const earlyKdIdx = tableHtml.indexOf('>0%<');
+    const earlyDmgIdx = tableHtml.indexOf('>11%<');
+    expect(earlyHitIdx).toBeLessThan(earlyShieldIdx);
+    expect(earlyShieldIdx).toBeLessThan(earlyKdIdx);
+    expect(earlyKdIdx).toBeLessThan(earlyDmgIdx);
+
+    expect(tableHtml).toContain('F-Strong');
+    expect(tableHtml).toContain('Mid');
+    expect(tableHtml).toContain('Late');
+    expect(tableHtml).toContain('Stun: 6');
   });
 
   it('enforces controller picker first, strict single-button exclusivity, visual diagram, and diffs', () => {
