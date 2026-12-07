@@ -1,0 +1,38 @@
+{
+  "note": "Text-only drills from Clairen Training - Crowd Input v0.5 without a direct URL. Attach the Clairen Discord doc URL or video clip before promoting to src/data/drills.json.",
+  "movementWarmup": [
+    {
+      "name": "Ledge Wavedashing + Grab / Shield",
+      "category": "Ledge Fundamentals",
+      "difficulty": "Core BnB",
+      "estTimeMin": 4,
+      "reps": "30 each side",
+      "description": "Wavedash from ledge to stage and immediately input Grab or Shield on both left and right ledges."
+    },
+    {
+      "name": "Wavedash Out of Shield (WD OoS)",
+      "category": "OoS Mobility",
+      "difficulty": "Core BnB",
+      "estTimeMin": 4,
+      "reps": "30 reps",
+      "description": "1 rep = WD OoS Forward, WD OoS Neutral, and WD OoS Backward. Build muscle memory for escaping shield pressure without rolling."
+    },
+    {
+      "name": "Dash Dancing Pace Variation",
+      "category": "Neutral Spacing",
+      "difficulty": "Core BnB",
+      "estTimeMin": 5,
+      "description": "Dash dance across the stage mixing up short/tight and long dash lengths. 2 mins on, 1 min break, 2 mins on."
+    }
+  ],
+  "universalCombos": [
+    {
+      "name": "Forward Throw -> Tipper F-Strong",
+      "targetType": "Mid / Light",
+      "startPct": "89%",
+      "di": "Away",
+      "difficulty": "Core BnB",
+      "notes": "Standard kill confirm near the ledge when opponent holds DI Away."
+    }
+  ]
+}

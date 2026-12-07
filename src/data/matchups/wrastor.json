@@ -3,363 +3,326 @@
   "code": "WR",
   "name": "Wrastor",
   "elem": "Air",
-  "mu": "+2",
   "wt": 71,
   "fall": 22.6,
   "ff": 28,
   "run": 18.25,
-  "phoneCard": {
-    "n": "Own the air with disjoints (every trade wins vs. Wt 71!), Parry or hit Slipstream (parrying locks reactivation!), Parry fake D-Special, and Floorhug 0–20%.",
-    "k": "Cash out early (S-Pummel U-Throw DI Out -> U-Air purples at 66% Godai!); U-Special cannot sweetspot ledge (always pokes above–ledgehog/hit it!) and swat slow N-Special away from wall.",
-    "s": "Mix Slipstream carry DI hard (In early -> Down-Out to stage/plat); DI Out on D-Air (sends behind!) & U-Throw; ALWAYS tech D-Throw/D-Strong!"
+  "physicsSource": {
+    "category": "dragdown",
+    "label": "Dragdown · Wrastor",
+    "url": "https://dragdown.wiki/wiki/RoA2/Wrastor"
   },
-  "specials": {
-    "ns": "N-Spec (Tornado): Slow offstage recovery tool–swat slow N-Special away from wall cleanly with disjointed aerials. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))",
-    "fs": "F-Spec (Slipstream): Turns OFF if Wrastor or tornado is hit or parried (cannot reactivate if parried until re-thrown; do not waste NFZ). Tilts JC 12f early on hit (NOT on shield); 3 Double Jumps. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))",
-    "us": "U-Spec: Cannot sweetspot ledge (always pokes above–ledgehog or hit it!). Aerial-only Strongs (\"Claps\"). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))",
-    "ds": "D-Spec & Parry fake D-Special into Tipper F/U-Strong (jumps back on shield at -18 -> punish with B-Air/F-Air OoS). D-Strong grounded KB increased 6+0.6 -> 6+0.7 (bounces opponents higher, forcing Wrastor to chase higher for follow-ups). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))"
-  },
-  "stages": [
-    {
-      "id": "af",
-      "score": 9,
-      "ban": false,
-      "cl": "Compact kill-box deletes Wt 71 early off Tipper F-Strong, U-Strong, and U-Air.",
-      "opp": "Low platforms still allow occasional Slipstream extensions if you whiff."
-    },
-    {
-      "id": "gd",
-      "score": 9,
-      "ban": false,
-      "cl": "Compact kill-box–S-Pummel U-Throw DI Out -> Tipper U-Air purples at 66% on Godai ground!",
-      "opp": "Top platform helps Wrastor briefly reset jump landings."
-    },
-    {
-      "id": "hd",
-      "score": 4,
-      "ban": true,
-      "cl": "Tight side blastzones still reward stray tippers.",
-      "opp": "Avoid: Hodojo resets jump decay and aids Wrastor vertical platform combos."
-    },
-    {
-      "id": "jv",
-      "score": 9,
-      "ban": false,
-      "cl": "Compact kill-box with open center where sword disjoints own his airspace.",
-      "opp": "Side platforms still allow occasional Clap ladders."
-    },
-    {
-      "id": "mr",
-      "score": 8,
-      "ban": false,
-      "cl": "Compact ceiling/kill-box accelerates early tipper cash-outs vs Wt 71.",
-      "opp": "Long floor gives room to throw Slipstream if unpressured."
-    },
-    {
-      "id": "fc",
-      "score": 6,
-      "ban": false,
-      "cl": "Early side BZ kills vs Wt 71.",
-      "opp": "Low triplats can assist Slipstream carry resets."
-    },
-    {
-      "id": "hh",
-      "score": 6,
-      "ban": false,
-      "cl": "Disjoint trades still heavily favor Clairen.",
-      "opp": "Unchanged wide side BZ prolongs horizontal survival."
-    },
-    {
-      "id": "mp",
-      "score": 8,
-      "ban": false,
-      "cl": "Tight horizontal kill-box melts Wt 71 on any tipper B-Air/F-Strong.",
-      "opp": "Short corner increases volatility if caught in Slipstream carry."
-    },
-    {
-      "id": "rw",
-      "score": 7,
-      "ban": false,
-      "cl": "Clean open airspace lets U-Tilt, F-Air, and B-Air dominate.",
-      "opp": "Higher ceiling slows vertical U-Air/U-Strong kills slightly."
-    },
-    {
-      "id": "tp",
-      "score": 5,
-      "ban": false,
-      "cl": "Sword range still wins aerial trades.",
-      "opp": "High triplats and wide unchanged side BZ prolong stocks."
-    }
-  ],
-  "neutral": {
-    "plan": "Disjointed U-Tilt, F-Air, B-Air, and D-Tilt own his airspace and win every trade vs. Wt 71. Hit or Parry Slipstream (parrying locks reactivation until re-thrown), Parry D-Special into Tipper F/U-Strong, and Floorhug 0–20% (only Grab & U-Tilt spike beat FH early). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay)).",
-    "nfz": "Do not waste NFZ on Slipstream–simply hit or Parry Wrastor or the tornado to turn Slipstream OFF (parrying locks reactivation until re-thrown).",
-    "avoidApp": [
-      "Whiffing laggy midair swings into active Slipstream.",
-      "Swinging above him without counting his 3 Double Jumps."
-    ],
-    "avoidDef": [
-      "Static shield at 0%.",
-      "Holding pure Out during Slipstream carries, holding In/No DI on U-Throw, or missing mandatory D-Throw/D-Strong techs."
-    ],
-    "tools": [
-      "U-Tilt",
-      "F-Air",
-      "B-Air",
-      "D-Tilt",
-      "Parry",
-      "Floorhug"
-    ],
-    "oos": [
-      {
-        "move": "F-Tilt",
-        "safety": "-25 to -24",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "D-Tilt",
-        "safety": "-20 to -18",
-        "punishes": [
-          "WD D-Strong"
-        ],
-        "note": "WD D-Strong if hit by 1st active frame. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "D-Atk",
-        "safety": "-28 to -20",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "All 4 (early -28 to -25, mid -25 to -22, late -23 to -20). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "F-Strong",
-        "safety": "-30 to -26",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "U-Strong",
-        "safety": "-28 to -24",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "All 4 (rare level hit). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "D-Spec",
-        "safety": "-18",
-        "punishes": [
-          "B-Air",
-          "F-Air"
-        ],
-        "note": "Jumps back on shield–punish with B-Air / F-Air OoS. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      }
-    ]
-  },
-  "advantage": {
-    "plan": "Ultra-Light Cash-Out (Wt 71 / Grav ): Bait impatient Double Jumps with empty-hop/spaced U-Air and kill early with Tipper F-Strong/U-Strong/N-Air/B-Air. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
-    "edgeguard": "Offstage, U-Special cannot sweetspot ledge (always pokes above–easy ledgehog/intercept), swat slow N-Special away from wall, and space vs. wall-tech reversals. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay)).",
-    "throws": {
-      "uthrow": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      },
-      "bthrow": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      },
-      "fthrow": {
-        "noDi": [],
-        "in": [],
-        "out": [
-          {
-            "move": "Jab",
-            "pct": "0%",
-            "note": "Babydash Jab 0%."
-          }
-        ]
-      },
-      "spummel": {
-        "noDi": [],
-        "in": [],
-        "out": [
-          {
-            "move": "Tipper U-Air",
-            "pct": "0–~115%",
-            "note": "S-Pummel U-Throw DI Out (purples at 66% on Godai ground!)."
-          }
-        ]
-      }
-    },
-    "routes": [
-      {
-        "title": "Maddie/Landon Floatie Ladder (40% DI In)",
-        "startPct": "40%",
-        "di": "In",
-        "difficulty": "Core",
-        "seq": [
-          "Up Throw",
-          "B-Air",
-          "U-Tilt",
-          "U-Air"
-        ],
-        "video": "https://youtube.com/clip/Ugkxwx2Xysf_Yxl3oqf5Wt_rsbzh2u5bhmXS",
-        "notes": "True kill confirm on ultra-light Wt 71 floaty physics."
-      },
-      {
-        "title": "Up-Throw Neutral Special Bridge (27% DI Away)",
-        "startPct": "27%",
-        "di": "Away",
-        "difficulty": "Core",
-        "seq": [
-          "Up Throw",
-          "NS1",
-          "N-Air",
-          "N-Air"
-        ],
-        "video": "https://youtube.com/clip/UgkxnsKy4Ql1F4WZVQL41YHxuL9GOeCBjkeJ",
-        "notes": "Intercepts outward drift and carries across stage to ledge."
-      },
-      {
-        "title": "Up-Throw Burst Reset (10% DI Away)",
-        "startPct": "10%",
-        "di": "Away",
-        "difficulty": "Core",
-        "seq": [
-          "Up Throw",
-          "F-Air",
-          "U-Tilt",
-          "N-Air",
-          "NS2"
-        ],
-        "video": "https://youtube.com/clip/Ugkxbucv6OGhQAFn1TIJcT6fNwQ1v4FuL-dJ",
-        "notes": "Tech-in-place read on platform into Level 2 Neutral Special."
-      }
-    ]
-  },
-  "disadvantage": [
-    {
-      "threat": "Slipstream Carry (N/F/U-Air -> Clap)",
-      "chain": [
-        "F-Spec",
-        "F-Air",
-        "U-Air",
-        "F-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "Early Carry (DI In)",
-          "l": "in",
-          "r": "neutral",
-          "rule": "L: Mix Hard! (In early -> Down-Out) · R: Never Pure Out – Holding In early breaks horizontal carry. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
-        },
-        {
-          "pct": "Stage / Plat Tech (Down-Out)",
-          "l": "down-out",
-          "r": "down",
-          "rule": "L: Down-Out to Stage/Plat · R: Ready Tech – Switch Down-Out toward stage/platform to land and tech cleanly. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "D-Air Cross-Up vs. Claps",
-      "chain": [
-        "D-Air",
-        "F-Strong",
-        "U-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "D-Air Hit (DI Out)",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Out on D-Air · R: Protect Closer BZ – D-Air sends BEHIND Wrastor; DI Out on D-Air itself drops the combo cleanly. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
-        },
-        {
-          "pct": "Aerial Claps (Up & In)",
-          "l": "up-in",
-          "r": "neutral",
-          "rule": "L: Up & In vs. Claps · R: Protect Closer BZ – Snap survival DI Up & In on F-Strong/U-Strong Clap finishers. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "U-Throw / B-Throw Mix",
-      "chain": [
-        "Grab",
-        "U-Throw",
-        "U-Air",
-        "U-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Out vs U-Throw",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Out vs. U-Throw (mix B-Throw) · R: Never No/In DI – Never hold In/No DI on U-Throw (free U-Air -> U-Strong on Clairen's fall speed). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "D-Throw & D-Strong Spikes",
-      "chain": [
-        "D-Throw",
-        "D-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Always Tech",
-          "l": "down",
-          "r": "in",
-          "rule": "L: Ready Tech · R: Always Tech / Wall Tech – Mandatory tech check onstage/offstage ( D-Strong bounces higher onstage: 6+0.6 -> 6+0.7). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay))."
-        }
-      ]
-    }
-  ],
   "links": {
-    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay",
+    "dragdownCharacter": "https://dragdown.wiki/wiki/RoA2/Wrastor",
     "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
-    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "dragdownClairenStrategy": "https://dragdown.wiki/wiki/RoA2/Clairen/Strategy",
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
-    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=wrastor"
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=wrastor",
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Wrastor/Counterplay"
   },
-  "drills": [
+  "moves": [
     {
-      "name": "Slipstream Carry DI Break",
-      "type": "Defensive Reaction",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Set Wrastor CPU to Slipstream aerial carry.",
-      "goal": "Hold In early to stall horizontal velocity, then snap Down-Out to tech on platform or stage."
+      "code": "Jab",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes"
     },
     {
-      "name": "Parry Slipstream & Fake D-Special",
-      "type": "Reaction",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Practice parrying incoming Slipstream tornado and D-Special dive.",
-      "goal": "Parrying Slipstream locks reactivation; parrying D-Special guarantees Tipper F/U-Strong."
+      "code": "F-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_2"
+    },
+    {
+      "code": "U-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_3"
+    },
+    {
+      "code": "D-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_4"
+    },
+    {
+      "code": "D-Atk",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_5"
+    },
+    {
+      "code": "N-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_9"
+    },
+    {
+      "code": "F-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_10"
+    },
+    {
+      "code": "B-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_11"
+    },
+    {
+      "code": "U-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_12"
+    },
+    {
+      "code": "D-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_13"
+    },
+    {
+      "code": "N-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_14",
+      "label": "Tornado"
+    },
+    {
+      "code": "F-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_15",
+      "label": "Slipstream"
+    },
+    {
+      "code": "U-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_16",
+      "label": "Wing Slash"
+    },
+    {
+      "code": "D-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_17",
+      "label": "Wind Kick"
+    },
+    {
+      "code": "Grab",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_18"
+    },
+    {
+      "code": "Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_19"
+    },
+    {
+      "code": "S-Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_20"
+    },
+    {
+      "code": "F-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_21"
+    },
+    {
+      "code": "B-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_22"
+    },
+    {
+      "code": "U-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_23"
+    },
+    {
+      "code": "D-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_24"
+    },
+    {
+      "code": "F-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_6"
+    },
+    {
+      "code": "U-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_7"
+    },
+    {
+      "code": "D-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Wrastor#tabber-Hitboxes_8"
     }
-  ]
+  ],
+  "diChecks": [],
+  "throws": {
+    "source": {
+      "category": "sheet",
+      "label": "Throw Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing"
+    },
+    "fthrow": {
+      "out": [
+        {
+          "move": "Jab",
+          "pct": "0%",
+          "note": "Babydash Jab 0%."
+        }
+      ]
+    }
+  },
+  "combos": [
+    {
+      "id": "wrastor-combo-1-maddie-landon-floatie-ladder-40-di-in",
+      "title": "Maddie/Landon Floatie Ladder (40% DI In)",
+      "seq": [
+        "U-Throw",
+        "B-Air",
+        "U-Tilt",
+        "U-Air"
+      ],
+      "isKillConfirm": true,
+      "source": {
+        "category": "top_player",
+        "label": "YouTube Clip · Maddie / Landon",
+        "url": "https://youtube.com/clip/Ugkxwx2Xysf_Yxl3oqf5Wt_rsbzh2u5bhmXS",
+        "author": "Maddie / Landon"
+      },
+      "startPct": "40%",
+      "di": "In",
+      "difficulty": "Core",
+      "notes": "True kill confirm on ultra-light Wt 71 floaty physics."
+    },
+    {
+      "id": "wrastor-combo-2-up-throw-neutral-special-bridge-27-di-away",
+      "title": "Up-Throw Neutral Special Bridge (27% DI Away)",
+      "seq": [
+        "U-Throw",
+        "NS1",
+        "N-Air",
+        "N-Air"
+      ],
+      "isKillConfirm": false,
+      "source": {
+        "category": "top_player",
+        "label": "YouTube Clip · Maddie / Landon",
+        "url": "https://youtube.com/clip/UgkxnsKy4Ql1F4WZVQL41YHxuL9GOeCBjkeJ",
+        "author": "Maddie / Landon"
+      },
+      "startPct": "27%",
+      "di": "Away",
+      "difficulty": "Core",
+      "notes": "Intercepts outward drift and carries across stage to ledge."
+    },
+    {
+      "id": "wrastor-combo-3-up-throw-burst-reset-10-di-away",
+      "title": "Up-Throw Burst Reset (10% DI Away)",
+      "seq": [
+        "U-Throw",
+        "F-Air",
+        "U-Tilt",
+        "N-Air",
+        "NS2"
+      ],
+      "isKillConfirm": false,
+      "source": {
+        "category": "top_player",
+        "label": "YouTube Clip · Maddie / Landon",
+        "url": "https://youtube.com/clip/Ugkxbucv6OGhQAFn1TIJcT6fNwQ1v4FuL-dJ",
+        "author": "Maddie / Landon"
+      },
+      "startPct": "10%",
+      "di": "Away",
+      "difficulty": "Core",
+      "notes": "Tech-in-place read on platform into Level 2 Neutral Special."
+    }
+  ],
+  "drills": [],
+  "oos": [
+    {
+      "move": "F-Tilt",
+      "safety": "-25 to -24",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Full punish."
+    },
+    {
+      "move": "D-Tilt",
+      "safety": "-20 to -18",
+      "punishes": [
+        "WD D-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "WD D-Strong if hit by 1st active frame."
+    },
+    {
+      "move": "D-Atk",
+      "safety": "-28 to -20",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "All 4 (early -28 to -25, mid -25 to -22, late -23 to -20)."
+    },
+    {
+      "move": "F-Strong",
+      "safety": "-30 to -26",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "All 4."
+    },
+    {
+      "move": "U-Strong",
+      "safety": "-28 to -24",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "All 4 (rare level hit)."
+    },
+    {
+      "move": "D-Spec",
+      "safety": "-18",
+      "punishes": [
+        "B-Air",
+        "F-Air"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Jumps back on shield–punish with B-Air / F-Air OoS."
+    }
+  ],
+  "stageBans": []
 }

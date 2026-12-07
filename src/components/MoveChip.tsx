@@ -112,8 +112,8 @@ export const CAT_COLORS: Record<MoveCategory, string> = {
   spc: 'bg-red-500/15 text-red-300 border-red-500/45 hover:bg-red-500/25',
   grb: 'bg-purple-500/15 text-purple-300 border-purple-500/45 hover:bg-purple-500/25',
   str: 'bg-orange-500/15 text-orange-300 border-orange-500/45 hover:bg-orange-500/25',
-  tip: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/55 hover:bg-cyan-500/25',
-  def: 'bg-sky-500/15 text-sky-300 border-sky-500/45 hover:bg-sky-500/25',
+  tip: 'bg-cyan-400/20 text-cyan-200 border-cyan-300/75 hover:bg-cyan-400/30',
+  def: 'bg-blue-600/25 text-blue-300 border-blue-500/65 hover:bg-blue-600/35',
 };
 
 function renderInnerGlyph(dir: MoveDir): React.ReactNode {
@@ -395,7 +395,17 @@ function MoveSvg({
   );
 }
 
-export function MoveChip({ code, inline = false }: { code: string; inline?: boolean }) {
+export function MoveChip({
+  code,
+  inline = false,
+  onSelect,
+  selected = false,
+}: {
+  code: string;
+  inline?: boolean;
+  onSelect?: () => void;
+  selected?: boolean;
+}) {
   const mode = useLabStore((s) => s.moveMode);
   const [tipOpen, setTipOpen] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -434,17 +444,30 @@ export function MoveChip({ code, inline = false }: { code: string; inline?: bool
   const fullLabel = isTipper ? `Tipper ${meta.full}` : meta.full;
   const colorCls = CAT_COLORS[meta.cat] || CAT_COLORS.def;
   const tipRing = isTipper ? ' ring-1 ring-cyan-400/70' : '';
+  const selectedRing = selected ? ' ring-2 ring-white/90 shadow-md scale-[1.03]' : '';
+  const interactiveCls = onSelect ? ' cursor-pointer active:scale-95' : '';
 
   if (mode === 'text') {
     const padCls = inline
       ? 'px-1.5 py-0 min-h-[22px] text-[11.5px] leading-snug align-middle mx-0.5'
-      : 'px-2.5 py-1 min-h-[30px] text-xs';
+      : 'px-2.5 py-1 min-h-[34px] text-xs';
+    const cls = `move-chip inline-flex items-center gap-1 rounded-md border font-mono font-bold whitespace-nowrap transition ${padCls} ${colorCls}${tipRing}${selectedRing}${interactiveCls}`;
+    if (onSelect) {
+      return (
+        <button
+          type="button"
+          onClick={onSelect}
+          aria-pressed={selected || undefined}
+          className={cls}
+          title={fullLabel}
+        >
+          {isTipper && <span className="text-cyan-300 font-bold leading-none">✦</span>}
+          <span>{cleanCode}</span>
+        </button>
+      );
+    }
     return (
-      <span
-        tabIndex={0}
-        className={`move-chip inline-flex items-center gap-1 rounded-md border font-mono font-bold whitespace-nowrap transition ${padCls} ${colorCls}${tipRing}`}
-        title={fullLabel}
-      >
+      <span tabIndex={0} className={cls} title={fullLabel}>
         {isTipper && <span className="text-cyan-300 font-bold leading-none">✦</span>}
         <span>{cleanCode}</span>
       </span>
@@ -454,22 +477,28 @@ export function MoveChip({ code, inline = false }: { code: string; inline?: bool
   if (mode === 'icon') {
     const padCls = inline
       ? 'min-w-[24px] min-h-[24px] px-1 py-0.5 align-middle mx-0.5 rounded-md'
-      : 'min-w-[34px] min-h-[34px] px-1.5 rounded-lg';
+      : 'min-w-[38px] min-h-[38px] px-2 rounded-lg';
     return (
       <button
         ref={btnRef}
         type="button"
+        aria-pressed={onSelect ? selected || undefined : undefined}
         onClick={(e) => {
           e.stopPropagation();
-          setTipOpen((prev) => !prev);
+          if (onSelect) {
+            onSelect();
+          } else {
+            setTipOpen((prev) => !prev);
+          }
         }}
-        className={`move-chip inline-flex items-center justify-center gap-0.5 border text-xs font-mono font-bold transition ${padCls} ${colorCls}${tipRing} ${
+        className={`move-chip inline-flex items-center justify-center gap-0.5 border text-xs font-mono font-bold transition ${padCls} ${colorCls}${tipRing}${selectedRing}${interactiveCls} ${
           tipOpen ? 'tip-open' : ''
         }`}
         aria-label={fullLabel}
+        title={fullLabel}
       >
         {meta.wdPrefix && (
-          <span className="text-[10px] font-mono text-sky-300 font-bold mr-0.5">WD</span>
+          <span className="text-[10px] font-mono text-blue-300 font-bold mr-0.5">WD</span>
         )}
         <MoveSvg meta={meta} isTipper={isTipper} sizeCls={inline ? 'w-3.5 h-3.5' : 'w-4 h-4'} />
         {isTipper && <span className="text-cyan-300 font-bold leading-none">✦</span>}
@@ -482,13 +511,25 @@ export function MoveChip({ code, inline = false }: { code: string; inline?: bool
 
   const padCls = inline
     ? 'px-1.5 py-0.5 min-h-[23px] text-[11.5px] leading-none align-middle mx-0.5 rounded-md gap-1'
-    : 'px-2.5 py-1 min-h-[32px] text-xs rounded-lg gap-1.5';
+    : 'px-2.5 py-1 min-h-[34px] text-xs rounded-lg gap-1.5';
+  const bothCls = `move-chip inline-flex items-center border font-mono font-bold whitespace-nowrap transition ${padCls} ${colorCls}${tipRing}${selectedRing}${interactiveCls}`;
+  if (onSelect) {
+    return (
+      <button
+        type="button"
+        onClick={onSelect}
+        aria-pressed={selected || undefined}
+        className={bothCls}
+        title={fullLabel}
+      >
+        <MoveSvg meta={meta} isTipper={isTipper} sizeCls={inline ? 'w-3.5 h-3.5' : 'w-4 h-4'} />
+        {isTipper && <span className="text-cyan-300 font-bold leading-none">✦</span>}
+        <span>{cleanCode}</span>
+      </button>
+    );
+  }
   return (
-    <span
-      tabIndex={0}
-      className={`move-chip inline-flex items-center border font-mono font-bold whitespace-nowrap transition ${padCls} ${colorCls}${tipRing}`}
-      title={fullLabel}
-    >
+    <span tabIndex={0} className={bothCls} title={fullLabel}>
       <MoveSvg meta={meta} isTipper={isTipper} sizeCls={inline ? 'w-3.5 h-3.5' : 'w-4 h-4'} />
       {isTipper && <span className="text-cyan-300 font-bold leading-none">✦</span>}
       <span>{cleanCode}</span>

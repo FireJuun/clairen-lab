@@ -1,6 +1,6 @@
 import type {
+  AdvantageThrows,
   ElementType,
-  MatchupRating,
   MatrixSortKey,
   RivalMatchupDossier,
   SortDir,
@@ -37,43 +37,60 @@ export const ELEM_STYLES: Record<
   },
 };
 
-export const MU_ORDER: Record<MatchupRating, number> = {
-  '+2': 5,
-  '+1': 4,
-  '0': 3,
-  '-1': 2,
-  '-2': 1,
-  TBD: 0,
-};
-
 export const SORT_PILLS: Array<{ id: SortKey; label: string }> = [
   { id: 'name', label: 'Name' },
   { id: 'elem', label: 'Element' },
-  { id: 'mu', label: 'MU' },
   { id: 'wt', label: 'Weight' },
   { id: 'fall', label: 'Fall' },
 ];
 
-export function muBadgeClass(mu: MatchupRating): string {
-  if (mu === '+2') return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50';
-  if (mu === '+1') return 'bg-teal-500/20 text-teal-300 border-teal-500/45';
-  if (mu === '0') return 'bg-slate-700/60 text-slate-200 border-slate-600/80';
-  if (mu === '-1' || mu === '-2') return 'bg-rose-500/20 text-rose-300 border-rose-500/50';
-  return 'bg-amber-500/15 text-amber-300 border-amber-500/40';
+export function countThrowEntries(throws: AdvantageThrows | undefined): number {
+  if (!throws) return 0;
+  let total = 0;
+  for (const key of ['uthrow', 'bthrow', 'fthrow', 'spummel'] as const) {
+    const map = throws[key];
+    if (!map) continue;
+    total += (map.noDi?.length ?? 0) + (map.in?.length ?? 0) + (map.out?.length ?? 0);
+  }
+  return total;
 }
 
-export function scoreBadgeClass(score: number | null, ban: boolean): string {
-  if (score === null) return 'bg-slate-800/80 text-slate-300 border-slate-600/80';
-  if (ban) return 'bg-rose-500/20 text-rose-300 border-rose-500/50';
-  if (score >= 8) return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/45';
-  if (score >= 6) return 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40';
-  if (score >= 5) return 'bg-slate-700/70 text-slate-200 border-slate-600';
-  return 'bg-amber-500/20 text-amber-300 border-amber-500/45';
+export interface VerifiedCoverage {
+  diChecks: number;
+  combos: number;
+  drills: number;
+  throws: number;
+  oos: number;
+  stageBans: number;
+  clipEntries: number;
+  totalEntries: number;
+}
+
+export function getVerifiedCoverage(rival: RivalMatchupDossier): VerifiedCoverage {
+  const diChecks = rival.diChecks.length;
+  const combos = rival.combos.length;
+  const drills = rival.drills.length;
+  const throws = countThrowEntries(rival.throws);
+  const oos = rival.oos.length;
+  const stageBans = rival.stageBans.length;
+  const clipEntries = diChecks + combos + drills;
+  const totalEntries = clipEntries + (throws > 0 ? 1 : 0) + (oos > 0 ? 1 : 0) + stageBans;
+
+  return {
+    diChecks,
+    combos,
+    drills,
+    throws,
+    oos,
+    stageBans,
+    clipEntries,
+    totalEntries,
+  };
 }
 
 export function getSortedRivals(
   list: RivalMatchupDossier[],
-  sortBy: MatrixSortKey,
+  sortBy: SortKey | MatrixSortKey,
   sortDir: SortDir,
   search = ''
 ): RivalMatchupDossier[] {
@@ -94,8 +111,6 @@ export function getSortedRivals(
       cmp = a.name.localeCompare(b.name);
     } else if (sortBy === 'elem') {
       cmp = ELEM_STYLES[a.elem].order - ELEM_STYLES[b.elem].order || a.name.localeCompare(b.name);
-    } else if (sortBy === 'mu') {
-      cmp = MU_ORDER[a.mu] - MU_ORDER[b.mu] || a.name.localeCompare(b.name);
     } else if (sortBy === 'wt') {
       cmp = a.wt - b.wt || a.name.localeCompare(b.name);
     } else if (sortBy === 'fall') {
@@ -111,10 +126,35 @@ export function getSortedRivals(
   return filtered;
 }
 
-export function getRosterSubtitle(r: RivalMatchupDossier, sortBy: SortKey): string {
+export function getMatchupTabCounts(
+  rival: RivalMatchupDossier,
+  personalDiCount = 0,
+  personalComboCount = 0
+): { di: number; oos: number; cd: number } {
+  const cov = getVerifiedCoverage(rival);
+  return {
+    di: cov.diChecks + personalDiCount,
+    oos: cov.oos,
+    cd: cov.combos + personalComboCount + cov.drills + (cov.throws > 0 ? 1 : 0),
+  };
+}
+
+export function getRosterSubtitle(
+  r: RivalMatchupDossier,
+  sortBy: SortKey,
+  personalDiCount = 0,
+  personalComboCount = 0
+): string {
   if (sortBy === 'wt') return `Wt ${r.wt}`;
   if (sortBy === 'fall') return `Fall ${r.fall}`;
-  if (sortBy === 'mu') return `MU ${r.mu}`;
   if (sortBy === 'elem') return r.elem;
-  return `${r.elem} · Wt ${r.wt}`;
+
+  const counts = getMatchupTabCounts(r, personalDiCount, personalComboCount);
+
+  const parts: string[] = [];
+  if (counts.oos > 0) parts.push(`${counts.oos} OOS`);
+  if (counts.cd > 0) parts.push(`${counts.cd} C&D`);
+  if (counts.di > 0) parts.push(`${counts.di} DI`);
+
+  return parts.join(' · ');
 }

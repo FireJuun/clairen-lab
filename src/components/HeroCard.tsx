@@ -1,9 +1,7 @@
-import { ELEM_STYLES, muBadgeClass } from '../lib/rosterUtils';
+import { ELEM_STYLES } from '../lib/rosterUtils';
 import { useLabStore } from '../store/useLabStore';
 import type { RivalMatchupDossier } from '../types/matchup';
-import { MarkdownLinkText } from './MarkdownLinkText';
 import { MatchupQuickLinks } from './MatchupQuickLinks';
-import { MoveChip } from './MoveChip';
 
 export function HeroCard({ rival }: { rival: RivalMatchupDossier }) {
   const gouieBig = useLabStore((s) => s.gouieBig);
@@ -18,7 +16,7 @@ export function HeroCard({ rival }: { rival: RivalMatchupDossier }) {
   const kbFactor = (255 / (wt + 150)).toFixed(3);
 
   return (
-    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-2.5 sm:space-y-3.5 shadow-lg">
+    <div className="bg-slate-900 border border-slate-700/80 rounded-2xl p-4 space-y-3.5 shadow-lg shadow-slate-950/60">
       <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <div
@@ -31,20 +29,13 @@ export function HeroCard({ rival }: { rival: RivalMatchupDossier }) {
               <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight text-white">
                 {rival.name}
               </h1>
-              <span
-                className={`font-mono text-xs font-bold px-2 py-0.5 rounded-lg border ${muBadgeClass(
-                  rival.mu
-                )}`}
-              >
-                MU {rival.mu}
-              </span>
               <span className={`text-xs font-semibold px-2 py-0.5 rounded-lg border ${es.pill}`}>
                 {rival.elem}
               </span>
             </div>
             <div className="text-[11px] sm:text-xs font-mono text-slate-400 mt-0.5">
-              Wt Factor: <span className="text-slate-200 tabular-nums">{kbFactor}</span> · Clairen
-              vs {rival.name}
+              Clairen vs {rival.name} · Wt Factor:{' '}
+              <span className="text-slate-200 tabular-nums">{kbFactor}</span>
             </div>
           </div>
         </div>
@@ -81,99 +72,36 @@ export function HeroCard({ rival }: { rival: RivalMatchupDossier }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
-        <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2">
-          <div className="text-[10px] sm:text-[11px] font-mono uppercase text-slate-400">Wt</div>
-          <div className="text-sm sm:text-base font-mono font-bold text-slate-100 tabular-nums">
+      <div className="grid grid-cols-4 gap-2">
+        <div className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2">
+          <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">Wt</div>
+          <div className="text-sm sm:text-base font-mono font-extrabold text-white tabular-nums mt-0.5">
             {wt}
           </div>
         </div>
-        <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2">
-          <div className="text-[10px] sm:text-[11px] font-mono uppercase text-slate-400">Fall</div>
-          <div className="text-sm sm:text-base font-mono font-bold text-slate-100 tabular-nums">
+        <div className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2">
+          <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">
+            Fall
+          </div>
+          <div className="text-sm sm:text-base font-mono font-extrabold text-white tabular-nums mt-0.5">
             {fall}
           </div>
         </div>
-        <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2">
-          <div className="text-[10px] sm:text-[11px] font-mono uppercase text-slate-400">FF</div>
-          <div className="text-sm sm:text-base font-mono font-bold text-slate-100 tabular-nums">
+        <div className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2">
+          <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">FF</div>
+          <div className="text-sm sm:text-base font-mono font-extrabold text-white tabular-nums mt-0.5">
             {ff}
           </div>
         </div>
-        <div className="bg-slate-950/80 border border-slate-800/90 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2">
-          <div className="text-[10px] sm:text-[11px] font-mono uppercase text-slate-400">Run</div>
-          <div className="text-sm sm:text-base font-mono font-bold text-slate-100 tabular-nums">
+        <div className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2">
+          <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">
+            Run
+          </div>
+          <div className="text-sm sm:text-base font-mono font-extrabold text-white tabular-nums mt-0.5">
             {run}
           </div>
         </div>
       </div>
     </div>
-  );
-}
-
-export function SpecialMovesCard({ rival }: { rival: RivalMatchupDossier }) {
-  const movesOpen = useLabStore((s) => s.movesOpen);
-  const setMovesOpen = useLabStore((s) => s.setMovesOpen);
-
-  return (
-    <details
-      className="lab-accordion bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-lg"
-      open={movesOpen}
-      onToggle={(e) => setMovesOpen((e.currentTarget as HTMLDetailsElement).open)}
-    >
-      <summary className="w-full min-h-[54px] px-4 py-3 flex items-center justify-between gap-2 hover:bg-slate-800/60 transition text-left select-none">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
-            Special Moves
-          </span>
-          <span className="font-mono text-[11px] text-slate-500">N · F · U · D</span>
-        </div>
-        <svg
-          className="accordion-chevron w-5 h-5 text-slate-400 shrink-0"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          aria-hidden="true"
-        >
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
-      </summary>
-
-      <div className="px-4 pb-4 pt-2 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-2.5 flex items-start gap-2">
-          <div className="shrink-0 pt-0.5">
-            <MoveChip code="N-Spec" />
-          </div>
-          <div className="text-xs text-slate-300 leading-relaxed flex-1 min-w-0">
-            <MarkdownLinkText text={rival.specials.ns} contextTitle={`${rival.name} · N-Spec`} />
-          </div>
-        </div>
-        <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-2.5 flex items-start gap-2">
-          <div className="shrink-0 pt-0.5">
-            <MoveChip code="F-Spec" />
-          </div>
-          <div className="text-xs text-slate-300 leading-relaxed flex-1 min-w-0">
-            <MarkdownLinkText text={rival.specials.fs} contextTitle={`${rival.name} · F-Spec`} />
-          </div>
-        </div>
-        <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-2.5 flex items-start gap-2">
-          <div className="shrink-0 pt-0.5">
-            <MoveChip code="U-Spec" />
-          </div>
-          <div className="text-xs text-slate-300 leading-relaxed flex-1 min-w-0">
-            <MarkdownLinkText text={rival.specials.us} contextTitle={`${rival.name} · U-Spec`} />
-          </div>
-        </div>
-        <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-2.5 flex items-start gap-2">
-          <div className="shrink-0 pt-0.5">
-            <MoveChip code="D-Spec" />
-          </div>
-          <div className="text-xs text-slate-300 leading-relaxed flex-1 min-w-0">
-            <MarkdownLinkText text={rival.specials.ds} contextTitle={`${rival.name} · D-Spec`} />
-          </div>
-        </div>
-      </div>
-    </details>
   );
 }

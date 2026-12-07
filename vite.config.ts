@@ -17,10 +17,10 @@ export default defineConfig({
         'rival-matchup-schema.json',
       ],
       manifest: {
-        name: 'Clairen Lab — Rivals of Aether 2 (1.8.0)',
+        name: 'Clairen Lab — Rivals of Aether II',
         short_name: 'Clairen Lab',
         description:
-          'Offline-first tactical tournament prep HUD for Clairen players in Rivals of Aether II (Patch 1.8.0).',
+          'Offline-first, sourced-only DI checks, combos, kill confirms, drills, and frame references for Clairen in Rivals of Aether II.',
         theme_color: '#070b14',
         background_color: '#070b14',
         display: 'standalone',

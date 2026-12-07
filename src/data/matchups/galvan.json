@@ -3,535 +3,393 @@
   "code": "GA",
   "name": "Galvan",
   "elem": "Earth",
-  "mu": "0",
   "wt": 104,
   "fall": 25.6,
   "ff": 37.75,
   "run": 17.6,
-  "phoneCard": {
-    "n": "Parry N-Special Magnet (watch SH Magnet -> Grab!), clear Drills with sword pokes, and respect F-Tilt, safe B-Air, & anti-FH D-Tilt tipper spike.",
-    "k": "Rinse-and-Repeat Edgeguard: Swat Side-B (no backside hitbox) with falling B-Air / Sango wall-jumps; hold ledge to force Up-B onstage into heavy lag.",
-    "s": "DI In on U-Throw at low % (0–45%)! Holding DI Out is an inverse trap drifting into true Drill/U-Air ladder combos. Respect Wall-Climb box."
+  "physicsSource": {
+    "category": "dragdown",
+    "label": "Dragdown · Galvan",
+    "url": "https://dragdown.wiki/wiki/RoA2/Galvan"
   },
-  "specials": {
-    "ns": "N-Spec (Magnet): Returns hot if Galvan turns Shiny before turn-back; SH Landing Magnet cancels into Grab. Parry Magnet and watch returning Shiny Magnet baits. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))",
-    "fs": "F-Spec (Drill Rush): JC-able with no backside hitbox! Same shield safety (-35 to -33) even when Galvanized–meet startup/backside offstage with F-Air/B-Air/D-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))",
-    "us": "U-Spec (Spin / Shiny UFO): Any hit/grab/parry strips Shiny and deletes UFO! Shiny UFO decays 2x faster below stage level (); ungalvanized U-Special Spin is easy to SDI. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))",
-    "ds": "D-Spec (Drills – Max 3) & Shiny: Shiny gained on normals or Spec Pummel (stripped immediately on hit, grab, or parry!). Drills trigger on hitstun OR shieldstun, ignore KB armor, redirect Magnets, and break to sword swings. Standing grab buffed in . ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))"
-  },
-  "stages": [
-    {
-      "id": "af",
-      "score": 9,
-      "ban": false,
-      "cl": "Clean offstage layout maximizes UFO/Drill Rush edgeguards and Drill clearing.",
-      "opp": "Watch Drill placement under lower platforms."
-    },
-    {
-      "id": "gd",
-      "score": 7,
-      "ban": false,
-      "cl": "Clean spacing floor to Parry Magnets and poke out Drills.",
-      "opp": "Moderate runway still supports SH Magnet -> Grab pressure."
-    },
-    {
-      "id": "hd",
-      "score": 7,
-      "ban": false,
-      "cl": "Compact tri-plat fuels relentless #1 hitstun-gravity juggles once Shiny is stripped.",
-      "opp": "Tight space makes avoiding active Drills harder."
-    },
-    {
-      "id": "jv",
-      "score": 7,
-      "ban": false,
-      "cl": "Open center lets sword swings clear Drills safely.",
-      "opp": "Flat lane aids returning Shiny Magnet lines."
-    },
-    {
-      "id": "mr",
-      "score": 6,
-      "ban": false,
-      "cl": "Wide room to avoid Drills and force whiffs.",
-      "opp": "Spacious floor allows multiple Drills to be planted if unpressured."
-    },
-    {
-      "id": "fc",
-      "score": 3,
-      "ban": true,
-      "cl": "Only viable if you stay glued to Galvan and strip Shiny constantly.",
-      "opp": "Avoid: Sprawling Drill stage + low plats amplify Galvan trap control."
-    },
-    {
-      "id": "hh",
-      "score": 7,
-      "ban": false,
-      "cl": "Clean offstage airspace supports safe low F-Spec recovery vs Shiny UFO.",
-      "opp": "Wide floor gives room to plant Drills."
-    },
-    {
-      "id": "mp",
-      "score": 7,
-      "ban": false,
-      "cl": "Quick edgeguards once Shiny is stripped.",
-      "opp": "Cramped corner increases risk of shielding near an active Drill."
-    },
-    {
-      "id": "rw",
-      "score": 3,
-      "ban": true,
-      "cl": "Clean juggles if you win neutral.",
-      "opp": "Avoid: Sprawling open floor favors Max-3 Drill setups and Magnet redirection."
-    },
-    {
-      "id": "tp",
-      "score": 9,
-      "ban": false,
-      "cl": "Clean offstage layout ideal for edgeguarding Drill Rush and faster-decaying low UFO.",
-      "opp": "High platforms still require tracking SH Magnet -> Grab."
-    }
-  ],
-  "neutral": {
-    "plan": "Volatile 0 MU: Respect high-level Galvan neutral (SH Magnet -> Grab, F-Tilt, safe B-Air, anti-FH D-Tilt tipper spike). Parry N-Special Magnet, clear Drills with quick sword swings, and never shield beside an active Drill (triggers on shieldstun). Standing grab buffed in . ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay)).",
-    "nfz": "Sword pokes break Drills cleanly, and any hit, Grab, or Parry strips Galvanization (\"Shiny\") immediately–denying hot Magnet turn-backs and deleting offstage UFO.",
-    "avoidApp": [
-      "Jumping into full-hop D-Air.",
-      "Disrespecting Galvanized F-Air (-4 late) or Dash Attack, or eating returning Shiny Magnet baits."
-    ],
-    "avoidDef": [
-      "DI-ing or shielding near an active Drill (triggers on hitstun OR shieldstun and ignores KB armor).",
-      "Letting Special Pummel connect (grants Shiny + 5s Magnetize pull–always mash Special).",
-      "Holding shield directly adjacent to active grounded Drill (shieldstun allows Galvan guaranteed grab follow-up)."
-    ],
-    "tools": [
-      "Parry",
-      "Tipper F-Tilt",
-      "D-Tilt",
-      "Grab",
-      "WD OoS",
-      "B-Air"
-    ],
-    "oos": [
-      {
-        "move": "F-Tilt",
-        "safety": "-22 to -15",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong"
-        ],
-        "note": "Tail hitbox only, not tip. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "U-Tilt",
-        "safety": "-25 to -19",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "All 4 (early -24 to -23, chest/late -25 to -19). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "D-Atk",
-        "safety": "-30 to -26",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "All 4 (WD Grab / U-Tilt / D-Strong / F-Strong). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "F-Strong",
-        "safety": "-30 to -28",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "All 4. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "F-Spec",
-        "safety": "-35 to -33",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "All 4 (same safety when Galvanized!). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      }
-    ]
-  },
-  "advantage": {
-    "plan": "#1 Combo-Food Physics (Wt 104 / Hitstun Grav [#1] / FF 37.75 / Air 8.85): Juggle freely once Shiny is stripped by any hit, Grab, or Parry. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
-    "edgeguard": "Rinse-and-Repeat: Galvan's Side-B (Drill Rush) has no backside hitbox and travels horizontally. Do NOT fish for early D-Air spikes offstage ('poison in the water'). Use falling Back-Air wall-jump resets ('The Sango') to repeatedly swat Side-B away, or hold ledge to force Up-B onstage into heavy landing lag. CRITICAL: Never contest Galvan in the Wall-Climb box (he can tech-jump Up-B through you); control ledge or stage instead. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay)).",
-    "throws": {
-      "uthrow": {
-        "noDi": [
-          {
-            "move": "U-Tilt",
-            "pct": "8–25%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Strong",
-            "pct": "14–39%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "B-Air",
-            "pct": "0–110%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Air",
-            "pct": "40–105%",
-            "note": "Tipper % window"
-          }
-        ],
-        "in": [
-          {
-            "move": "U-Tilt",
-            "pct": "3–20%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Strong",
-            "pct": "20–40%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "B-Air",
-            "pct": "0–115%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Air",
-            "pct": "40–125%",
-            "note": "Tipper % window"
-          }
-        ],
-        "out": [
-          {
-            "move": "NS1",
-            "pct": "0–2%",
-            "note": "Dash NS1 (U-Throw DI Out 0–66%)"
-          },
-          {
-            "move": "F-Air",
-            "pct": "0–40%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "NS1",
-            "pct": "15–66%",
-            "note": "sh NS1 neutral"
-          },
-          {
-            "move": "Tipper D-Atk",
-            "pct": "25–28%",
-            "note": "Tipper DA"
-          },
-          {
-            "move": "F-Strong",
-            "pct": "15–22%",
-            "note": "Dash -> F-Strong"
-          }
-        ]
-      },
-      "bthrow": {
-        "noDi": [
-          {
-            "move": "NS1",
-            "pct": "15–60%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Strong",
-            "pct": "35–90%",
-            "note": "Tipper % window"
-          }
-        ],
-        "in": [
-          {
-            "move": "NS1",
-            "pct": "60–200%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Tilt",
-            "pct": "0–145%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "B-Air",
-            "pct": "0–200%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Air",
-            "pct": "0–220%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Air",
-            "pct": "55–210%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "D-Air",
-            "pct": "80–200%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Strong",
-            "pct": "25–135%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "D-Strong",
-            "pct": "0–115%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Strong",
-            "pct": "100–150%",
-            "note": "Tipper % window"
-          }
-        ],
-        "out": []
-      },
-      "fthrow": {
-        "noDi": [
-          {
-            "move": "NS1",
-            "pct": "60–230%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Air",
-            "pct": "5–45%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Strong",
-            "pct": "85–230%*",
-            "note": "*best offstage"
-          }
-        ],
-        "in": [],
-        "out": []
-      },
-      "spummel": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      }
-    },
-    "routes": [
-      {
-        "title": "Shiny-Strip #1 Hitstun-Gravity Juggle",
-        "seq": [
-          "Grab",
-          "U-Throw",
-          "Tipper U-Tilt",
-          "Tipper U-Air"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "Tipper U-Air",
-              "Tipper U-Strong"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "NS1",
-              "F-Air"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "Grab",
-              "B-Throw"
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Offstage Drill Rush Backside Intercept",
-        "seq": [
-          "Tipper F-Air",
-          "Tipper B-Air",
-          "D-Air"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "Tipper D-Air"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "Tipper B-Air"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "Grab",
-              "U-Throw"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "disadvantage": [
-    {
-      "threat": "Low-% Up-Throw Drill / U-Air Ladder Trap",
-      "chain": [
-        "Grab",
-        "U-Throw",
-        "Drill",
-        "U-Air"
-      ],
-      "windows": [
-        {
-          "pct": "0–45% · Mandatory DI In",
-          "l": "in",
-          "r": "neutral",
-          "rule": "L: DI In (Mandatory at low %) · R: Neutral – DI Out is an inverse trap that drifts Clairen directly into Galvan's true vertical juggle/drill ladder. DI In breaks the string. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "U-Throw / F-Throw High-% Mix",
-      "chain": [
-        "Grab",
-        "U-Throw",
-        "F-Air",
-        "U-Air"
-      ],
-      "windows": [
-        {
-          "pct": "High % · Mix DI Out",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Mix DI Out (esp. Shiny) · R: Check Shiny – Both confirm into F-Air/U-Air on DI In (Shiny F-Air kills far earlier). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Jab 2 Pop-Up Cancel Tree",
-      "chain": [
-        "Jab",
-        "F-Air",
-        "D-Air"
-      ],
-      "windows": [
-        {
-          "pct": "Mix Out (vs F-Air/D-Air)",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Mix Out vs. In · R: Watch Tilt Cancel – DI In eats F-Air/D-Air; DI Out eats Tilts/Dash Attack; mix DI. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
-        },
-        {
-          "pct": "Mix In (vs Tilts/DA)",
-          "l": "in",
-          "r": "neutral",
-          "rule": "L: Mix Out vs. In · R: Watch Tilt Cancel – Switch DI In occasionally when he commits to Tilt/Dash Attack follow-ups. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Active Stage Drills",
-      "chain": [
-        "D-Spec",
-        "N-Spec"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Away from Drills",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Away from Drills · R: Break in Neutral – Drills ignore KB armor & trigger on hitstun/shieldstun; never DI or block into them. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Special Pummel (Magnetize 5s)",
-      "chain": [
-        "Grab",
-        "S-Pummel"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Mash Special",
-          "l": "neutral",
-          "r": "neutral",
-          "rule": "L: – · R: Mash Special – Grants Shiny + 5s pull toward Galvan; always break Special Pummel. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Ungalvanized U-Spec & Offstage UFO",
-      "chain": [
-        "U-Spec",
-        "D-Air",
-        "D-Spec"
-      ],
-      "windows": [
-        {
-          "pct": "U-Spec Spin (SDI Out)",
-          "l": "out",
-          "r": "out",
-          "rule": "L: SDI Out (U-Spec) · R: Wall Tech – SDI out of ungalvanized U-Special Spin easily. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
-        },
-        {
-          "pct": "Offstage Shiny UFO (Low)",
-          "l": "down-in",
-          "r": "in",
-          "rule": "L: Recover Low (UFO) · R: Wall Tech – Against offstage Shiny UFO (shield-grab / D-Air / D-Spec), recover low via F-Spec. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay))."
-        }
-      ]
-    }
-  ],
   "links": {
-    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay",
+    "dragdownCharacter": "https://dragdown.wiki/wiki/RoA2/Galvan",
     "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
-    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "dragdownClairenStrategy": "https://dragdown.wiki/wiki/RoA2/Clairen/Strategy",
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
-    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=galvan"
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=galvan",
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Galvan/Counterplay"
   },
-  "drills": [
+  "moves": [
     {
-      "name": "Up-Throw 0-45% Mandatory DI In",
-      "type": "Defensive Reaction",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Set Galvan to Up-Throw at 20%.",
-      "goal": "Hold DI In. (DI Out is an inverse trap drifting into true Drill ladders)."
+      "code": "Jab",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_2"
     },
     {
-      "name": "Parry SH Magnet & Strip Shiny",
-      "type": "Neutral Timing",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Practice parrying incoming SH Magnet.",
-      "goal": "Parry deletes incoming Magnet and immediately strips Galvanization."
+      "code": "F-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_3"
+    },
+    {
+      "code": "U-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_4"
+    },
+    {
+      "code": "D-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_5"
+    },
+    {
+      "code": "D-Atk",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_6"
+    },
+    {
+      "code": "N-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_10"
+    },
+    {
+      "code": "F-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_11"
+    },
+    {
+      "code": "B-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_12"
+    },
+    {
+      "code": "U-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_13"
+    },
+    {
+      "code": "D-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_14"
+    },
+    {
+      "code": "N-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_15",
+      "label": "Magnet Toss"
+    },
+    {
+      "code": "F-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_16",
+      "label": "Drill Rush"
+    },
+    {
+      "code": "U-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_17",
+      "label": "UFO"
+    },
+    {
+      "code": "D-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_18",
+      "label": "Chain Grab"
+    },
+    {
+      "code": "Grab",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_19"
+    },
+    {
+      "code": "Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_20"
+    },
+    {
+      "code": "S-Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_21"
+    },
+    {
+      "code": "F-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_22"
+    },
+    {
+      "code": "B-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_23"
+    },
+    {
+      "code": "U-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_24"
+    },
+    {
+      "code": "D-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_25"
+    },
+    {
+      "code": "F-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_7"
+    },
+    {
+      "code": "U-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_8"
+    },
+    {
+      "code": "D-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Galvan#tabber-Hitboxes_9"
     }
-  ]
+  ],
+  "diChecks": [],
+  "throws": {
+    "source": {
+      "category": "sheet",
+      "label": "Throw Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing"
+    },
+    "uthrow": {
+      "noDi": [
+        {
+          "move": "U-Tilt",
+          "pct": "8–25%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Strong",
+          "pct": "14–39%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "B-Air",
+          "pct": "0–110%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Air",
+          "pct": "40–105%",
+          "note": "Tipper % window"
+        }
+      ],
+      "in": [
+        {
+          "move": "U-Tilt",
+          "pct": "3–20%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Strong",
+          "pct": "20–40%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "B-Air",
+          "pct": "0–115%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Air",
+          "pct": "40–125%",
+          "note": "Tipper % window"
+        }
+      ],
+      "out": [
+        {
+          "move": "NS1",
+          "pct": "0–2%",
+          "note": "Dash NS1 (U-Throw DI Out 0–66%)"
+        },
+        {
+          "move": "F-Air",
+          "pct": "0–40%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "NS1",
+          "pct": "15–66%",
+          "note": "sh NS1 neutral"
+        },
+        {
+          "move": "Tipper D-Atk",
+          "pct": "25–28%",
+          "note": "Tipper DA"
+        },
+        {
+          "move": "F-Strong",
+          "pct": "15–22%",
+          "note": "Dash -> F-Strong"
+        }
+      ]
+    },
+    "bthrow": {
+      "noDi": [
+        {
+          "move": "NS1",
+          "pct": "15–60%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Strong",
+          "pct": "35–90%",
+          "note": "Tipper % window"
+        }
+      ],
+      "in": [
+        {
+          "move": "NS1",
+          "pct": "60–200%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Tilt",
+          "pct": "0–145%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "B-Air",
+          "pct": "0–200%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Air",
+          "pct": "0–220%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Air",
+          "pct": "55–210%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "D-Air",
+          "pct": "80–200%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Strong",
+          "pct": "25–135%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "D-Strong",
+          "pct": "0–115%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Strong",
+          "pct": "100–150%",
+          "note": "Tipper % window"
+        }
+      ]
+    },
+    "fthrow": {
+      "noDi": [
+        {
+          "move": "NS1",
+          "pct": "60–230%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Air",
+          "pct": "5–45%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Strong",
+          "pct": "85–230%*",
+          "note": "*best offstage"
+        }
+      ]
+    }
+  },
+  "combos": [],
+  "drills": [],
+  "oos": [
+    {
+      "move": "F-Tilt",
+      "safety": "-22 to -15",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Tail hitbox only, not tip."
+    },
+    {
+      "move": "U-Tilt",
+      "safety": "-25 to -19",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "All 4 (early -24 to -23, chest/late -25 to -19)."
+    },
+    {
+      "move": "D-Atk",
+      "safety": "-30 to -26",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "All 4 (WD Grab / U-Tilt / D-Strong / F-Strong)."
+    },
+    {
+      "move": "F-Strong",
+      "safety": "-30 to -28",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "All 4."
+    },
+    {
+      "move": "F-Spec",
+      "safety": "-35 to -33",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "All 4 (same safety when Galvanized!)."
+    }
+  ],
+  "stageBans": []
 }

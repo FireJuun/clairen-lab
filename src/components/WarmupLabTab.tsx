@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Flame } from 'lucide-react';
 import {
   rollWarmupRoutine,
   UNIVERSAL_DRILLS,
@@ -6,7 +7,8 @@ import {
   type WarmupSlotKind,
 } from '../lib/drillsLoader';
 import { useLabStore } from '../store/useLabStore';
-import { MarkdownLinkText } from './MarkdownLinkText';
+import { ProseWithMoves } from './MoveChip';
+import { SourceBadge } from './SourceBadge';
 
 const SLOT_BADGE_STYLES: Record<WarmupSlotKind, string> = {
   movement: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40',
@@ -48,7 +50,7 @@ export function WarmupLabTab() {
     }
     setRoutine(rollWarmupRoutine(rosterMap, previousIds));
     setCheckedIds({});
-    showToast('Rolled a fresh 3-drill warmup routine.');
+    showToast('Rolled a fresh video-backed warmup routine.');
   };
 
   const toggleChecked = (id: string) => {
@@ -62,10 +64,10 @@ export function WarmupLabTab() {
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="min-w-0">
             <h2 className="text-sm font-extrabold text-white">
-              10-Minute Handwarmer Routine Generator
+              Video-Backed Handwarmer Routine
             </h2>
             <p className="text-[11px] font-mono text-slate-400 mt-0.5">
-              {UNIVERSAL_DRILLS.metadata.source} · Patch {UNIVERSAL_DRILLS.metadata.version}
+              {UNIVERSAL_DRILLS.metadata.sourceLabel}
             </p>
           </div>
           <button
@@ -74,17 +76,17 @@ export function WarmupLabTab() {
             className="min-h-[42px] px-4 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 active:scale-[0.98] border border-cyan-400/60 text-cyan-100 font-bold text-xs sm:text-sm flex items-center gap-2 transition shrink-0 shadow-sm cursor-pointer"
           >
             <span aria-hidden="true">🎲</span>
-            <span>Roll 10-Min Routine</span>
+            <span>Roll Routine</span>
           </button>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-300 pt-2 border-t border-cyan-500/20">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 tabular-nums">
-              ⏱️ ~{totalMinutes} min total
+              ~{totalMinutes} min total
             </span>
             <span className="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800">
-              1 Movement · 1 Defense/DI · 1 Combo
+              100% Direct Clip Sourced
             </span>
           </div>
           <span
@@ -99,7 +101,7 @@ export function WarmupLabTab() {
         </div>
       </div>
 
-      {/* 3-Drill Interactive Handwarmer Checklist */}
+      {/* Interactive Handwarmer Checklist */}
       <div className="space-y-2.5">
         {routine.map((item, idx) => {
           const checked = Boolean(checkedIds[item.id]);
@@ -140,9 +142,9 @@ export function WarmupLabTab() {
                           {item.difficulty}
                         </span>
                         <span className="font-mono text-[10.5px] px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300 tabular-nums">
-                          ⏱️ {item.estTimeMin} min
+                          {item.estTimeMin} min
                         </span>
-                        {item.rivalCode && (
+                        {item.rivalName && (
                           <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">
                             vs {item.rivalName}
                           </span>
@@ -157,17 +159,12 @@ export function WarmupLabTab() {
                       </div>
                     </div>
 
-                    {item.video && (
-                      <a
-                        href={item.video}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-purple-500/15 text-purple-200 border border-purple-500/40 hover:bg-purple-500/25 transition shrink-0"
-                      >
-                        <span aria-hidden="true">▶</span>
-                        <span>Watch Clip</span>
-                      </a>
-                    )}
+                    <SourceBadge
+                      source={item.source}
+                      contextTitle={`Warmup Lab · ${item.name}`}
+                      contextExcerpt={item.goal}
+                      compact
+                    />
                   </div>
 
                   {(item.reps || item.startPct || item.di) && (
@@ -192,16 +189,12 @@ export function WarmupLabTab() {
 
                   {item.setup && (
                     <div className="text-xs text-slate-400 leading-relaxed">
-                      <strong className="text-slate-300">Setup:</strong>{' '}
-                      <MarkdownLinkText text={item.setup} renderMoves={false} />
+                      <strong className="text-slate-300">Setup:</strong> {item.setup}
                     </div>
                   )}
 
                   <div className="text-xs text-slate-200 leading-relaxed">
-                    <MarkdownLinkText
-                      text={item.goal}
-                      contextTitle={`Warmup Lab · ${item.name}`}
-                    />
+                    <ProseWithMoves text={item.goal} />
                   </div>
                 </div>
               </div>
@@ -210,12 +203,15 @@ export function WarmupLabTab() {
         })}
       </div>
 
-      {/* Collapsible Full Universal Drills Library from src/data/drills.json */}
-      <details className="lab-accordion bg-slate-950/70 border border-slate-800 rounded-xl overflow-hidden">
+      {/* Collapsible Full Clipped Universal Library */}
+      <details
+        open
+        className="lab-accordion bg-slate-950/70 border border-slate-800 rounded-xl overflow-hidden"
+      >
         <summary className="px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-900/80 transition select-none">
           <div className="flex items-center gap-2">
             <span className="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
-              All Universal Drills Library
+              All Clipped Universal Drills &amp; Combos
             </span>
             <span className="font-mono text-[10.5px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 tabular-nums">
               {UNIVERSAL_DRILLS.movementWarmup.length + UNIVERSAL_DRILLS.universalCombos.length}
@@ -239,30 +235,28 @@ export function WarmupLabTab() {
               Movement Warmup ({UNIVERSAL_DRILLS.movementWarmup.length})
             </div>
             <div className="space-y-1.5">
-              {UNIVERSAL_DRILLS.movementWarmup.map((d, idx) => (
+              {UNIVERSAL_DRILLS.movementWarmup.map((d) => (
                 <div
-                  key={`${d.name}-${idx}`}
-                  className="bg-slate-900/75 border border-slate-800/90 rounded-lg p-2.5 space-y-1 text-xs"
+                  key={d.id}
+                  className="bg-slate-900/75 border border-slate-800/90 rounded-lg p-2.5 space-y-1.5 text-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-bold text-slate-100">{d.name}</span>
                     <div className="flex items-center gap-1.5">
                       <span className="font-mono text-[10.5px] text-slate-400 tabular-nums">
-                        ⏱️ {d.estTimeMin} min
+                        {d.estTimeMin} min
                       </span>
-                      {d.video && (
-                        <a
-                          href={d.video}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10.5px] font-bold bg-purple-500/15 text-purple-200 border border-purple-500/40 hover:bg-purple-500/25 transition"
-                        >
-                          ▶ Watch Clip
-                        </a>
-                      )}
+                      <SourceBadge
+                        source={d.source}
+                        contextTitle={`Movement Drill · ${d.name}`}
+                        contextExcerpt={d.description}
+                        compact
+                      />
                     </div>
                   </div>
-                  <p className="text-slate-300 leading-relaxed">{d.description}</p>
+                  <p className="text-slate-300 leading-relaxed">
+                    <ProseWithMoves text={d.description} />
+                  </p>
                   {d.reps && (
                     <div className="font-mono text-[10.5px] text-cyan-300/90">Reps: {d.reps}</div>
                   )}
@@ -273,33 +267,39 @@ export function WarmupLabTab() {
 
           <div className="space-y-1.5">
             <div className="text-[11px] font-mono uppercase font-bold text-emerald-400">
-              Universal Combos ({UNIVERSAL_DRILLS.universalCombos.length})
+              Universal Kill-Confirm Combos ({UNIVERSAL_DRILLS.universalCombos.length})
             </div>
             <div className="space-y-1.5">
-              {UNIVERSAL_DRILLS.universalCombos.map((c, idx) => (
+              {UNIVERSAL_DRILLS.universalCombos.map((c) => (
                 <div
-                  key={`${c.name}-${idx}`}
-                  className="bg-slate-900/75 border border-slate-800/90 rounded-lg p-2.5 space-y-1 text-xs"
+                  key={c.id}
+                  className="bg-slate-900/75 border border-slate-800/90 rounded-lg p-2.5 space-y-1.5 text-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-bold text-slate-100">{c.name}</span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-bold text-slate-100">{c.name}</span>
+                      {c.isKillConfirm && (
+                        <span className="inline-flex items-center gap-0.5 font-mono text-[9.5px] font-bold uppercase px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-200 border border-orange-500/40">
+                          <Flame className="w-2.5 h-2.5" aria-hidden="true" />
+                          Kill
+                        </span>
+                      )}
+                    </div>
                     <div className="flex items-center gap-1.5">
                       <span className="font-mono text-[10.5px] text-amber-300 tabular-nums">
                         {c.startPct} · DI {c.di}
                       </span>
-                      {c.video && (
-                        <a
-                          href={c.video}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10.5px] font-bold bg-purple-500/15 text-purple-200 border border-purple-500/40 hover:bg-purple-500/25 transition"
-                        >
-                          ▶ Watch Clip
-                        </a>
-                      )}
+                      <SourceBadge
+                        source={c.source}
+                        contextTitle={`Universal Combo · ${c.name}`}
+                        contextExcerpt={c.notes}
+                        compact
+                      />
                     </div>
                   </div>
-                  <p className="text-slate-300 leading-relaxed">{c.notes}</p>
+                  <p className="text-slate-300 leading-relaxed">
+                    <ProseWithMoves text={c.notes} />
+                  </p>
                 </div>
               ))}
             </div>

@@ -3,350 +3,139 @@
   "code": "BU",
   "name": "Burnette",
   "elem": "Fire",
-  "mu": "TBD",
   "wt": 92,
   "fall": 28,
   "ff": 34,
   "run": 18,
-  "phoneCard": {
-    "n": "Out-space her stubby hilt-stronger baton with Clairen tippers; Parry charged D-Special shield wall to steal it.",
-    "k": "Grab or knock her down to erase her N-Special Afterimage; ledgehog her U-Special and Parry Getup/Ledge Special.",
-    "s": "NEVER Crouch Cancel grounded F-Special (eats repeated multihits); track her afterimage because rewinded tippers gain huge stun."
+  "physicsSource": {
+    "category": "dragdown",
+    "label": "Dragdown · Burnette",
+    "url": "https://dragdown.wiki/wiki/RoA2/Burnette"
   },
-  "specials": {
-    "ns": "N-Spec (Afterimage Rewind): Primes next attack to leave a ghost; pressing N-Special again rewinds Burnette to repeat it (spawns temp holo-platform if ground moved). Grabbing or knocking her down dispels the afterimage! ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))",
-    "fs": "F-Spec: Grounded = accelerating chargeable multihit ground wave (do NOT CC). Aerial = short airdash -> strike + energy wave kill move (no stall). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))",
-    "us": "U-Spec: Omnidirectional dash (rewinding extends distance + adds kill sweetspot; fixed AirGrab/AirParry Special-bound rewind); explicitly vulnerable to ledgehogging. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))",
-    "ds": "D-Spec (Scorched Shield): Uncharged = fast JC pull-in burst (\"Shine vibes\"). Charged = stationary reflecting shield wall with battery HP (hitting disables ~1s; Parrying steals it!). Shield moves (F-Tilt, B-Air, charging D-Spec) reflect projectiles. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))"
-  },
-  "stages": [
-    {
-      "id": "af",
-      "score": 7,
-      "ban": false,
-      "cl": "Compact layout rewards edgeguarding her ledgehog-prone U-Special.",
-      "opp": "Platforms allow tricky N-Special afterimage placement."
-    },
-    {
-      "id": "gd",
-      "score": 7,
-      "ban": false,
-      "cl": "Clean spacing floor to out-space her reverse-grip hilt baton.",
-      "opp": "Moderate runway still supports ground F-Special pressure."
-    },
-    {
-      "id": "hd",
-      "score": 8,
-      "ban": false,
-      "cl": "Compact stage rewards edgeguarding U-Special and fastfaller juggles.",
-      "opp": "Tight corners amplify her uncharged D-Special burst scrambles."
-    },
-    {
-      "id": "jv",
-      "score": 7,
-      "ban": false,
-      "cl": "Open bi-plat floor helps Clairen hold true tipper distance.",
-      "opp": "Flat center supports chargeable ground F-Special waves."
-    },
-    {
-      "id": "mr",
-      "score": 5,
-      "ban": false,
-      "cl": "Room to dash-dance around stubby hilt attacks.",
-      "opp": "Wide floor aids her ground F-Special and charged Shield Wall zoning."
-    },
-    {
-      "id": "fc",
-      "score": 5,
-      "ban": false,
-      "cl": "Low plats assist fastfaller U-Tilt/U-Air extensions.",
-      "opp": "Wide floor aids ground F-Special waves and Shield Wall control."
-    },
-    {
-      "id": "hh",
-      "score": 5,
-      "ban": false,
-      "cl": "Extra survival room while learning 1.8.0 kill percents.",
-      "opp": "Wide layout supports ground F-Special and Shield Wall zoning."
-    },
-    {
-      "id": "mp",
-      "score": 8,
-      "ban": false,
-      "cl": "Compact stage strongly rewards edgeguarding her ledgehog-prone U-Special.",
-      "opp": "Close quarters make hilt D-Strong and D-Special Shine burst dangerous."
-    },
-    {
-      "id": "rw",
-      "score": 6,
-      "ban": false,
-      "cl": "Clean ground neutral to maintain plasma sword tipper spacing.",
-      "opp": "Wide floor aids ground F-Special waves."
-    },
-    {
-      "id": "tp",
-      "score": 5,
-      "ban": false,
-      "cl": "High plats let Clairen maneuver over ground F-Special.",
-      "opp": "Wide layout helps Burnette set Shield Walls and recover safely."
-    }
-  ],
-  "neutral": {
-    "plan": "Space the Hilt Out: Reverse-Grip Baton means Burnette's hilt/base hits are stronger than tippers (while tippers add light stun and rewinded tippers gain greatly increased stun). Burnette wants point-blank hilt hits (D-Tilt base pops up, D-Strong base kills, uncharged D-Special Shine burst) backed by ground F-Special. Maintain true tipper range, force defensive afterimage burns, and Parry charged D-Special Shield Wall to steal it. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay)).",
-    "nfz": "Burnette's shield moves (F-Tilt, B-Air, charging D-Special) reflect projectiles, and charged D-Special forms a reflecting wall with battery HP (striking disables ~1s; Parrying steals ownership for 1 HP). Any hit on Burnette dispels Special Pummel rewind timer; Parrying Getup Special cancels her rewind; Ledge Special is easily parried.",
-    "avoidApp": [
-      "Running into uncharged D-Special pull-in (\"Shine vibes\") or leg-intangible F-Strong leap.",
-      "Jumping carelessly over an active N-Special afterimage."
-    ],
-    "avoidDef": [
-      "Crouch Canceling grounded F-Special (eats repeated multihits).",
-      "Ignoring active N-Special afterimage positioning (rewinded tippers gain massive stun)."
-    ],
-    "tools": [
-      "Tipper F-Tilt",
-      "D-Tilt",
-      "Grab",
-      "Parry",
-      "U-Tilt",
-      "U-Air"
-    ],
-    "oos": [
-      {
-        "move": "TBD",
-        "safety": "TBD",
-        "punishes": [
-          "WD OoS"
-        ],
-        "note": "New in – lab laggy D-Attack Power Dunk, F-Strong, and whiffs in Training Mode. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      }
-    ]
-  },
-  "advantage": {
-    "plan": "Fastfaller Combo Food (Weight 92, ~Zetterburn fall speed): Juggle with U-Tilt/U-Air/N-Special and strip her N-Special Afterimage immediately via Grab or knockdown. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
-    "edgeguard": "Refresh and hold ledge cleanly to ledgehog her explicitly ledgehog-vulnerable U-Special (watch for rewind extension + kill sweetspot if an afterimage is live). Ready Parry against dashing Ledge Special and Getup Special. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay)).",
-    "throws": {
-      "uthrow": {
-        "noDi": [
-          {
-            "move": "TBD",
-            "pct": "TBD",
-            "note": "New in Patch 1.8.0 – start with standard Weight ~92 fastfaller U-Throw -> B-Air/U-Air/NS1 routes."
-          }
-        ],
-        "in": [
-          {
-            "move": "TBD",
-            "pct": "TBD",
-            "note": "New in Patch 1.8.0 – start with standard Weight ~92 fastfaller U-Throw -> B-Air/U-Air/NS1 routes."
-          }
-        ],
-        "out": [
-          {
-            "move": "TBD",
-            "pct": "TBD",
-            "note": "New in Patch 1.8.0 – start with standard Weight ~92 fastfaller U-Throw -> B-Air/U-Air/NS1 routes."
-          }
-        ]
-      },
-      "bthrow": {
-        "noDi": [
-          {
-            "move": "TBD",
-            "pct": "TBD",
-            "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
-          }
-        ],
-        "in": [
-          {
-            "move": "TBD",
-            "pct": "TBD",
-            "note": "New in Patch 1.8.0 – start with standard Weight ~92 fastfaller B-Throw/F-Throw DI In -> F-Strong routes."
-          }
-        ],
-        "out": [
-          {
-            "move": "TBD",
-            "pct": "TBD",
-            "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
-          }
-        ]
-      },
-      "fthrow": {
-        "noDi": [
-          {
-            "move": "TBD",
-            "pct": "TBD",
-            "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
-          }
-        ],
-        "in": [
-          {
-            "move": "TBD",
-            "pct": "TBD",
-            "note": "New in Patch 1.8.0 – start with standard Weight ~92 fastfaller B-Throw/F-Throw DI In -> F-Strong routes."
-          }
-        ],
-        "out": [
-          {
-            "move": "TBD",
-            "pct": "TBD",
-            "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
-          }
-        ]
-      },
-      "spummel": {
-        "noDi": [
-          {
-            "move": "TBD",
-            "pct": "TBD",
-            "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
-          }
-        ],
-        "in": [
-          {
-            "move": "TBD",
-            "pct": "TBD",
-            "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
-          }
-        ],
-        "out": [
-          {
-            "move": "TBD",
-            "pct": "TBD",
-            "note": "New in Patch 1.8.0 – lab exact sheet % ranges."
-          }
-        ]
-      }
-    },
-    "routes": [
-      {
-        "title": "Fastfaller Juggle & Afterimage Strip (Wt 92 Baseline)",
-        "seq": [
-          "Grab",
-          "U-Throw",
-          "U-Tilt",
-          "U-Air",
-          "NS1"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "Tipper U-Air",
-              "Tipper F-Strong"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "Tipper B-Air",
-              "NS1"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "Grab",
-              "B-Throw"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "disadvantage": [
-    {
-      "threat": "Grounded F-Special Multihit",
-      "chain": [
-        "F-Spec"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Do NOT CC",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Out / Jump · R: Do NOT CC – Crouch Canceling eats extra multihits; shield, jump, or parry instead. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "N-Special Afterimage & Spec Pummel",
-      "chain": [
-        "N-Spec",
-        "S-Pummel"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Track Ghost",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Track Ghost · R: Hit / Grab to Dispel – Rewinded tippers deal massive stun; grabbing or knocking her down erases Afterimage, and any hit clears Special Pummel. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Throws (D / B / U-Throw)",
-      "chain": [
-        "Grab",
-        "D-Throw",
-        "B-Throw",
-        "U-Throw"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Mix Throw DI",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Mix Throw DI · R: Hit Fast vs. Spec Pummel – All three throws form combo DI mixups (F-Throw sends offstage); never autopilot one throw DI. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Charged D-Special Shield Wall",
-      "chain": [
-        "D-Spec"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Parry to Steal",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Space Around · R: Parry to Steal – Parrying steals ownership (costs 1 HP); striking it disables the wall for ~1s. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Getup Special & Ledge Special",
-      "chain": [
-        "N-Spec",
-        "F-Spec"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Parry",
-          "l": "neutral",
-          "r": "neutral",
-          "rule": "L: Punish Whiff · R: Parry – Both collapse to Parry; parrying Getup Special prevents rewind and opens a full punish. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay))."
-        }
-      ]
-    }
-  ],
   "links": {
-    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Burnette/Counterplay",
+    "dragdownCharacter": "https://dragdown.wiki/wiki/RoA2/Burnette",
     "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
-    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "dragdownClairenStrategy": "https://dragdown.wiki/wiki/RoA2/Clairen/Strategy",
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
     "vods": "https://www.rivals2vods.com/?c1=clairen&c2=burnette"
   },
-  "drills": [
+  "moves": [
     {
-      "name": "Burnette Spacing & Whiff Punish",
-      "type": "Neutral Spacing",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Set dummy to basic approach options.",
-      "goal": "Maintain tipper spacing and confirm D-Tilt or Grab on whiffed attacks."
+      "code": "Jab",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_2"
+    },
+    {
+      "code": "F-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_3"
+    },
+    {
+      "code": "U-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_4"
+    },
+    {
+      "code": "D-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_5"
+    },
+    {
+      "code": "D-Atk",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_6"
+    },
+    {
+      "code": "N-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_10"
+    },
+    {
+      "code": "F-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_11"
+    },
+    {
+      "code": "B-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_12"
+    },
+    {
+      "code": "U-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_13"
+    },
+    {
+      "code": "D-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_14"
+    },
+    {
+      "code": "N-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_15"
+    },
+    {
+      "code": "D-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_16"
+    },
+    {
+      "code": "Grab",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_17"
+    },
+    {
+      "code": "Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_18"
+    },
+    {
+      "code": "S-Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_19"
+    },
+    {
+      "code": "F-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_20"
+    },
+    {
+      "code": "B-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_21"
+    },
+    {
+      "code": "U-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_22"
+    },
+    {
+      "code": "D-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_23"
+    },
+    {
+      "code": "F-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_7"
+    },
+    {
+      "code": "U-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_8"
+    },
+    {
+      "code": "D-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_9"
     }
-  ]
+  ],
+  "diChecks": [],
+  "throws": {},
+  "combos": [],
+  "drills": [],
+  "oos": [],
+  "stageBans": []
 }

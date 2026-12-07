@@ -1,16 +1,34 @@
-import React, { useEffect, useState } from 'react';
-import { useLabStore } from '../store/useLabStore';
-import type { InfoModalTab } from '../types/matchup';
+import React, { useEffect, useMemo, useState } from 'react';
+import { getControllerDiffs, sanitizeControllerState } from '../data/controllerDefaults';
+import { sanitizePersonalCombos, useLabStore } from '../store/useLabStore';
+import type {
+  DiSeverity,
+  InfoModalTab,
+  MoveDisplayMode,
+  PersonalDiCheck,
+  PersonalDiChecksByRival,
+  PersonalStagePref,
+  PersonalStagePrefsByRival,
+  StageId,
+  StickDirection,
+} from '../types/matchup';
+import { CastPhysicsTable } from './CastMatrixAccordion';
 import { DualStickVisualizer } from './DualStickVisualizer';
 import { ModalDialog } from './ModalDialog';
 import { MoveChip } from './MoveChip';
 import { WarmupLabTab } from './WarmupLabTab';
 
 const MODAL_TABS: Array<{ id: InfoModalTab; label: string }> = [
-  { id: 'key', label: 'Icon & DI Key' },
   { id: 'warmup', label: 'Warmup Lab' },
-  { id: 'patch', label: 'Patch 1.8.0' },
+  { id: 'key', label: 'Icon & DI Key' },
+  { id: 'physics', label: 'Cast Physics' },
   { id: 'backup', label: 'Notes Backup' },
+];
+
+const MOVE_MODE_OPTIONS: Array<{ mode: MoveDisplayMode; label: string; title: string }> = [
+  { mode: 'icon', label: 'Icon', title: 'Icons Only' },
+  { mode: 'both', label: 'Icon+T', title: 'Icon + Text' },
+  { mode: 'text', label: 'Text', title: 'Text Only' },
 ];
 
 export function InfoModal() {
@@ -19,33 +37,231 @@ export function InfoModal() {
   const closeInfoModal = useLabStore((s) => s.closeInfoModal);
   const setInfoModalTab = useLabStore((s) => s.setInfoModalTab);
   const notes = useLabStore((s) => s.notes);
+  const stagePrefs = useLabStore((s) => s.stagePrefs);
+  const personalDiChecks = useLabStore((s) => s.personalDiChecks);
+  const personalCombos = useLabStore((s) => s.personalCombos);
+  const controllerSettings = useLabStore((s) => s.controllerSettings);
   const importNotes = useLabStore((s) => s.importNotes);
+  const importStagePrefs = useLabStore((s) => s.importStagePrefs);
+  const importPersonalDiChecks = useLabStore((s) => s.importPersonalDiChecks);
+  const importPersonalCombos = useLabStore((s) => s.importPersonalCombos);
+  const importControllerSettings = useLabStore((s) => s.importControllerSettings);
   const clearAllNotes = useLabStore((s) => s.clearAllNotes);
   const clearConfirmStep = useLabStore((s) => s.clearConfirmStep);
   const setClearConfirmStep = useLabStore((s) => s.setClearConfirmStep);
   const directLinks = useLabStore((s) => s.directLinks);
   const setDirectLinks = useLabStore((s) => s.setDirectLinks);
+  const moveMode = useLabStore((s) => s.moveMode);
+  const setMoveMode = useLabStore((s) => s.setMoveMode);
+  const showHeaderMoveMode = useLabStore((s) => s.showHeaderMoveMode);
+  const setShowHeaderMoveMode = useLabStore((s) => s.setShowHeaderMoveMode);
   const showToast = useLabStore((s) => s.showToast);
 
   const [backupJsonText, setBackupJsonText] = useState('');
 
   useEffect(() => {
     if (infoModalOpen && infoModalTab === 'backup') {
-      setBackupJsonText(JSON.stringify(notes, null, 2));
+      setBackupJsonText(
+        JSON.stringify(
+          { notes, stagePrefs, personalDiChecks, personalCombos, controllerSettings },
+          null,
+          2
+        )
+      );
     }
-  }, [infoModalOpen, infoModalTab, notes]);
+  }, [infoModalOpen, infoModalTab, notes, stagePrefs, personalDiChecks, personalCombos, controllerSettings]);
 
   const noteCount = Object.values(notes).filter((v) => v && v.trim()).length;
+  const stagePrefCount = useMemo(() => {
+    let count = 0;
+    for (const rivalMap of Object.values(stagePrefs)) {
+      if (!rivalMap) continue;
+      count += Object.keys(rivalMap).length;
+    }
+    return count;
+  }, [stagePrefs]);
+  const personalDiCount = useMemo(() => {
+    let count = 0;
+    for (const list of Object.values(personalDiChecks)) {
+      if (Array.isArray(list)) count += list.length;
+    }
+    return count;
+  }, [personalDiChecks]);
+  const personalComboCount = personalCombos.length;
+  const controllerDiffCount = useMemo(
+    () => getControllerDiffs(controllerSettings).length,
+    [controllerSettings]
+  );
+
+  const parseBackupPayload = (parsed: unknown) => {
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw new Error('Invalid format');
+    }
+    const obj = parsed as Record<string, unknown>;
+    const validStageIds = new Set<StageId>([
+      'af',
+      'gd',
+      'hd',
+      'jv',
+      'mr',
+      'fc',
+      'hh',
+      'mp',
+      'rw',
+      'tp',
+    ]);
+
+    const validStageTags = new Set(['pick', 'prefer', 'avoid', 'ban']);
+    const validSeverities = new Set<DiSeverity>(['kill_check', 'combo_escape', 'tech_check']);
+    const validStickDirs = new Set<StickDirection>([
+      'neutral',
+      'out',
+      'in',
+      'up',
+      'down',
+      'up-out',
+      'down-out',
+      'up-in',
+      'down-in',
+    ]);
+
+    // Support both structured { notes, stagePrefs, personalDiChecks, personalCombos, controllerSettings } and legacy flat backups
+    if (
+      'notes' in obj ||
+      'stagePrefs' in obj ||
+      'personalDiChecks' in obj ||
+      'personalCombos' in obj ||
+      'controllerSettings' in obj
+    ) {
+      if (obj.notes && typeof obj.notes === 'object' && !Array.isArray(obj.notes)) {
+        const sanitizedNotes: Record<string, string> = {};
+        for (const [k, v] of Object.entries(obj.notes as Record<string, unknown>)) {
+          if (typeof v === 'string') sanitizedNotes[k] = v;
+        }
+        importNotes(sanitizedNotes);
+      }
+      if (obj.stagePrefs && typeof obj.stagePrefs === 'object' && !Array.isArray(obj.stagePrefs)) {
+        const sanitizedPrefs: PersonalStagePrefsByRival = {};
+        for (const [rivalId, stageMap] of Object.entries(obj.stagePrefs as Record<string, unknown>)) {
+          if (!stageMap || typeof stageMap !== 'object' || Array.isArray(stageMap)) continue;
+          const cleanRival: Partial<Record<StageId, PersonalStagePref>> = {};
+          for (const [stgId, rawPref] of Object.entries(stageMap as Record<string, unknown>)) {
+            if (!validStageIds.has(stgId as StageId)) continue;
+            if (!rawPref || typeof rawPref !== 'object' || Array.isArray(rawPref)) continue;
+            const prefObj = rawPref as Record<string, unknown>;
+            const tag =
+              typeof prefObj.tag === 'string' && validStageTags.has(prefObj.tag)
+                ? (prefObj.tag as PersonalStagePref['tag'])
+                : undefined;
+            const note = typeof prefObj.note === 'string' && prefObj.note ? prefObj.note : undefined;
+            if (tag || note) {
+              cleanRival[stgId as StageId] = {
+                ...(tag ? { tag } : {}),
+                ...(note ? { note } : {}),
+              };
+            }
+          }
+          if (Object.keys(cleanRival).length > 0) {
+            sanitizedPrefs[rivalId] = cleanRival;
+          }
+        }
+        importStagePrefs(sanitizedPrefs);
+      }
+      if (
+        obj.personalDiChecks &&
+        typeof obj.personalDiChecks === 'object' &&
+        !Array.isArray(obj.personalDiChecks)
+      ) {
+        const sanitizedDi: PersonalDiChecksByRival = {};
+        for (const [rivalId, rawList] of Object.entries(
+          obj.personalDiChecks as Record<string, unknown>
+        )) {
+          if (!Array.isArray(rawList)) continue;
+          const cleanList: PersonalDiCheck[] = [];
+          for (const rawItem of rawList) {
+            if (!rawItem || typeof rawItem !== 'object' || Array.isArray(rawItem)) continue;
+            const item = rawItem as Record<string, unknown>;
+            if (typeof item.threat !== 'string' || !item.threat.trim()) continue;
+            const sev: DiSeverity =
+              typeof item.severity === 'string' && validSeverities.has(item.severity as DiSeverity)
+                ? (item.severity as DiSeverity)
+                : 'kill_check';
+            const l: StickDirection =
+              typeof item.l === 'string' && validStickDirs.has(item.l as StickDirection)
+                ? (item.l as StickDirection)
+                : 'neutral';
+            const r: StickDirection =
+              typeof item.r === 'string' && validStickDirs.has(item.r as StickDirection)
+                ? (item.r as StickDirection)
+                : 'neutral';
+            const chain = Array.isArray(item.chain)
+              ? item.chain.filter((c): c is string => typeof c === 'string' && Boolean(c.trim()))
+              : [];
+            const sourceUrl =
+              typeof item.sourceUrl === 'string' && /^https?:\/\/\S+/i.test(item.sourceUrl.trim())
+                ? item.sourceUrl.trim()
+                : undefined;
+            cleanList.push({
+              id:
+                typeof item.id === 'string' && item.id.trim()
+                  ? item.id
+                  : `local-di-${Date.now()}-${cleanList.length}`,
+              threat: item.threat.trim(),
+              severity: sev,
+              chain,
+              pct: typeof item.pct === 'string' && item.pct.trim() ? item.pct.trim() : 'All %',
+              l,
+              r,
+              rule:
+                typeof item.rule === 'string' && item.rule.trim()
+                  ? item.rule.trim()
+                  : `Hold DI ${l}.`,
+              ...(sourceUrl ? { sourceUrl } : {}),
+              createdAt: typeof item.createdAt === 'number' ? item.createdAt : Date.now(),
+            });
+          }
+          if (cleanList.length > 0) {
+            sanitizedDi[rivalId] = cleanList;
+          }
+        }
+        importPersonalDiChecks(sanitizedDi);
+      }
+      if (Array.isArray(obj.personalCombos)) {
+        importPersonalCombos(sanitizePersonalCombos(obj.personalCombos));
+      }
+      if (obj.controllerSettings && typeof obj.controllerSettings === 'object') {
+        importControllerSettings(sanitizeControllerState(obj.controllerSettings));
+      }
+      return;
+    }
+
+    const sanitized: Record<string, string> = {};
+    for (const [k, v] of Object.entries(obj)) {
+      if (typeof v === 'string') sanitized[k] = v;
+    }
+    importNotes(sanitized);
+  };
 
   const handleDownloadJson = () => {
-    const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+    const blob = new Blob(
+      [
+        JSON.stringify(
+          { notes, stagePrefs, personalDiChecks, personalCombos, controllerSettings },
+          null,
+          2
+        ),
+      ],
+      {
+        type: 'application/json',
+      }
+    );
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'clairen_lab_notes_180.json';
+    a.download = 'clairen_lab_backup.json';
     a.click();
     URL.revokeObjectURL(url);
-    showToast('Exported JSON notes file.');
+    showToast('Exported notes, stage plans, combos, DI checks & controller settings.');
   };
 
   const handleCopyJson = async () => {
@@ -59,16 +275,8 @@ export function InfoModal() {
 
   const handleImportJson = () => {
     try {
-      const parsed = JSON.parse(backupJsonText);
-      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-        throw new Error('Invalid format');
-      }
-      const sanitized: Record<string, string> = {};
-      for (const [k, v] of Object.entries(parsed)) {
-        if (typeof v === 'string') sanitized[k] = v;
-      }
-      importNotes(sanitized);
-      showToast('Imported lab notes.');
+      parseBackupPayload(JSON.parse(backupJsonText));
+      showToast('Imported local notes, stage plans, combos, DI checks & controller settings.');
     } catch {
       showToast('Invalid JSON format. Check syntax and try again.', 'error');
     }
@@ -80,16 +288,8 @@ export function InfoModal() {
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(String(reader.result || '{}'));
-        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-          throw new Error('Invalid');
-        }
-        const sanitized: Record<string, string> = {};
-        for (const [k, v] of Object.entries(parsed)) {
-          if (typeof v === 'string') sanitized[k] = v;
-        }
-        importNotes(sanitized);
-        showToast('Loaded JSON notes file.');
+        parseBackupPayload(JSON.parse(String(reader.result || '{}')));
+        showToast('Loaded JSON backup file.');
       } catch {
         showToast('Could not parse selected JSON file.', 'error');
       }
@@ -103,7 +303,7 @@ export function InfoModal() {
       setClearConfirmStep(true);
     } else {
       clearAllNotes();
-      showToast('All local lab notes cleared.');
+      showToast('All local notes, stage plans, combos & DI checks cleared.');
     }
   };
 
@@ -143,11 +343,10 @@ export function InfoModal() {
               key={t.id}
               type="button"
               onClick={() => setInfoModalTab(t.id)}
-              className={`min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition px-2 border ${
-                act
-                  ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/55'
-                  : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-100'
-              }`}
+              className={`min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition px-2 border ${act
+                ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/55'
+                : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-100'
+                }`}
             >
               {t.label}
             </button>
@@ -159,14 +358,64 @@ export function InfoModal() {
       <div className="flex-1 overflow-y-auto thin-scroll p-4 space-y-4">
         {infoModalTab === 'key' && (
           <div className="space-y-4">
+            <div className="bg-slate-950/85 border border-slate-800 rounded-xl p-3 flex flex-wrap items-start justify-between gap-2.5">
+              <div className="min-w-0">
+                <h2 className="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
+                  Move Chip Display
+                </h2>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  Choose how move chips render across the app.
+                </p>
+              </div>
+              <div className="flex flex-col items-end gap-1.5 shrink-0">
+                <div
+                  role="group"
+                  aria-label="Move Display Mode"
+                  className="inline-flex items-center bg-slate-900 border border-slate-800 rounded-xl p-0.5 h-[40px]"
+                >
+                  {MOVE_MODE_OPTIONS.map((m) => {
+                    const active = moveMode === m.mode;
+                    return (
+                      <button
+                        key={m.mode}
+                        type="button"
+                        title={m.title}
+                        aria-pressed={active}
+                        onClick={() => setMoveMode(m.mode)}
+                        className={`min-w-[56px] h-[34px] px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center whitespace-nowrap cursor-pointer ${active
+                          ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/50 shadow-sm'
+                          : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                          }`}
+                      >
+                        {m.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <label className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-300 hover:text-slate-100 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={showHeaderMoveMode}
+                    onChange={(e) => setShowHeaderMoveMode(e.target.checked)}
+                    className="w-3.5 h-3.5 accent-cyan-400 rounded shrink-0 cursor-pointer"
+                  />
+                  <span>show on main page</span>
+                </label>
+              </div>
+            </div>
+
             <div className="space-y-2.5">
               <h2 className="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
                 Move Chip Color Key
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2">
-                  <div className="font-bold text-emerald-300">
-                    Green — Attacks (Ground Bar = Ground, Wing Arc = Air)
+                <div className="bg-slate-950/80 border border-emerald-500/25 rounded-xl p-3 space-y-2.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                    <div className="font-bold text-emerald-300">Green — Attacks</div>
+                    <span className="text-[10.5px] font-mono text-slate-500">
+                      Bar = Ground · Arc = Air
+                    </span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {[
@@ -186,8 +435,11 @@ export function InfoModal() {
                   </div>
                 </div>
 
-                <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2">
-                  <div className="font-bold text-red-300">Red — Specials (Hex Frame)</div>
+                <div className="bg-slate-950/80 border border-red-500/25 rounded-xl p-3 space-y-2.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                    <div className="font-bold text-red-300">Red — Specials</div>
+                    <span className="text-[10.5px] font-mono text-slate-500">Hex</span>
+                  </div>
                   <div className="flex flex-wrap gap-1.5">
                     {['N-Spec', 'F-Spec', 'U-Spec', 'D-Spec', 'NS1', 'NS2'].map((m) => (
                       <MoveChip key={m} code={m} />
@@ -195,9 +447,12 @@ export function InfoModal() {
                   </div>
                 </div>
 
-                <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2">
-                  <div className="font-bold text-purple-300">
-                    Purple — Grab (Hand) &amp; Throws (Dashed Ring)
+                <div className="bg-slate-950/80 border border-purple-500/25 rounded-xl p-3 space-y-2.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                    <div className="font-bold text-purple-300">Purple — Grabs &amp; Throws</div>
+                    <span className="text-[10.5px] font-mono text-slate-500">
+                      Hand = Grab · Dash = Throws
+                    </span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {['Grab', 'F-Throw', 'B-Throw', 'U-Throw', 'D-Throw', 'Pummel', 'S-Pummel'].map(
@@ -208,21 +463,32 @@ export function InfoModal() {
                   </div>
                 </div>
 
-                <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2">
-                  <div className="font-bold text-orange-300">
-                    Orange — Strongs (Diamond) · Cyan — Tipper · Blue — System
+                <div className="bg-slate-950/80 border border-orange-500/25 rounded-xl p-3 space-y-2.5">
+                  <div className="flex items-start justify-between gap-1.5 text-[11px] sm:text-xs">
+                    <div className="text-left leading-tight">
+                      <div className="font-bold text-orange-300 whitespace-nowrap">
+                        Orange — Strongs
+                      </div>
+                      <span className="text-[10.5px] font-mono text-slate-500">Diamond</span>
+                    </div>
+                    <div className="font-bold text-blue-400 text-center leading-tight whitespace-nowrap">
+                      Blue — System
+                    </div>
+                    <div className="font-bold text-cyan-200 text-right leading-tight whitespace-nowrap">
+                      Cyan — Tipper
+                    </div>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {[
                       'F-Strong',
                       'U-Strong',
                       'D-Strong',
-                      'Tipper',
                       'Shield',
                       'Parry',
                       'Floorhug',
                       'Tech',
                       'WD OoS',
+                      'Tipper',
                     ].map((m) => (
                       <MoveChip key={m} code={m} />
                     ))}
@@ -247,34 +513,6 @@ export function InfoModal() {
 
             <div className="space-y-2">
               <h2 className="text-xs font-extrabold uppercase tracking-wider text-sky-300">
-                Clairen Out-of-Shield (OoS) Frame Thresholds
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs">
-                <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex justify-between">
-                  <span className="text-slate-300">WD OoS (Total Startup)</span>
-                  <span className="text-cyan-300 font-bold">12f</span>
-                </div>
-                <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex justify-between">
-                  <span className="text-slate-300">Shield Grab</span>
-                  <span className="text-purple-300 font-bold">f8</span>
-                </div>
-                <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex justify-between">
-                  <span className="text-slate-300">WD D-Strong Punish</span>
-                  <span className="text-orange-300 font-bold">-20</span>
-                </div>
-                <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex justify-between">
-                  <span className="text-slate-300">WD Grab / WD U-Tilt</span>
-                  <span className="text-emerald-300 font-bold">-21</span>
-                </div>
-                <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex justify-between sm:col-span-2">
-                  <span className="text-slate-300">WD F-Strong Punish</span>
-                  <span className="text-orange-300 font-bold">-24</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <h2 className="text-xs font-extrabold uppercase tracking-wider text-sky-300">
                 Link Handling Preference
               </h2>
               <label className="bg-slate-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3 cursor-pointer select-none">
@@ -283,7 +521,7 @@ export function InfoModal() {
                     Always open links directly in new tab
                   </div>
                   <div className="text-[11px] text-slate-400 leading-relaxed mt-0.5">
-                    By default, tapping citation chips opens a non-disruptive Sources drawer so
+                    By default, tapping source badges opens a non-disruptive Sources preview so
                     tournament taps never kick you off the matchup page.
                   </div>
                 </div>
@@ -295,7 +533,7 @@ export function InfoModal() {
                     showToast(
                       e.target.checked
                         ? 'Direct links enabled — taps open immediately in a new tab.'
-                        : 'Sources drawer enabled for citation chips.'
+                        : 'Sources preview enabled for source badges.'
                     );
                   }}
                   className="w-4 h-4 accent-sky-400 rounded shrink-0 cursor-pointer"
@@ -307,7 +545,7 @@ export function InfoModal() {
               <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
                 Keyboard Shortcuts
               </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono text-xs">
                 <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between">
                   <span className="text-slate-400">Search</span>
                   <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-bold">/</kbd>
@@ -315,12 +553,16 @@ export function InfoModal() {
                 <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between">
                   <span className="text-slate-400">Tabs</span>
                   <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-bold">
-                    1 / 2 / 3
+                    1/2/3
                   </kbd>
                 </div>
                 <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between">
                   <span className="text-slate-400">Notes</span>
                   <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-bold">n</kbd>
+                </div>
+                <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between">
+                  <span className="text-slate-400">Controls</span>
+                  <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-bold">c</kbd>
                 </div>
                 <div className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between">
                   <span className="text-slate-400">Close</span>
@@ -335,80 +577,28 @@ export function InfoModal() {
 
         {infoModalTab === 'warmup' && <WarmupLabTab />}
 
-        {infoModalTab === 'patch' && (
-          <div className="space-y-3.5 text-sm text-slate-200">
-            <div className="bg-slate-950/80 border border-cyan-500/35 rounded-xl p-3.5 space-y-1.5">
-              <div className="font-mono text-xs font-bold uppercase text-cyan-300">
-                Patch 1.8.0 — Season 2 Blastzones &amp; Burnette
-              </div>
-              <p className="leading-relaxed">
-                8 tournament stages received horizontal side blastzone shrinks (all except
-                Hyperborean Harbor &amp; Tempest Peak), making Clairen tipper F-Strong and B-Air
-                kills significantly deadlier near corners while increasing survival DI importance
-                against heavy hitters.
-              </p>
-              <p className="leading-relaxed text-slate-300">
-                <strong>Burnette</strong> joins the Fire roster (Wt 92, Fall 28, FF 34, Run 18) with
-                matchup assessment marked <span className="font-mono text-amber-300">TBD</span>{' '}
-                while meta develops.
-              </p>
-            </div>
-
-            <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
-              <div className="font-mono text-xs font-bold uppercase text-sky-300">
-                Patch 1.7.5 — Asymmetric Shield Pushback
-              </div>
-              <p className="leading-relaxed text-slate-300">
-                Shield pushback scales asymmetrically based on spacing and attacker momentum. Spaced
-                tippers are safer than ever, while poorly spaced close strongs/specials remain fully
-                vulnerable to Clairen’s 12f WD OoS punishes.
-              </p>
-            </div>
-
-            <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
-              <div className="font-mono text-xs font-bold uppercase text-emerald-300">
-                Patch 1.7.3 — Weight Knockback Formula
-              </div>
-              <p className="leading-relaxed text-slate-300">
-                Knockback scaling uses{' '}
-                <code className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 font-mono text-cyan-300">
-                  255 / (Wt + 150)
-                </code>
-                . Lighter fast-fallers like Olympia (Wt 78 → 1.118) explode early off tipper
-                confirms, whereas Loxodont (Wt 110 → 0.981) demands edgeguard conversion.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2 pt-1">
-              <a
-                href="https://dragdown.wiki/wiki/RoA2/Clairen"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[44px] px-4 rounded-xl bg-cyan-500/15 border border-cyan-500/45 text-cyan-200 font-semibold text-xs flex items-center gap-2 hover:bg-cyan-500/25 transition"
-              >
-                Open Dragdown Wiki (Clairen)
-              </a>
-              <a
-                href="https://rivals2vods.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[44px] px-4 rounded-xl bg-slate-800 border border-slate-700 text-slate-100 font-semibold text-xs flex items-center gap-2 hover:bg-slate-700 transition"
-              >
-                Open Rivals2VODs
-              </a>
-            </div>
-          </div>
-        )}
+        {infoModalTab === 'physics' && <CastPhysicsTable onSelectRival={closeInfoModal} />}
 
         {infoModalTab === 'backup' && (
           <div className="space-y-4">
             <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div className="font-bold text-sm text-slate-100">Local Lab Notes Backup</div>
+                <div className="font-bold text-sm text-slate-100">
+                  Local Notes, Stage Plans, Combos, DI &amp; Controller Backup
+                </div>
                 <div className="text-xs text-slate-400">
-                  Stored notes across{' '}
-                  <span className="font-mono text-cyan-300 tabular-nums">{noteCount}</span>{' '}
-                  matchup(s).
+                  <span className="font-mono text-cyan-300 tabular-nums">{noteCount}</span> note(s)
+                  {' · '}
+                  <span className="font-mono text-emerald-300 tabular-nums">{stagePrefCount}</span>{' '}
+                  stage plan(s) ·{' '}
+                  <span className="font-mono text-sky-300 tabular-nums">{personalComboCount}</span>{' '}
+                  local combo(s) ·{' '}
+                  <span className="font-mono text-rose-300 tabular-nums">{personalDiCount}</span>{' '}
+                  local DI ·{' '}
+                  <span className="font-mono text-amber-300 tabular-nums">
+                    {controllerDiffCount}
+                  </span>{' '}
+                  controller change(s).
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -466,11 +656,10 @@ export function InfoModal() {
                 <button
                   type="button"
                   onClick={handleClearNotes}
-                  className={`min-h-[44px] px-4 rounded-xl text-xs font-bold border transition ${
-                    clearConfirmStep
-                      ? 'bg-rose-600 text-white border-rose-400'
-                      : 'bg-rose-500/15 text-rose-300 border-rose-500/40 hover:bg-rose-500/25'
-                  }`}
+                  className={`min-h-[44px] px-4 rounded-xl text-xs font-bold border transition ${clearConfirmStep
+                    ? 'bg-rose-600 text-white border-rose-400'
+                    : 'bg-rose-500/15 text-rose-300 border-rose-500/40 hover:bg-rose-500/25'
+                    }`}
                 >
                   {clearConfirmStep ? 'Tap Again to Confirm Clear' : 'Clear All Notes'}
                 </button>

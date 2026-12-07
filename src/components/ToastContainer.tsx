@@ -7,7 +7,7 @@ export function ToastContainer() {
     <div
       id="toastContainer"
       aria-live="polite"
-      className="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none max-w-[90vw]"
+      className="fixed bottom-20 lg:bottom-5 right-4 lg:right-5 z-[100] flex flex-col gap-2 pointer-events-none max-w-[90vw]"
     >
       {toasts.map((toast) => {
         const toneCls =

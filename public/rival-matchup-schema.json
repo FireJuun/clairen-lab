@@ -1,375 +1,264 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "RivalMatchupDossier",
-  "description": "Standardized data contract for a Rivals of Aether II matchup dossier against Clairen (Patch 1.8.0).",
+  "description": "Strict sourced-only data contract for a Rivals of Aether II matchup dossier against Clairen. Every tactical entry MUST carry a direct SourceRef with an HTTPS URL.",
   "type": "object",
+  "additionalProperties": false,
   "required": [
     "id",
     "code",
     "name",
     "elem",
-    "mu",
     "wt",
     "fall",
     "ff",
     "run",
-    "phoneCard",
-    "specials",
-    "stages",
-    "neutral",
-    "advantage",
-    "disadvantage"
+    "physicsSource",
+    "links",
+    "moves",
+    "diChecks",
+    "throws",
+    "combos",
+    "drills",
+    "oos",
+    "stageBans"
   ],
+  "$defs": {
+    "SourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "label", "url"],
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "dragdown",
+            "discord",
+            "top_player",
+            "vod_review",
+            "sheet",
+            "community_approved"
+          ]
+        },
+        "label": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https://" },
+        "author": { "type": "string" },
+        "authorRank": { "type": "string" },
+        "patch": { "type": "string" },
+        "verifiedAt": { "type": "string" }
+      }
+    },
+    "StickDirection": {
+      "type": "string",
+      "enum": [
+        "neutral",
+        "out",
+        "in",
+        "up",
+        "down",
+        "up-out",
+        "down-out",
+        "up-in",
+        "down-in"
+      ]
+    },
+    "ThrowFollowup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["move", "pct"],
+      "properties": {
+        "move": { "type": "string", "minLength": 1 },
+        "pct": { "type": "string", "minLength": 1 },
+        "note": { "type": "string" }
+      }
+    },
+    "ThrowDiMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "noDi": { "type": "array", "items": { "$ref": "#/$defs/ThrowFollowup" } },
+        "in": { "type": "array", "items": { "$ref": "#/$defs/ThrowFollowup" } },
+        "out": { "type": "array", "items": { "$ref": "#/$defs/ThrowFollowup" } }
+      }
+    }
+  },
   "properties": {
-    "id": {
-      "type": "string"
-    },
-    "code": {
-      "type": "string",
-      "pattern": "^[A-Z]{2}$"
-    },
-    "name": {
-      "type": "string"
-    },
-    "elem": {
-      "type": "string",
-      "enum": [
-        "Air",
-        "Fire",
-        "Water",
-        "Earth"
-      ]
-    },
-    "mu": {
-      "type": "string",
-      "enum": [
-        "+2",
-        "+1",
-        "0",
-        "-1",
-        "-2",
-        "TBD"
-      ]
-    },
-    "wt": {
-      "type": "number"
-    },
-    "fall": {
-      "type": "number"
-    },
-    "ff": {
-      "type": "number"
-    },
-    "run": {
-      "type": "number"
-    },
+    "id": { "type": "string", "minLength": 1 },
+    "code": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "name": { "type": "string", "minLength": 1 },
+    "elem": { "type": "string", "enum": ["Air", "Fire", "Water", "Earth"] },
+    "wt": { "type": "number", "exclusiveMinimum": 0 },
+    "fall": { "type": "number", "exclusiveMinimum": 0 },
+    "ff": { "type": "number", "exclusiveMinimum": 0 },
+    "run": { "type": "number", "exclusiveMinimum": 0 },
     "bigPhysics": {
       "type": "object",
+      "additionalProperties": false,
+      "required": ["wt", "fall", "ff", "run"],
       "properties": {
-        "wt": {
-          "type": "number"
-        },
-        "fall": {
-          "type": "number"
-        },
-        "ff": {
-          "type": "number"
-        },
-        "run": {
-          "type": "number"
-        }
+        "wt": { "type": "number", "exclusiveMinimum": 0 },
+        "fall": { "type": "number", "exclusiveMinimum": 0 },
+        "ff": { "type": "number", "exclusiveMinimum": 0 },
+        "run": { "type": "number", "exclusiveMinimum": 0 }
       }
     },
-    "phoneCard": {
-      "type": "object",
-      "required": [
-        "n",
-        "k",
-        "s"
-      ],
-      "properties": {
-        "n": {
-          "type": "string"
-        },
-        "k": {
-          "type": "string"
-        },
-        "s": {
-          "type": "string"
-        }
-      }
-    },
-    "specials": {
-      "type": "object",
-      "required": [
-        "ns",
-        "fs",
-        "us",
-        "ds"
-      ],
-      "properties": {
-        "ns": {
-          "type": "string"
-        },
-        "fs": {
-          "type": "string"
-        },
-        "us": {
-          "type": "string"
-        },
-        "ds": {
-          "type": "string"
-        }
-      }
-    },
-    "stages": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "id",
-          "score",
-          "ban",
-          "cl",
-          "opp"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "enum": [
-              "af",
-              "gd",
-              "hd",
-              "jv",
-              "mr",
-              "fc",
-              "hh",
-              "mp",
-              "rw",
-              "tp"
-            ]
-          },
-          "score": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "minimum": 1,
-            "maximum": 10
-          },
-          "ban": {
-            "type": "boolean"
-          },
-          "cl": {
-            "type": "string"
-          },
-          "opp": {
-            "type": "string"
-          }
-        }
-      }
-    },
-    "neutral": {
-      "type": "object",
-      "required": [
-        "plan",
-        "nfz",
-        "avoidApp",
-        "avoidDef",
-        "tools",
-        "oos"
-      ],
-      "properties": {
-        "plan": {
-          "type": "string"
-        },
-        "nfz": {
-          "type": "string"
-        },
-        "avoidApp": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "avoidDef": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "tools": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "oos": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "move",
-              "safety",
-              "punishes",
-              "note"
-            ],
-            "properties": {
-              "move": {
-                "type": "string"
-              },
-              "safety": {
-                "type": "string"
-              },
-              "punishes": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "note": {
-                "type": "string"
-              }
-            }
-          }
-        }
-      }
-    },
-    "advantage": {
-      "type": "object",
-      "required": [
-        "plan",
-        "edgeguard",
-        "throws",
-        "routes"
-      ],
-      "properties": {
-        "plan": {
-          "type": "string"
-        },
-        "edgeguard": {
-          "type": "string"
-        },
-        "throws": {
-          "type": "object"
-        },
-        "routes": {
-          "type": "array"
-        }
-      }
-    },
-    "disadvantage": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "threat",
-          "chain",
-          "windows"
-        ],
-        "properties": {
-          "threat": {
-            "type": "string"
-          },
-          "chain": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "windows": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": [
-                "pct",
-                "l",
-                "r",
-                "rule"
-              ],
-              "properties": {
-                "pct": {
-                  "type": "string"
-                },
-                "l": {
-                  "type": "string"
-                },
-                "r": {
-                  "type": "string"
-                },
-                "rule": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
+    "physicsSource": { "$ref": "#/$defs/SourceRef" },
     "links": {
       "type": "object",
-      "description": "Public verified source links for this matchup",
+      "additionalProperties": false,
+      "required": [
+        "dragdownCharacter",
+        "dragdownClairen",
+        "dragdownClairenStrategy",
+        "throwRoutesSheet",
+        "shieldExplodeSheet",
+        "vods"
+      ],
       "properties": {
-        "dragdownCounterplay": {
-          "type": "string"
-        },
-        "dragdownClairen": {
-          "type": "string"
-        },
-        "dragdownClairenFrameData": {
-          "type": "string"
-        },
-        "throwRoutesSheet": {
-          "type": "string"
-        },
-        "shieldExplodeSheet": {
-          "type": "string"
-        },
-        "vods": {
-          "type": "string"
+        "dragdownCharacter": { "type": "string", "pattern": "^https://" },
+        "dragdownCounterplay": { "type": "string", "pattern": "^https://" },
+        "dragdownClairen": { "type": "string", "pattern": "^https://" },
+        "dragdownClairenStrategy": { "type": "string", "pattern": "^https://" },
+        "throwRoutesSheet": { "type": "string", "pattern": "^https://" },
+        "shieldExplodeSheet": { "type": "string", "pattern": "^https://" },
+        "vods": { "type": "string", "pattern": "^https://" }
+      }
+    },
+    "moves": {
+      "type": "array",
+      "description": "Direct verified Dragdown Wiki hitbox anchor URLs grouped into Green (attacks), Red (specials), Purple (grabs), and Orange (strongs).",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "section", "hitboxUrl"],
+        "properties": {
+          "code": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "section": {
+            "type": "string",
+            "enum": ["attacks", "specials", "grabs", "strongs"]
+          },
+          "hitboxUrl": {
+            "type": "string",
+            "pattern": "^https://dragdown\\.wiki/wiki/RoA2/.+#tabber-Hitboxes"
+          },
+          "bigHitboxUrl": {
+            "type": "string",
+            "pattern": "^https://dragdown\\.wiki/wiki/RoA2/.+#tabber-Hitboxes"
+          }
+        }
+      }
+    },
+    "diChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "threat", "severity", "chain", "windows", "source"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "threat": { "type": "string", "minLength": 1 },
+          "severity": { "type": "string", "enum": ["kill_check", "combo_escape", "tech_check"] },
+          "chain": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "windows": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["pct", "l", "r", "rule"],
+              "properties": {
+                "pct": { "type": "string", "minLength": 1 },
+                "l": { "$ref": "#/$defs/StickDirection" },
+                "r": { "$ref": "#/$defs/StickDirection" },
+                "rule": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "source": { "$ref": "#/$defs/SourceRef" }
+        }
+      }
+    },
+    "throws": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": { "$ref": "#/$defs/SourceRef" },
+        "uthrow": { "$ref": "#/$defs/ThrowDiMap" },
+        "bthrow": { "$ref": "#/$defs/ThrowDiMap" },
+        "fthrow": { "$ref": "#/$defs/ThrowDiMap" },
+        "spummel": { "$ref": "#/$defs/ThrowDiMap" }
+      }
+    },
+    "combos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "seq", "source"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "seq": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "isKillConfirm": { "type": "boolean" },
+          "startPct": { "type": "string" },
+          "di": { "type": "string" },
+          "difficulty": { "type": "string" },
+          "notes": { "type": "string" },
+          "source": { "$ref": "#/$defs/SourceRef" }
         }
       }
     },
     "drills": {
       "type": "array",
-      "description": "Character-specific execution drills and practice exercises",
       "items": {
         "type": "object",
-        "required": [
-          "name",
-          "type",
-          "difficulty"
-        ],
+        "additionalProperties": false,
+        "required": ["id", "name", "type", "difficulty", "source"],
         "properties": {
-          "name": {
-            "type": "string"
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "minLength": 1 },
+          "difficulty": { "type": "string", "minLength": 1 },
+          "estTimeMin": { "type": "number" },
+          "startPct": { "type": "string" },
+          "di": { "type": "string" },
+          "setup": { "type": "string" },
+          "goal": { "type": "string" },
+          "notes": { "type": "string" },
+          "source": { "$ref": "#/$defs/SourceRef" }
+        }
+      }
+    },
+    "oos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["move", "safety", "punishes", "source"],
+        "properties": {
+          "move": { "type": "string", "minLength": 1 },
+          "safety": { "type": "string", "minLength": 1 },
+          "punishes": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "note": { "type": "string" },
+          "source": { "$ref": "#/$defs/SourceRef" }
+        }
+      }
+    },
+    "stageBans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "reason", "source"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": ["af", "gd", "hd", "jv", "mr", "fc", "hh", "mp", "rw", "tp"]
           },
-          "type": {
-            "type": "string"
-          },
-          "difficulty": {
-            "type": "string"
-          },
-          "estTimeMin": {
-            "type": "number"
-          },
-          "startPct": {
-            "type": "string"
-          },
-          "di": {
-            "type": "string"
-          },
-          "setup": {
-            "type": "string"
-          },
-          "goal": {
-            "type": "string"
-          },
-          "notes": {
-            "type": "string"
-          },
-          "video": {
-            "type": "string"
-          }
+          "reason": { "type": "string", "minLength": 1 },
+          "source": { "$ref": "#/$defs/SourceRef" }
         }
       }
     }

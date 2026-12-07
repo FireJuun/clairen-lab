@@ -3,430 +3,327 @@
   "code": "KR",
   "name": "Kragg",
   "elem": "Earth",
-  "mu": "+1",
   "wt": 108,
   "fall": 28.8,
   "ff": 37.2,
   "run": 16.3,
-  "phoneCard": {
-    "n": "Crowd his slow midrange (16.3) to deny Rock pulls; NFZ deletes Rock, Shards, Ledge Special, AND Pillar! MUST BAN Hyperborean Harbor.",
-    "k": "Juggle his #2 fall/gravity (28.8 / ) relentlessly, then break Pillar while he stands on it (instant freefall death!).",
-    "s": "Never static-shield full-hops (eats Kargo Command Grab); DI Out combo chains and snap Up & In vs. F-Air/F-Strong/Jab 3."
+  "physicsSource": {
+    "category": "dragdown",
+    "label": "Dragdown · Kragg",
+    "url": "https://dragdown.wiki/wiki/RoA2/Kragg"
   },
-  "specials": {
-    "ns": "N-Spec (Rock / Kargo): Ground pulls Rock; air without rock = Kargo Command Grab (N-Spec can grab grabbable articles; Rock thrown by other chars deals proper KB). NFZ deletes Rock on release & Shards. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))",
-    "fs": "F-Spec (Defense Ball): Parry or stuff cleanly; F-Special jump-cancel offstage sacrifices Pillar–swat his linear climb with B-Air/D-Air/N-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))",
-    "us": "U-Spec (Pillar): Breaking Pillar while Kragg stands on it drops him into instant helpless freefall! NFZ deletes Pillar too. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))",
-    "ds": "D-Spec & Patches –NFZ deletes Ledge Special Earthquake. Standing grab buffed (). D-Air grounded KB increased 6+0.5 -> 6+0.6 (bounces higher–worse at confirming into Strongs, still leads into aerials at high %). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))"
-  },
-  "stages": [
-    {
-      "id": "af",
-      "score": 9,
-      "ban": false,
-      "cl": "Compact layout crowds Kragg's 16.3 run speed and denies free Rock pulls.",
-      "opp": "Platforms still let Kragg set up U-Air strings if you miss DI Out."
-    },
-    {
-      "id": "gd",
-      "score": 9,
-      "ban": false,
-      "cl": "Clean neutral spacing denies Rock pulls and accelerates Pillar edgeguards.",
-      "opp": "Top platform helps Kragg occasionally mix landings."
-    },
-    {
-      "id": "hd",
-      "score": 8,
-      "ban": false,
-      "cl": "Compact tri-plat maximizes relentless #2 fall/gravity juggles.",
-      "opp": "Tight corners amplify Jab 3 and F-Strong kills on bad DI."
-    },
-    {
-      "id": "jv",
-      "score": 7,
-      "ban": false,
-      "cl": "Open floor makes crowding midrange and stuffing Defense Ball straightforward.",
-      "opp": "Flat ground gives clean Rock Toss angles if you give up space."
-    },
-    {
-      "id": "mr",
-      "score": 8,
-      "ban": false,
-      "cl": "Strong Clairen pick–clean ground lane punishes slow 16.3 midrange.",
-      "opp": "Long floor only helps Kragg if you let him pull Rock uncontested."
-    },
-    {
-      "id": "fc",
-      "score": 4,
-      "ban": true,
-      "cl": "Only playable if NFZ keeps Rocks and Shards permanently offline.",
-      "opp": "Avoid: Fire Capital favors Kragg low-plat combo extensions and Rock setups."
-    },
-    {
-      "id": "hh",
-      "score": 2,
-      "ban": true,
-      "cl": "Worst stage in the matchup.",
-      "opp": "MUST BAN Hyperborean Harbor: wide unchanged side BZ + geometry heavily favor Kragg."
-    },
-    {
-      "id": "mp",
-      "score": 7,
-      "ban": false,
-      "cl": "Tight layout crowds Rock pulls and leads straight into Pillar breaks.",
-      "opp": "Early horizontal kills from F-Air, F-Strong, and Jab 3."
-    },
-    {
-      "id": "rw",
-      "score": 6,
-      "ban": false,
-      "cl": "Open floor keeps Defense Ball and Rock pulls easy to read.",
-      "opp": "High ceiling delays vertical kills on Wt 108."
-    },
-    {
-      "id": "tp",
-      "score": 6,
-      "ban": false,
-      "cl": "High platforms help navigate around D-Special spikes.",
-      "opp": "Wide unchanged side BZ extends Wt 108 horizontal survival."
-    }
-  ],
-  "neutral": {
-    "plan": "Stay inside midrange (16.3 run) to punish Rock pulls; drop NFZ or Parry Rock/Shards. Jab is unsafe on shield (watch Jab 1/2 tilt-cancels & Jab 3 KD 19–24%); parry or stuff F-Special Defense Ball cleanly. Respect buffed standing grab. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay)).",
-    "nfz": "Top-tier NFZ matchup: NFZ deletes Rock (on release), Rock Shards, Ledge Special Earthquake, AND Pillar!",
-    "avoidApp": [
-      "Jumping into D-Special, U-Tilt, or F-Air.",
-      "Whiffing inside Dash Attack (cancels into Jab/Tilts on hit or near Rock)."
-    ],
-    "avoidDef": [
-      "Static shielding full-hops (eats Kargo Command Grab / tomahawk Grab).",
-      "Failing to snap Up & In survival DI against high-% F-Air, F-Strong, or Jab 3."
-    ],
-    "tools": [
-      "D-Spec",
-      "Parry",
-      "Tipper F-Tilt",
-      "U-Tilt",
-      "Grab",
-      "WD OoS"
-    ],
-    "oos": [
-      {
-        "move": "D-Atk",
-        "safety": "-27 to -20",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "All 4 (F-Strong only on first 2f; careful if Rock is near for Jab/Tilt cancel). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "F-Strong",
-        "safety": "-24 to -20",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "U-Strong",
-        "safety": "-27 to -19",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "All 4 (early -22 to -19, late -27 to -26). ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      },
-      {
-        "move": "D-Strong",
-        "safety": "-29 to -25",
-        "punishes": [
-          "WD Grab",
-          "WD U-Tilt",
-          "WD D-Strong",
-          "WD F-Strong"
-        ],
-        "note": "Full punish. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      }
-    ]
-  },
-  "advantage": {
-    "plan": "Heavy Combo Food (Wt 108 / Fall 28.8 [#2] / Grav [#2]): Chain U-Tilt/U-Air/F-Air/N-Special relentlessly into offstage gimps. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
-    "edgeguard": "Intercept before Pillar or break Pillar beneath him while he stands on it for an instant freefall stock; if he burns F-Special Cancel (sacrificing Pillar), swat his linear climb with B-Air/D-Air/N-Air. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay)).",
-    "throws": {
-      "uthrow": {
-        "noDi": [
-          {
-            "move": "U-Tilt",
-            "pct": "20–44%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Strong",
-            "pct": "20–60%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "B-Air",
-            "pct": "40–135%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Air",
-            "pct": "45–140%",
-            "note": "Tipper % window"
-          }
-        ],
-        "in": [
-          {
-            "move": "U-Tilt",
-            "pct": "5–35%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Strong",
-            "pct": "25–60%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "B-Air",
-            "pct": "20–135%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Air",
-            "pct": "50–140%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "D-Air",
-            "pct": "55–95%",
-            "note": "Tipper % window"
-          }
-        ],
-        "out": [
-          {
-            "move": "NS1",
-            "pct": "5–39%",
-            "note": "Dash NS1 (U-Throw DI Out 0–94%)"
-          },
-          {
-            "move": "F-Air",
-            "pct": "0–75%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "NS1",
-            "pct": "17–21%",
-            "note": "sh NS1 down"
-          },
-          {
-            "move": "NS1",
-            "pct": "17–94%",
-            "note": "sh NS1 neutral"
-          },
-          {
-            "move": "Tipper D-Atk",
-            "pct": "40–45%",
-            "note": "Tipper DA"
-          },
-          {
-            "move": "F-Strong",
-            "pct": "30–45%",
-            "note": "Dash -> F-Strong"
-          }
-        ]
-      },
-      "bthrow": {
-        "noDi": [
-          {
-            "move": "NS1",
-            "pct": "35–60%",
-            "note": "Tipper % window"
-          }
-        ],
-        "in": [],
-        "out": []
-      },
-      "fthrow": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      },
-      "spummel": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      }
-    },
-    "routes": [
-      {
-        "title": "Heavy Fastfaller Pillar (Wt 108 / Fall 28.8)",
-        "seq": [
-          "Grab",
-          "U-Throw",
-          "U-Tilt",
-          "U-Air",
-          "Tipper B-Air"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "Tipper U-Air",
-              "Tipper D-Air"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "NS1",
-              "F-Air"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "Grab",
-              "U-Throw"
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Pillar Break & Linear Climb Swat",
-        "seq": [
-          "F-Air",
-          "B-Air",
-          "D-Air"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "Tipper D-Air"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "Tipper B-Air",
-              "N-Air"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "Grab",
-              "U-Throw"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "disadvantage": [
-    {
-      "threat": "U-Tilt / U-Air / Grounded D-Air Chains",
-      "chain": [
-        "U-Tilt",
-        "U-Air",
-        "D-Air"
-      ],
-      "windows": [
-        {
-          "pct": "All % · DI Out",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: DI Out · R: Mix Plat Techs – DI Out stops heavy strings; D-Air bounces higher (fewer Strong confirms, watch aerial follow-ups). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Kargo Command Grab (Air N-Spec)",
-      "chain": [
-        "N-Spec",
-        "D-Throw"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Ready Tech",
-          "l": "out",
-          "r": "down",
-          "rule": "L: Mix DI · R: Ready Ground/Rock Tech – Do not static-shield full-hops; stay ready for downward throw tech mixes. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Rock Toss & Rock Shards",
-      "chain": [
-        "N-Spec",
-        "F-Tilt"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Parry / NFZ",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Out on Hit · R: Parry / NFZ – Parry or NFZ-delete both; stationary Rock acts as a techable wall. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "High-% F-Air / F-Strong / Jab 3",
-      "chain": [
-        "Jab",
-        "F-Air",
-        "F-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "High % · Up & In",
-          "l": "up-in",
-          "r": "neutral",
-          "rule": "L: Up & In · R: Neutral – Even Jab 3 kills on bad DI; snap survival DI on every horizontal heavy hit. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Offstage Pillar & Shards",
-      "chain": [
-        "U-Spec",
-        "N-Spec"
-      ],
-      "windows": [
-        {
-          "pct": "Offstage · Wall Tech",
-          "l": "in",
-          "r": "in",
-          "rule": "L: Vary F-Spec/U-Spec · R: Wall Tech – Mix Shortened U-Special vs. Pillar traps and wall-tech Shards. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay))."
-        }
-      ]
-    }
-  ],
   "links": {
-    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay",
+    "dragdownCharacter": "https://dragdown.wiki/wiki/RoA2/Kragg",
     "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
-    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "dragdownClairenStrategy": "https://dragdown.wiki/wiki/RoA2/Clairen/Strategy",
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
-    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=kragg"
+    "vods": "https://www.rivals2vods.com/?c1=clairen&c2=kragg",
+    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Kragg/Counterplay"
   },
-  "drills": [
+  "moves": [
     {
-      "name": "Kragg Spacing & Whiff Punish",
-      "type": "Neutral Spacing",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Set dummy to basic approach options.",
-      "goal": "Maintain tipper spacing and confirm D-Tilt or Grab on whiffed attacks."
+      "code": "Jab",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes"
+    },
+    {
+      "code": "F-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_2"
+    },
+    {
+      "code": "U-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_3"
+    },
+    {
+      "code": "D-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_4"
+    },
+    {
+      "code": "D-Atk",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_5"
+    },
+    {
+      "code": "N-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_9"
+    },
+    {
+      "code": "F-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_10"
+    },
+    {
+      "code": "B-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_11"
+    },
+    {
+      "code": "U-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_12"
+    },
+    {
+      "code": "D-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_13"
+    },
+    {
+      "code": "N-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_14",
+      "label": "Rock Pull"
+    },
+    {
+      "code": "F-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_15",
+      "label": "Defense Ball"
+    },
+    {
+      "code": "U-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_16",
+      "label": "Rock Pillar"
+    },
+    {
+      "code": "D-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_17",
+      "label": "Seismic Stomp"
+    },
+    {
+      "code": "Grab",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_18"
+    },
+    {
+      "code": "Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_19"
+    },
+    {
+      "code": "S-Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_20"
+    },
+    {
+      "code": "F-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_21"
+    },
+    {
+      "code": "B-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_22"
+    },
+    {
+      "code": "U-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_23"
+    },
+    {
+      "code": "D-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_24"
+    },
+    {
+      "code": "F-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_6"
+    },
+    {
+      "code": "U-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_7"
+    },
+    {
+      "code": "D-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Kragg#tabber-Hitboxes_8"
+    }
+  ],
+  "diChecks": [],
+  "throws": {
+    "source": {
+      "category": "sheet",
+      "label": "Throw Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing"
+    },
+    "uthrow": {
+      "noDi": [
+        {
+          "move": "U-Tilt",
+          "pct": "20–44%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Strong",
+          "pct": "20–60%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "B-Air",
+          "pct": "40–135%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Air",
+          "pct": "45–140%",
+          "note": "Tipper % window"
+        }
+      ],
+      "in": [
+        {
+          "move": "U-Tilt",
+          "pct": "5–35%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Strong",
+          "pct": "25–60%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "B-Air",
+          "pct": "20–135%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Air",
+          "pct": "50–140%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "D-Air",
+          "pct": "55–95%",
+          "note": "Tipper % window"
+        }
+      ],
+      "out": [
+        {
+          "move": "NS1",
+          "pct": "5–39%",
+          "note": "Dash NS1 (U-Throw DI Out 0–94%)"
+        },
+        {
+          "move": "F-Air",
+          "pct": "0–75%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "NS1",
+          "pct": "17–21%",
+          "note": "sh NS1 down"
+        },
+        {
+          "move": "NS1",
+          "pct": "17–94%",
+          "note": "sh NS1 neutral"
+        },
+        {
+          "move": "Tipper D-Atk",
+          "pct": "40–45%",
+          "note": "Tipper DA"
+        },
+        {
+          "move": "F-Strong",
+          "pct": "30–45%",
+          "note": "Dash -> F-Strong"
+        }
+      ]
+    },
+    "bthrow": {
+      "noDi": [
+        {
+          "move": "NS1",
+          "pct": "35–60%",
+          "note": "Tipper % window"
+        }
+      ]
+    }
+  },
+  "combos": [],
+  "drills": [],
+  "oos": [
+    {
+      "move": "D-Atk",
+      "safety": "-27 to -20",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "All 4 (F-Strong only on first 2f; careful if Rock is near for Jab/Tilt cancel)."
+    },
+    {
+      "move": "F-Strong",
+      "safety": "-24 to -20",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Full punish."
+    },
+    {
+      "move": "U-Strong",
+      "safety": "-27 to -19",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "All 4 (early -22 to -19, late -27 to -26)."
+    },
+    {
+      "move": "D-Strong",
+      "safety": "-29 to -25",
+      "punishes": [
+        "WD Grab",
+        "WD U-Tilt",
+        "WD D-Strong",
+        "WD F-Strong"
+      ],
+      "source": {
+        "category": "sheet",
+        "label": "Shield Explode Sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing"
+      },
+      "note": "Full punish."
+    }
+  ],
+  "stageBans": [
+    {
+      "id": "hh",
+      "reason": "Dragdown Strategy explicitly specifies Hyperborean Harbor as a must-ban against Kragg.",
+      "source": {
+        "category": "dragdown",
+        "label": "Dragdown · Clairen Strategy (Stages)",
+        "url": "https://dragdown.wiki/wiki/RoA2/Clairen/Strategy#Stages"
+      }
     }
   ]
 }

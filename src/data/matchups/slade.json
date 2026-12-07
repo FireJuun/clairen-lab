@@ -3,433 +3,304 @@
   "code": "SL",
   "name": "Slade",
   "elem": "Water",
-  "mu": "0",
   "wt": 97,
   "fall": 23,
   "ff": 27.5,
   "run": 18.15,
-  "phoneCard": {
-    "n": "Drop NFZ to completely delete thrown Shurikens, Boomerangs, and Bombs; wall out his dash-dance with disjointed D-Tilt and B-Air!",
-    "k": "Force airdodge to kill Shuriken AGT, hold/refresh ledge or Parry U-Special onstage, and check HUD for Phoenix Feather (1500)!",
-    "s": "Tech AWAY in disadvantage! Teching in feeds devastating tech-chase regrabs and D-Strong loops. DI Away on throw combos."
+  "physicsSource": {
+    "category": "dragdown",
+    "label": "Dragdown · Slade",
+    "url": "https://dragdown.wiki/wiki/RoA2/Slade"
   },
-  "specials": {
-    "ns": "N-Spec (Items / Plunder): Earns 10x dmg in coins (& on physical Parry). Scoop coins & catch/parry items (Shuriken 50–broke airborne Fail stall; Drop 100; Boomerang 200 reflects if parried <30f; Bomb 300 = 15%). HUD: Earrings 800, Chain Hook 1000, Winged Boots 1200 (+1 DJ & low friction), Phoenix Feather 1500 (1-time BZ save!). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))",
-    "fs": "F-Spec (–): F-Special 2 Downward flinches grounded floorhuggers & F-Special 1 cancels 3f faster; F-Tilt tipper 9% @ 35\u00b0; angleable F-Strong; standing grab buffed (). ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))",
-    "us": "U-Spec: Hold/refresh ledge invincibly or Parry U-Special onstage into Tipper F/D-Strong; respect grounded U-Special semi-spike. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))",
-    "ds": "D-Spec (Treasure Chest – ): Parrying Chest summon stuns Slade! moved Treasure Chest falling hitbox +45cm upward and puts thrown Chest directly into Falling Active window. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))"
-  },
-  "stages": [
-    {
-      "id": "af",
-      "score": 9,
-      "ban": false,
-      "cl": "Top pick: clean layout helps force Slade approaches (16 dash / 10.7 air until Boots) and scoop coins.",
-      "opp": "Platforms still let Slade drop 1.8.0 active Chests if uncontested."
-    },
-    {
-      "id": "gd",
-      "score": 7,
-      "ban": false,
-      "cl": "Balanced neutral floor to catch/parry items and out-space pre-Boots Slade.",
-      "opp": "Top platform helps Slade manage Shuriken AGT landings."
-    },
-    {
-      "id": "hd",
-      "score": 4,
-      "ban": true,
-      "cl": "Compact kills if you hold ledge cleanly.",
-      "opp": "Avoid: Hodojo cramped triplats aid Slade item traps, Chest setups, and strong OoS scrambles."
-    },
-    {
-      "id": "jv",
-      "score": 4,
-      "ban": true,
-      "cl": "Open middle for coin scooping.",
-      "opp": "Avoid: Julesvale flat bi-plat geometry favors Slade's D-Tilt/item neutral and U-Throw plat kills."
-    },
-    {
-      "id": "mr",
-      "score": 9,
-      "ban": false,
-      "cl": "Top pick: long runway forces Slade to approach and denies easy coin farming.",
-      "opp": "Room to fish for items if Clairen plays too passively."
-    },
-    {
-      "id": "fc",
-      "score": 6,
-      "ban": false,
-      "cl": "Shrunk side BZ speeds up offstage checks.",
-      "opp": "Low plats assist Slade tech-chase and Chest traps."
-    },
-    {
-      "id": "hh",
-      "score": 7,
-      "ban": false,
-      "cl": "Spacious neutral forces pre-Boots Slade to commit.",
-      "opp": "Wide BZ lets Slade build coin economy longer."
-    },
-    {
-      "id": "mp",
-      "score": 6,
-      "ban": false,
-      "cl": "Quick edgeguards once airdodge is stripped.",
-      "opp": "Tight corners amplify B-Throw -> U-Special and Bomb kills."
-    },
-    {
-      "id": "rw",
-      "score": 7,
-      "ban": false,
-      "cl": "Clean open floor simplifies catching/parrying items and tracking Chest.",
-      "opp": "Open lane still rewards Chain Hook / Boomerang."
-    },
-    {
-      "id": "tp",
-      "score": 9,
-      "ban": false,
-      "cl": "Top pick: forces Slade to approach across space and gives safe routes around Chest/Bomb.",
-      "opp": "Winged Boots (+1 DJ) gain value if economy snowballs."
-    }
-  ],
-  "neutral": {
-    "plan": "Force approaches (16 dash / 10.7 air until Winged Boots), scoop loose coins, and catch/parry items (Parrying Chest summon stuns Slade!). Shield D-Tilt, Dash Attack, and F-Special 2 Downward (do NOT blindly floorhug F-Special or D-Tilt!). Space cleanly against his strong OoS (N-Air, B-Air, U-Special) and fast D-Strong FH reversals. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay)).",
-    "nfz": "Prioritize catching/parrying Slade items (Parrying Boomerang in first 30f reflects it; Parrying Chest stuns Slade) and watch the +45cm upward falling Chest hitbox and instant Falling Active thrown Chest.",
-    "avoidApp": [
-      "Feeding coins via parriable swings (earns 10x dmg coins and coins on physical Parry).",
-      "Misjudging active thrown/falling Treasure Chest hitbox."
-    ],
-    "avoidDef": [
-      "Ignoring HUD upgrades (Winged Boots 1200, Chain Hook 1000, Phoenix Feather 1500).",
-      "Floorhugging D-Tilt or F-Special 2 Downward, or holding DI In on B-Throw.",
-      "Teching In during knockdown (feeds guaranteed regrab tech-chases and D-Strong loops; always tech AWAY)."
-    ],
-    "tools": [
-      "Shield",
-      "Parry",
-      "Tipper F-Tilt",
-      "Grab",
-      "B-Air",
-      "WD OoS"
-    ],
-    "oos": [
-      {
-        "move": "TBD",
-        "safety": "TBD",
-        "punishes": [
-          "WD OoS"
-        ],
-        "note": "Dragdown flags D-Tilt, Dash Attack, D-Strong, and U-Special as unsafe on shield. ([Shield Explode Sheet](https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing))."
-      }
-    ]
-  },
-  "advantage": {
-    "plan": "Midfaller Offstage Weakness (Wt 97 / Fall 23): Push Slade offstage cleanly and track HUD coins/upgrades every stock. ([Dragdown Combos](https://dragdown.wiki/wiki/RoA2/Clairen/Combos)).",
-    "edgeguard": "Without items for AGT (Aerial Glide Toss), Slade's recovery is strictly linear. Hold ledge to deny the grab box and force predictable onstage recoveries into heavy landing lag. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay)).",
-    "throws": {
-      "uthrow": {
-        "noDi": [
-          {
-            "move": "U-Air",
-            "pct": "55–60%",
-            "note": "Tipper % window"
-          }
-        ],
-        "in": [
-          {
-            "move": "B-Air",
-            "pct": "10–70%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Air",
-            "pct": "45–65%",
-            "note": "Tipper % window"
-          }
-        ],
-        "out": [
-          {
-            "move": "F-Air",
-            "pct": "0–15%",
-            "note": "Tipper % window"
-          }
-        ]
-      },
-      "bthrow": {
-        "noDi": [
-          {
-            "move": "NS1",
-            "pct": "0–75%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Air",
-            "pct": "0–25%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Strong",
-            "pct": "25–65%",
-            "note": "Tipper % window"
-          }
-        ],
-        "in": [
-          {
-            "move": "F-Air",
-            "pct": "40–190%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Air",
-            "pct": "70–165%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "D-Air",
-            "pct": "85–150%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Strong",
-            "pct": "20–85%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "D-Strong",
-            "pct": "20–35%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Strong",
-            "pct": "80–115%",
-            "note": "Tipper % window"
-          }
-        ],
-        "out": []
-      },
-      "fthrow": {
-        "noDi": [
-          {
-            "move": "NS1",
-            "pct": "0–200%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Air",
-            "pct": "0–45%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Strong",
-            "pct": "40–220%",
-            "note": "Tipper % window"
-          }
-        ],
-        "in": [
-          {
-            "move": "NS1",
-            "pct": "0–85%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "U-Tilt",
-            "pct": "25–220%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Air",
-            "pct": "75–395%",
-            "note": "Connects earlier, tipper awkward until 75%"
-          },
-          {
-            "move": "U-Air",
-            "pct": "95–340%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "D-Air",
-            "pct": "125–320%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "F-Strong",
-            "pct": "0–190%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "D-Strong",
-            "pct": "0–145%",
-            "note": "Tipper % window"
-          },
-          {
-            "move": "D-Atk",
-            "pct": "145–180%",
-            "note": "DA Tipper % window"
-          },
-          {
-            "move": "U-Strong",
-            "pct": "180–255%",
-            "note": "Tipper % window"
-          }
-        ],
-        "out": []
-      },
-      "spummel": {
-        "noDi": [],
-        "in": [],
-        "out": []
-      }
-    },
-    "routes": [
-      {
-        "title": "Throw Cash-Out & Offstage Airdodge Strip (Wt 97 / Fall 23)",
-        "seq": [
-          "Grab",
-          "F-Throw",
-          "Tipper F-Strong"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "Tipper F-Strong",
-              "Tipper U-Air"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "NS1",
-              "Tipper F-Air"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "Grab",
-              "B-Throw"
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Parry Chest / Onstage U-Special Explode",
-        "seq": [
-          "Parry",
-          "Tipper F-Strong"
-        ],
-        "branches": [
-          {
-            "cond": "Opp DI In",
-            "follow": [
-              "Tipper D-Strong"
-            ]
-          },
-          {
-            "cond": "Opp DI Out",
-            "follow": [
-              "Tipper B-Air"
-            ]
-          },
-          {
-            "cond": "Opp FH",
-            "follow": [
-              "Grab",
-              "F-Throw"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "disadvantage": [
-    {
-      "threat": "B-Throw / F-Throw / U-Throw",
-      "chain": [
-        "Grab",
-        "B-Throw",
-        "U-Spec",
-        "F-Strong"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Avoid DI In on B-Throw",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Avoid DI In on B-Throw · R: Mix Plat Techs – B-Throw DI In confirms into Grab, D/F-Strong, or U-Special kill! Avoid helpless plat landings vs. U-Throw -> U-Strong. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "D-Throw Tech Chase -> D-Strong/DA",
-      "chain": [
-        "Grab",
-        "D-Throw",
-        "D-Strong",
-        "D-Atk"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Mix Rolls & TIP",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Mix Rolls & TIP · R: Vary Tech Timing – Missed tech / No DI feeds Pivot D-Strong; Tech Away feeds Dash Attack. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "D-Tilt & F-Special 2 Downward",
-      "chain": [
-        "D-Tilt",
-        "F-Spec"
-      ],
-      "windows": [
-        {
-          "pct": "All % · Shield, No Auto-FH",
-          "l": "neutral",
-          "r": "neutral",
-          "rule": "L: Shield & Punish · R: Do NOT Auto-FH – Both beat floorhug cleanly; block and punish recovery instead. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
-        }
-      ]
-    },
-    {
-      "threat": "Finishers (U-Spec, Bomb, F-Tilt Tip)",
-      "chain": [
-        "U-Spec",
-        "N-Spec",
-        "F-Tilt"
-      ],
-      "windows": [
-        {
-          "pct": "Horiz (F-Tilt Tip / Bomb)",
-          "l": "up-in",
-          "r": "neutral",
-          "rule": "L: Up & In (horiz) · R: Catch / Parry Items – Respect 15% Bomb, 9% @ 35\u00b0 tipper F-Tilt, and grounded U-Special semi-spike. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
-        },
-        {
-          "pct": "Vert (U-Spec / Up Kill)",
-          "l": "out",
-          "r": "neutral",
-          "rule": "L: Out (vert) · R: Catch / Parry Items – Snap Out on vertical finishers and catch/parry live items. ([Dragdown Counterplay](https://dragdown.wiki/wiki/RoA2/Slade/Counterplay))."
-        }
-      ]
-    }
-  ],
   "links": {
-    "dragdownCounterplay": "https://dragdown.wiki/wiki/RoA2/Slade/Counterplay",
+    "dragdownCharacter": "https://dragdown.wiki/wiki/RoA2/Slade",
     "dragdownClairen": "https://dragdown.wiki/wiki/RoA2/Clairen",
-    "dragdownClairenFrameData": "https://dragdown.wiki/wiki/RoA2/Clairen/Frame_Data",
+    "dragdownClairenStrategy": "https://dragdown.wiki/wiki/RoA2/Clairen/Strategy",
     "throwRoutesSheet": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
     "shieldExplodeSheet": "https://docs.google.com/spreadsheets/d/1VJJ0wLSw6bEcrLGiTsC2G6C0V_GL1cbMmrvvGERgFL0/edit?usp=sharing",
     "vods": "https://www.rivals2vods.com/?c1=clairen&c2=slade"
   },
-  "drills": [
+  "moves": [
     {
-      "name": "Slade Spacing & Whiff Punish",
-      "type": "Neutral Spacing",
-      "difficulty": "Core",
-      "estTimeMin": 5,
-      "setup": "Set dummy to basic approach options.",
-      "goal": "Maintain tipper spacing and confirm D-Tilt or Grab on whiffed attacks."
+      "code": "Jab",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes"
+    },
+    {
+      "code": "F-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_2"
+    },
+    {
+      "code": "U-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_3"
+    },
+    {
+      "code": "D-Tilt",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_4"
+    },
+    {
+      "code": "D-Atk",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_5"
+    },
+    {
+      "code": "N-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_9"
+    },
+    {
+      "code": "F-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_10"
+    },
+    {
+      "code": "B-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_11"
+    },
+    {
+      "code": "U-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_12"
+    },
+    {
+      "code": "D-Air",
+      "section": "attacks",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_13"
+    },
+    {
+      "code": "N-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_14",
+      "label": "Shop Pull"
+    },
+    {
+      "code": "F-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_15",
+      "label": "Whirlpool Flurry"
+    },
+    {
+      "code": "U-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_16",
+      "label": "Waterspout"
+    },
+    {
+      "code": "D-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_17",
+      "label": "Treasure Chest"
+    },
+    {
+      "code": "Grab",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_18"
+    },
+    {
+      "code": "Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_21"
+    },
+    {
+      "code": "S-Pummel",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_22"
+    },
+    {
+      "code": "F-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_23"
+    },
+    {
+      "code": "B-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_24"
+    },
+    {
+      "code": "U-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_25"
+    },
+    {
+      "code": "D-Throw",
+      "section": "grabs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_26"
+    },
+    {
+      "code": "F-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_6"
+    },
+    {
+      "code": "U-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_7"
+    },
+    {
+      "code": "D-Strong",
+      "section": "strongs",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Slade#tabber-Hitboxes_8"
     }
-  ]
+  ],
+  "diChecks": [],
+  "throws": {
+    "source": {
+      "category": "sheet",
+      "label": "Throw Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing"
+    },
+    "uthrow": {
+      "noDi": [
+        {
+          "move": "U-Air",
+          "pct": "55–60%",
+          "note": "Tipper % window"
+        }
+      ],
+      "in": [
+        {
+          "move": "B-Air",
+          "pct": "10–70%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Air",
+          "pct": "45–65%",
+          "note": "Tipper % window"
+        }
+      ],
+      "out": [
+        {
+          "move": "F-Air",
+          "pct": "0–15%",
+          "note": "Tipper % window"
+        }
+      ]
+    },
+    "bthrow": {
+      "noDi": [
+        {
+          "move": "NS1",
+          "pct": "0–75%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Air",
+          "pct": "0–25%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Strong",
+          "pct": "25–65%",
+          "note": "Tipper % window"
+        }
+      ],
+      "in": [
+        {
+          "move": "F-Air",
+          "pct": "40–190%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Air",
+          "pct": "70–165%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "D-Air",
+          "pct": "85–150%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Strong",
+          "pct": "20–85%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "D-Strong",
+          "pct": "20–35%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Strong",
+          "pct": "80–115%",
+          "note": "Tipper % window"
+        }
+      ]
+    },
+    "fthrow": {
+      "noDi": [
+        {
+          "move": "NS1",
+          "pct": "0–200%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Air",
+          "pct": "0–45%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Strong",
+          "pct": "40–220%",
+          "note": "Tipper % window"
+        }
+      ],
+      "in": [
+        {
+          "move": "NS1",
+          "pct": "0–85%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "U-Tilt",
+          "pct": "25–220%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Air",
+          "pct": "75–395%",
+          "note": "Connects earlier, tipper awkward until 75%"
+        },
+        {
+          "move": "U-Air",
+          "pct": "95–340%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "D-Air",
+          "pct": "125–320%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "F-Strong",
+          "pct": "0–190%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "D-Strong",
+          "pct": "0–145%",
+          "note": "Tipper % window"
+        },
+        {
+          "move": "D-Atk",
+          "pct": "145–180%",
+          "note": "DA Tipper % window"
+        },
+        {
+          "move": "U-Strong",
+          "pct": "180–255%",
+          "note": "Tipper % window"
+        }
+      ]
+    }
+  },
+  "combos": [],
+  "drills": [],
+  "oos": [],
+  "stageBans": []
 }
