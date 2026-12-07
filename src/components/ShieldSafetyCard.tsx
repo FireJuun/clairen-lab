@@ -36,7 +36,7 @@ const COLUMNS: Array<{
       id: 'hit',
       label: 'Hit / Hitbox',
       defaultDir: 'asc',
-      stickyCls: 'shield-sticky-col-2 whitespace-nowrap',
+      stickyCls: 'shield-sticky-col-2 w-[1%] whitespace-nowrap',
       headerCls: 'text-slate-300',
     },
     {
@@ -141,7 +141,7 @@ export function ShieldSafetyTable({
             Dragdown.wiki
           </caption>
           <thead>
-            <tr className="text-[11px] font-mono uppercase tracking-wider">
+            <tr className="text-[10px] sm:text-[11px] font-mono uppercase tracking-normal sm:tracking-wider">
               {COLUMNS.map((col) => {
                 const active = sortBy === col.id;
                 const ariaSort = active
@@ -167,7 +167,7 @@ export function ShieldSafetyTable({
                     >
                       <span>{col.label}</span>
                       <ArrowUp
-                        className="shield-sort-icon w-3.5 h-3.5 shrink-0"
+                        className="shield-sort-icon w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"
                         aria-hidden="true"
                       />
                     </button>
@@ -191,16 +191,16 @@ export function ShieldSafetyTable({
                         <th
                           scope="rowgroup"
                           rowSpan={hits.length}
-                          className="shield-sticky-col align-top py-2.5 px-3 font-normal"
+                          className="shield-sticky-col align-top py-2 px-1.5 sm:px-2.5 font-normal"
                         >
-                          <div className="flex flex-col items-start gap-1">
+                          <div className="flex flex-col items-start gap-0.5 sm:gap-1">
                             <MoveChip
                               code={move.code}
                               selected={activeMoveCode === move.code}
                               onSelect={() => onSelectMove(move.code)}
                             />
                             {move.label && (
-                              <span className="text-[10px] font-mono text-slate-400 leading-tight max-w-[110px] truncate">
+                              <span className="text-[9.5px] sm:text-[10px] font-mono text-slate-400 leading-tight max-w-[76px] sm:max-w-[110px] truncate">
                                 {move.label}
                               </span>
                             )}
@@ -208,29 +208,29 @@ export function ShieldSafetyTable({
                         </th>
                       )}
 
-                      <td className="shield-sticky-col-2 align-middle py-2 px-3 text-xs font-medium text-slate-100 max-w-[8.5rem] sm:max-w-[13rem]">
+                      <td className="shield-sticky-col-2 align-middle py-2 px-1.5 sm:px-2.5 text-[11px] sm:text-xs font-medium leading-tight text-slate-100 max-w-[6.25rem] sm:max-w-[11.5rem]">
                         {row.hit}
                       </td>
 
-                      <td className="align-middle py-2 px-3 whitespace-nowrap">
+                      <td className="align-middle py-2 px-1.5 sm:px-2.5 whitespace-nowrap">
                         {safetyMetric.tone === 'neutral' ? (
-                          <span className="font-mono text-xs text-slate-500">
+                          <span className="font-mono text-[11px] sm:text-xs text-slate-500">
                             {row.shieldSafety}
                           </span>
                         ) : (
                           <span
-                            className={`inline-flex items-center font-mono text-xs font-bold px-2 py-0.5 rounded-md border tabular-nums ${toneCls}`}
+                            className={`inline-flex items-center font-mono text-[11px] sm:text-xs font-bold px-1.5 sm:px-2 py-0.5 rounded-md border tabular-nums ${toneCls}`}
                           >
                             {row.shieldSafety}
                           </span>
                         )}
                       </td>
 
-                      <td className="align-middle py-2 px-3 font-mono text-xs text-slate-200 whitespace-nowrap tabular-nums">
+                      <td className="align-middle py-2 px-1.5 sm:px-2.5 font-mono text-[11px] sm:text-xs text-slate-200 whitespace-nowrap tabular-nums">
                         {row.knockdown}
                       </td>
 
-                      <td className="align-middle py-2 px-3 font-mono text-xs font-semibold text-emerald-200 whitespace-nowrap tabular-nums">
+                      <td className="align-middle py-2 px-1.5 sm:px-2.5 font-mono text-[11px] sm:text-xs font-semibold text-emerald-200 whitespace-nowrap tabular-nums">
                         {row.damage}
                       </td>
                     </tr>
@@ -439,7 +439,7 @@ export function ShieldSafetyCard({ rival }: { rival: RivalMatchupDossier }) {
         </svg>
       </summary>
 
-      <div className="px-3.5 sm:px-4 pb-4 pt-3 border-t border-slate-700/60 space-y-3">
+      <div className="px-2.5 sm:px-4 pb-4 pt-3 border-t border-slate-700/60 space-y-3">
         {/* Move Category Toggles + Dragdown Source Controls */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div
