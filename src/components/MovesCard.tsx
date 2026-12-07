@@ -20,7 +20,7 @@ export const MOVE_SECTION_STYLES: MoveSectionStyle[] = [
     key: 'attacks',
     label: 'Green — Attacks',
     shortLabel: 'Attacks',
-    subtitle: 'Ground Bar = Ground · Wing Arc = Air',
+    subtitle: 'Bar = Ground · Arc = Air',
     headingCls: 'text-emerald-300',
     cardBorderCls: 'border-emerald-500/25',
     pillActiveCls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/70',
@@ -28,10 +28,21 @@ export const MOVE_SECTION_STYLES: MoveSectionStyle[] = [
     dotCls: 'bg-emerald-400',
   },
   {
+    key: 'strongs',
+    label: 'Orange — Strongs',
+    shortLabel: 'Strongs',
+    subtitle: 'Diamond',
+    headingCls: 'text-orange-300',
+    cardBorderCls: 'border-orange-500/25',
+    pillActiveCls: 'bg-orange-500/20 text-orange-200 border-orange-400/70',
+    pillIdleCls: 'bg-slate-950 text-slate-400 border-slate-800 hover:text-orange-200',
+    dotCls: 'bg-orange-400',
+  },
+  {
     key: 'specials',
     label: 'Red — Specials',
     shortLabel: 'Specials',
-    subtitle: 'Hex Frame',
+    subtitle: 'Hex',
     headingCls: 'text-red-300',
     cardBorderCls: 'border-red-500/25',
     pillActiveCls: 'bg-red-500/20 text-red-200 border-red-400/70',
@@ -42,23 +53,12 @@ export const MOVE_SECTION_STYLES: MoveSectionStyle[] = [
     key: 'grabs',
     label: 'Purple — Grabs & Throws',
     shortLabel: 'Grabs',
-    subtitle: 'Hand = Grab · Dashed Ring = Throws',
+    subtitle: 'Hand = Grab · Dash = Throws',
     headingCls: 'text-purple-300',
     cardBorderCls: 'border-purple-500/25',
     pillActiveCls: 'bg-purple-500/20 text-purple-200 border-purple-400/70',
     pillIdleCls: 'bg-slate-950 text-slate-400 border-slate-800 hover:text-purple-200',
     dotCls: 'bg-purple-400',
-  },
-  {
-    key: 'strongs',
-    label: 'Orange — Strongs',
-    shortLabel: 'Strongs',
-    subtitle: 'Diamond Frame',
-    headingCls: 'text-orange-300',
-    cardBorderCls: 'border-orange-500/25',
-    pillActiveCls: 'bg-orange-500/20 text-orange-200 border-orange-400/70',
-    pillIdleCls: 'bg-slate-950 text-slate-400 border-slate-800 hover:text-orange-200',
-    dotCls: 'bg-orange-400',
   },
 ];
 
@@ -138,11 +138,10 @@ export function MovesCard({ rival }: { rival: RivalMatchupDossier }) {
             type="button"
             aria-pressed={sectionFilter === 'all'}
             onClick={() => setSectionFilter('all')}
-            className={`min-h-[36px] px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
-              sectionFilter === 'all'
-                ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/55'
-                : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-100'
-            }`}
+            className={`min-h-[36px] px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${sectionFilter === 'all'
+              ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/55'
+              : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-100'
+              }`}
           >
             All ({rival.moves.length})
           </button>
@@ -157,9 +156,8 @@ export function MovesCard({ rival }: { rival: RivalMatchupDossier }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSectionFilter(active ? 'all' : sec.key)}
-                className={`min-h-[36px] px-2.5 rounded-xl text-xs font-bold border transition inline-flex items-center gap-1.5 cursor-pointer ${
-                  active ? sec.pillActiveCls : sec.pillIdleCls
-                }`}
+                className={`min-h-[36px] px-2.5 rounded-xl text-xs font-bold border transition inline-flex items-center gap-1.5 cursor-pointer ${active ? sec.pillActiveCls : sec.pillIdleCls
+                  }`}
               >
                 <span className={`w-2 h-2 rounded-full shrink-0 ${sec.dotCls}`} aria-hidden="true" />
                 <span>{sec.shortLabel}</span>
@@ -171,9 +169,8 @@ export function MovesCard({ rival }: { rival: RivalMatchupDossier }) {
 
         {/* Visual Layout Matching the Move Chip Color Key (2x2 on sm+ when All, full-width when focused) */}
         <div
-          className={`grid gap-2.5 text-xs ${
-            sectionFilter === 'all' ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
-          }`}
+          className={`grid gap-2.5 text-xs ${sectionFilter === 'all' ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'
+            }`}
         >
           {visibleSections.map((sec) => {
             const items = grouped[sec.key];

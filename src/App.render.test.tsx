@@ -60,7 +60,7 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(html).toContain('Fire Capital');
     expect(html).toContain('Merchant Port');
     expect(html).toContain('Aetherian Forest');
-    expect(html).toContain('L:2020 · T:2254 · S:1450');
+    expect(html).toContain('2020-L • 2254-T • 1450-S');
     expect(html).toContain('id="mobileGridFab"');
     expect(html).not.toContain('>Verified<');
     expect(html).not.toContain('Live Hitboxes');
@@ -123,7 +123,7 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(diHtml).toContain('40–80%');
     expect(diHtml).toContain('80%+');
     expect(stageHtml).toContain('Fire Capital');
-    expect(stageHtml).toContain('L:1280 · T:2180 · S:1380');
+    expect(stageHtml).toContain('1280-L • 2180-T • 1380-S');
   });
 
   it('keeps Cited Ban visible alongside local stage plan badges on stage cards', async () => {

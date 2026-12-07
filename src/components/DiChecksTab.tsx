@@ -62,7 +62,7 @@ const QUICK_MOVE_GROUPS: Array<{
       label: 'Grabs & Throws',
       dotCls: 'bg-purple-400',
       labelCls: 'text-purple-300',
-      moves: ['Grab', 'U-Throw', 'D-Throw', 'F-Throw', 'B-Throw'],
+      moves: ['U-Throw', 'D-Throw', 'F-Throw', 'B-Throw'],
     },
     {
       id: 'atk',

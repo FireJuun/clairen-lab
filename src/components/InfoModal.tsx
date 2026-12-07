@@ -326,11 +326,10 @@ export function InfoModal() {
               key={t.id}
               type="button"
               onClick={() => setInfoModalTab(t.id)}
-              className={`min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition px-2 border ${
-                act
-                  ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/55'
-                  : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-100'
-              }`}
+              className={`min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition px-2 border ${act
+                ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/55'
+                : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-100'
+                }`}
             >
               {t.label}
             </button>
@@ -366,11 +365,10 @@ export function InfoModal() {
                         title={m.title}
                         aria-pressed={active}
                         onClick={() => setMoveMode(m.mode)}
-                        className={`min-w-[56px] h-[34px] px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center whitespace-nowrap cursor-pointer ${
-                          active
-                            ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/50 shadow-sm'
-                            : 'text-slate-400 hover:text-slate-200 border border-transparent'
-                        }`}
+                        className={`min-w-[56px] h-[34px] px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center whitespace-nowrap cursor-pointer ${active
+                          ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/50 shadow-sm'
+                          : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                          }`}
                       >
                         {m.label}
                       </button>
@@ -395,9 +393,12 @@ export function InfoModal() {
                 Move Chip Color Key
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2">
-                  <div className="font-bold text-emerald-300">
-                    Green — Attacks (Ground Bar = Ground, Wing Arc = Air)
+                <div className="bg-slate-950/80 border border-emerald-500/25 rounded-xl p-3 space-y-2.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                    <div className="font-bold text-emerald-300">Green — Attacks</div>
+                    <span className="text-[10.5px] font-mono text-slate-500">
+                      Bar = Ground · Arc = Air
+                    </span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {[
@@ -417,8 +418,11 @@ export function InfoModal() {
                   </div>
                 </div>
 
-                <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2">
-                  <div className="font-bold text-red-300">Red — Specials (Hex Frame)</div>
+                <div className="bg-slate-950/80 border border-red-500/25 rounded-xl p-3 space-y-2.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                    <div className="font-bold text-red-300">Red — Specials</div>
+                    <span className="text-[10.5px] font-mono text-slate-500">Hex</span>
+                  </div>
                   <div className="flex flex-wrap gap-1.5">
                     {['N-Spec', 'F-Spec', 'U-Spec', 'D-Spec', 'NS1', 'NS2'].map((m) => (
                       <MoveChip key={m} code={m} />
@@ -426,9 +430,12 @@ export function InfoModal() {
                   </div>
                 </div>
 
-                <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2">
-                  <div className="font-bold text-purple-300">
-                    Purple — Grab (Hand) &amp; Throws (Dashed Ring)
+                <div className="bg-slate-950/80 border border-purple-500/25 rounded-xl p-3 space-y-2.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                    <div className="font-bold text-purple-300">Purple — Grabs &amp; Throws</div>
+                    <span className="text-[10.5px] font-mono text-slate-500">
+                      Hand = Grab · Dash = Throws
+                    </span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {['Grab', 'F-Throw', 'B-Throw', 'U-Throw', 'D-Throw', 'Pummel', 'S-Pummel'].map(
@@ -439,21 +446,32 @@ export function InfoModal() {
                   </div>
                 </div>
 
-                <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2">
-                  <div className="font-bold text-orange-300">
-                    Orange — Strongs (Diamond) · Cyan — Tipper · Blue — System
+                <div className="bg-slate-950/80 border border-orange-500/25 rounded-xl p-3 space-y-2.5">
+                  <div className="flex items-start justify-between gap-1.5 text-[11px] sm:text-xs">
+                    <div className="text-left leading-tight">
+                      <div className="font-bold text-orange-300 whitespace-nowrap">
+                        Orange — Strongs
+                      </div>
+                      <span className="text-[10.5px] font-mono text-slate-500">Diamond</span>
+                    </div>
+                    <div className="font-bold text-blue-400 text-center leading-tight whitespace-nowrap">
+                      Blue — System
+                    </div>
+                    <div className="font-bold text-cyan-200 text-right leading-tight whitespace-nowrap">
+                      Cyan — Tipper
+                    </div>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {[
                       'F-Strong',
                       'U-Strong',
                       'D-Strong',
-                      'Tipper',
                       'Shield',
                       'Parry',
                       'Floorhug',
                       'Tech',
                       'WD OoS',
+                      'Tipper',
                     ].map((m) => (
                       <MoveChip key={m} code={m} />
                     ))}
@@ -619,11 +637,10 @@ export function InfoModal() {
                 <button
                   type="button"
                   onClick={handleClearNotes}
-                  className={`min-h-[44px] px-4 rounded-xl text-xs font-bold border transition ${
-                    clearConfirmStep
-                      ? 'bg-rose-600 text-white border-rose-400'
-                      : 'bg-rose-500/15 text-rose-300 border-rose-500/40 hover:bg-rose-500/25'
-                  }`}
+                  className={`min-h-[44px] px-4 rounded-xl text-xs font-bold border transition ${clearConfirmStep
+                    ? 'bg-rose-600 text-white border-rose-400'
+                    : 'bg-rose-500/15 text-rose-300 border-rose-500/40 hover:bg-rose-500/25'
+                    }`}
                 >
                   {clearConfirmStep ? 'Tap Again to Confirm Clear' : 'Clear All Notes'}
                 </button>

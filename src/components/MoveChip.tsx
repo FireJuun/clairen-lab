@@ -112,8 +112,8 @@ export const CAT_COLORS: Record<MoveCategory, string> = {
   spc: 'bg-red-500/15 text-red-300 border-red-500/45 hover:bg-red-500/25',
   grb: 'bg-purple-500/15 text-purple-300 border-purple-500/45 hover:bg-purple-500/25',
   str: 'bg-orange-500/15 text-orange-300 border-orange-500/45 hover:bg-orange-500/25',
-  tip: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/55 hover:bg-cyan-500/25',
-  def: 'bg-sky-500/15 text-sky-300 border-sky-500/45 hover:bg-sky-500/25',
+  tip: 'bg-cyan-400/20 text-cyan-200 border-cyan-300/75 hover:bg-cyan-400/30',
+  def: 'bg-blue-600/25 text-blue-300 border-blue-500/65 hover:bg-blue-600/35',
 };
 
 function renderInnerGlyph(dir: MoveDir): React.ReactNode {
@@ -498,7 +498,7 @@ export function MoveChip({
         title={fullLabel}
       >
         {meta.wdPrefix && (
-          <span className="text-[10px] font-mono text-sky-300 font-bold mr-0.5">WD</span>
+          <span className="text-[10px] font-mono text-blue-300 font-bold mr-0.5">WD</span>
         )}
         <MoveSvg meta={meta} isTipper={isTipper} sizeCls={inline ? 'w-3.5 h-3.5' : 'w-4 h-4'} />
         {isTipper && <span className="text-cyan-300 font-bold leading-none">✦</span>}

@@ -297,12 +297,12 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
             </div>
           )}
 
-          {/* Bottom-Left Verified Dragdown Stage Dimensions Overlay (L / T / S) */}
+          {/* Bottom Verified Dragdown Stage Dimensions Overlay (L / T / S) */}
           <span
             title={`Length ${meta.dims.len} · Top Blastzone ${meta.dims.top} · Side Blastzone ${meta.dims.side}`}
-            className="pointer-events-none absolute bottom-1 left-1 max-w-[calc(100%-0.5rem)] truncate px-1.5 py-0.5 rounded bg-slate-950/80 backdrop-blur-[2px] border border-slate-700/60 font-mono text-[8.5px] leading-none text-slate-200 tabular-nums"
+            className="pointer-events-none absolute inset-x-1 bottom-1 truncate text-center px-1 py-0.5 rounded bg-slate-950/85 backdrop-blur-[2px] border border-slate-700/60 font-mono text-[8.5px] tracking-tight leading-none text-slate-100 tabular-nums"
           >
-            L:{meta.dims.len} · T:{meta.dims.top} · S:{meta.dims.side}
+            {meta.dims.len}-L • {meta.dims.top}-T • {meta.dims.side}-S
           </span>
         </div>
 
@@ -422,7 +422,7 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
               <div className="text-[11px] font-mono uppercase text-cyan-400 font-bold mb-1.5">
                 5 Starters
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">
                 {starters.map(renderStageCard)}
               </div>
             </div>
@@ -431,7 +431,7 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
               <div className="text-[11px] font-mono uppercase text-amber-400 font-bold mb-1.5">
                 5 Counterpicks
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">
                 {counterpicks.map(renderStageCard)}
               </div>
             </div>
@@ -543,9 +543,9 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
                     )}
                   </div>
                 )}
-                <span className="pointer-events-none absolute bottom-2 left-2 px-2 py-1 rounded bg-slate-950/80 backdrop-blur-[2px] border border-slate-700/70 font-mono text-[11px] leading-none text-slate-100 tabular-nums">
-                  L:{activeSelection.meta.dims.len} · T:{activeSelection.meta.dims.top} · S:
-                  {activeSelection.meta.dims.side}
+                <span className="pointer-events-none absolute bottom-2 left-2 px-2 py-1 rounded bg-slate-950/85 backdrop-blur-[2px] border border-slate-700/70 font-mono text-[11px] leading-none text-slate-100 tabular-nums">
+                  {activeSelection.meta.dims.len}-L • {activeSelection.meta.dims.top}-T •{' '}
+                  {activeSelection.meta.dims.side}-S
                 </span>
               </div>
 
