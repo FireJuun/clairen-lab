@@ -2,6 +2,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it } from 'vitest';
 import App from './App';
+import { ControllerDiagram } from './components/ControllerDiagram';
 import { ControllerModal } from './components/ControllerModal';
 import { DiChecksTab } from './components/DiChecksTab';
 import { InfoModal } from './components/InfoModal';
@@ -97,6 +98,14 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
 
     expect(diHtml).toContain('No verified DI checks yet for Galvan');
     expect(diHtml).toContain('Add Local DI Check');
+    // Local DI Check modal renders full-color MoveChips and % Window range examples
+    expect(diHtml).toContain('bg-purple-500/15');
+    expect(diHtml).toContain('bg-emerald-500/15');
+    expect(diHtml).toContain('bg-orange-500/15');
+    expect(diHtml).toContain('bg-red-500/15');
+    expect(diHtml).toContain('0–40%');
+    expect(diHtml).toContain('40–80%');
+    expect(diHtml).toContain('80%+');
     expect(stageHtml).toContain('Fire Capital');
     expect(stageHtml).toContain('L:1280 · T:2180 · S:1380');
   });
@@ -173,6 +182,34 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     const store = useLabStore.getState();
     store.setActiveController('gamecube');
     expect(useLabStore.getState().controllerSettings.controllerSelected).toBe(true);
+
+    // ControllerDiagram uses native <dialog class="lab-sheet"> bottom-sheet/popup for button rebinding
+    const diagramHtml = renderToStaticMarkup(
+      React.createElement(ControllerDiagram, {
+        controller: 'gamecube',
+        profile: CONTROLLER_DEFAULTS.gamecube,
+        onAssignButton: () => {},
+        onChangeRightStick: () => {},
+        onOpenCustomizeAction: () => {},
+      })
+    );
+    expect(diagramHtml).toContain('class="lab-sheet"');
+    expect(diagramHtml).toContain('Z / RB');
+    expect(diagramHtml).toContain('C-Stick');
+
+    // ControllerModal header keeps "My Controller Settings" above the inline Changes Only + controller switcher bar,
+    // defers Changes Only slider filtering during drag, and renders Buttons tab as 2-col grid + confirmed-reset sheet
+    const modalSource = sourceFiles['./components/ControllerModal.tsx'];
+    const titleIdx = modalSource.indexOf('My Controller Settings');
+    const changesIdx = modalSource.indexOf('<span>Changes Only</span>');
+    const switchIdx = modalSource.indexOf('title="Switch controller type"');
+    expect(titleIdx).toBeGreaterThan(-1);
+    expect(changesIdx).toBeGreaterThan(titleIdx);
+    expect(switchIdx).toBeGreaterThan(changesIdx);
+    expect(modalSource).toContain('className="lab-slider flex-1"');
+    expect(modalSource).toContain('activeSliderKey');
+    expect(modalSource).toContain('id="actionBindSheetTitle"');
+    expect(modalSource).toContain('Confirm Reset ${actionLabel}?');
 
     // Strict exclusivity: binding L to Jump automatically removes L from Shield (L+R -> R)
     store.setControllerBinding('jump', ['L']);

@@ -22,11 +22,10 @@ function SortPillsRow() {
             key={p.id}
             type="button"
             onClick={() => toggleSort(p.id)}
-            className={`min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 ${
-              active
+            className={`min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 ${active
                 ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/55'
                 : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700'
-            }`}
+              }`}
           >
             <span>{p.label}</span>
             {active && <span className="font-mono text-[11px] text-cyan-300">{arrow}</span>}
@@ -131,11 +130,10 @@ export function DesktopRosterSidebar({
                 key={r.id}
                 type="button"
                 onClick={() => handleSelect(r.id)}
-                className={`w-full min-h-[52px] px-2.5 py-2 rounded-xl border text-left flex items-center gap-2.5 transition relative cursor-pointer ${
-                  active
+                className={`w-full min-h-[52px] px-2.5 py-2 rounded-xl border text-left flex items-center gap-2.5 transition relative cursor-pointer ${active
                     ? 'bg-slate-800/90 border-cyan-500/60 shadow-md shadow-cyan-950/30'
                     : 'bg-slate-900/55 border-slate-800/70 hover:bg-slate-900 hover:border-slate-700'
-                }`}
+                  }`}
               >
                 <span
                   className={`w-9 h-9 rounded-lg font-mono font-bold text-xs flex items-center justify-center shrink-0 border ${es.mono}`}
@@ -203,7 +201,7 @@ export function MobileRosterGrid({
               Clairen Lab <span className="text-emerald-400 font-mono text-xs">Sourced Only</span>
             </h1>
             <p className="text-xs text-slate-400">
-              Select an opponent for verified DI checks, combos, throws &amp; OoS
+              Select an opponent. Write custom notes
             </p>
           </div>
           <span className="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-bold">
@@ -265,11 +263,10 @@ export function MobileRosterGrid({
                 key={r.id}
                 type="button"
                 onClick={() => handleSelect(r.id)}
-                className={`relative min-h-[96px] p-2.5 rounded-2xl border text-left flex flex-col justify-between transition active:scale-[0.98] cursor-pointer ${
-                  active
+                className={`relative min-h-[96px] p-2.5 rounded-2xl border text-left flex flex-col justify-between transition active:scale-[0.98] cursor-pointer ${active
                     ? 'bg-slate-800/95 border-cyan-500/70 ring-1 ring-cyan-500/30'
                     : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'
-                }`}
+                  }`}
               >
                 <span
                   className={`w-10 h-10 rounded-xl font-mono font-extrabold text-sm flex items-center justify-center border ${es.mono}`}

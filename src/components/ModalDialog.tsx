@@ -46,10 +46,10 @@ export function ModalDialog({
 
     let pressedOutside = false;
     const onPointerDown = (e: PointerEvent) => {
-      pressedOutside = isOutside(e);
+      pressedOutside = e.target === dialog && isOutside(e);
     };
     const onPointerUp = (e: PointerEvent) => {
-      if (pressedOutside && isOutside(e)) {
+      if (pressedOutside && e.target === dialog && isOutside(e)) {
         dialog.close();
       }
       pressedOutside = false;

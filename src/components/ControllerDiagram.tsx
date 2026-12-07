@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { RotateCcw, X } from 'lucide-react';
 import {
   CONTROLLER_DEFAULTS,
   CORE_BINDING_ROWS,
@@ -508,6 +509,91 @@ export function ControllerDiagram({
   onOpenCustomizeAction,
 }: ControllerDiagramProps) {
   const [selectedButton, setSelectedButton] = useState<string | null>(null);
+  const [sheetResetConfirm, setSheetResetConfirm] = useState(false);
+  const sheetRef = useRef<HTMLDialogElement>(null);
+  const dragStartYRef = useRef<number | null>(null);
+  const [dragOffsetY, setDragOffsetY] = useState(0);
+
+  // Close sheet if controller type switches
+  useEffect(() => {
+    setSelectedButton(null);
+    setSheetResetConfirm(false);
+    setDragOffsetY(0);
+  }, [controller]);
+
+  // Reset confirmation whenever the selected button changes
+  useEffect(() => {
+    setSheetResetConfirm(false);
+  }, [selectedButton]);
+
+  // Open/close native <dialog className="lab-sheet"> in the top-layer stack above ControllerModal
+  useEffect(() => {
+    const dialog = sheetRef.current;
+    if (!dialog) return;
+    if (selectedButton && !dialog.open) {
+      dialog.showModal();
+    } else if (!selectedButton && dialog.open) {
+      dialog.close();
+    }
+  }, [selectedButton]);
+
+  // Light-dismiss fallback for browsers without native closedby="any" (e.g., Safari)
+  useEffect(() => {
+    const dialog = sheetRef.current;
+    if (!dialog) return;
+    if (typeof HTMLDialogElement !== 'undefined' && 'closedBy' in HTMLDialogElement.prototype) {
+      return;
+    }
+
+    const isOutside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+
+    let pressedOutside = false;
+    const onPointerDown = (e: PointerEvent) => {
+      pressedOutside = e.target === dialog && isOutside(e);
+    };
+    const onPointerUp = (e: PointerEvent) => {
+      if (pressedOutside && e.target === dialog && isOutside(e)) {
+        dialog.close();
+      }
+      pressedOutside = false;
+    };
+
+    dialog.addEventListener('pointerdown', onPointerDown);
+    dialog.addEventListener('pointerup', onPointerUp);
+    return () => {
+      dialog.removeEventListener('pointerdown', onPointerDown);
+      dialog.removeEventListener('pointerup', onPointerUp);
+    };
+  }, [controller]);
+
+  const handleSheetTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    if (target.closest('button')) return;
+    if (e.touches.length !== 1) return;
+    dragStartYRef.current = e.touches[0].clientY;
+  };
+
+  const handleSheetTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (dragStartYRef.current === null || e.touches.length !== 1) return;
+    const delta = e.touches[0].clientY - dragStartYRef.current;
+    if (delta > 0) {
+      setDragOffsetY(Math.min(delta, 200));
+    }
+  };
+
+  const handleSheetTouchEnd = () => {
+    if (dragStartYRef.current === null) return;
+    dragStartYRef.current = null;
+    if (dragOffsetY > 72) {
+      setDragOffsetY(0);
+      setSelectedButton(null);
+    } else {
+      setDragOffsetY(0);
+    }
+  };
 
   const defaults = CONTROLLER_DEFAULTS[controller];
   const actionLabelMap = new Map(
@@ -834,117 +920,243 @@ export function ControllerDiagram({
         )}
       </div>
 
-      {/* Compact 1-Tap Quick Rebind Strip when a button on the diagram is clicked */}
-      {selectedButton && (
-        <div className="bg-slate-900/95 border border-cyan-500/50 rounded-2xl p-3 space-y-2.5 shadow-lg">
-          {isRightStickSelected ? (
-            <>
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span
-                    className={`px-2 py-0.5 border font-mono text-xs font-extrabold ${getButtonCapStyle(
-                      controller,
-                      spec.rightStickBtn
-                    )}`}
-                  >
-                    {spec.rightStickBtn}
-                  </span>
-                  <span className="text-xs font-bold text-slate-100">Right Stick Mode</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedButton(null)}
-                  className="text-xs font-mono text-slate-400 hover:text-white px-2 py-0.5 cursor-pointer"
-                >
-                  Done
-                </button>
-              </div>
-              <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
-                {RIGHT_STICK_OPTIONS.map((opt) => {
-                  const active = profile.controls.rightStick === opt;
-                  return (
-                    <button
-                      key={opt}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => onChangeRightStick(opt)}
-                      className={`min-h-[36px] px-2 rounded-xl border font-mono text-[11px] font-extrabold transition cursor-pointer ${
-                        active
-                          ? 'bg-amber-500/20 border-amber-400 text-amber-100'
-                          : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-100'
-                      }`}
-                    >
-                      {opt}
-                    </button>
-                  );
-                })}
-              </div>
-            </>
-          ) : (
-            <>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={`px-2 py-0.5 border font-mono text-xs font-extrabold ${getButtonCapStyle(
-                      controller,
-                      selectedButton
-                    )}`}
-                  >
-                    {selectedButton}
-                  </span>
-                  <span className="text-xs font-bold text-slate-100">
-                    Assign to action
-                  </span>
-                  <span className="font-mono text-[10.5px] text-slate-400">
-                    Default: {selectedDefaultAction ? actionLabelMap.get(selectedDefaultAction) : 'Unbound'}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedButton(null)}
-                  className="text-xs font-mono text-slate-400 hover:text-white px-2 py-0.5 cursor-pointer"
-                >
-                  Done
-                </button>
-              </div>
+      {/* Native Top-Layer Bottom Sheet (mobile) / Centered Popup (desktop) for 1-Tap Rebinding */}
+      <dialog
+        ref={sheetRef}
+        aria-labelledby="controllerRebindSheetTitle"
+        onCancel={(e) => {
+          e.stopPropagation();
+        }}
+        onClose={(e) => {
+          e.stopPropagation();
+          setDragOffsetY(0);
+          setSelectedButton(null);
+        }}
+        className="lab-sheet"
+        {...({ closedby: 'any' } as Record<string, string>)}
+      >
+        {selectedButton && (
+          <div
+            onTouchStart={handleSheetTouchStart}
+            onTouchMove={handleSheetTouchMove}
+            onTouchEnd={handleSheetTouchEnd}
+            style={dragOffsetY > 0 ? { transform: `translateY(${dragOffsetY}px)` } : undefined}
+            className="flex flex-col max-h-[82dvh] transition-transform duration-150"
+          >
+            {/* Mobile drag handle */}
+            <div className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0" aria-hidden="true">
+              <span className="w-10 h-1 rounded-full bg-slate-700" />
+            </div>
 
-              <div className="flex flex-wrap gap-1.5">
-                {CORE_BINDING_ROWS.map((row) => {
-                  const active = selectedCurrentAction === row.key;
-                  return (
+            {isRightStickSelected ? (
+              <>
+                <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span
+                      className={`px-2 py-0.5 border font-mono text-xs font-extrabold shrink-0 ${getButtonCapStyle(
+                        controller,
+                        spec.rightStickBtn
+                      )}`}
+                    >
+                      {spec.rightStickBtn}
+                    </span>
+                    <div className="min-w-0">
+                      <h1
+                        id="controllerRebindSheetTitle"
+                        className="text-sm font-extrabold text-slate-100 truncate"
+                      >
+                        Right Stick Mode
+                      </h1>
+                      <p className="font-mono text-[10.5px] text-slate-400">
+                        Default: {defaults.controls.rightStick}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedButton(null)}
+                    aria-label="Close right stick picker"
+                    className="min-w-[40px] min-h-[40px] rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer shrink-0"
+                  >
+                    <X className="w-5 h-5" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <div className="p-4 space-y-3 overflow-y-auto thin-scroll">
+                  <div
+                    role="group"
+                    aria-label="Right Stick Mode"
+                    className="grid grid-cols-2 sm:grid-cols-3 gap-2"
+                  >
+                    {RIGHT_STICK_OPTIONS.map((opt) => {
+                      const active = profile.controls.rightStick === opt;
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => {
+                            onChangeRightStick(opt);
+                            setSelectedButton(null);
+                          }}
+                          className={`min-h-[44px] px-3 rounded-xl border font-mono text-xs font-extrabold transition cursor-pointer ${
+                            active
+                              ? 'bg-amber-500/20 border-amber-400 text-amber-100 shadow-sm'
+                              : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white'
+                          }`}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {profile.controls.rightStick !== defaults.controls.rightStick && (
                     <button
-                      key={row.key}
                       type="button"
-                      aria-pressed={active}
                       onClick={() => {
-                        onAssignButton(selectedButton, active ? null : row.key);
+                        if (!sheetResetConfirm) {
+                          setSheetResetConfirm(true);
+                          return;
+                        }
+                        onChangeRightStick(defaults.controls.rightStick);
+                        setSheetResetConfirm(false);
                         setSelectedButton(null);
                       }}
-                      className={`min-h-[34px] px-2.5 rounded-lg border text-xs font-bold transition cursor-pointer ${
-                        active
-                          ? 'bg-cyan-500/25 border-cyan-400 text-cyan-100'
-                          : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white'
+                      className={`w-full min-h-[42px] px-3 rounded-xl border text-xs font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                        sheetResetConfirm
+                          ? 'bg-rose-600 border-rose-400 text-white'
+                          : 'bg-rose-500/10 hover:bg-rose-500/20 border-rose-500/35 text-rose-300'
                       }`}
                     >
-                      {row.label}
+                      <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>
+                        {sheetResetConfirm
+                          ? `Confirm Reset ${spec.rightStickBtn}?`
+                          : `Reset ${spec.rightStickBtn}`}
+                      </span>
                     </button>
-                  );
-                })}
-                <button
-                  type="button"
-                  onClick={() => {
-                    onAssignButton(selectedButton, null);
-                    setSelectedButton(null);
-                  }}
-                  className="min-h-[34px] px-2.5 rounded-lg border border-rose-500/35 bg-rose-500/10 hover:bg-rose-500/20 text-rose-200 text-xs font-bold transition cursor-pointer"
-                >
-                  Unbind
-                </button>
-              </div>
-            </>
-          )}
-        </div>
-      )}
+                  )}
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span
+                      className={`px-2 py-0.5 border font-mono text-xs font-extrabold shrink-0 ${getButtonCapStyle(
+                        controller,
+                        selectedButton
+                      )}`}
+                    >
+                      {selectedButton}
+                    </span>
+                    <div className="min-w-0">
+                      <h1
+                        id="controllerRebindSheetTitle"
+                        className="text-sm font-extrabold text-slate-100 truncate"
+                      >
+                        Assign {selectedButton}
+                      </h1>
+                      <p className="font-mono text-[10.5px] text-slate-400 truncate">
+                        Default:{' '}
+                        {selectedDefaultAction
+                          ? actionLabelMap.get(selectedDefaultAction)
+                          : 'Unbound'}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedButton(null)}
+                    aria-label={`Close ${selectedButton} binding picker`}
+                    className="min-w-[40px] min-h-[40px] rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer shrink-0"
+                  >
+                    <X className="w-5 h-5" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <div className="p-4 space-y-3 overflow-y-auto thin-scroll">
+                  <div className="grid grid-cols-2 gap-2">
+                    {CORE_BINDING_ROWS.map((row) => {
+                      const active = selectedCurrentAction === row.key;
+                      const currentBtns = profile.bindings[row.key] || [];
+                      return (
+                        <button
+                          key={row.key}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => {
+                            onAssignButton(selectedButton, active ? null : row.key);
+                            setSelectedButton(null);
+                          }}
+                          className={`min-h-[44px] px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2 transition cursor-pointer ${
+                            active
+                              ? 'bg-cyan-500/20 border-cyan-400 text-cyan-100 shadow-sm'
+                              : 'bg-slate-950 border-slate-800 text-slate-200 hover:border-slate-600 hover:text-white'
+                          }`}
+                        >
+                          <span className="text-xs font-bold truncate">{row.label}</span>
+                          <span
+                            className={`font-mono text-[10px] shrink-0 truncate max-w-[68px] ${
+                              active ? 'text-cyan-200 font-bold' : 'text-slate-500'
+                            }`}
+                          >
+                            {currentBtns.length > 0 ? currentBtns.join(' · ') : '—'}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {(selectedCurrentAction !== selectedDefaultAction || selectedCurrentAction !== null) && (
+                    <div className="pt-1 flex items-center gap-2">
+                      {selectedCurrentAction !== selectedDefaultAction && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (!sheetResetConfirm) {
+                              setSheetResetConfirm(true);
+                              return;
+                            }
+                            onAssignButton(selectedButton, selectedDefaultAction);
+                            setSheetResetConfirm(false);
+                            setSelectedButton(null);
+                          }}
+                          className={`flex-1 min-h-[42px] px-3 rounded-xl border text-xs font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                            sheetResetConfirm
+                              ? 'bg-rose-600 border-rose-400 text-white'
+                              : 'bg-rose-500/10 hover:bg-rose-500/20 border-rose-500/35 text-rose-300'
+                          }`}
+                        >
+                          <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span className="truncate">
+                            {sheetResetConfirm
+                              ? `Confirm Reset ${selectedButton}?`
+                              : `Reset ${selectedButton}`}
+                          </span>
+                        </button>
+                      )}
+                      {selectedCurrentAction !== null && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onAssignButton(selectedButton, null);
+                            setSelectedButton(null);
+                          }}
+                          className="min-h-[42px] px-3.5 rounded-xl border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-200 text-xs font-bold transition cursor-pointer shrink-0"
+                        >
+                          Unbind
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+        )}
+      </dialog>
     </div>
   );
 }

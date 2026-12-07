@@ -1,8 +1,7 @@
-import { useEffect, useId, useMemo, useState } from 'react';
+import React, { type CSSProperties, useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeftRight,
-  ChevronDown,
   ChevronRight,
   Copy,
   ExternalLink,
@@ -23,7 +22,6 @@ import {
   ROLL_SETTING_OPTIONS,
   areBindingsEqual,
   findActionForButton,
-  formatBindingsDisplay,
   formatControllerSummaryText,
   formatOnOff,
   getBindingRowsForController,
@@ -124,7 +122,7 @@ function OnOffRow({
 
   return (
     <div
-      className={`px-3 py-2 flex items-center justify-between gap-2 transition ${changed ? 'bg-cyan-500/[0.06] border-l-2 border-l-cyan-400' : ''
+      className={`px-3 py-2 flex items-center justify-between gap-2 border-l-2 transition ${changed ? 'bg-cyan-500/[0.06] border-l-cyan-400' : 'border-l-transparent'
         }`}
     >
       <div className="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-0.5">
@@ -183,6 +181,8 @@ function NumericSettingRow({
   warning,
   onChange,
   onReset,
+  onInteractStart,
+  onInteractEnd,
 }: {
   label: string;
   value: number;
@@ -194,54 +194,68 @@ function NumericSettingRow({
   warning?: string;
   onChange: (next: number) => void;
   onReset: () => void;
+  onInteractStart?: () => void;
+  onInteractEnd?: () => void;
 }) {
   const changed = value !== defaultValue;
   const inputId = useId();
 
   const clamp = (n: number) => Math.max(min, Math.min(max, Math.round(n)));
+  const sliderStyle = {
+    '--attr-min': String(min),
+    '--attr-max': String(max),
+    '--control-value': String(value),
+  } as CSSProperties;
 
   return (
     <div
-      className={`px-3 py-2.5 space-y-1.5 transition ${changed ? 'bg-cyan-500/[0.06] border-l-2 border-l-cyan-400' : ''
+      className={`px-3 py-2.5 space-y-1 border-l-2 transition-colors ${changed ? 'bg-cyan-500/[0.06] border-l-cyan-400' : 'border-l-transparent'
         }`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-          <label htmlFor={inputId} className="text-xs sm:text-[13px] font-semibold text-slate-100">
+      {/* Non-wrapping header row: Default subtitle & Reset slot are always reserved so slider never shifts mid-drag */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0 flex-1">
+          <label
+            htmlFor={inputId}
+            className="block text-xs sm:text-[13px] font-semibold text-slate-100 truncate"
+          >
             {label}
           </label>
-          {changed && (
-            <span className="font-mono text-[10px] text-slate-400 tabular-nums">
-              Default: {defaultValue}
-              {unit}
-            </span>
-          )}
+          <span
+            className={`block font-mono text-[10px] tabular-nums leading-tight mt-0.5 truncate ${changed ? 'text-cyan-300/85' : 'text-slate-500'
+              }`}
+          >
+            Default: {defaultValue}
+            {unit}
+          </span>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
-          {changed && (
-            <button
-              type="button"
-              onClick={onReset}
-              aria-label={`Reset ${label} to ${defaultValue}${unit}`}
-              title={`Reset to ${defaultValue}${unit}`}
-              className="min-w-[32px] min-h-[32px] rounded-lg text-slate-400 hover:text-cyan-200 hover:bg-slate-800 flex items-center justify-center transition cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
-          )}
-          <div className="inline-flex items-center bg-slate-950 border border-slate-800 rounded-xl p-0.5">
+        <div className="flex items-center gap-1 shrink-0">
+          <button
+            type="button"
+            onClick={onReset}
+            disabled={!changed}
+            tabIndex={changed ? 0 : -1}
+            aria-hidden={!changed}
+            aria-label={`Reset ${label} to ${defaultValue}${unit}`}
+            title={`Reset to ${defaultValue}${unit}`}
+            className={`w-8 h-8 rounded-lg text-slate-400 hover:text-cyan-200 hover:bg-slate-800 flex items-center justify-center transition cursor-pointer shrink-0 ${changed ? 'opacity-100' : 'invisible pointer-events-none'
+              }`}
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+          <div className="inline-flex items-center bg-slate-950 border border-slate-800 rounded-xl p-0.5 shrink-0">
             <button
               type="button"
               onClick={() => onChange(clamp(value - step))}
               disabled={value <= min}
               aria-label={`Decrease ${label}`}
-              className="min-w-[34px] min-h-[34px] rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-35 font-mono text-sm font-bold flex items-center justify-center transition cursor-pointer"
+              className="w-8 h-8 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-35 font-mono text-sm font-bold flex items-center justify-center transition cursor-pointer"
             >
               −
             </button>
             <span
-              className={`min-w-[54px] text-center font-mono text-xs sm:text-sm font-extrabold tabular-nums px-1 ${changed ? 'text-cyan-200' : 'text-slate-100'
+              className={`min-w-[50px] text-center font-mono text-xs sm:text-sm font-extrabold tabular-nums px-1 ${changed ? 'text-cyan-200' : 'text-slate-100'
                 }`}
             >
               {value}
@@ -252,7 +266,7 @@ function NumericSettingRow({
               onClick={() => onChange(clamp(value + step))}
               disabled={value >= max}
               aria-label={`Increase ${label}`}
-              className="min-w-[34px] min-h-[34px] rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-35 font-mono text-sm font-bold flex items-center justify-center transition cursor-pointer"
+              className="w-8 h-8 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-35 font-mono text-sm font-bold flex items-center justify-center transition cursor-pointer"
             >
               +
             </button>
@@ -260,8 +274,8 @@ function NumericSettingRow({
         </div>
       </div>
 
-      <div className="flex items-center gap-2.5">
-        <span className="font-mono text-[10px] text-slate-500 tabular-nums w-8">
+      <div className="flex items-center gap-2">
+        <span className="font-mono text-[10px] text-slate-500 tabular-nums w-8 shrink-0">
           {min}
           {unit}
         </span>
@@ -272,10 +286,32 @@ function NumericSettingRow({
           max={max}
           step={step}
           value={value}
+          aria-valuetext={`${value}${unit}`}
+          style={sliderStyle}
+          onPointerDown={() => onInteractStart?.()}
+          onTouchStart={() => onInteractStart?.()}
+          onKeyDown={(e) => {
+            if (
+              [
+                'ArrowLeft',
+                'ArrowRight',
+                'ArrowUp',
+                'ArrowDown',
+                'Home',
+                'End',
+                'PageUp',
+                'PageDown',
+              ].includes(e.key)
+            ) {
+              onInteractStart?.();
+            }
+          }}
+          onKeyUp={() => onInteractEnd?.()}
+          onBlur={() => onInteractEnd?.()}
           onChange={(e) => onChange(clamp(Number(e.target.value)))}
-          className="flex-1 accent-cyan-400 h-1.5 cursor-pointer"
+          className="lab-slider flex-1"
         />
-        <span className="font-mono text-[10px] text-slate-500 tabular-nums w-9 text-right">
+        <span className="font-mono text-[10px] text-slate-500 tabular-nums w-9 text-right shrink-0">
           {max}
           {unit}
         </span>
@@ -308,9 +344,15 @@ export function ControllerModal() {
 
   const [activeTab, setActiveTab] = useState<ControllerSectionTab>('visual');
   const [editingAction, setEditingAction] = useState<BindingActionKey | null>(null);
-  const [showCustomInputFor, setShowCustomInputFor] = useState<BindingActionKey | null>(null);
+  const [showCustomInput, setShowCustomInput] = useState(false);
   const [customBtnInput, setCustomBtnInput] = useState('');
+  const [actionResetConfirm, setActionResetConfirm] = useState(false);
   const [resetConfirm, setResetConfirm] = useState(false);
+  const [activeSliderKey, setActiveSliderKey] = useState<string | null>(null);
+  const [sheetDragOffsetY, setSheetDragOffsetY] = useState(0);
+
+  const actionSheetRef = useRef<HTMLDialogElement>(null);
+  const sheetDragStartYRef = useRef<number | null>(null);
 
   const controller = settings.activeController;
   const controllerSelected = settings.controllerSelected;
@@ -340,13 +382,79 @@ export function ControllerModal() {
   // Reset transient modal state cleanly when opening or switching controllers
   useEffect(() => {
     setEditingAction(null);
-    setShowCustomInputFor(null);
+    setShowCustomInput(false);
     setCustomBtnInput('');
+    setActionResetConfirm(false);
     setResetConfirm(false);
+    setActiveSliderKey(null);
+    setSheetDragOffsetY(0);
     if (open) {
       setActiveTab('visual');
     }
   }, [controller, open]);
+
+  // Clear active slider tracking when Changes Only toggles or pointer/touch ends anywhere
+  useEffect(() => {
+    setActiveSliderKey(null);
+  }, [changesOnly]);
+
+  useEffect(() => {
+    if (!activeSliderKey) return;
+    const endDrag = () => setActiveSliderKey(null);
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    window.addEventListener('touchend', endDrag);
+    window.addEventListener('touchcancel', endDrag);
+    return () => {
+      window.removeEventListener('pointerup', endDrag);
+      window.removeEventListener('pointercancel', endDrag);
+      window.removeEventListener('touchend', endDrag);
+      window.removeEventListener('touchcancel', endDrag);
+    };
+  }, [activeSliderKey]);
+
+  // Open/close native <dialog className="lab-sheet"> for action button editing
+  useEffect(() => {
+    const dialog = actionSheetRef.current;
+    if (!dialog) return;
+    if (editingAction && !dialog.open) {
+      dialog.showModal();
+    } else if (!editingAction && dialog.open) {
+      dialog.close();
+    }
+  }, [editingAction]);
+
+  // Light-dismiss fallback for browsers without native closedby="any" (e.g., Safari)
+  useEffect(() => {
+    const dialog = actionSheetRef.current;
+    if (!dialog) return;
+    if (typeof HTMLDialogElement !== 'undefined' && 'closedBy' in HTMLDialogElement.prototype) {
+      return;
+    }
+
+    const isOutside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+
+    let pressedOutside = false;
+    const onPointerDown = (e: PointerEvent) => {
+      pressedOutside = e.target === dialog && isOutside(e);
+    };
+    const onPointerUp = (e: PointerEvent) => {
+      if (pressedOutside && e.target === dialog && isOutside(e)) {
+        dialog.close();
+      }
+      pressedOutside = false;
+    };
+
+    dialog.addEventListener('pointerdown', onPointerDown);
+    dialog.addEventListener('pointerup', onPointerUp);
+    return () => {
+      dialog.removeEventListener('pointerdown', onPointerDown);
+      dialog.removeEventListener('pointerup', onPointerUp);
+    };
+  }, []);
 
   useEffect(() => {
     if (controller === 'keyboard' && activeTab === 'analog') {
@@ -369,7 +477,49 @@ export function ControllerModal() {
     [diffs]
   );
 
+  const openActionSheet = (action: BindingActionKey) => {
+    setEditingAction(action);
+    setShowCustomInput(false);
+    setCustomBtnInput('');
+    setActionResetConfirm(false);
+    setSheetDragOffsetY(0);
+  };
+
+  const closeActionSheet = () => {
+    setEditingAction(null);
+    setShowCustomInput(false);
+    setCustomBtnInput('');
+    setActionResetConfirm(false);
+    setSheetDragOffsetY(0);
+  };
+
+  const handleActionSheetTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    if (target.closest('button') || target.closest('input')) return;
+    if (e.touches.length !== 1) return;
+    sheetDragStartYRef.current = e.touches[0].clientY;
+  };
+
+  const handleActionSheetTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (sheetDragStartYRef.current === null || e.touches.length !== 1) return;
+    const delta = e.touches[0].clientY - sheetDragStartYRef.current;
+    if (delta > 0) {
+      setSheetDragOffsetY(Math.min(delta, 200));
+    }
+  };
+
+  const handleActionSheetTouchEnd = () => {
+    if (sheetDragStartYRef.current === null) return;
+    sheetDragStartYRef.current = null;
+    if (sheetDragOffsetY > 72) {
+      closeActionSheet();
+    } else {
+      setSheetDragOffsetY(0);
+    }
+  };
+
   const toggleButtonForAction = (action: BindingActionKey, btn: string) => {
+    setActionResetConfirm(false);
     const current = resolved.bindings[action] || [];
     if (current.some((b) => b.toLowerCase() === btn.toLowerCase())) {
       setBinding(
@@ -386,6 +536,7 @@ export function ControllerModal() {
   const handleAddCustomButton = (action: BindingActionKey) => {
     const clean = customBtnInput.trim();
     if (!clean) return;
+    setActionResetConfirm(false);
     const current = resolved.bindings[action] || [];
     if (!current.some((b) => b.toLowerCase() === clean.toLowerCase())) {
       if (current.length >= 4) {
@@ -395,7 +546,19 @@ export function ControllerModal() {
       setBinding(action, [...current, clean]);
     }
     setCustomBtnInput('');
-    setShowCustomInputFor(null);
+    setShowCustomInput(false);
+  };
+
+  const handleResetAction = (action: BindingActionKey) => {
+    if (!actionResetConfirm) {
+      setActionResetConfirm(true);
+      return;
+    }
+    const defBtns = defaults.bindings[action] || [];
+    setBinding(action, defBtns);
+    closeActionSheet();
+    const label = actionLabelMap.get(action) ?? action;
+    showToast(`Reset ${label} to default.`);
   };
 
   const handlePickController = (type: ControllerType) => {
@@ -434,173 +597,53 @@ export function ControllerModal() {
     return (
       <div className="bg-slate-950/85 border border-slate-800 rounded-2xl overflow-hidden">
         <div className="px-3.5 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-300">
-            <span>Controls</span>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
-            <span>Customize Controls</span>
+          <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-300 min-w-0 truncate">
+            <span className="truncate">Controls</span>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" aria-hidden="true" />
+            <span className="truncate">Customize Controls</span>
           </div>
-          {sectionCounts.customize > 0 && (
-            <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-200 border border-emerald-500/35 tabular-nums">
-              {sectionCounts.customize} changed
-            </span>
-          )}
+          <span
+            className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border tabular-nums shrink-0 whitespace-nowrap ${sectionCounts.customize > 0
+                ? 'bg-emerald-500/15 text-emerald-200 border-emerald-500/35'
+                : 'bg-slate-950/60 text-slate-500 border-slate-800'
+              }`}
+          >
+            {sectionCounts.customize > 0 ? `${sectionCounts.customize} changed` : 'Default'}
+          </span>
         </div>
 
-        <div className="divide-y divide-slate-800/75">
+        <div className="p-3 grid grid-cols-2 gap-2">
           {rows.map((row) => {
             const defBtns = defaults.bindings[row.key] || [];
             const curBtns = resolved.bindings[row.key] || [];
             const changed = !areBindingsEqual(defBtns, curBtns);
-            const isEditing = editingAction === row.key;
-            const showingCustom = showCustomInputFor === row.key;
+            const active = editingAction === row.key;
 
             return (
-              <div
+              <button
                 key={row.key}
-                className={changed ? 'bg-cyan-500/[0.06] border-l-2 border-l-cyan-400' : ''}
+                type="button"
+                aria-expanded={active}
+                onClick={() => openActionSheet(row.key)}
+                className={`min-h-[44px] px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2 transition cursor-pointer ${active
+                    ? 'bg-cyan-500/20 border-cyan-400 text-cyan-100 shadow-sm'
+                    : changed
+                      ? 'bg-cyan-500/[0.09] border-cyan-500/50 text-slate-100 hover:border-cyan-400'
+                      : 'bg-slate-950 border-slate-800 text-slate-200 hover:border-slate-600 hover:text-white'
+                  }`}
               >
-                <div className="px-3 py-2 flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    aria-expanded={isEditing}
-                    onClick={() => {
-                      setEditingAction(isEditing ? null : row.key);
-                      setShowCustomInputFor(null);
-                      setCustomBtnInput('');
-                    }}
-                    className="flex-1 min-h-[38px] flex items-center justify-between gap-2 text-left cursor-pointer group"
-                  >
-                    <div className="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                      <span className="text-xs sm:text-[13px] font-semibold text-slate-100 group-hover:text-emerald-200 transition">
-                        {row.label}
-                      </span>
-                      {changed && (
-                        <span className="font-mono text-[10px] text-slate-400">
-                          Default: {formatBindingsDisplay(defBtns)}
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <ButtonCapList controller={controller} buttons={curBtns} />
-                      <ChevronDown
-                        className={`w-4 h-4 text-slate-500 transition-transform ${isEditing ? 'rotate-180 text-emerald-300' : ''
-                          }`}
-                        aria-hidden="true"
-                      />
-                    </div>
-                  </button>
-
-                  {changed && (
-                    <button
-                      type="button"
-                      onClick={() => setBinding(row.key, defBtns)}
-                      aria-label={`Reset ${row.label} to ${formatBindingsDisplay(defBtns)}`}
-                      title={`Reset to ${formatBindingsDisplay(defBtns)}`}
-                      className="min-w-[32px] min-h-[32px] rounded-lg text-slate-400 hover:text-cyan-200 hover:bg-slate-800 flex items-center justify-center shrink-0 transition cursor-pointer"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
-
-                {isEditing && (
-                  <div className="px-3 pb-2.5 pt-1.5 bg-slate-900/80 border-t border-slate-800/80 space-y-2">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {palette.map((btn) => {
-                        const active = curBtns.some(
-                          (b) => b.toLowerCase() === btn.toLowerCase()
-                        );
-                        const owner = findActionForButton(resolved.bindings, btn, controller);
-                        const ownedByOther = owner && owner !== row.key;
-                        const ownerLabel = ownedByOther ? actionLabelMap.get(owner) : null;
-
-                        return (
-                          <button
-                            key={btn}
-                            type="button"
-                            aria-pressed={active}
-                            title={
-                              ownerLabel
-                                ? `Currently on ${ownerLabel} — tap to move to ${row.label}`
-                                : `Toggle ${btn}`
-                            }
-                            onClick={() => toggleButtonForAction(row.key, btn)}
-                            className={`min-h-[32px] min-w-[34px] px-2 rounded-lg border font-mono text-xs font-extrabold transition cursor-pointer inline-flex items-center gap-1 ${active
-                                ? `${getButtonCapStyle(controller, btn)} ring-2 ring-cyan-400/70`
-                                : ownedByOther
-                                  ? 'bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-100 hover:border-slate-600'
-                                  : 'bg-slate-950 border-slate-700/90 text-slate-200 hover:text-white hover:border-slate-500'
-                              }`}
-                          >
-                            <span>{btn}</span>
-                            {ownedByOther && (
-                              <span className="text-[9px] font-normal text-slate-500">
-                                ({ownerLabel})
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-
-                      {/* Compact + chip for optional custom key/button (zero space until clicked) */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setShowCustomInputFor(showingCustom ? null : row.key);
-                          setCustomBtnInput('');
-                        }}
-                        aria-label="Add custom button or key"
-                        title="Add custom button / key"
-                        className={`min-h-[32px] px-2 rounded-lg border font-mono text-xs font-bold inline-flex items-center gap-0.5 transition cursor-pointer ${showingCustom
-                            ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200'
-                            : 'bg-slate-950 border-dashed border-slate-700 text-slate-400 hover:text-slate-200 hover:border-slate-500'
-                          }`}
-                      >
-                        <Plus className="w-3 h-3" aria-hidden="true" />
-                      </button>
-
-                      {curBtns.length > 0 && (
-                        <button
-                          type="button"
-                          onClick={() => setBinding(row.key, [])}
-                          className="min-h-[32px] px-2 rounded-lg bg-slate-950 hover:bg-rose-500/15 border border-slate-800 hover:border-rose-500/40 font-mono text-[10.5px] text-slate-400 hover:text-rose-200 transition cursor-pointer ml-auto"
-                        >
-                          Clear
-                        </button>
-                      )}
-                    </div>
-
-                    {showingCustom && (
-                      <div className="flex items-center gap-1.5 pt-0.5">
-                        <input
-                          type="text"
-                          value={customBtnInput}
-                          onChange={(e) => setCustomBtnInput(e.target.value)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
-                              e.preventDefault();
-                              handleAddCustomButton(row.key);
-                            }
-                          }}
-                          placeholder="Custom button (e.g. LZ, Back)..."
-                          maxLength={16}
-                          autoCorrect="off"
-                          spellCheck={false}
-                          autoFocus
-                          className="flex-1 min-h-[34px] px-2.5 rounded-lg bg-slate-950 border border-cyan-500/50 focus:border-cyan-400 focus:outline-none font-mono text-base sm:text-xs text-slate-100 placeholder:text-slate-500"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => handleAddCustomButton(row.key)}
-                          className="min-h-[34px] px-3 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/50 text-cyan-200 font-mono text-xs font-bold cursor-pointer"
-                        >
-                          Add
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
+                <span className="text-xs font-bold truncate">{row.label}</span>
+                <span
+                  className={`font-mono text-[10.5px] shrink-0 truncate max-w-[78px] ${curBtns.length === 0
+                      ? 'text-slate-600'
+                      : changed
+                        ? 'text-cyan-200 font-extrabold'
+                        : 'text-slate-400 font-bold'
+                    }`}
+                >
+                  {curBtns.length > 0 ? curBtns.join(' · ') : '—'}
+                </span>
+              </button>
             );
           })}
         </div>
@@ -613,12 +656,15 @@ export function ControllerModal() {
     return (
       <div className="bg-slate-950/85 border border-slate-800 rounded-2xl overflow-hidden">
         <div className="px-3.5 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2">
-          <span className="text-xs font-extrabold text-amber-300">Controls</span>
-          {sectionCounts.controls > 0 && (
-            <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-500/35 tabular-nums">
-              {sectionCounts.controls} changed
-            </span>
-          )}
+          <span className="text-xs font-extrabold text-amber-300 truncate">Controls</span>
+          <span
+            className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border tabular-nums shrink-0 whitespace-nowrap ${sectionCounts.controls > 0
+                ? 'bg-amber-500/15 text-amber-200 border-amber-500/35'
+                : 'bg-slate-950/60 text-slate-500 border-slate-800'
+              }`}
+          >
+            {sectionCounts.controls > 0 ? `${sectionCounts.controls} changed` : 'Default'}
+          </span>
         </div>
         <div className="divide-y divide-slate-800/75">
           {show(resolved.controls.tapJump !== defaults.controls.tapJump) && (
@@ -722,22 +768,26 @@ export function ControllerModal() {
     return (
       <div className="bg-slate-950/85 border border-slate-800 rounded-2xl overflow-hidden">
         <div className="px-3.5 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-extrabold text-purple-300">
-            <span>Advanced Controls</span>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
-            <span>Analog Settings</span>
+          <div className="flex items-center gap-1.5 text-xs font-extrabold text-purple-300 min-w-0 truncate">
+            <span className="truncate">Advanced Controls</span>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" aria-hidden="true" />
+            <span className="truncate">Analog Settings</span>
           </div>
-          {sectionCounts.analog > 0 && (
-            <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-200 border border-purple-500/35 tabular-nums">
-              {sectionCounts.analog} changed
-            </span>
-          )}
+          <span
+            className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border tabular-nums shrink-0 whitespace-nowrap ${sectionCounts.analog > 0
+                ? 'bg-purple-500/15 text-purple-200 border-purple-500/35'
+                : 'bg-slate-950/60 text-slate-500 border-slate-800'
+              }`}
+          >
+            {sectionCounts.analog > 0 ? `${sectionCounts.analog} changed` : 'Default'}
+          </span>
         </div>
         <div className="divide-y divide-slate-800/75">
           {ANALOG_SETTING_META.map((meta) => {
             const val = resolved.analog[meta.key];
             const defVal = defaults.analog[meta.key];
-            if (!show(val !== defVal)) return null;
+            const sliderKey = `analog:${meta.key}`;
+            if (!show(val !== defVal || activeSliderKey === sliderKey)) return null;
             const warn =
               meta.key === 'leftStickSensitivity' && val < 100 ? meta.note : undefined;
             return (
@@ -753,6 +803,8 @@ export function ControllerModal() {
                 warning={warn}
                 onChange={(next) => setAnalogVal(meta.key, next)}
                 onReset={() => setAnalogVal(meta.key, defVal)}
+                onInteractStart={() => setActiveSliderKey(sliderKey)}
+                onInteractEnd={() => setActiveSliderKey(null)}
               />
             );
           })}
@@ -766,12 +818,15 @@ export function ControllerModal() {
     return (
       <div className="bg-slate-950/85 border border-slate-800 rounded-2xl overflow-hidden">
         <div className="px-3.5 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2">
-          <span className="text-xs font-extrabold text-rose-300">Advanced Controls</span>
-          {sectionCounts.advanced > 0 && (
-            <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-200 border border-rose-500/35 tabular-nums">
-              {sectionCounts.advanced} changed
-            </span>
-          )}
+          <span className="text-xs font-extrabold text-rose-300 truncate">Advanced Controls</span>
+          <span
+            className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border tabular-nums shrink-0 whitespace-nowrap ${sectionCounts.advanced > 0
+                ? 'bg-rose-500/15 text-rose-200 border-rose-500/35'
+                : 'bg-slate-950/60 text-slate-500 border-slate-800'
+              }`}
+          >
+            {sectionCounts.advanced > 0 ? `${sectionCounts.advanced} changed` : 'Default'}
+          </span>
         </div>
         <div className="divide-y divide-slate-800/75">
           {show(resolved.advanced.dpadMovement !== defaults.advanced.dpadMovement) && (
@@ -1064,7 +1119,8 @@ export function ControllerModal() {
             />
           )}
           {show(
-            resolved.advanced.airdodgeRoundingAngle !== defaults.advanced.airdodgeRoundingAngle
+            resolved.advanced.airdodgeRoundingAngle !== defaults.advanced.airdodgeRoundingAngle ||
+              activeSliderKey === 'advanced:airdodgeRoundingAngle'
           ) && (
               <NumericSettingRow
                 label="Airdodge Rounding Angle"
@@ -1078,6 +1134,8 @@ export function ControllerModal() {
                 onReset={() =>
                   setAdvancedVal('airdodgeRoundingAngle', defaults.advanced.airdodgeRoundingAngle)
                 }
+                onInteractStart={() => setActiveSliderKey('advanced:airdodgeRoundingAngle')}
+                onInteractEnd={() => setActiveSliderKey(null)}
               />
             )}
           {show(resolved.advanced.holdToTaunt !== defaults.advanced.holdToTaunt) && (
@@ -1103,59 +1161,27 @@ export function ControllerModal() {
     >
       {/* Modal Header */}
       <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
-        <div className="flex flex-wrap items-center gap-2 min-w-0">
+        <div className="flex items-center gap-2 min-w-0">
           <span className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 flex items-center justify-center shrink-0">
             <Gamepad2 className="w-4 h-4" aria-hidden="true" />
           </span>
           <h1 id="controllerModalTitle" className="font-bold text-base text-slate-100 truncate">
             My Controller Settings
           </h1>
-          {controllerSelected && (
-            <button
-              type="button"
-              onClick={() => setControllerSelected(false)}
-              title="Switch controller type"
-              className="min-h-[30px] px-2.5 rounded-lg bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-cyan-200 font-mono text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
-            >
-              <span>{controllerLabel}</span>
-              <ArrowLeftRight className="w-3 h-3 opacity-75" aria-hidden="true" />
-            </button>
-          )}
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
           {controllerSelected && (
-            <>
-              <button
-                type="button"
-                aria-pressed={changesOnly}
-                onClick={() => setChangesOnly(!changesOnly)}
-                className={`min-h-[38px] px-2.5 sm:px-3 rounded-xl border text-xs font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer ${changesOnly
-                    ? 'bg-cyan-500/20 border-cyan-400 text-cyan-100 shadow-sm'
-                    : 'bg-slate-900 border-slate-700 text-slate-300 hover:text-white hover:border-slate-500'
-                  }`}
-              >
-                <span>Changes Only</span>
-                <span
-                  className={`font-mono text-[10.5px] px-1.5 py-0.5 rounded tabular-nums ${changesOnly
-                      ? 'bg-cyan-500/30 text-cyan-100'
-                      : 'bg-slate-800 text-slate-300'
-                    }`}
-                >
-                  {diffs.length}
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={handleCopySummary}
-                title="Copy setup summary"
-                aria-label="Copy setup summary"
-                className="min-w-[38px] min-h-[38px] px-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
-              >
-                <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span className="hidden sm:inline">Copy</span>
-              </button>
-            </>
+            <button
+              type="button"
+              onClick={handleCopySummary}
+              title="Copy setup summary"
+              aria-label="Copy setup summary"
+              className="min-w-[38px] min-h-[38px] px-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
+            >
+              <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">Copy</span>
+            </button>
           )}
           <button
             type="button"
@@ -1168,7 +1194,42 @@ export function ControllerModal() {
         </div>
       </div>
 
-      {/* Color-Coded Section Swapper Tabs (matches Hitbox Viewer color pills) */}
+      {/* Sub-Bar Directly Below Title: Changes Only (left) + Controller Picker (right-justified) */}
+      {controllerSelected && (
+        <div className="px-4 py-2 border-b border-slate-800 bg-slate-900/65 flex items-center justify-between gap-2 shrink-0">
+          <button
+            type="button"
+            aria-pressed={changesOnly}
+            onClick={() => setChangesOnly(!changesOnly)}
+            className={`min-h-[36px] px-2.5 sm:px-3 rounded-xl border text-xs font-extrabold inline-flex items-center gap-1.5 transition whitespace-nowrap cursor-pointer ${changesOnly
+                ? 'bg-cyan-500/20 border-cyan-400 text-cyan-100 shadow-sm'
+                : 'bg-slate-950/90 border-slate-700 text-slate-300 hover:text-white hover:border-slate-500'
+              }`}
+          >
+            <span>Changes Only</span>
+            <span
+              className={`min-w-[20px] text-center font-mono text-[10.5px] px-1.5 py-0.5 rounded tabular-nums ${changesOnly
+                  ? 'bg-cyan-500/30 text-cyan-100'
+                  : 'bg-slate-800 text-slate-300'
+                }`}
+            >
+              {diffs.length}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setControllerSelected(false)}
+            title="Switch controller type"
+            className="ml-auto min-h-[36px] px-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-cyan-200 font-mono text-xs font-bold inline-flex items-center gap-1.5 transition whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <span>{controllerLabel}</span>
+            <ArrowLeftRight className="w-3.5 h-3.5 opacity-75 shrink-0" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      {/* Color-Coded Section Swapper Tabs (fixed height so count badges never shift sliders below) */}
       {controllerSelected && !changesOnly && (
         <div
           role="tablist"
@@ -1196,7 +1257,7 @@ export function ControllerModal() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(t.id)}
-                className={`min-h-[38px] px-1.5 sm:px-2.5 rounded-xl text-[11px] sm:text-xs font-extrabold border transition flex items-center justify-center gap-1.5 cursor-pointer ${active ? t.activeCls : t.idleCls
+                className={`relative h-[38px] px-1 sm:px-2.5 rounded-xl text-[11px] sm:text-xs font-extrabold border transition flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap cursor-pointer ${active ? t.activeCls : t.idleCls
                   }`}
               >
                 <span
@@ -1206,7 +1267,7 @@ export function ControllerModal() {
                 <span className="sm:hidden truncate">{t.shortLabel}</span>
                 <span className="hidden sm:inline truncate">{t.label}</span>
                 {count > 0 && (
-                  <span className="font-mono text-[9.5px] px-1 py-0.2 rounded bg-slate-950/60 tabular-nums">
+                  <span className="absolute -top-1.5 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-slate-950 border border-cyan-400/70 text-cyan-200 font-mono text-[9.5px] font-extrabold leading-none flex items-center justify-center tabular-nums shadow-sm">
                     {count}
                   </span>
                 )}
@@ -1265,7 +1326,7 @@ export function ControllerModal() {
           </div>
         ) : changesOnly ? (
           /* CHANGES ONLY CHECKLIST VIEW */
-          diffs.length === 0 ? (
+          diffs.length === 0 && !activeSliderKey ? (
             <div className="bg-slate-950/80 border border-slate-800 rounded-2xl p-6 text-center space-y-3">
               <div className="text-sm font-bold text-slate-100">
                 All settings match RoA2 {controllerLabel} defaults
@@ -1286,8 +1347,11 @@ export function ControllerModal() {
             <div className="space-y-3.5">
               {sectionCounts.customize > 0 && renderCustomizeList(true)}
               {sectionCounts.controls > 0 && renderControlsList(true)}
-              {controller !== 'keyboard' && sectionCounts.analog > 0 && renderAnalogList(true)}
-              {sectionCounts.advanced > 0 && renderAdvancedList(true)}
+              {controller !== 'keyboard' &&
+                (sectionCounts.analog > 0 || activeSliderKey?.startsWith('analog:')) &&
+                renderAnalogList(true)}
+              {(sectionCounts.advanced > 0 || activeSliderKey?.startsWith('advanced:')) &&
+                renderAdvancedList(true)}
             </div>
           )
         ) : activeTab === 'visual' ? (
@@ -1300,7 +1364,7 @@ export function ControllerModal() {
               onChangeRightStick={(mode) => setControlVal('rightStick', mode)}
               onOpenCustomizeAction={(action) => {
                 setActiveTab('customize');
-                setEditingAction(action);
+                openActionSheet(action);
               }}
             />
 
@@ -1391,6 +1455,187 @@ export function ControllerModal() {
           </button>
         )}
       </div>
+
+      {/* Native Top-Layer Bottom Sheet (mobile) / Centered Popup (desktop) for Customize Action Bindings */}
+      <dialog
+        ref={actionSheetRef}
+        aria-labelledby="actionBindSheetTitle"
+        onCancel={(e) => {
+          e.stopPropagation();
+        }}
+        onClose={(e) => {
+          e.stopPropagation();
+          closeActionSheet();
+        }}
+        className="lab-sheet"
+        {...({ closedby: 'any' } as Record<string, string>)}
+      >
+        {editingAction && (() => {
+          const actionLabel = actionLabelMap.get(editingAction) ?? editingAction;
+          const defBtns = defaults.bindings[editingAction] || [];
+          const curBtns = resolved.bindings[editingAction] || [];
+          const changed = !areBindingsEqual(defBtns, curBtns);
+          const customBoundBtns = curBtns.filter(
+            (b) => !palette.some((p) => p.toLowerCase() === b.toLowerCase())
+          );
+          const allButtons = [...palette, ...customBoundBtns];
+
+          return (
+            <div
+              onTouchStart={handleActionSheetTouchStart}
+              onTouchMove={handleActionSheetTouchMove}
+              onTouchEnd={handleActionSheetTouchEnd}
+              style={sheetDragOffsetY > 0 ? { transform: `translateY(${sheetDragOffsetY}px)` } : undefined}
+              className="flex flex-col max-h-[82dvh] transition-transform duration-150"
+            >
+              {/* Mobile grab handle */}
+              <div className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0" aria-hidden="true">
+                <span className="w-10 h-1 rounded-full bg-slate-700" />
+              </div>
+
+              <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <h1
+                    id="actionBindSheetTitle"
+                    className="text-sm font-extrabold text-slate-100 truncate"
+                  >
+                    {actionLabel}
+                  </h1>
+                  <ButtonCapList controller={controller} buttons={curBtns} />
+                </div>
+                <button
+                  type="button"
+                  onClick={closeActionSheet}
+                  aria-label={`Close ${actionLabel} button picker`}
+                  className="min-w-[40px] min-h-[40px] rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer shrink-0"
+                >
+                  <X className="w-5 h-5" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="p-4 space-y-3 overflow-y-auto thin-scroll">
+                <div className="grid grid-cols-2 gap-2">
+                  {allButtons.map((btn) => {
+                    const active = curBtns.some((b) => b.toLowerCase() === btn.toLowerCase());
+                    const owner = findActionForButton(resolved.bindings, btn, controller);
+                    const ownedByOther = owner && owner !== editingAction;
+                    const ownerLabel = ownedByOther ? actionLabelMap.get(owner) : null;
+
+                    return (
+                      <button
+                        key={btn}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => toggleButtonForAction(editingAction, btn)}
+                        className={`min-h-[44px] px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2 transition cursor-pointer ${active
+                            ? 'bg-cyan-500/20 border-cyan-400 text-cyan-100 shadow-sm'
+                            : 'bg-slate-950 border-slate-800 text-slate-200 hover:border-slate-600 hover:text-white'
+                          }`}
+                      >
+                        <span
+                          className={`inline-flex items-center justify-center min-w-[26px] px-1.5 py-0.5 border font-mono text-[11px] font-extrabold leading-tight shrink-0 ${getButtonCapStyle(
+                            controller,
+                            btn
+                          )}`}
+                        >
+                          {btn}
+                        </span>
+                        <span
+                          className={`font-mono text-[10.5px] truncate ${active
+                              ? 'text-cyan-200 font-bold'
+                              : ownerLabel
+                                ? 'text-slate-400'
+                                : 'text-slate-600'
+                            }`}
+                        >
+                          {active ? actionLabel : ownerLabel ?? '—'}
+                        </span>
+                      </button>
+                    );
+                  })}
+
+                  {/* Compact custom key toggle card */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowCustomInput((prev) => !prev);
+                      setCustomBtnInput('');
+                    }}
+                    className={`min-h-[44px] px-3 py-2 rounded-xl border border-dashed text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${showCustomInput
+                        ? 'bg-cyan-500/15 border-cyan-400 text-cyan-200'
+                        : 'bg-slate-950/60 border-slate-700 text-slate-400 hover:text-slate-200 hover:border-slate-500'
+                      }`}
+                  >
+                    <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>Custom</span>
+                  </button>
+                </div>
+
+                {showCustomInput && (
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="text"
+                      value={customBtnInput}
+                      onChange={(e) => setCustomBtnInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+                          e.preventDefault();
+                          handleAddCustomButton(editingAction);
+                        }
+                      }}
+                      placeholder="Custom button (e.g. LZ, Back)..."
+                      maxLength={16}
+                      autoCorrect="off"
+                      spellCheck={false}
+                      autoFocus
+                      className="flex-1 min-h-[38px] px-3 rounded-xl bg-slate-950 border border-cyan-500/50 focus:border-cyan-400 focus:outline-none font-mono text-base sm:text-xs text-slate-100 placeholder:text-slate-500"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleAddCustomButton(editingAction)}
+                      className="min-h-[38px] px-3.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/50 text-cyan-200 font-mono text-xs font-bold cursor-pointer"
+                    >
+                      Add
+                    </button>
+                  </div>
+                )}
+
+                {/* Sheet Footer Actions: Clear + 2-Tap Confirmed Reset */}
+                <div className="pt-1 flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBinding(editingAction, []);
+                      setActionResetConfirm(false);
+                    }}
+                    disabled={curBtns.length === 0}
+                    className="min-h-[40px] px-3.5 rounded-xl border border-slate-700 bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-bold transition cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+                  >
+                    Clear
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleResetAction(editingAction)}
+                    disabled={!changed}
+                    className={`min-h-[40px] px-3.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed ${actionResetConfirm
+                        ? 'bg-rose-600 border-rose-400 text-white'
+                        : 'bg-rose-500/10 hover:bg-rose-500/20 border-rose-500/35 text-rose-300'
+                      }`}
+                  >
+                    <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>
+                      {actionResetConfirm
+                        ? `Confirm Reset ${actionLabel}?`
+                        : `Reset ${actionLabel}`}
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
+      </dialog>
     </ModalDialog>
   );
 }

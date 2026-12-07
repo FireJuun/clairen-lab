@@ -52,28 +52,44 @@ const STICK_GRID: Array<{ dir: StickDirection; arrow: string; short: string; ful
   { dir: 'down-out', arrow: '↘', short: 'Dn-Out', full: 'Down-Out' },
 ];
 
-const QUICK_MOVE_CHIPS = [
-  'U-Throw',
-  'D-Throw',
-  'F-Throw',
-  'B-Throw',
-  'Grab',
-  'F-Air',
-  'U-Air',
-  'D-Air',
-  'N-Air',
-  'B-Air',
-  'F-Tilt',
-  'U-Tilt',
-  'D-Tilt',
-  'F-Strong',
-  'U-Strong',
-  'D-Strong',
-  'N-Spec',
-  'F-Spec',
-  'U-Spec',
-  'D-Spec',
+const QUICK_MOVE_GROUPS: Array<{
+  id: string;
+  label: string;
+  dotCls: string;
+  labelCls: string;
+  moves: string[];
+}> = [
+  {
+    id: 'grb',
+    label: 'Grabs & Throws',
+    dotCls: 'bg-purple-400',
+    labelCls: 'text-purple-300',
+    moves: ['Grab', 'U-Throw', 'D-Throw', 'F-Throw', 'B-Throw'],
+  },
+  {
+    id: 'atk',
+    label: 'Attacks',
+    dotCls: 'bg-emerald-400',
+    labelCls: 'text-emerald-300',
+    moves: ['Jab', 'F-Tilt', 'U-Tilt', 'D-Tilt', 'D-Atk', 'N-Air', 'F-Air', 'B-Air', 'U-Air', 'D-Air'],
+  },
+  {
+    id: 'str',
+    label: 'Strongs',
+    dotCls: 'bg-orange-400',
+    labelCls: 'text-orange-300',
+    moves: ['F-Strong', 'U-Strong', 'D-Strong'],
+  },
+  {
+    id: 'spc',
+    label: 'Specials',
+    dotCls: 'bg-red-400',
+    labelCls: 'text-red-300',
+    moves: ['N-Spec', 'F-Spec', 'U-Spec', 'D-Spec'],
+  },
 ];
+
+const PCT_WINDOW_EXAMPLES = ['All %', '0–40%', '40–80%', '80%+'];
 
 function formatDefaultDiRule(l: StickDirection, r: StickDirection): string {
   const lLabel = STICK_GRID.find((s) => s.dir === l)?.full ?? 'Neutral';
@@ -160,7 +176,7 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
   const [threat, setThreat] = useState('');
   const [severity, setSeverity] = useState<DiSeverity>('kill_check');
   const [chain, setChain] = useState<string[]>([]);
-  const [pct, setPct] = useState('All %');
+  const [pct, setPct] = useState('');
   const [lDir, setLDir] = useState<StickDirection>('in');
   const [rDir, setRDir] = useState<StickDirection>('neutral');
   const [rule, setRule] = useState('');
@@ -179,7 +195,7 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
     setThreat('');
     setSeverity('kill_check');
     setChain([]);
-    setPct('All %');
+    setPct('');
     setLDir('in');
     setRDir('neutral');
     setRule('');
@@ -648,17 +664,21 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
                 <div className="flex flex-wrap items-center gap-1.5 p-2 rounded-xl bg-slate-950/90 border border-slate-800">
                   {chain.map((code, idx) => (
                     <React.Fragment key={`${code}-${idx}`}>
-                      <button
-                        type="button"
-                        onClick={() => setChain((prev) => prev.filter((_, i) => i !== idx))}
-                        title="Click to remove chip"
-                        className="inline-flex items-center gap-1 group cursor-pointer"
-                      >
-                        <MoveChip code={code} />
-                        <span className="text-[10px] font-mono text-slate-500 group-hover:text-rose-300">
+                      <span className="inline-flex items-center gap-0.5">
+                        <MoveChip
+                          code={code}
+                          onSelect={() => setChain((prev) => prev.filter((_, i) => i !== idx))}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setChain((prev) => prev.filter((_, i) => i !== idx))}
+                          aria-label={`Remove ${code} from chain`}
+                          title="Remove chip"
+                          className="w-5 h-5 rounded text-[11px] font-mono text-slate-500 hover:text-rose-300 hover:bg-rose-500/15 flex items-center justify-center transition cursor-pointer"
+                        >
                           ×
-                        </span>
-                      </button>
+                        </button>
+                      </span>
                       {idx < chain.length - 1 && (
                         <span className="text-slate-500 font-mono text-xs" aria-hidden="true">
                           →
@@ -669,23 +689,37 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
                 </div>
               )}
 
-              <div className="flex flex-wrap gap-1">
-                {QUICK_MOVE_CHIPS.map((code) => (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => handleQuickMoveTap(code)}
-                    className="px-2 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 font-mono text-[10.5px] text-slate-300 transition cursor-pointer"
-                  >
-                    + {code}
-                  </button>
+              <div className="rounded-xl bg-slate-950/80 border border-slate-800/90 p-2.5 space-y-2">
+                {QUICK_MOVE_GROUPS.map((group) => (
+                  <div key={group.id} className="space-y-1">
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${group.dotCls}`}
+                        aria-hidden="true"
+                      />
+                      <span
+                        className={`font-mono text-[9.5px] font-bold uppercase tracking-wider ${group.labelCls}`}
+                      >
+                        {group.label}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {group.moves.map((code) => (
+                        <MoveChip
+                          key={code}
+                          code={code}
+                          onSelect={() => handleQuickMoveTap(code)}
+                        />
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
 
             {/* Severity & % Window */}
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-              <div className="sm:col-span-8 space-y-1.5">
+              <div className="sm:col-span-7 space-y-1.5">
                 <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   Check Type
                 </span>
@@ -711,7 +745,7 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
                 </div>
               </div>
 
-              <div className="sm:col-span-4 space-y-1.5">
+              <div className="sm:col-span-5 space-y-1.5">
                 <label
                   htmlFor="personalDiPct"
                   className="block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-400"
@@ -723,9 +757,32 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
                   type="text"
                   value={pct}
                   onChange={(e) => setPct(e.target.value)}
-                  placeholder="All %"
-                  className="w-full min-h-[40px] px-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500/70 focus:outline-none font-mono text-xs text-slate-100 placeholder:text-slate-500"
+                  placeholder="e.g. All %, 0–40%, 60–90%, 80%+"
+                  aria-describedby="personalDiPctHint"
+                  className="w-full min-h-[40px] px-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500/70 focus:outline-none font-mono text-base sm:text-xs text-slate-100 placeholder:text-slate-500"
                 />
+                <div
+                  id="personalDiPctHint"
+                  className="flex flex-wrap items-center gap-1 pt-0.5"
+                >
+                  <span className="font-mono text-[10px] text-slate-500 mr-0.5">Examples:</span>
+                  {PCT_WINDOW_EXAMPLES.map((example) => {
+                    const active = pct.trim() === example;
+                    return (
+                      <button
+                        key={example}
+                        type="button"
+                        onClick={() => setPct(example)}
+                        className={`px-1.5 py-0.5 rounded-md border font-mono text-[10px] font-bold transition cursor-pointer ${active
+                          ? 'bg-cyan-500/20 border-cyan-400/70 text-cyan-200'
+                          : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-600'
+                          }`}
+                      >
+                        {example}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
