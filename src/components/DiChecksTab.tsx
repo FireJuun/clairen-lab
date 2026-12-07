@@ -1,13 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import {
-  BookOpen,
   ExternalLink,
   Pencil,
   Plus,
   ShieldAlert,
   Trash2,
   UserCheck,
-  Video,
   X,
 } from 'lucide-react';
 import { useLabStore } from '../store/useLabStore';
@@ -59,35 +57,35 @@ const QUICK_MOVE_GROUPS: Array<{
   labelCls: string;
   moves: string[];
 }> = [
-  {
-    id: 'grb',
-    label: 'Grabs & Throws',
-    dotCls: 'bg-purple-400',
-    labelCls: 'text-purple-300',
-    moves: ['Grab', 'U-Throw', 'D-Throw', 'F-Throw', 'B-Throw'],
-  },
-  {
-    id: 'atk',
-    label: 'Attacks',
-    dotCls: 'bg-emerald-400',
-    labelCls: 'text-emerald-300',
-    moves: ['Jab', 'F-Tilt', 'U-Tilt', 'D-Tilt', 'D-Atk', 'N-Air', 'F-Air', 'B-Air', 'U-Air', 'D-Air'],
-  },
-  {
-    id: 'str',
-    label: 'Strongs',
-    dotCls: 'bg-orange-400',
-    labelCls: 'text-orange-300',
-    moves: ['F-Strong', 'U-Strong', 'D-Strong'],
-  },
-  {
-    id: 'spc',
-    label: 'Specials',
-    dotCls: 'bg-red-400',
-    labelCls: 'text-red-300',
-    moves: ['N-Spec', 'F-Spec', 'U-Spec', 'D-Spec'],
-  },
-];
+    {
+      id: 'grb',
+      label: 'Grabs & Throws',
+      dotCls: 'bg-purple-400',
+      labelCls: 'text-purple-300',
+      moves: ['Grab', 'U-Throw', 'D-Throw', 'F-Throw', 'B-Throw'],
+    },
+    {
+      id: 'atk',
+      label: 'Attacks',
+      dotCls: 'bg-emerald-400',
+      labelCls: 'text-emerald-300',
+      moves: ['Jab', 'F-Tilt', 'U-Tilt', 'D-Tilt', 'D-Atk', 'N-Air', 'F-Air', 'B-Air', 'U-Air', 'D-Air'],
+    },
+    {
+      id: 'str',
+      label: 'Strongs',
+      dotCls: 'bg-orange-400',
+      labelCls: 'text-orange-300',
+      moves: ['F-Strong', 'U-Strong', 'D-Strong'],
+    },
+    {
+      id: 'spc',
+      label: 'Specials',
+      dotCls: 'bg-red-400',
+      labelCls: 'text-red-300',
+      moves: ['N-Spec', 'F-Spec', 'U-Spec', 'D-Spec'],
+    },
+  ];
 
 const PCT_WINDOW_EXAMPLES = ['All %', '0–40%', '40–80%', '80%+'];
 
@@ -358,11 +356,10 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
                           type="button"
                           onClick={() => setDiWindowIdx(rival.id, card.id, wIdx)}
                           aria-pressed={isAct}
-                          className={`min-h-[44px] px-3.5 rounded-xl font-mono text-xs sm:text-sm font-bold border transition ${
-                            isAct
-                              ? 'bg-rose-500/20 text-rose-200 border-rose-400'
-                              : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-100'
-                          }`}
+                          className={`min-h-[44px] px-3.5 rounded-xl font-mono text-xs sm:text-sm font-bold border transition ${isAct
+                            ? 'bg-rose-500/20 text-rose-200 border-rose-400'
+                            : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-100'
+                            }`}
                         >
                           {w.pct}
                         </button>
@@ -488,11 +485,10 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
                       <button
                         type="button"
                         onClick={() => handleDelete(card.id)}
-                        className={`min-h-[36px] px-2.5 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer ${
-                          confirmingDelete
-                            ? 'bg-rose-600 border-rose-400 text-white'
-                            : 'bg-rose-500/10 hover:bg-rose-500/20 border-rose-500/35 text-rose-300'
-                        }`}
+                        className={`min-h-[36px] px-2.5 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer ${confirmingDelete
+                          ? 'bg-rose-600 border-rose-400 text-white'
+                          : 'bg-rose-500/10 hover:bg-rose-500/20 border-rose-500/35 text-rose-300'
+                          }`}
                       >
                         <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>{confirmingDelete ? 'Confirm?' : 'Delete'}</span>
@@ -515,44 +511,23 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
             </span>
             <div className="space-y-1 min-w-0">
               <h2 className="text-base font-bold text-white">
-                No verified DI checks yet for {rival.name}
+                {rival.name} - No DI checks yet
               </h2>
               <p className="text-sm text-slate-300 leading-relaxed">
-                Add your own local DI checks below (saved in your browser &amp; JSON backup) or
-                check primary sources.
+                Add your own here, saves locally
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2 pt-1">
+          <div className="flex flex-wrap justify-end gap-2 pt-1">
             <button
               type="button"
               onClick={openAddModal}
               className="min-h-[42px] px-3.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/50 text-cyan-200 text-xs font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer"
             >
               <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Add Local DI Check</span>
+              <span>Add DI Check</span>
             </button>
-            <a
-              href={wikiUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[42px] px-3.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-200 text-xs font-bold inline-flex items-center gap-1.5 transition"
-            >
-              <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{wikiLabel}</span>
-              <ExternalLink className="w-3 h-3 opacity-75 shrink-0" aria-hidden="true" />
-            </a>
-            <a
-              href={rival.links.vods}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[42px] px-3.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-purple-200 text-xs font-bold inline-flex items-center gap-1.5 transition"
-            >
-              <Video className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Clairen vs {rival.name} VODs</span>
-              <ExternalLink className="w-3 h-3 opacity-75 shrink-0" aria-hidden="true" />
-            </a>
           </div>
         </div>
       )}

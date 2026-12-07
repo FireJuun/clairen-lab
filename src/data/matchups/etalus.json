@@ -150,36 +150,35 @@
   "throws": {
     "source": {
       "category": "sheet",
-      "label": "Community Throw Routes Sheet",
-      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
-      "patch": "1.6.0"
+      "label": "Throw Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing"
     },
     "uthrow": {
       "out": [
         {
           "move": "NS1",
           "pct": "0–34%",
-          "note": "Dash NS1 (v1.6.0 Tipper range)"
+          "note": "Dash NS1 (Tipper range)"
         },
         {
           "move": "F-Air",
           "pct": "0–50%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "NS1",
           "pct": "15–71%",
-          "note": "SH NS1 Neutral (v1.6.0 Tipper range)"
+          "note": "SH NS1 Neutral (Tipper range)"
         },
         {
           "move": "Tipper D-Atk",
           "pct": "33–45%",
-          "note": "Tipper D-Attack (v1.6.0 Tipper range)"
+          "note": "Tipper D-Attack (Tipper range)"
         },
         {
           "move": "F-Strong",
           "pct": "23–40%",
-          "note": "Dash F-Strong (v1.6.0 Tipper range)"
+          "note": "Dash F-Strong (Tipper range)"
         }
       ]
     }

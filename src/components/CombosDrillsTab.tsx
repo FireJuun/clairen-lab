@@ -217,7 +217,7 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
         )}
       </section>
 
-      {/* 2. Confirmed Throw Routes Lookup (Community Sheet v1.6.0) */}
+      {/* 2. Confirmed Throw Routes Lookup (Throw Sheet) */}
       <section className="bg-slate-900 border border-purple-500/40 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45">
         <div className="px-4 py-3 bg-slate-800/45 border-b border-slate-700/60 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
@@ -227,7 +227,7 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
             </h2>
             {totalThrowCount > 0 && (
               <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-200 border border-amber-500/35 tabular-nums">
-                Sheet v1.6.0 · {totalThrowCount} windows
+                {totalThrowCount} windows
               </span>
             )}
           </div>
@@ -244,7 +244,7 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-200 border border-emerald-500/40 hover:bg-emerald-500/25 transition"
             >
-              <span>Throw Routes Sheet (v1.6.0)</span>
+              <span>Throw Sheet</span>
               <ExternalLink className="w-3 h-3" aria-hidden="true" />
             </a>
           )}
@@ -254,7 +254,7 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
 
         {totalThrowCount === 0 ? (
           <div className="bg-slate-950/70 border border-slate-800/90 rounded-xl p-3.5 text-xs text-slate-400 leading-relaxed">
-            No confirmed entries for {rival.name} in the Community Throw Routes Sheet (v1.6.0) yet.
+            No confirmed entries for {rival.name} in the Throw Sheet yet.
             Estimated/TBD placeholder rows have been stripped.
           </div>
         ) : (
@@ -331,7 +331,7 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
                 <table className="lab-table text-left">
                   <caption className="sr-only">
                     Confirmed Clairen follow-ups for {activeThrowLabel} on {activeDiLabel} against{' '}
-                    {rival.name} (Community Throw Routes Sheet v1.6.0)
+                    {rival.name} (Throw Sheet)
                   </caption>
                   <thead>
                     <tr className="bg-slate-950/95 text-[11px] font-mono uppercase tracking-wider">
@@ -399,7 +399,7 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
               </div>
             ) : (
               <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-3.5 text-xs text-slate-400">
-                No confirmed entries in the v1.6.0 Throw Routes Sheet for {activeThrowLabel} on{' '}
+                No confirmed entries in the Throw Sheet for {activeThrowLabel} on{' '}
                 {activeDiLabel}. Pick a branch with a non-zero count badge above.
               </div>
             )}

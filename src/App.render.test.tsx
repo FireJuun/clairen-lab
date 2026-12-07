@@ -45,12 +45,13 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     });
   });
 
-  it('defaults Notes open, Moves/Stages collapsed, and OOS as first tab', () => {
+  it('defaults Notes open, Moves/Stages collapsed, OOS first, and hides header move-mode toggle', () => {
     const initial = useLabStore.getInitialState();
     expect(initial.notesOpen).toBe(true);
     expect(initial.movesOpen).toBe(false);
     expect(initial.stagesOpen).toBe(false);
     expect(initial.activeTab).toBe('oos');
+    expect(initial.showHeaderMoveMode).toBe(false);
   });
 
   it('renders App with OOS -> Combos & Drills -> DI Checks tab order, clean Notes/Moves headers, bottom-right FAB, and no page-bottom Cast Matrix', () => {
@@ -65,6 +66,15 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(html).not.toContain('Live Hitboxes');
     expect(html).not.toContain('Notes – ');
     expect(html).not.toContain('Cast Physics Matrix');
+    expect(html).not.toContain('Sourced Only');
+    expect(html).not.toContain('id="moveModeToggle"');
+    expect(html).not.toContain('v1.6.0');
+    // Character card renders all 5 wrapping sources directly (no collapsing dropdown)
+    expect(html).toContain('Dragdown · Loxodont');
+    expect(html).toContain('>Counterplay<');
+    expect(html).toContain('>VODs<');
+    expect(html).toContain('>Throws<');
+    expect(html).toContain('>OoS<');
 
     const oosIdx = html.indexOf('id="tab-oos"');
     const combosIdx = html.indexOf('id="tab-combos"');
@@ -89,6 +99,12 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(warmupIdx).toBeLessThan(keyIdx);
     expect(keyIdx).toBeLessThan(physicsIdx);
     expect(physicsIdx).toBeLessThan(backupIdx);
+
+    // Icon & DI Key includes Icon/Icon+T/Text switcher + compact "show on main page" checkbox
+    const infoSource = sourceFiles['./components/InfoModal.tsx'];
+    expect(infoSource).toContain('Move Chip Display');
+    expect(infoSource).toContain('show on main page');
+    expect(infoSource).toContain('setShowHeaderMoveMode');
   });
 
   it('renders DiChecksTab and StageBar cleanly for rivals with 0 verified DI checks (Galvan)', async () => {
@@ -96,8 +112,8 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     const diHtml = renderToStaticMarkup(React.createElement(DiChecksTab, { rival: galvan }));
     const stageHtml = renderToStaticMarkup(React.createElement(StageBar, { rival: galvan }));
 
-    expect(diHtml).toContain('No verified DI checks yet for Galvan');
-    expect(diHtml).toContain('Add Local DI Check');
+    expect(diHtml).toContain('Galvan - No DI checks yet');
+    expect(diHtml).toContain('Add DI Check');
     // Local DI Check modal renders full-color MoveChips and % Window range examples
     expect(diHtml).toContain('bg-purple-500/15');
     expect(diHtml).toContain('bg-emerald-500/15');

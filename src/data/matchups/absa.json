@@ -151,60 +151,59 @@
   "throws": {
     "source": {
       "category": "sheet",
-      "label": "Community Throw Routes Sheet",
-      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
-      "patch": "1.6.0"
+      "label": "Throw Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing"
     },
     "bthrow": {
       "noDi": [
         {
           "move": "NS1",
           "pct": "0–65%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "F-Air",
           "pct": "0–70%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "F-Strong",
           "pct": "20–65%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         }
       ],
       "in": [
         {
           "move": "B-Air",
           "pct": "0–35%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "F-Air",
           "pct": "0–150%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "U-Air",
           "pct": "45–120%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "F-Strong",
           "pct": "0–45%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "U-Strong",
           "pct": "35–70%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         }
       ],
       "out": [
         {
           "move": "D-Atk",
           "pct": "20–65%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         }
       ]
     },
@@ -213,71 +212,71 @@
         {
           "move": "NS1",
           "pct": "0–200%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "F-Air",
           "pct": "0–200%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "F-Strong",
           "pct": "10–165%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         }
       ],
       "in": [
         {
           "move": "U-Tilt",
           "pct": "0–150%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "B-Air",
           "pct": "0–275%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "F-Air",
           "pct": "0–320%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "U-Air",
           "pct": "55–315%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "D-Air",
           "pct": "85–190%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "F-Strong",
           "pct": "0–125%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "D-Strong",
           "pct": "0–75%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "D-Atk",
           "pct": "70–105%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         },
         {
           "move": "U-Strong",
           "pct": "85–175%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         }
       ],
       "out": [
         {
           "move": "D-Atk",
           "pct": "70–100%",
-          "note": "v1.6.0 Tipper range"
+          "note": "Tipper range"
         }
       ]
     }

@@ -2,7 +2,6 @@ import { ELEM_STYLES } from '../lib/rosterUtils';
 import { useLabStore } from '../store/useLabStore';
 import type { RivalMatchupDossier } from '../types/matchup';
 import { MatchupQuickLinks } from './MatchupQuickLinks';
-import { SourceBadge } from './SourceBadge';
 
 export function HeroCard({ rival }: { rival: RivalMatchupDossier }) {
   const gouieBig = useLabStore((s) => s.gouieBig);
@@ -73,45 +72,34 @@ export function HeroCard({ rival }: { rival: RivalMatchupDossier }) {
         </div>
       </div>
 
-      <div className="space-y-2">
-        <div className="grid grid-cols-4 gap-2">
-          <div className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2">
-            <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">Wt</div>
-            <div className="text-sm sm:text-base font-mono font-extrabold text-white tabular-nums mt-0.5">
-              {wt}
-            </div>
-          </div>
-          <div className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2">
-            <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">
-              Fall
-            </div>
-            <div className="text-sm sm:text-base font-mono font-extrabold text-white tabular-nums mt-0.5">
-              {fall}
-            </div>
-          </div>
-          <div className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2">
-            <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">FF</div>
-            <div className="text-sm sm:text-base font-mono font-extrabold text-white tabular-nums mt-0.5">
-              {ff}
-            </div>
-          </div>
-          <div className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2">
-            <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">
-              Run
-            </div>
-            <div className="text-sm sm:text-base font-mono font-extrabold text-white tabular-nums mt-0.5">
-              {run}
-            </div>
+      <div className="grid grid-cols-4 gap-2">
+        <div className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2">
+          <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">Wt</div>
+          <div className="text-sm sm:text-base font-mono font-extrabold text-white tabular-nums mt-0.5">
+            {wt}
           </div>
         </div>
-
-        <div className="flex items-center justify-end">
-          <SourceBadge
-            source={rival.physicsSource}
-            contextTitle={`${rival.name} · Character Physics Telemetry`}
-            contextExcerpt={`Weight ${wt} · Fall ${fall} · Fastfall ${ff} · Run ${run}`}
-            compact
-          />
+        <div className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2">
+          <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">
+            Fall
+          </div>
+          <div className="text-sm sm:text-base font-mono font-extrabold text-white tabular-nums mt-0.5">
+            {fall}
+          </div>
+        </div>
+        <div className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2">
+          <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">FF</div>
+          <div className="text-sm sm:text-base font-mono font-extrabold text-white tabular-nums mt-0.5">
+            {ff}
+          </div>
+        </div>
+        <div className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2">
+          <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">
+            Run
+          </div>
+          <div className="text-sm sm:text-base font-mono font-extrabold text-white tabular-nums mt-0.5">
+            {run}
+          </div>
         </div>
       </div>
     </div>

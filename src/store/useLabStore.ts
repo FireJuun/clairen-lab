@@ -38,6 +38,7 @@ import type {
 
 export const STORAGE_KEYS = {
   MOVE_MODE: 'clairen_lab_move_mode_v1',
+  SHOW_HEADER_MOVE_MODE: 'clairen_lab_show_header_move_mode_v1',
   NOTES: 'clairen_lab_notes_v1',
   STAGE_PREFS: 'clairen_lab_stage_prefs_v1',
   PERSONAL_DI: 'clairen_lab_personal_di_v1',
@@ -96,6 +97,15 @@ function loadInitialMoveMode(): MoveDisplayMode {
     // ignore
   }
   return 'both';
+}
+
+function loadInitialShowHeaderMoveMode(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(STORAGE_KEYS.SHOW_HEADER_MOVE_MODE) === 'true';
+  } catch {
+    return false;
+  }
 }
 
 function loadInitialDirectLinks(): boolean {
@@ -262,6 +272,7 @@ interface LabState {
   sortBy: SortKey;
   sortDir: SortDir;
   moveMode: MoveDisplayMode;
+  showHeaderMoveMode: boolean;
 
   selectedStageId: StageId | null;
   stagesOpen: boolean;
@@ -300,6 +311,7 @@ interface LabState {
   setSearch: (val: string) => void;
   toggleSort: (id: SortKey) => void;
   setMoveMode: (mode: MoveDisplayMode) => void;
+  setShowHeaderMoveMode: (visible: boolean) => void;
   toggleStage: (stageId: StageId | null) => void;
   setStagesOpen: (open: boolean) => void;
   setMovesOpen: (open: boolean) => void;
@@ -371,6 +383,7 @@ export const useLabStore = create<LabState>((set, get) => ({
   sortBy: 'name',
   sortDir: 'asc',
   moveMode: loadInitialMoveMode(),
+  showHeaderMoveMode: loadInitialShowHeaderMoveMode(),
 
   selectedStageId: null,
   stagesOpen: false,
@@ -450,6 +463,15 @@ export const useLabStore = create<LabState>((set, get) => ({
       // ignore
     }
     set({ moveMode: mode });
+  },
+
+  setShowHeaderMoveMode: (visible) => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.SHOW_HEADER_MOVE_MODE, String(visible));
+    } catch {
+      // ignore
+    }
+    set({ showHeaderMoveMode: visible });
   },
 
   toggleStage: (stageId) =>

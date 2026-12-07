@@ -4,6 +4,7 @@ import { useLabStore } from '../store/useLabStore';
 import type {
   DiSeverity,
   InfoModalTab,
+  MoveDisplayMode,
   PersonalDiCheck,
   PersonalDiChecksByRival,
   PersonalStagePref,
@@ -24,6 +25,12 @@ const MODAL_TABS: Array<{ id: InfoModalTab; label: string }> = [
   { id: 'backup', label: 'Notes Backup' },
 ];
 
+const MOVE_MODE_OPTIONS: Array<{ mode: MoveDisplayMode; label: string; title: string }> = [
+  { mode: 'icon', label: 'Icon', title: 'Icons Only' },
+  { mode: 'both', label: 'Icon+T', title: 'Icon + Text' },
+  { mode: 'text', label: 'Text', title: 'Text Only' },
+];
+
 export function InfoModal() {
   const infoModalOpen = useLabStore((s) => s.infoModalOpen);
   const infoModalTab = useLabStore((s) => s.infoModalTab);
@@ -42,6 +49,10 @@ export function InfoModal() {
   const setClearConfirmStep = useLabStore((s) => s.setClearConfirmStep);
   const directLinks = useLabStore((s) => s.directLinks);
   const setDirectLinks = useLabStore((s) => s.setDirectLinks);
+  const moveMode = useLabStore((s) => s.moveMode);
+  const setMoveMode = useLabStore((s) => s.setMoveMode);
+  const showHeaderMoveMode = useLabStore((s) => s.showHeaderMoveMode);
+  const setShowHeaderMoveMode = useLabStore((s) => s.setShowHeaderMoveMode);
   const showToast = useLabStore((s) => s.showToast);
 
   const [backupJsonText, setBackupJsonText] = useState('');
@@ -331,6 +342,54 @@ export function InfoModal() {
       <div className="flex-1 overflow-y-auto thin-scroll p-4 space-y-4">
         {infoModalTab === 'key' && (
           <div className="space-y-4">
+            <div className="bg-slate-950/85 border border-slate-800 rounded-xl p-3 flex flex-wrap items-start justify-between gap-2.5">
+              <div className="min-w-0">
+                <h2 className="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
+                  Move Chip Display
+                </h2>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  Choose how move chips render across the app.
+                </p>
+              </div>
+              <div className="flex flex-col items-end gap-1.5 shrink-0">
+                <div
+                  role="group"
+                  aria-label="Move Display Mode"
+                  className="inline-flex items-center bg-slate-900 border border-slate-800 rounded-xl p-0.5 h-[40px]"
+                >
+                  {MOVE_MODE_OPTIONS.map((m) => {
+                    const active = moveMode === m.mode;
+                    return (
+                      <button
+                        key={m.mode}
+                        type="button"
+                        title={m.title}
+                        aria-pressed={active}
+                        onClick={() => setMoveMode(m.mode)}
+                        className={`min-w-[56px] h-[34px] px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center whitespace-nowrap cursor-pointer ${
+                          active
+                            ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/50 shadow-sm'
+                            : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                        }`}
+                      >
+                        {m.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <label className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-300 hover:text-slate-100 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={showHeaderMoveMode}
+                    onChange={(e) => setShowHeaderMoveMode(e.target.checked)}
+                    className="w-3.5 h-3.5 accent-cyan-400 rounded shrink-0 cursor-pointer"
+                  />
+                  <span>show on main page</span>
+                </label>
+              </div>
+            </div>
+
             <div className="space-y-2.5">
               <h2 className="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
                 Move Chip Color Key

@@ -198,7 +198,7 @@ export function MobileRosterGrid({
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-lg font-extrabold tracking-tight text-slate-100">
-              Clairen Lab <span className="text-emerald-400 font-mono text-xs">Sourced Only</span>
+              Clairen Lab
             </h1>
             <p className="text-xs text-slate-400">
               Select an opponent. Write custom notes

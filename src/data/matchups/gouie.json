@@ -180,9 +180,8 @@
   "throws": {
     "source": {
       "category": "sheet",
-      "label": "Community Throw Routes Sheet",
-      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing",
-      "patch": "1.6.0"
+      "label": "Throw Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/16mqBhhr--UNbGjxXEF6pOXjm6mRuz_L5vPuXNRYCuE8/edit?usp=sharing"
     },
     "fthrow": {
       "in": [

@@ -316,7 +316,7 @@ describe('Clairen Lab Sourced-Only Trust & Integrity Tests', () => {
         const throwCount = countThrowEntries(rival.throws);
         if (throwCount > 0) {
           assertValidSourceRef(rival.throws.source, `${slug}.throws.source`);
-          expect(rival.throws.source?.patch).toBe('1.6.0');
+          expect(rival.throws.source?.patch).toBeUndefined();
         }
         for (const tk of ['uthrow', 'bthrow', 'fthrow', 'spummel'] as const) {
           const dimap = rival.throws[tk];
