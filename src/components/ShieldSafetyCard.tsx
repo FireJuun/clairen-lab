@@ -36,25 +36,28 @@ const COLUMNS: Array<{
       id: 'hit',
       label: 'Hit / Hitbox',
       defaultDir: 'asc',
-      stickyCls: 'shield-sticky-col-2 w-[1%] whitespace-nowrap',
+      stickyCls: 'shield-sticky-col-2 w-[1%] sm:whitespace-nowrap',
       headerCls: 'text-slate-300',
     },
     {
       id: 'shieldSafety',
       label: 'Shield Safety',
       defaultDir: 'asc',
+      stickyCls: 'sm:whitespace-nowrap',
       headerCls: 'text-amber-300',
     },
     {
       id: 'knockdown',
       label: 'Knockdown %',
       defaultDir: 'asc',
+      stickyCls: 'sm:whitespace-nowrap',
       headerCls: 'text-sky-300',
     },
     {
       id: 'damage',
       label: 'Damage',
       defaultDir: 'desc',
+      stickyCls: 'whitespace-nowrap',
       headerCls: 'text-emerald-300',
     },
   ];
@@ -191,7 +194,7 @@ export function ShieldSafetyTable({
                         <th
                           scope="rowgroup"
                           rowSpan={hits.length}
-                          className="shield-sticky-col align-top py-2 px-1.5 sm:px-2.5 font-normal"
+                          className="shield-sticky-col align-top py-2 px-1 sm:px-2.5 font-normal"
                         >
                           <div className="flex flex-col items-start gap-0.5 sm:gap-1">
                             <MoveChip
@@ -200,7 +203,7 @@ export function ShieldSafetyTable({
                               onSelect={() => onSelectMove(move.code)}
                             />
                             {move.label && (
-                              <span className="text-[9.5px] sm:text-[10px] font-mono text-slate-400 leading-tight max-w-[76px] sm:max-w-[110px] truncate">
+                              <span className="text-[9px] sm:text-[10px] font-mono text-slate-400 leading-tight max-w-[68px] sm:max-w-[110px] truncate">
                                 {move.label}
                               </span>
                             )}
@@ -208,29 +211,35 @@ export function ShieldSafetyTable({
                         </th>
                       )}
 
-                      <td className="shield-sticky-col-2 align-middle py-2 px-1.5 sm:px-2.5 text-[11px] sm:text-xs font-medium leading-tight text-slate-100 max-w-[6.25rem] sm:max-w-[11.5rem]">
-                        {row.hit}
+                      <td className="shield-sticky-col-2 align-middle py-2 px-1 sm:px-2.5 text-[11px] sm:text-xs font-medium leading-tight text-slate-100">
+                        <div className="max-w-[4.75rem] sm:max-w-[11.5rem] break-words">
+                          {row.hit}
+                        </div>
                       </td>
 
-                      <td className="align-middle py-2 px-1.5 sm:px-2.5 whitespace-nowrap">
-                        {safetyMetric.tone === 'neutral' ? (
-                          <span className="font-mono text-[11px] sm:text-xs text-slate-500">
-                            {row.shieldSafety}
-                          </span>
-                        ) : (
-                          <span
-                            className={`inline-flex items-center font-mono text-[11px] sm:text-xs font-bold px-1.5 sm:px-2 py-0.5 rounded-md border tabular-nums ${toneCls}`}
-                          >
-                            {row.shieldSafety}
-                          </span>
-                        )}
+                      <td className="align-middle py-2 px-1 sm:px-2.5">
+                        <div className="max-w-[6rem] sm:max-w-none">
+                          {safetyMetric.tone === 'neutral' ? (
+                            <span className="font-mono text-[11px] sm:text-xs text-slate-500">
+                              {row.shieldSafety}
+                            </span>
+                          ) : (
+                            <span
+                              className={`inline-flex items-center font-mono text-[11px] sm:text-xs font-bold leading-tight px-1.5 sm:px-2 py-0.5 rounded-md border tabular-nums sm:whitespace-nowrap ${toneCls}`}
+                            >
+                              {row.shieldSafety}
+                            </span>
+                          )}
+                        </div>
                       </td>
 
-                      <td className="align-middle py-2 px-1.5 sm:px-2.5 font-mono text-[11px] sm:text-xs text-slate-200 whitespace-nowrap tabular-nums">
-                        {row.knockdown}
+                      <td className="align-middle py-2 px-1 sm:px-2.5 font-mono text-[11px] sm:text-xs leading-tight text-slate-200 sm:whitespace-nowrap tabular-nums">
+                        <div className="max-w-[5.25rem] sm:max-w-none break-words">
+                          {row.knockdown}
+                        </div>
                       </td>
 
-                      <td className="align-middle py-2 px-1.5 sm:px-2.5 font-mono text-[11px] sm:text-xs font-semibold text-emerald-200 whitespace-nowrap tabular-nums">
+                      <td className="align-middle py-2 px-1 sm:px-2.5 font-mono text-[11px] sm:text-xs font-semibold text-emerald-200 whitespace-nowrap tabular-nums">
                         {row.damage}
                       </td>
                     </tr>
@@ -439,7 +448,7 @@ export function ShieldSafetyCard({ rival }: { rival: RivalMatchupDossier }) {
         </svg>
       </summary>
 
-      <div className="px-2.5 sm:px-4 pb-4 pt-3 border-t border-slate-700/60 space-y-3">
+      <div className="min-w-0 px-2.5 sm:px-4 pb-4 pt-3 border-t border-slate-700/60 space-y-3">
         {/* Move Category Toggles + Dragdown Source Controls */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div
@@ -572,7 +581,7 @@ export function ShieldSafetyCard({ rival }: { rival: RivalMatchupDossier }) {
           </div>
         ) : activePageData ? (
           visibleGroups.length > 0 ? (
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400 px-0.5">
                 <span>Tap any move chip to open hitboxes · Tap headers to sort</span>
                 <span className="tabular-nums">
