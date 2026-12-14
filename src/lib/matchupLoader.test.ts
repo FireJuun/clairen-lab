@@ -219,6 +219,25 @@ describe('Clairen Lab Sourced-Only Trust & Integrity Tests', () => {
     const gouieFtilt = gouie.moves.find((m) => m.code === 'F-Tilt');
     expect(gouieFtilt?.hitboxUrl).toMatch(/#tabber-Hitboxes_\d+$/);
     expect(gouieFtilt?.bigHitboxUrl).toMatch(/#tabber-Hitboxes_\d+$/);
+
+    const burnette = await loadMatchup('burnette');
+    expect(burnette.moves).toHaveLength(24);
+    expect(
+      burnette.moves
+        .filter((m) => m.section === 'specials')
+        .map((m) => ({ code: m.code, label: m.label, anchor: parseDragdownHitboxUrl(m.hitboxUrl)?.anchor }))
+    ).toEqual([
+      { code: 'N-Spec', label: 'Time Warp', anchor: 'tabber-Hitboxes_15' },
+      { code: 'F-Spec', label: 'Plasma Wave', anchor: 'tabber-Hitboxes_16' },
+      { code: 'U-Spec', label: 'Plasma Flash', anchor: 'tabber-Hitboxes_17' },
+      { code: 'D-Spec', label: 'Shield Pull/Field', anchor: 'tabber-Hitboxes_18' },
+    ]);
+    expect(parseDragdownHitboxUrl(burnette.moves.find((m) => m.code === 'Grab')!.hitboxUrl)?.anchor).toBe(
+      'tabber-Hitboxes_19'
+    );
+    expect(parseDragdownHitboxUrl(burnette.moves.find((m) => m.code === 'D-Throw')!.hitboxUrl)?.anchor).toBe(
+      'tabber-Hitboxes_25'
+    );
   });
 
   EXPECTED_ROSTER.forEach((slug) => {

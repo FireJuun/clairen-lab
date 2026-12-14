@@ -143,21 +143,30 @@ function extractImagesFromPanel(panel: Element | null): DragdownMediaImage[] {
 
 function extractFrameStats(attackContainer: Element | null): DragdownFrameStat[] {
   if (!attackContainer) return [];
+  const tables = Array.from(attackContainer.querySelectorAll('table.frame-window'));
+  if (tables.length === 0) return [];
+
+  const hasMultipleTables = tables.length > 1;
   const stats: DragdownFrameStat[] = [];
-  const rows = attackContainer.querySelectorAll('table.frame-window tr.frame-window-column');
 
-  rows.forEach((row) => {
-    const th = row.querySelector('th.header');
-    const td = row.querySelector('td.value');
-    if (!th || !td) return;
+  for (const table of tables) {
+    const subTab = hasMultipleTables ? getSubTabLabelForTable(table, attackContainer) : '';
+    const rows = table.querySelectorAll('tr.frame-window-column');
 
-    const label = extractCleanCellText(th);
-    const value = extractCleanCellText(td);
+    rows.forEach((row) => {
+      const th = row.querySelector('th.header');
+      const td = row.querySelector('td.value');
+      if (!th || !td) return;
 
-    if (label && value) {
-      stats.push({ label, value });
-    }
-  });
+      const rawLabel = extractCleanCellText(th);
+      const value = extractCleanCellText(td);
+
+      if (rawLabel && value) {
+        const label = subTab ? `${subTab} · ${rawLabel}` : rawLabel;
+        stats.push({ label, value });
+      }
+    });
+  }
 
   return stats;
 }

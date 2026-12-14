@@ -670,9 +670,9 @@ export function MoveHitboxSheet({ rival }: { rival: RivalMatchupDossier }) {
                 {/* Live Dragdown Frame Window Stats (Startup / Active / Endlag / IASA) */}
                 {moveData && moveData.frameStats.length > 0 && (
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {moveData.frameStats.map((stat) => (
+                    {moveData.frameStats.map((stat, idx) => (
                       <div
-                        key={stat.label}
+                        key={`${stat.label}-${idx}`}
                         className="bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2"
                       >
                         <div className="text-[10px] font-mono uppercase text-slate-400 truncate">

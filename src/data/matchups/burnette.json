@@ -74,47 +74,61 @@
     {
       "code": "N-Spec",
       "section": "specials",
-      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_15"
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_15",
+      "label": "Time Warp"
+    },
+    {
+      "code": "F-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_16",
+      "label": "Plasma Wave"
+    },
+    {
+      "code": "U-Spec",
+      "section": "specials",
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_17",
+      "label": "Plasma Flash"
     },
     {
       "code": "D-Spec",
       "section": "specials",
-      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_16"
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_18",
+      "label": "Shield Pull/Field"
     },
     {
       "code": "Grab",
       "section": "grabs",
-      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_17"
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_19"
     },
     {
       "code": "Pummel",
       "section": "grabs",
-      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_18"
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_20"
     },
     {
       "code": "S-Pummel",
       "section": "grabs",
-      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_19"
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_21"
     },
     {
       "code": "F-Throw",
       "section": "grabs",
-      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_20"
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_22"
     },
     {
       "code": "B-Throw",
       "section": "grabs",
-      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_21"
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_23"
     },
     {
       "code": "U-Throw",
       "section": "grabs",
-      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_22"
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_24"
     },
     {
       "code": "D-Throw",
       "section": "grabs",
-      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_23"
+      "hitboxUrl": "https://dragdown.wiki/wiki/RoA2/Burnette#tabber-Hitboxes_25"
     },
     {
       "code": "F-Strong",
