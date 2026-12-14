@@ -5,7 +5,39 @@ import {
   type DragdownMoveHitboxData,
 } from './dragdownHitboxes';
 
-export type ShieldSafetySortKey = 'move' | 'hit' | 'damage' | 'knockdown' | 'shieldSafety';
+export type ShieldSafetySortKey =
+  | 'move'
+  | 'hit'
+  | 'shieldSafety'
+  | 'startup'
+  | 'active'
+  | 'angle'
+  | 'knockdown'
+  | 'damage';
+
+export type RoA2AngleTone = 'horizontal' | 'vertical' | 'reverse' | 'spike';
+
+export interface RoA2AngleDiagramData {
+  /** Normalized base launch angle in [0, 360) */
+  baseDeg: number;
+  /** Snapped nearest 45° octagonal gate direction (Dragdown Layer 4 rotation) */
+  snappedDeg: number;
+  /** Center of Max DI In (CCW) stick zone = baseDeg + 90° */
+  diInCenterDeg: number;
+  /** Center of Max DI Out (CW) stick zone = baseDeg - 90° */
+  diOutCenterDeg: number;
+  /** Nearest octagonal gate notch for Max DI In = snappedDeg + 90° */
+  diInNotchDeg: number;
+  /** Nearest octagonal gate notch for Max DI Out = snappedDeg - 90° */
+  diOutNotchDeg: number;
+  /** Max DI In launch trajectory (RoA2 max DI = +18° CCW) */
+  diInLaunchDeg: number;
+  /** Max DI Out launch trajectory (RoA2 max DI = -18° CW) */
+  diOutLaunchDeg: number;
+  diInNotchLabel: string;
+  diOutNotchLabel: string;
+  tone: RoA2AngleTone;
+}
 
 export type ShieldSafetyTone =
   | 'heavy_punish'
@@ -39,10 +71,108 @@ const textCollator = new Intl.Collator(undefined, { numeric: true, sensitivity: 
 
 const EMPTY_HIT_ROW: DragdownHitRow = {
   hit: '—',
+  startup: '—',
+  active: '—',
+  angle: '—',
   damage: '—',
   knockdown: '—',
   shieldSafety: '—',
 };
+
+const OCTAGON_NOTCH_LABELS: Record<number, string> = {
+  0: 'Right',
+  45: 'Up-Right',
+  90: 'Up',
+  135: 'Up-Left',
+  180: 'Left',
+  225: 'Down-Left',
+  270: 'Down',
+  315: 'Down-Right',
+};
+
+export function normalizeAngleDeg(deg: number): number {
+  const mod = deg % 360;
+  return mod < 0 ? mod + 360 : mod;
+}
+
+/**
+ * Parses numeric launch angle strings from Dragdown ("45", "70", "270", "45°").
+ * Non-numeric special angle modes ("*", "—") return kind = 2.
+ */
+export function parseAngleMetric(raw: string | undefined): {
+  kind: 0 | 2;
+  value: number | null;
+} {
+  const clean = (raw || '').trim();
+  if (!clean || clean === '—' || clean === '-' || clean === '*') {
+    return { kind: 2, value: null };
+  }
+  const match = clean.match(/^[+-]?\d+(?:\.\d+)?/);
+  if (!match) {
+    return { kind: 2, value: null };
+  }
+  const num = Number(match[0]);
+  if (!Number.isFinite(num)) {
+    return { kind: 2, value: null };
+  }
+  return { kind: 0, value: num };
+}
+
+/**
+ * Computes RoA2 launch & octagonal-gate DI geometry matching Dragdown's
+ * `div.standard-angle-display.RoA2` 4-layer calculation:
+ * - Layer 1 & 3 rotate by `-baseDeg` (base launch arrow + ±22.5° perpendicular DI zones)
+ * - Layer 4 rotates by `-snappedDeg` where `snappedDeg = Math.round(baseDeg / 45) * 45`
+ *   to highlight the exact octagonal gate notches for Max DI In (+90°) and Max DI Out (-90°).
+ * - RoA2 max DI deflects trajectory by ±18° from base angle.
+ */
+export function computeRoA2AngleDiagram(rawDeg: number): RoA2AngleDiagramData {
+  const baseDeg = normalizeAngleDeg(rawDeg);
+  const snappedDeg = normalizeAngleDeg(Math.round(baseDeg / 45) * 45);
+  const diInCenterDeg = normalizeAngleDeg(baseDeg + 90);
+  const diOutCenterDeg = normalizeAngleDeg(baseDeg - 90);
+  const diInNotchDeg = normalizeAngleDeg(snappedDeg + 90);
+  const diOutNotchDeg = normalizeAngleDeg(snappedDeg - 90);
+  const diInLaunchDeg = normalizeAngleDeg(baseDeg + 18);
+  const diOutLaunchDeg = normalizeAngleDeg(baseDeg - 18);
+
+  let tone: RoA2AngleTone = 'horizontal';
+  if (baseDeg > 45 && baseDeg <= 135) tone = 'vertical';
+  else if (baseDeg > 135 && baseDeg <= 225) tone = 'reverse';
+  else if (baseDeg > 225 && baseDeg < 315) tone = 'spike';
+
+  return {
+    baseDeg,
+    snappedDeg,
+    diInCenterDeg,
+    diOutCenterDeg,
+    diInNotchDeg,
+    diOutNotchDeg,
+    diInLaunchDeg,
+    diOutLaunchDeg,
+    diInNotchLabel: OCTAGON_NOTCH_LABELS[diInNotchDeg] ?? `${diInNotchDeg}°`,
+    diOutNotchLabel: OCTAGON_NOTCH_LABELS[diOutNotchDeg] ?? `${diOutNotchDeg}°`,
+    tone,
+  };
+}
+
+/**
+ * Parses Startup or Active frame strings such as "6", "11 [8+2]", "9-11", "23-25", "11-13, 15-16", "31+".
+ * Ignores bracketed sub-breakdowns like "[8+2]" so startup sorts by the primary frame number.
+ */
+export function parseFrameRangeMetric(raw: string | undefined): NumericRangeMetric {
+  const clean = (raw || '').replace(/\[[^\]]*\]/g, '').trim();
+  if (!clean || clean === '—' || clean === '-') {
+    return { kind: 2, min: null, max: null };
+  }
+  const nums = Array.from(clean.matchAll(/\d+(?:\.\d+)?/g))
+    .map((m) => Number(m[0]))
+    .filter((n) => Number.isFinite(n));
+  if (nums.length === 0) {
+    return { kind: 2, min: null, max: null };
+  }
+  return { kind: 0, min: Math.min(...nums), max: Math.max(...nums) };
+}
 
 /**
  * Parses Dragdown Shield Safety strings such as:
@@ -137,8 +267,30 @@ export function buildShieldSafetyGroups(
     const targetUrl = isBigGouie && move.bigHitboxUrl ? move.bigHitboxUrl : move.hitboxUrl;
     const parsed = parseDragdownHitboxUrl(targetUrl);
     const moveData = parsed ? pageData[parsed.anchor] : undefined;
-    const hits = moveData && moveData.hits.length > 0 ? moveData.hits : [EMPTY_HIT_ROW];
-    return { move, hits };
+    if (moveData && moveData.hits.length > 0) {
+      return { move, hits: moveData.hits };
+    }
+    const startupStat = moveData?.frameStats
+      .find((s) => s.label.toLowerCase().includes('startup'))
+      ?.value.replace(/\s*ⓘ\s*/g, ' ')
+      .trim();
+    const activeStat = moveData?.frameStats
+      .find((s) => s.label.toLowerCase().includes('active'))
+      ?.value.replace(/\s*ⓘ\s*/g, ' ')
+      .trim();
+    if (startupStat || activeStat) {
+      return {
+        move,
+        hits: [
+          {
+            ...EMPTY_HIT_ROW,
+            startup: startupStat || '—',
+            active: activeStat || '—',
+          },
+        ],
+      };
+    }
+    return { move, hits: [EMPTY_HIT_ROW] };
   });
 }
 
@@ -169,6 +321,41 @@ function getMoveShieldSortKey(
     };
   }
   return { kind: 2, value: 0 };
+}
+
+function getMoveFrameRangeSortKey(
+  group: ShieldSafetyMoveGroup,
+  field: 'startup' | 'active',
+  dir: SortDir
+): { kind: 0 | 2; value: number } {
+  const parsed = group.hits
+    .map((h) => parseFrameRangeMetric(h[field]))
+    .filter((p) => p.kind === 0 && p.min !== null && p.max !== null);
+  if (parsed.length === 0) return { kind: 2, value: 0 };
+  return {
+    kind: 0,
+    value:
+      dir === 'asc'
+        ? Math.min(...parsed.map((p) => p.min as number))
+        : Math.max(...parsed.map((p) => p.max as number)),
+  };
+}
+
+function getMoveAngleSortKey(
+  group: ShieldSafetyMoveGroup,
+  dir: SortDir
+): { kind: 0 | 2; value: number } {
+  const parsed = group.hits
+    .map((h) => parseAngleMetric(h.angle))
+    .filter((p) => p.kind === 0 && p.value !== null);
+  if (parsed.length === 0) return { kind: 2, value: 0 };
+  return {
+    kind: 0,
+    value:
+      dir === 'asc'
+        ? Math.min(...parsed.map((p) => p.value as number))
+        : Math.max(...parsed.map((p) => p.value as number)),
+  };
 }
 
 function getMoveDamageSortKey(
@@ -237,6 +424,22 @@ export function sortShieldSafetyGroups(
       return (
         textCollator.compare(aHit, bHit) * mul || textCollator.compare(a.move.code, b.move.code)
       );
+    }
+
+    if (sortBy === 'startup' || sortBy === 'active') {
+      const ka = getMoveFrameRangeSortKey(a, sortBy, sortDir);
+      const kb = getMoveFrameRangeSortKey(b, sortBy, sortDir);
+      if (ka.kind !== kb.kind) return ka.kind - kb.kind;
+      if (ka.value !== kb.value) return (ka.value - kb.value) * mul;
+      return textCollator.compare(a.move.code, b.move.code);
+    }
+
+    if (sortBy === 'angle') {
+      const ka = getMoveAngleSortKey(a, sortDir);
+      const kb = getMoveAngleSortKey(b, sortDir);
+      if (ka.kind !== kb.kind) return ka.kind - kb.kind;
+      if (ka.value !== kb.value) return (ka.value - kb.value) * mul;
+      return textCollator.compare(a.move.code, b.move.code);
     }
 
     if (sortBy === 'damage') {

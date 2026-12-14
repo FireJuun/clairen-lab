@@ -275,7 +275,7 @@ export function sanitizePersonalCombos(raw: unknown): PersonalCombo[] {
           : `local-combo-${Date.now()}-${clean.length}`,
       title,
       seq,
-      pct: typeof item.pct === 'string' && item.pct.trim() ? item.pct.trim() : 'All %',
+      pct: typeof item.pct === 'string' && item.pct.trim() ? item.pct.trim() : '',
       l,
       r,
       isTrueCombo: Boolean(item.isTrueCombo),

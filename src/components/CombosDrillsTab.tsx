@@ -24,7 +24,11 @@ import type {
   ThrowKey,
 } from '../types/matchup';
 import { ComboEditorSheet } from './ComboEditorSheet';
-import { DualStickVisualizer, formatCompactDiBadge } from './DualStickVisualizer';
+import {
+  DualStickVisualizer,
+  formatCompactDiBadge,
+  MiniOctagonalStickSvg,
+} from './DualStickVisualizer';
 import { MoveChip, ProseWithMoves } from './MoveChip';
 import { SourceBadge } from './SourceBadge';
 
@@ -35,10 +39,10 @@ const THROW_OPTIONS: Array<{ key: ThrowKey; label: string }> = [
   { key: 'spummel', label: 'S-Pummel' },
 ];
 
-const DI_OPTIONS: Array<{ key: ThrowDiKey; label: string }> = [
-  { key: 'noDi', label: 'No DI' },
-  { key: 'in', label: 'DI In' },
-  { key: 'out', label: 'DI Out' },
+const DI_OPTIONS: Array<{ key: ThrowDiKey; label: string; stickDir: 'neutral' | 'in' | 'out' }> = [
+  { key: 'noDi', label: 'No DI', stickDir: 'neutral' },
+  { key: 'in', label: 'DI In', stickDir: 'in' },
+  { key: 'out', label: 'DI Out', stickDir: 'out' },
 ];
 
 function difficultyBadgeClass(difficulty: string): string {
@@ -71,8 +75,8 @@ export function PersonalComboCard({
     (castSummary.rivals.length === 1 && castSummary.rivals[0].id !== rival.id);
 
   return (
-    <article className="bg-slate-900 border border-cyan-500/40 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45">
-      <div className="px-4 py-3 bg-slate-800/40 border-b border-slate-700/55 space-y-2">
+    <article className="bg-slate-900 border border-cyan-500/45 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45">
+      <div className="px-4 py-3 bg-cyan-950/30 border-b border-cyan-500/25 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
             <h3 className="font-bold text-base text-white">{card.title}</h3>
@@ -94,9 +98,11 @@ export function PersonalComboCard({
                 <span>Kill Confirm</span>
               </span>
             )}
-            <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-slate-950 text-amber-300 border border-slate-700 tabular-nums">
-              {card.pct}
-            </span>
+            {card.pct && (
+              <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-slate-950 text-amber-300 border border-slate-700 tabular-nums">
+                {card.pct}
+              </span>
+            )}
             {diBadge && (
               <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-slate-950 text-cyan-200 border border-cyan-500/35">
                 {diBadge}
@@ -374,9 +380,9 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
             {visibleVerifiedCombos.map((rt) => (
               <article
                 key={rt.id}
-                className="bg-slate-900 border border-slate-700/75 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
+                className="bg-slate-900 border border-cyan-500/40 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
               >
-                <div className="px-4 py-3 bg-slate-800/40 border-b border-slate-700/55 flex flex-wrap items-start justify-between gap-2">
+                <div className="px-4 py-3 bg-cyan-950/30 border-b border-cyan-500/25 flex flex-wrap items-start justify-between gap-2">
                   <div className="space-y-1.5 min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <h3 className="font-bold text-sm sm:text-[15px] text-white">{rt.title}</h3>
@@ -470,7 +476,7 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
 
         {/* Empty-State Card (mirrors DI Check empty-state layout) */}
         {!hasVerified && !hasPersonal && (
-          <div className="bg-slate-900 border border-slate-700/75 rounded-2xl p-5 sm:p-6 space-y-4 shadow-md shadow-slate-950/45">
+          <div className="bg-slate-900 border border-cyan-500/45 rounded-2xl p-5 sm:p-6 space-y-4 shadow-md shadow-slate-950/45">
             <div className="flex items-start gap-3">
               <span className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 flex items-center justify-center shrink-0">
                 <Swords className="w-5 h-5" aria-hidden="true" />
@@ -500,15 +506,15 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
       </section>
 
       {/* 2. Confirmed Throw Routes Lookup (Throw Sheet) */}
-      <section className="bg-slate-900 border border-purple-500/40 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45">
-        <div className="px-4 py-3 bg-slate-800/45 border-b border-slate-700/60 flex flex-wrap items-center justify-between gap-2">
+      <section className="bg-slate-900 border border-cyan-500/45 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45">
+        <div className="px-4 py-3 bg-cyan-950/30 border-b border-cyan-500/25 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <Target className="w-4 h-4 text-purple-300 shrink-0" aria-hidden="true" />
-            <h2 className="text-sm sm:text-[15px] font-bold tracking-tight text-white">
+            <Target className="w-4 h-4 text-cyan-300 shrink-0" aria-hidden="true" />
+            <h2 className="text-sm sm:text-[15px] font-bold tracking-tight text-cyan-50">
               Throw Route Lookup
             </h2>
             {totalThrowCount > 0 && (
-              <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-200 border border-amber-500/35 tabular-nums">
+              <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-200 border border-cyan-500/35 tabular-nums">
                 {totalThrowCount} windows
               </span>
             )}
@@ -593,6 +599,7 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
                             : 'bg-slate-950/50 text-slate-500 border-slate-800/70 hover:text-slate-300'
                       }`}
                     >
+                      <MiniOctagonalStickSvg dirKey={o.stickDir} accent="cyan" />
                       <span>{o.label}</span>
                       <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-900/90 text-slate-300 tabular-nums">
                         {count}
@@ -694,11 +701,11 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
-            <h2 className="text-sm sm:text-[15px] font-bold tracking-tight text-white">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 shrink-0" aria-hidden="true" />
+            <h2 className="text-sm sm:text-[15px] font-bold tracking-tight text-cyan-50">
               Practice Drills
             </h2>
-            <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-200 border border-emerald-500/35 tabular-nums">
+            <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-200 border border-cyan-500/35 tabular-nums">
               {rival.drills.length}
             </span>
           </div>
@@ -720,9 +727,9 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
             {rival.drills.map((drill) => (
               <article
                 key={drill.id}
-                className="bg-slate-900 border border-slate-700/75 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
+                className="bg-slate-900 border border-cyan-500/40 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
               >
-                <div className="px-4 py-3 bg-slate-800/40 border-b border-slate-700/55 flex flex-wrap items-start justify-between gap-2">
+                <div className="px-4 py-3 bg-cyan-950/30 border-b border-cyan-500/25 flex flex-wrap items-start justify-between gap-2">
                   <div className="space-y-1.5 min-w-0 flex-1">
                     <h3 className="font-bold text-sm sm:text-[15px] text-white leading-snug">
                       {drill.name}
@@ -789,7 +796,7 @@ export function CombosDrillsTab({ rival }: { rival: RivalMatchupDossier }) {
             ))}
           </div>
         ) : (
-          <div className="bg-slate-900 border border-slate-700/75 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-md shadow-slate-950/45">
+          <div className="bg-slate-900 border border-cyan-500/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-md shadow-slate-950/45">
             <div className="text-[13px] text-slate-300 leading-relaxed">
               No character-specific clipped drills recorded for {rival.name} yet. Universal
               Medal.tv &amp; YouTube warmup drills are always available in the Warmup Lab.

@@ -67,7 +67,7 @@ export const MOVE_META: Record<string, MoveMeta> = {
   // Defense / System (Blue)
   Shield: { cat: 'def', shape: 'def', full: 'Shield', dir: 'shield' },
   Parry: { cat: 'def', shape: 'def', full: 'Parry', dir: 'parry' },
-  Floorhug: { cat: 'def', shape: 'def', full: 'Floorhug (ASDI Down)', dir: 'fh' },
+  Floorhug: { cat: 'def', shape: 'def', full: 'Floorhug (SSDI Down)', dir: 'fh' },
   Tech: { cat: 'def', shape: 'def', full: 'Tech', dir: 'tech' },
   'WD OoS': { cat: 'def', shape: 'def', full: 'Wavedash Out of Shield (12f)', dir: 'wd' },
   'Shield Grab': {

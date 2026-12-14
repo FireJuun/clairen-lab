@@ -209,13 +209,10 @@ export function InfoModal() {
               threat: item.threat.trim(),
               severity: sev,
               chain,
-              pct: typeof item.pct === 'string' && item.pct.trim() ? item.pct.trim() : 'All %',
+              pct: typeof item.pct === 'string' && item.pct.trim() ? item.pct.trim() : '',
               l,
               r,
-              rule:
-                typeof item.rule === 'string' && item.rule.trim()
-                  ? item.rule.trim()
-                  : `Hold DI ${l}.`,
+              rule: typeof item.rule === 'string' ? item.rule.trim() : '',
               ...(sourceUrl ? { sourceUrl } : {}),
               createdAt: typeof item.createdAt === 'number' ? item.createdAt : Date.now(),
             });
@@ -506,8 +503,8 @@ export function InfoModal() {
                 <strong className="text-cyan-300">Left Stick (L):</strong> Trajectory DI (applied as
                 hitstop ends). Out = away from opponent; In = toward opponent.
                 <br />
-                <strong className="text-amber-300">Right Stick (R):</strong> ASDI / Floorhug
-                (C-Stick Down) or SSDI directional drift.
+                <strong className="text-amber-300">Right Stick (R):</strong> SSDI / Floorhug
+                (C-Stick Down) or directional SSDI drift.
               </p>
             </div>
 

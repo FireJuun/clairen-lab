@@ -243,12 +243,12 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
     const isCitedBan = Boolean(citedBan);
 
     const cardSurfaceCls = active
-      ? 'bg-slate-800/95 border-cyan-400 ring-1 ring-cyan-400/40'
+      ? 'bg-slate-800/95 border-violet-400 ring-1 ring-violet-400/40'
       : tagStyle
         ? tagStyle.cardCls
         : isCitedBan
           ? 'bg-rose-950/30 border-rose-500/50 hover:border-rose-400'
-          : 'bg-slate-950/75 border-slate-800 hover:border-slate-600';
+          : 'bg-slate-950/75 border-slate-800 hover:border-violet-500/50';
 
     return (
       <button
@@ -273,7 +273,7 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
 
           {/* Top-Left Personal Note pill */}
           {hasPersonalNote && (
-            <span className="absolute top-1 left-1 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-slate-950/80 backdrop-blur-[2px] border border-cyan-500/45 font-mono text-[8.5px] leading-none text-cyan-200">
+            <span className="absolute top-1 left-1 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-slate-950/80 backdrop-blur-[2px] border border-violet-500/45 font-mono text-[8.5px] leading-none text-violet-200">
               <StickyNote className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
               <span>Note</span>
             </span>
@@ -320,14 +320,14 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
   return (
     <>
       <details
-        className="lab-accordion bg-slate-900 border border-slate-700/75 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
+        className="lab-accordion bg-slate-900 border border-violet-500/45 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
         open={stagesOpen}
         onToggle={(e) => setStagesOpen((e.currentTarget as HTMLDetailsElement).open)}
       >
-        <summary className="w-full min-h-[50px] px-4 py-2.5 bg-slate-800/45 hover:bg-slate-800/70 flex items-center justify-between gap-2 transition text-left select-none">
+        <summary className="w-full min-h-[50px] px-4 py-2.5 bg-violet-950/35 hover:bg-violet-950/55 flex items-center justify-between gap-2 transition text-left select-none">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
-            <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0" aria-hidden="true" />
-            <span className="text-sm sm:text-[15px] font-bold tracking-tight text-white">
+            <span className="w-2 h-2 rounded-full bg-violet-400 shrink-0" aria-hidden="true" />
+            <span className="text-sm sm:text-[15px] font-bold tracking-tight text-violet-50">
               Stages
             </span>
             {personalCounts.picks > 0 && (
@@ -359,7 +359,7 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
               </span>
             )}
             {personalCounts.notes > 0 && (
-              <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 tabular-nums">
+              <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-200 border border-violet-500/35 tabular-nums">
                 {personalCounts.notes} Note{personalCounts.notes === 1 ? '' : 's'}
               </span>
             )}
@@ -370,7 +370,7 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
             )}
           </div>
           <svg
-            className="accordion-chevron w-5 h-5 text-slate-400 shrink-0"
+            className="accordion-chevron w-5 h-5 text-violet-300/80 shrink-0"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -381,7 +381,7 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
           </svg>
         </summary>
 
-        <div className="px-3.5 sm:px-4 pb-3.5 pt-3 border-t border-slate-700/60 space-y-3">
+        <div className="px-3.5 sm:px-4 pb-3.5 pt-3 border-t border-violet-500/25 space-y-3">
           {/* Cited Matchup-Specific Bans (if any) */}
           {rival.stageBans.length > 0 && (
             <div className="space-y-2">
@@ -419,7 +419,7 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
 
           <div className="space-y-3">
             <div>
-              <div className="text-[11px] font-mono uppercase text-cyan-400 font-bold mb-1.5">
+              <div className="text-[11px] font-mono uppercase text-violet-300 font-bold mb-1.5">
                 5 Starters
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">
@@ -428,7 +428,7 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
             </div>
 
             <div>
-              <div className="text-[11px] font-mono uppercase text-amber-400 font-bold mb-1.5">
+              <div className="text-[11px] font-mono uppercase text-fuchsia-300 font-bold mb-1.5">
                 5 Counterpicks
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">
@@ -592,7 +592,7 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
                   <div className="flex items-center justify-between gap-2">
                     <label
                       htmlFor="personalStageNoteInput"
-                      className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-cyan-300"
+                      className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-violet-300"
                     >
                       Personal Stage Notes
                     </label>
@@ -608,7 +608,7 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
                       setStageNote(rival.id, activeSelection.meta.id, e.target.value)
                     }
                     placeholder={`Custom notes: ${rival.name} at ${activeSelection.meta.name}`}
-                    className="w-full rounded-xl bg-slate-900 border border-slate-800 focus:border-cyan-500/70 focus:outline-none p-2.5 text-sm sm:text-xs text-slate-100 placeholder:text-slate-500 leading-relaxed"
+                    className="w-full rounded-xl bg-slate-900 border border-slate-800 focus:border-violet-400/75 focus:outline-none p-2.5 text-sm sm:text-xs text-slate-100 placeholder:text-slate-500 leading-relaxed"
                   />
                 </div>
               </div>
@@ -630,8 +630,8 @@ export function StageBar({ rival }: { rival: RivalMatchupDossier }) {
                 </div>
               )}
 
-              <div className="bg-slate-950/85 border border-cyan-500/30 rounded-xl p-3 space-y-2 text-xs">
-                <div className="font-mono text-[11px] font-bold text-cyan-300 uppercase">
+              <div className="bg-slate-950/85 border border-violet-500/35 rounded-xl p-3 space-y-2 text-xs">
+                <div className="font-mono text-[11px] font-bold text-violet-300 uppercase">
                   Clairen Stage Notes
                 </div>
                 <div className="text-slate-200 leading-relaxed">

@@ -118,7 +118,7 @@ export function ComboEditorSheet({
       setTitle(editingCombo.title);
       setSeq(editingCombo.seq);
       setTipperMode(false);
-      setPct(editingCombo.pct || 'All %');
+      setPct(editingCombo.pct || '');
       setLDir(editingCombo.l);
       setRDir(editingCombo.r);
       setIsTrueCombo(Boolean(editingCombo.isTrueCombo));
@@ -304,7 +304,7 @@ export function ComboEditorSheet({
     const payload: Omit<PersonalCombo, 'id' | 'createdAt'> = {
       title: cleanTitle,
       seq: cleanSeq,
-      pct: pct.trim() || 'All %',
+      pct: pct.trim(),
       l: lDir,
       r: rDir,
       isTrueCombo,
@@ -646,7 +646,7 @@ export function ComboEditorSheet({
                 type="text"
                 value={pct}
                 onChange={(e) => setPct(e.target.value)}
-                placeholder="e.g. All %, 0–40%, 60–90%, 80%+"
+                placeholder="e.g. 0–40%, 60–90%, 80%+ (optional)"
                 aria-describedby="personalComboPctHint"
                 className="w-full min-h-[44px] px-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500/70 focus:outline-none font-mono text-base sm:text-xs text-slate-100 placeholder:text-slate-500"
               />
@@ -715,7 +715,7 @@ export function ComboEditorSheet({
                 neutralLabel="No DI"
               />
               <StickPadPicker
-                label="R · ASDI / Floorhug"
+                label="R · SSDI / Floorhug"
                 hint="Optional C-Stick"
                 accent="amber"
                 value={rDir}

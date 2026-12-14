@@ -11,14 +11,181 @@ import {
 import {
   fetchCharacterDragdownHitboxes,
   parseDragdownHitboxUrl,
+  type DragdownHitRow,
   type DragdownMoveHitboxData,
 } from '../lib/dragdownHitboxes';
+import {
+  computeRoA2AngleDiagram,
+  parseAngleMetric,
+  parseShieldSafetyMetric,
+} from '../lib/shieldSafetyUtils';
 import { useLabStore } from '../store/useLabStore';
 import type { MoveHitboxRef, MoveSectionKey, RivalMatchupDossier } from '../types/matchup';
 import { MOVE_META, MoveChip } from './MoveChip';
 import { MOVE_SECTION_STYLES } from './MovesCard';
+import {
+  ANGLE_TONE_CLASSES,
+  AngleSvgTrigger,
+  RoA2AngleSheet,
+  RoA2AngleSvg,
+  type AnglePreviewTarget,
+} from './RoA2AngleSvg';
+import { SHIELD_TONE_CLASSES } from './ShieldSafetyCard';
 
 type MediaTab = 'hitboxes' | 'visuals';
+
+export function MoveHitboxDataTable({
+  moveCode,
+  moveLabel,
+  hits,
+  onSelectAngle,
+}: {
+  moveCode: string;
+  moveLabel?: string;
+  hits: DragdownHitRow[];
+  onSelectAngle: (target: AnglePreviewTarget) => void;
+}) {
+  if (!hits.length) return null;
+
+  return (
+    <section
+      aria-label={`${moveCode} Hitbox Data`}
+      className="bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden"
+    >
+      <div className="px-3 py-2 border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-2 bg-slate-900">
+        <div className="flex items-center gap-2">
+          <span className="text-[11px] font-mono font-extrabold uppercase tracking-wider text-amber-300">
+            Hitbox Data
+          </span>
+          <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300 tabular-nums">
+            {hits.length}
+          </span>
+        </div>
+        <span className="font-mono text-[10px] text-slate-400">
+          Tap Angle SVG to enlarge
+        </span>
+      </div>
+
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={`${moveCode} shield safety, angle, damage, and knockdown percents`}
+        data-no-swipe=""
+        className="overflow-x-auto thin-scroll"
+      >
+        <table className="w-full min-w-[27rem] text-left border-collapse">
+          <thead>
+            <tr className="bg-slate-950/85 border-b border-slate-800 text-[10px] font-mono uppercase tracking-wider">
+              <th scope="col" className="py-1.5 px-2.5 font-bold text-slate-300 whitespace-nowrap">
+                Hit
+              </th>
+              <th scope="col" className="py-1.5 px-2 font-bold text-amber-300 whitespace-nowrap">
+                Shield Safety
+              </th>
+              <th scope="col" className="py-1.5 px-2 font-bold text-fuchsia-300 whitespace-nowrap">
+                Angle °
+              </th>
+              <th scope="col" className="py-1.5 px-2 font-bold text-pink-300 whitespace-nowrap">
+                Angle SVG
+              </th>
+              <th scope="col" className="py-1.5 px-2 font-bold text-emerald-300 whitespace-nowrap">
+                Damage
+              </th>
+              <th scope="col" className="py-1.5 px-2.5 font-bold text-sky-300 whitespace-nowrap">
+                Knockdown %
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-800/75 text-[11px]">
+            {hits.map((row, idx) => {
+              const safetyMetric = parseShieldSafetyMetric(row.shieldSafety);
+              const toneCls = SHIELD_TONE_CLASSES[safetyMetric.tone];
+              const rawAngle = row.angle || '—';
+              const angleMetric = parseAngleMetric(rawAngle);
+              const angleInfo =
+                angleMetric.kind === 0 && angleMetric.value !== null
+                  ? computeRoA2AngleDiagram(angleMetric.value)
+                  : null;
+              const angleCls = angleInfo
+                ? ANGLE_TONE_CLASSES[angleInfo.tone]
+                : rawAngle === '*'
+                  ? 'text-amber-300'
+                  : 'text-slate-500';
+              const angleDisplay = angleInfo ? `${angleMetric.value}°` : rawAngle;
+              const hasInteractiveAngle = Boolean(angleInfo || rawAngle === '*');
+
+              return (
+                <tr
+                  key={`${row.hit}-${idx}`}
+                  className="bg-slate-950/45 hover:bg-slate-900/70 transition-colors"
+                >
+                  <th scope="row" className="py-1.5 px-2.5 font-medium text-slate-100 align-middle">
+                    <div className="leading-tight max-w-[9rem] break-words">{row.hit}</div>
+                    {row.active && row.active !== '—' && (
+                      <div className="font-mono text-[9.5px] text-slate-400 tabular-nums mt-0.5">
+                        f{row.active}
+                      </div>
+                    )}
+                  </th>
+
+                  <td className="py-1.5 px-2 align-middle whitespace-nowrap">
+                    {safetyMetric.tone === 'neutral' ? (
+                      <span className="font-mono text-slate-500">{row.shieldSafety}</span>
+                    ) : (
+                      <span
+                        className={`inline-flex items-center font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md border tabular-nums ${toneCls}`}
+                      >
+                        {row.shieldSafety}
+                      </span>
+                    )}
+                  </td>
+
+                  <td
+                    title={row.angleNote}
+                    className={`py-1.5 px-2 align-middle font-mono font-bold whitespace-nowrap tabular-nums ${angleCls}`}
+                  >
+                    {angleDisplay}
+                  </td>
+
+                  <td className="py-1 px-2 align-middle">
+                    {hasInteractiveAngle ? (
+                      <AngleSvgTrigger
+                        moveCode={moveCode}
+                        hit={row.hit}
+                        angle={rawAngle}
+                        angleNote={row.angleNote}
+                        sizeClass="w-9 h-9"
+                        onOpen={() =>
+                          onSelectAngle({
+                            moveCode,
+                            moveLabel,
+                            hit: row.hit,
+                            angle: rawAngle,
+                            angleNote: row.angleNote,
+                          })
+                        }
+                      />
+                    ) : (
+                      <RoA2AngleSvg angle={rawAngle} note={row.angleNote} sizeClass="w-9 h-9" />
+                    )}
+                  </td>
+
+                  <td className="py-1.5 px-2 align-middle font-mono font-semibold text-emerald-200 whitespace-nowrap tabular-nums">
+                    {row.damage}
+                  </td>
+
+                  <td className="py-1.5 px-2.5 align-middle font-mono text-slate-200 whitespace-nowrap tabular-nums">
+                    {row.knockdown}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
 
 export function MoveHitboxSheet({ rival }: { rival: RivalMatchupDossier }) {
   const activeMoveCode = useLabStore((s) => s.activeMoveCode);
@@ -33,6 +200,7 @@ export function MoveHitboxSheet({ rival }: { rival: RivalMatchupDossier }) {
 
   const [dragOffsetY, setDragOffsetY] = useState(0);
   const [mediaTab, setMediaTab] = useState<MediaTab>('hitboxes');
+  const [anglePreview, setAnglePreview] = useState<AnglePreviewTarget | null>(null);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [pageState, setPageState] = useState<{
@@ -169,10 +337,11 @@ export function MoveHitboxSheet({ rival }: { rival: RivalMatchupDossier }) {
     };
   }, [isOpen, parsedUrl?.page]);
 
-  // Reset media tab back to hitboxes whenever active move changes
+  // Reset media tab & angle preview whenever active move changes or sheet closes
   useEffect(() => {
     setMediaTab('hitboxes');
-  }, [activeMoveCode, rival.id]);
+    setAnglePreview(null);
+  }, [activeMoveCode, rival.id, isOpen]);
 
   // Auto-scroll active move chip into view inside the sheet strip
   useEffect(() => {
@@ -194,7 +363,7 @@ export function MoveHitboxSheet({ rival }: { rival: RivalMatchupDossier }) {
 
   // ArrowLeft / ArrowRight keyboard stepping while sheet is open
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || anglePreview) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') {
         e.preventDefault();
@@ -206,7 +375,7 @@ export function MoveHitboxSheet({ rival }: { rival: RivalMatchupDossier }) {
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, stepMove]);
+  }, [isOpen, anglePreview, stepMove]);
 
   const handleSectionJump = (sec: MoveSectionKey) => {
     const firstInSection = orderedMoves.find((m) => m.section === sec);
@@ -238,7 +407,8 @@ export function MoveHitboxSheet({ rival }: { rival: RivalMatchupDossier }) {
 
   // Horizontal touch swipe across hitbox viewport to jump prev/next move
   const handleViewportTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.touches.length !== 1) {
+    const target = e.target as HTMLElement | null;
+    if (e.touches.length !== 1 || target?.closest('[data-no-swipe]')) {
       swipeStartRef.current = null;
       return;
     }
@@ -280,6 +450,7 @@ export function MoveHitboxSheet({ rival }: { rival: RivalMatchupDossier }) {
 
   const activeImages =
     mediaTab === 'hitboxes' ? moveData?.hitboxes ?? [] : moveData?.visuals ?? [];
+  const activeHits = moveData?.hits ?? [];
   const hasHitboxes = (moveData?.hitboxes.length ?? 0) > 0;
   const hasVisuals = (moveData?.visuals.length ?? 0) > 0;
 
@@ -288,6 +459,7 @@ export function MoveHitboxSheet({ rival }: { rival: RivalMatchupDossier }) {
     : 'Move Hitboxes';
 
   return (
+    <>
     <dialog
       ref={dialogRef}
       aria-labelledby="moveHitboxSheetTitle"
@@ -592,6 +764,36 @@ export function MoveHitboxSheet({ rival }: { rival: RivalMatchupDossier }) {
                       </figure>
                     ))}
                   </div>
+                ) : activeHits.length > 0 ? (
+                  <div className="bg-slate-900/80 border border-slate-800 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs text-slate-300">
+                      {mediaTab === 'hitboxes'
+                        ? `No hitbox images uploaded yet on Dragdown for ${rival.name} ${displayMove.code}.`
+                        : `No move visuals uploaded yet on Dragdown for ${rival.name} ${displayMove.code}.`}
+                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {mediaTab === 'hitboxes' && hasVisuals && (
+                        <button
+                          type="button"
+                          onClick={() => setMediaTab('visuals')}
+                          className="min-h-[32px] px-2.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/45 text-cyan-100 text-[11px] font-bold transition cursor-pointer"
+                        >
+                          Visuals ({moveData?.visuals.length})
+                        </button>
+                      )}
+                      {targetUrl && (
+                        <a
+                          href={targetUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="min-h-[32px] px-2.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-200 text-[11px] font-bold inline-flex items-center gap-1 transition"
+                        >
+                          <span>Dragdown</span>
+                          <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 ) : (
                   <div className="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 text-center space-y-2.5">
                     <div className="text-sm font-bold text-slate-200">
@@ -630,11 +832,28 @@ export function MoveHitboxSheet({ rival }: { rival: RivalMatchupDossier }) {
                     </div>
                   </div>
                 )}
+
+                {/* Compact Live Hitbox Data (Shield Safety, Angle, Clickable Angle SVG, Damage, Knockdown %) */}
+                {activeHits.length > 0 && (
+                  <MoveHitboxDataTable
+                    moveCode={displayMove.code}
+                    moveLabel={displayMove.label}
+                    hits={activeHits}
+                    onSelectAngle={setAnglePreview}
+                  />
+                )}
               </>
             )}
           </div>
         </div>
       )}
     </dialog>
+
+    <RoA2AngleSheet
+      target={anglePreview}
+      rivalName={rival.name}
+      onClose={() => setAnglePreview(null)}
+    />
+    </>
   );
 }

@@ -14,6 +14,10 @@ export interface DragdownFrameStat {
 
 export interface DragdownHitRow {
   hit: string;
+  startup?: string;
+  active?: string;
+  angle?: string;
+  angleNote?: string;
   damage: string;
   knockdown: string;
   shieldSafety: string;
@@ -189,22 +193,76 @@ function formatHitLabel(rawHit: string, subTab: string, hasMultipleTables: boole
   return `${subTab} · ${cleanHit}`;
 }
 
+function cleanFrameStatValue(raw: string): string {
+  return raw.replace(/\s*ⓘ\s*/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function extractFrameTimingFromTable(frameTable: Element | null): {
+  startup: string;
+  active: string;
+} {
+  if (!frameTable) return { startup: '', active: '' };
+  let startup = '';
+  let active = '';
+  const rows = frameTable.querySelectorAll('tr.frame-window-column');
+  rows.forEach((row) => {
+    const th = row.querySelector('th.header');
+    const td = row.querySelector('td.value');
+    if (!th || !td) return;
+    const label = extractCleanCellText(th).toLowerCase();
+    const val = cleanFrameStatValue(extractCleanCellText(td));
+    if (!val) return;
+    if (!startup && label.includes('startup')) startup = val;
+    else if (!active && label.includes('active')) active = val;
+  });
+  return { startup, active };
+}
+
+function extractAngleTooltipNote(cell: Element | null): string | undefined {
+  if (!cell) return undefined;
+  const tip = cell.querySelector('.tooltiptext');
+  if (!tip) return undefined;
+
+  const angleDisplay = tip.querySelector('.standard-angle-display');
+  if (angleDisplay) {
+    const clone = angleDisplay.cloneNode(true) as Element;
+    clone.querySelectorAll('[class*="standard-angle-display-layer"]').forEach((node) => node.remove());
+    const note = (clone.textContent || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+    return note || undefined;
+  }
+
+  const note = (tip.textContent || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+  return note || undefined;
+}
+
 function extractHitRows(attackContainer: Element | null): DragdownHitRow[] {
   if (!attackContainer) return [];
   const tables = Array.from(attackContainer.querySelectorAll('table.hits-window'));
   if (tables.length === 0) return [];
 
   const hasMultipleTables = tables.length > 1;
+  const fallbackFrameTiming = extractFrameTimingFromTable(
+    attackContainer.querySelector('table.frame-window')
+  );
   const hits: DragdownHitRow[] = [];
 
   for (const table of tables) {
     const subTab = hasMultipleTables ? getSubTabLabelForTable(table, attackContainer) : '';
+    const panel = table.closest('article.tabber__panel');
+    const panelFrameTable =
+      panel && attackContainer.contains(panel) ? panel.querySelector('table.frame-window') : null;
+    const panelTiming = extractFrameTimingFromTable(panelFrameTable);
+    const frameStartup = panelTiming.startup || fallbackFrameTiming.startup;
+    const frameActive = panelTiming.active || fallbackFrameTiming.active;
 
     // Map column indices dynamically from header row
     const headerRow = table.querySelector('tr');
     const headerCells = headerRow ? Array.from(headerRow.querySelectorAll('th')) : [];
     let hitIdx = 0;
     let damageIdx = 1;
+    let startupIdx = -1;
+    let activeIdx = 2;
+    let angleIdx = 3;
     let knockdownIdx = 5;
     let shieldIdx = 6;
 
@@ -213,6 +271,9 @@ function extractHitRows(attackContainer: Element | null): DragdownHitRow[] {
         const text = extractCleanCellText(th).toLowerCase();
         if (text.includes('hit')) hitIdx = idx;
         else if (text.includes('damage')) damageIdx = idx;
+        else if (text.includes('startup')) startupIdx = idx;
+        else if (text.includes('active')) activeIdx = idx;
+        else if (text.includes('angle')) angleIdx = idx;
         else if (text.includes('knockdown')) knockdownIdx = idx;
         else if (text.includes('shield')) shieldIdx = idx;
       });
@@ -233,12 +294,24 @@ function extractHitRows(attackContainer: Element | null): DragdownHitRow[] {
       if (cells.length === 0) continue;
 
       const rawHit = extractCleanCellText(cells[hitIdx] ?? null);
+      const rawStartup =
+        startupIdx >= 0 ? cleanFrameStatValue(extractCleanCellText(cells[startupIdx] ?? null)) : '';
+      const startup = rawStartup || frameStartup || '—';
+      const active =
+        cleanFrameStatValue(extractCleanCellText(cells[activeIdx] ?? null)) || frameActive || '—';
+      const angleCell = cells[angleIdx] ?? null;
+      const angle = extractCleanCellText(angleCell) || '—';
+      const angleNote = extractAngleTooltipNote(angleCell);
       const damage = extractCleanCellText(cells[damageIdx] ?? null) || '—';
       const knockdown = extractCleanCellText(cells[knockdownIdx] ?? null) || '—';
       const shieldSafety = extractCleanCellText(cells[shieldIdx] ?? null) || '—';
 
       hits.push({
         hit: formatHitLabel(rawHit, subTab, hasMultipleTables),
+        startup,
+        active,
+        angle,
+        ...(angleNote ? { angleNote } : {}),
         damage,
         knockdown,
         shieldSafety,

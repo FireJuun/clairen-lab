@@ -19,7 +19,7 @@ import { DualStickVisualizer } from './DualStickVisualizer';
 import { ModalDialog } from './ModalDialog';
 import { MoveChip, ProseWithMoves } from './MoveChip';
 import { SourceBadge } from './SourceBadge';
-import { PCT_WINDOW_EXAMPLES, STICK_GRID, StickPadPicker } from './StickPadPicker';
+import { PCT_WINDOW_EXAMPLES, StickPadPicker } from './StickPadPicker';
 
 const SEVERITY_META: Record<DiSeverity, { label: string; cls: string; activeBtnCls: string }> = {
   kill_check: {
@@ -76,19 +76,111 @@ const QUICK_MOVE_GROUPS: Array<{
     },
   ];
 
-function formatDefaultDiRule(l: StickDirection, r: StickDirection): string {
-  const lLabel = STICK_GRID.find((s) => s.dir === l)?.full ?? 'Neutral';
-  const rLabel =
-    r === 'down'
-      ? 'Floorhug / ASDI Down'
-      : r === 'neutral'
-        ? ''
-        : `ASDI ${STICK_GRID.find((s) => s.dir === r)?.full ?? r}`;
+export function PersonalDiCheckCard({
+  card,
+  confirmingDelete,
+  onEdit,
+  onDelete,
+}: {
+  card: PersonalDiCheck;
+  confirmingDelete: boolean;
+  onEdit: () => void;
+  onDelete: () => void;
+}) {
+  const sev = SEVERITY_META[card.severity] || SEVERITY_META.kill_check;
 
-  if (l === 'neutral' && !rLabel) return 'Keep sticks neutral.';
-  if (l === 'neutral') return `Hold ${rLabel}.`;
-  if (!rLabel) return `Hold DI ${lLabel}.`;
-  return `Hold DI ${lLabel} + ${rLabel}.`;
+  return (
+    <article className="bg-slate-900 border border-rose-500/45 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45">
+      <div className="px-4 py-3 bg-rose-950/30 border-b border-rose-500/25 space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <h3 className="font-bold text-base text-white">{card.threat}</h3>
+            <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-200 border border-rose-500/40">
+              Personal · Local
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            {card.pct && (
+              <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-slate-950 text-slate-200 border border-slate-700">
+                {card.pct}
+              </span>
+            )}
+            <span
+              className={`text-[10.5px] font-mono uppercase font-extrabold px-2 py-0.5 rounded-md border ${sev.cls}`}
+            >
+              {sev.label}
+            </span>
+          </div>
+        </div>
+
+        {card.chain.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {card.chain.map((m, i) => (
+              <React.Fragment key={`${m}-${i}`}>
+                <MoveChip code={m} />
+                {i < card.chain.length - 1 && (
+                  <span className="text-slate-500 font-mono text-xs" aria-hidden="true">
+                    →
+                  </span>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="p-4 space-y-3.5">
+        <DualStickVisualizer lDir={card.l} rDir={card.r} />
+
+        {card.rule && card.rule.trim() && (
+          <div className="bg-slate-950 border-l-4 border-rose-400 rounded-r-xl px-3.5 py-2.5 text-sm text-slate-100 leading-relaxed">
+            <ProseWithMoves text={card.rule} />
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+          <div className="flex flex-wrap items-center gap-2">
+            {card.sourceUrl ? (
+              <a
+                href={card.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-mono text-sky-300 hover:text-sky-200 inline-flex items-center gap-1 underline underline-offset-2"
+              >
+                <span>Reference Link</span>
+                <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+              </a>
+            ) : (
+              <span className="text-[11px] font-mono text-slate-400">Saved in this browser</span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onEdit}
+              className="min-h-[36px] px-2.5 rounded-lg bg-slate-800/90 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer"
+            >
+              <Pencil className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Edit</span>
+            </button>
+            <button
+              type="button"
+              onClick={onDelete}
+              className={`min-h-[36px] px-2.5 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer ${
+                confirmingDelete
+                  ? 'bg-rose-600 border-rose-400 text-white'
+                  : 'bg-rose-500/10 hover:bg-rose-500/20 border-rose-500/35 text-rose-300'
+              }`}
+            >
+              <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{confirmingDelete ? 'Confirm?' : 'Delete'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
 }
 
 const EMPTY_PERSONAL_CHECKS: PersonalDiCheck[] = [];
@@ -141,7 +233,7 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
     setThreat(item.threat);
     setSeverity(item.severity);
     setChain(item.chain);
-    setPct(item.pct || 'All %');
+    setPct(item.pct || '');
     setLDir(item.l);
     setRDir(item.r);
     setRule(item.rule);
@@ -175,10 +267,10 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
       threat: cleanThreat,
       severity,
       chain: chain.filter(Boolean),
-      pct: pct.trim() || 'All %',
+      pct: pct.trim(),
       l: lDir,
       r: rDir,
-      rule: rule.trim() || formatDefaultDiRule(lDir, rDir),
+      rule: rule.trim(),
       ...(cleanUrl ? { sourceUrl: cleanUrl } : {}),
     };
 
@@ -226,7 +318,7 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
               </span>
             )}
             {hasPersonal && (
-              <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-200 border border-cyan-500/35 tabular-nums">
+              <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-100 border border-rose-400/45 tabular-nums">
                 {personalChecks.length} Local
               </span>
             )}
@@ -234,7 +326,7 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
           <button
             type="button"
             onClick={openAddModal}
-            className="min-h-[38px] px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/50 text-cyan-200 text-xs font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer"
+            className="min-h-[38px] px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/55 text-rose-100 text-xs font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Add Local DI Check</span>
@@ -254,9 +346,9 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
             return (
               <article
                 key={card.id}
-                className="bg-slate-900 border border-slate-700/75 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
+                className="bg-slate-900 border border-rose-500/45 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
               >
-                <div className="px-4 py-3 bg-slate-800/40 border-b border-slate-700/55 space-y-2">
+                <div className="px-4 py-3 bg-rose-950/30 border-b border-rose-500/25 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-bold text-base text-white">{card.threat}</h3>
                     <span
@@ -303,7 +395,7 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
 
                   <DualStickVisualizer lDir={win.l} rDir={win.r} />
 
-                  <div className="bg-slate-950 border-l-4 border-cyan-400 rounded-r-xl px-3.5 py-2.5 text-sm text-slate-100 leading-relaxed">
+                  <div className="bg-slate-950 border-l-4 border-rose-400 rounded-r-xl px-3.5 py-2.5 text-sm text-slate-100 leading-relaxed">
                     <ProseWithMoves text={win.rule} />
                   </div>
 
@@ -329,118 +421,30 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
         <div className="space-y-3.5">
           {hasVerified && (
             <div className="flex items-center gap-2 px-1 pt-1">
-              <UserCheck className="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true" />
-              <h3 className="text-sm font-bold tracking-tight text-cyan-200">
+              <UserCheck className="w-4 h-4 text-rose-400 shrink-0" aria-hidden="true" />
+              <h3 className="text-sm font-bold tracking-tight text-rose-200">
                 Your Local DI Checks vs {rival.name}
               </h3>
             </div>
           )}
 
-          {personalChecks.map((card) => {
-            const sev = SEVERITY_META[card.severity] || SEVERITY_META.kill_check;
-            const confirmingDelete = confirmDeleteId === card.id;
-
-            return (
-              <article
-                key={card.id}
-                className="bg-slate-900 border border-cyan-500/40 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
-              >
-                <div className="px-4 py-3 bg-slate-800/40 border-b border-slate-700/55 space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-2 min-w-0">
-                      <h3 className="font-bold text-base text-white">{card.threat}</h3>
-                      <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-200 border border-cyan-500/40">
-                        Personal · Local
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-slate-950 text-slate-200 border border-slate-700">
-                        {card.pct}
-                      </span>
-                      <span
-                        className={`text-[10.5px] font-mono uppercase font-extrabold px-2 py-0.5 rounded-md border ${sev.cls}`}
-                      >
-                        {sev.label}
-                      </span>
-                    </div>
-                  </div>
-
-                  {card.chain.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {card.chain.map((m, i) => (
-                        <React.Fragment key={`${m}-${i}`}>
-                          <MoveChip code={m} />
-                          {i < card.chain.length - 1 && (
-                            <span className="text-slate-500 font-mono text-xs" aria-hidden="true">
-                              →
-                            </span>
-                          )}
-                        </React.Fragment>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                <div className="p-4 space-y-3.5">
-                  <DualStickVisualizer lDir={card.l} rDir={card.r} />
-
-                  <div className="bg-slate-950 border-l-4 border-cyan-400 rounded-r-xl px-3.5 py-2.5 text-sm text-slate-100 leading-relaxed">
-                    <ProseWithMoves text={card.rule} />
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
-                    <div className="flex flex-wrap items-center gap-2">
-                      {card.sourceUrl ? (
-                        <a
-                          href={card.sourceUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs font-mono text-sky-300 hover:text-sky-200 inline-flex items-center gap-1 underline underline-offset-2"
-                        >
-                          <span>Reference Link</span>
-                          <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <span className="text-[11px] font-mono text-slate-400">
-                          Saved in this browser
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => openEditModal(card)}
-                        className="min-h-[36px] px-2.5 rounded-lg bg-slate-800/90 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer"
-                      >
-                        <Pencil className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>Edit</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(card.id)}
-                        className={`min-h-[36px] px-2.5 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer ${confirmingDelete
-                          ? 'bg-rose-600 border-rose-400 text-white'
-                          : 'bg-rose-500/10 hover:bg-rose-500/20 border-rose-500/35 text-rose-300'
-                          }`}
-                      >
-                        <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>{confirmingDelete ? 'Confirm?' : 'Delete'}</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+          {personalChecks.map((card) => (
+            <PersonalDiCheckCard
+              key={card.id}
+              card={card}
+              confirmingDelete={confirmDeleteId === card.id}
+              onEdit={() => openEditModal(card)}
+              onDelete={() => handleDelete(card.id)}
+            />
+          ))}
         </div>
       )}
 
       {/* Empty-State Card (full when 0 verified + 0 personal; compact footer when personal checks exist) */}
       {!hasVerified && !hasPersonal && (
-        <div className="bg-slate-900 border border-slate-700/75 rounded-2xl p-5 sm:p-6 space-y-4 shadow-md shadow-slate-950/45">
+        <div className="bg-slate-900 border border-rose-500/45 rounded-2xl p-5 sm:p-6 space-y-4 shadow-md shadow-slate-950/45">
           <div className="flex items-start gap-3">
-            <span className="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 flex items-center justify-center shrink-0">
+            <span className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 flex items-center justify-center shrink-0">
               <ShieldAlert className="w-5 h-5" aria-hidden="true" />
             </span>
             <div className="space-y-1 min-w-0">
@@ -457,7 +461,7 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
             <button
               type="button"
               onClick={openAddModal}
-              className="min-h-[42px] px-3.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/50 text-cyan-200 text-xs font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer"
+              className="min-h-[42px] px-3.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/55 text-rose-100 text-xs font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer"
             >
               <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Add DI Check</span>
@@ -502,12 +506,12 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
         className="w-full max-w-xl"
       >
         <form onSubmit={handleSave} className="flex flex-col max-h-[88dvh]">
-          <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+          <div className="px-4 py-3 border-b border-rose-500/25 bg-rose-950/25 flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2 min-w-0">
               <h1 id="personalDiModalTitle" className="font-bold text-base text-slate-100 truncate">
                 {editingId ? `Edit Local DI Check · ${rival.name}` : `Add Local DI Check · ${rival.name}`}
               </h1>
-              <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-200 border border-cyan-500/40 shrink-0">
+              <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-rose-500/15 text-rose-200 border border-rose-500/40 shrink-0">
                 Local
               </span>
             </div>
@@ -666,7 +670,7 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
                   type="text"
                   value={pct}
                   onChange={(e) => setPct(e.target.value)}
-                  placeholder="e.g. All %, 0–40%, 60–90%, 80%+"
+                  placeholder="e.g. 0–40%, 60–90%, 80%+ (optional)"
                   aria-describedby="personalDiPctHint"
                   className="w-full min-h-[40px] px-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500/70 focus:outline-none font-mono text-base sm:text-xs text-slate-100 placeholder:text-slate-500"
                 />
@@ -705,7 +709,7 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
                 onChange={(dir) => setLDir(dir ?? 'neutral')}
               />
               <StickPadPicker
-                label="R · ASDI / Floorhug"
+                label="R · SSDI / Floorhug"
                 hint="Optional C-Stick"
                 accent="amber"
                 value={rDir}
@@ -729,8 +733,8 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
                 rows={2}
                 value={rule}
                 onChange={(e) => setRule(e.target.value)}
-                placeholder={`Leave blank to auto-fill: "${formatDefaultDiRule(lDir, rDir)}"`}
-                className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500/70 focus:outline-none p-2.5 text-sm sm:text-xs text-slate-100 placeholder:text-slate-500 leading-relaxed"
+                placeholder="Optional note or timing cue (leave blank if none)"
+                className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-rose-400/75 focus:outline-none p-2.5 text-sm sm:text-xs text-slate-100 placeholder:text-slate-500 leading-relaxed"
               />
             </div>
 
@@ -766,7 +770,7 @@ export function DiChecksTab({ rival }: { rival: RivalMatchupDossier }) {
             </button>
             <button
               type="submit"
-              className="min-h-[42px] px-4 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/35 border border-cyan-400 text-cyan-100 text-xs font-extrabold transition cursor-pointer"
+              className="min-h-[42px] px-4 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 border border-rose-400 text-rose-100 text-xs font-extrabold transition cursor-pointer"
             >
               {editingId ? 'Save Changes' : 'Save Local DI Check'}
             </button>

@@ -5,10 +5,12 @@ import App from './App';
 import { CombosDrillsTab, PersonalComboCard } from './components/CombosDrillsTab';
 import { ControllerDiagram } from './components/ControllerDiagram';
 import { ControllerModal } from './components/ControllerModal';
-import { DiChecksTab } from './components/DiChecksTab';
+import { DiChecksTab, PersonalDiCheckCard } from './components/DiChecksTab';
 import { DualStickVisualizer, formatCompactDiBadge } from './components/DualStickVisualizer';
 import { InfoModal } from './components/InfoModal';
+import { MoveHitboxDataTable } from './components/MoveHitboxSheet';
 import { OosTab } from './components/OosTab';
+import { RoA2AngleSheet } from './components/RoA2AngleSvg';
 import { ShieldSafetyTable } from './components/ShieldSafetyCard';
 import { StageBar } from './components/StageBar';
 import {
@@ -82,6 +84,19 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(html).toContain('>Throws<');
     expect(html).toContain('>OoS<');
 
+    // Permanent top [ Notes | Moves | Stages ] bar is always visible (not aria-hidden) above content,
+    // each of the 6 tabs carries its own distinct theme color (sky/emerald/violet/amber/cyan/rose),
+    // and subTabBar docks at top: 100px (HEADER_HEIGHT + QUICK_BAR_HEIGHT) below it
+    expect(html).toContain('id="topQuickNav"');
+    expect(html).not.toContain('aria-label="Jump to Overview Sections" aria-hidden="true"');
+    expect(html).toContain('id="subTabBar" style="top:100px"');
+    expect(html).toContain('border-sky-400/75');
+    expect(html).toContain('border-emerald-400/75');
+    expect(html).toContain('border-violet-400/75');
+    expect(html).toContain('--tab-accent:#fbbf24');
+    expect(html).toContain('--tab-accent:#22d3ee');
+    expect(html).toContain('--tab-accent:#fb7185');
+
     const oosIdx = html.indexOf('id="tab-oos"');
     const combosIdx = html.indexOf('id="tab-combos"');
     const diIdx = html.indexOf('id="tab-di"');
@@ -128,6 +143,36 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(diHtml).toContain('0–40%');
     expect(diHtml).toContain('40–80%');
     expect(diHtml).toContain('80%+');
+    // Uses SSDI / Floorhug (not ASDI / Floorhug), octagonal gate pickers, and no rule auto-fill
+    expect(diHtml).toContain('R · SSDI / Floorhug');
+    expect(diHtml).not.toContain('ASDI');
+    expect(diHtml).not.toContain('Leave blank to auto-fill');
+    expect(diHtml).toContain('<polygon points="');
+
+    // Blank personal DI check rule omits the rule row instead of auto-filling
+    const blankRuleHtml = renderToStaticMarkup(
+      React.createElement(PersonalDiCheckCard, {
+        card: {
+          id: 'local-di-test',
+          threat: 'Galvan F-Tilt',
+          severity: 'combo_escape',
+          chain: ['F-Tilt'],
+          pct: '',
+          l: 'out',
+          r: 'neutral',
+          rule: '',
+          createdAt: 0,
+        },
+        confirmingDelete: false,
+        onEdit: () => {},
+        onDelete: () => {},
+      })
+    );
+    expect(blankRuleHtml).toContain('Galvan F-Tilt');
+    expect(blankRuleHtml).not.toContain('Hold DI');
+    expect(blankRuleHtml).not.toContain('All %');
+    expect(blankRuleHtml).not.toContain('border-l-4 border-rose-400');
+
     expect(stageHtml).toContain('Fire Capital');
     expect(stageHtml).toContain('1280-L • 2180-T • 1380-S');
   });
@@ -209,11 +254,14 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(emptyHtml).toContain('BU · CL · ET · FO · KR · MA · OL · ZE');
     expect(emptyHtml).toContain('AB · FL · GO · LO · WR');
 
-    // DualStickVisualizer returns empty when neither stick is selected, and renders single stick cleanly
+    // DualStickVisualizer returns empty when neither stick is selected, renders single stick cleanly, and uses SSDI labels
     expect(renderToStaticMarkup(React.createElement(DualStickVisualizer, { lDir: null, rDir: null }))).toBe('');
     expect(formatCompactDiBadge(null, null)).toBeNull();
     expect(formatCompactDiBadge('in', null)).toBe('DI In');
     expect(formatCompactDiBadge('out', 'down')).toBe('DI Out + FH');
+    expect(formatCompactDiBadge('in', 'out')).toBe('DI In + SSDI Out');
+    expect(emptyHtml).toContain('R · SSDI / Floorhug');
+    expect(emptyHtml).not.toContain('ASDI');
 
     // Store CRUD: add a multi-rival Fastfaller true combo with NO DI selected
     const store = useLabStore.getState();
@@ -255,7 +303,7 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(cardNoDiHtml).toContain('Applies to:');
     expect(cardNoDiHtml).toContain('Clairen, Kragg, Olympia');
     expect(cardNoDiHtml).not.toContain('L · Opponent DI');
-    expect(cardNoDiHtml).not.toContain('R · Opponent ASDI');
+    expect(cardNoDiHtml).not.toContain('R · Opponent SSDI');
 
     // Update combo to add Opponent DI In (L-only) and verify stick visualizer renders only L-stick
     store.updatePersonalCombo(combos[0].id, {
@@ -275,7 +323,7 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     );
     expect(cardWithDiHtml).toContain('L · Opponent DI');
     expect(cardWithDiHtml).toContain('DI In');
-    expect(cardWithDiHtml).not.toContain('R · Opponent ASDI');
+    expect(cardWithDiHtml).not.toContain('R · Opponent SSDI');
 
     // Single-rival combo omits the multi-rival "Applies to:" row
     const singleRivalCardHtml = renderToStaticMarkup(
@@ -290,13 +338,13 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     );
     expect(singleRivalCardHtml).not.toContain('Applies to:');
 
-    // Backup sanitization preserves optional DI (null), true combo flag, and target rivals
+    // Backup sanitization preserves optional DI (null), empty pct (does NOT default to All %), true combo flag, and target rivals
     const sanitized = sanitizePersonalCombos([
       {
         id: 'c1',
         title: '',
         seq: ['U-Throw', 'U-Air'],
-        pct: '20–50%',
+        pct: '',
         l: null,
         r: null,
         isTrueCombo: true,
@@ -311,6 +359,7 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     ]);
     expect(sanitized).toHaveLength(1);
     expect(sanitized[0].title).toBe('U-Throw → U-Air');
+    expect(sanitized[0].pct).toBe('');
     expect(sanitized[0].l).toBeNull();
     expect(sanitized[0].r).toBeNull();
     expect(sanitized[0].isTrueCombo).toBe(true);
@@ -321,23 +370,22 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(useLabStore.getState().personalCombos).toHaveLength(0);
   });
 
-  it('renders collapsed Shield Safety card below Shield Punish (OoS) with sortable grouped table and move category toggles', async () => {
+  it('renders collapsed Shield Safety card above Shield Punish (OoS) with Startup, Active, Angle °, Angle SVG columns and move category toggles', async () => {
     const fleet = await loadMatchup('fleet');
     const oosHtml = renderToStaticMarkup(React.createElement(OosTab, { rival: fleet }));
 
-    // Shield Punish (OoS) is collapsible (open by default) and mirrors MoveChip + Shield Safety badge visuals;
-    // Shield Safety card appears directly below and starts collapsed initially
-    const punishIdx = oosHtml.indexOf('Shield Punish (OoS)');
+    // Shield Safety card appears above Shield Punish (OoS), starting collapsed while OoS starts open
     const safetyIdx = oosHtml.indexOf('Shield Safety');
-    expect(punishIdx).toBeGreaterThan(-1);
-    expect(safetyIdx).toBeGreaterThan(punishIdx);
+    const punishIdx = oosHtml.indexOf('Shield Punish (OoS)');
+    expect(safetyIdx).toBeGreaterThan(-1);
+    expect(punishIdx).toBeGreaterThan(safetyIdx);
 
     const detailsTags = [...oosHtml.matchAll(/<details[^>]*class="lab-accordion[^"]*"[^>]*>/g)].map(
       (m) => m[0]
     );
     expect(detailsTags).toHaveLength(2);
-    expect(detailsTags[0]).toContain(' open');
-    expect(detailsTags[1]).not.toContain(' open');
+    expect(detailsTags[0]).not.toContain(' open');
+    expect(detailsTags[1]).toContain(' open');
 
     // Shield Punish (OoS) renders clickable MoveChip for Their Attack and matching Shield Safety pill for On Shield
     expect(oosHtml).toContain('bg-rose-500/15 text-rose-200 border-rose-500/45">-22 to -20</span>');
@@ -351,7 +399,7 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(oosHtml).toContain('Grabs');
     expect(oosHtml).toContain('justify-end gap-1.5 shrink-0 ml-auto');
 
-    // ShieldSafetyTable orders columns Move -> Hit / Hitbox -> Shield Safety -> Knockdown % -> Damage,
+    // ShieldSafetyTable orders columns Move -> Hit / Hitbox -> Shield Safety -> Startup -> Active -> Angle ° -> Angle SVG -> Knockdown % -> Damage,
     // groups multi-hit moves (e.g., Fleet F-Strong Early/Mid/Late) via rowSpan, and marks only active column with aria-sort
     const fStrong = fleet.moves.find((m) => m.code === 'F-Strong')!;
     const tableHtml = renderToStaticMarkup(
@@ -360,9 +408,34 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
           {
             move: fStrong,
             hits: [
-              { hit: 'Early', damage: '11%', knockdown: '0%', shieldSafety: '-20 to -18' },
-              { hit: 'Mid', damage: '8%', knockdown: '18 - 23%', shieldSafety: '-20 to -16' },
-              { hit: 'Late', damage: '5%', knockdown: '61 - 73%', shieldSafety: 'Stun: 6' },
+              {
+                hit: 'Early',
+                startup: '23 [18+4]',
+                active: '23-25',
+                angle: '45',
+                damage: '11%',
+                knockdown: '0%',
+                shieldSafety: '-20 to -18',
+              },
+              {
+                hit: 'Mid',
+                startup: '23 [18+4]',
+                active: '26-30',
+                angle: '70',
+                damage: '8%',
+                knockdown: '18 - 23%',
+                shieldSafety: '-20 to -16',
+              },
+              {
+                hit: 'Late',
+                startup: '23 [18+4]',
+                active: '31+',
+                angle: '*',
+                angleNote: 'Unique angle mode',
+                damage: '5%',
+                knockdown: '61 - 73%',
+                shieldSafety: 'Stun: 6',
+              },
             ],
           },
         ],
@@ -374,6 +447,7 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
         activeMoveCode: null,
         onSort: () => {},
         onSelectMove: () => {},
+        onSelectAngle: () => {},
       })
     );
 
@@ -382,27 +456,109 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(tableHtml).toContain('aria-description="Sortable"');
     expect(tableHtml).toContain('scope="rowgroup" rowSpan="3"');
     expect(tableHtml).toContain('shield-sticky-col-2');
+    expect(tableHtml).toContain('Enlarge angle diagram for F-Strong Early (45°)');
 
     const hitHeaderIdx = tableHtml.indexOf('<span>Hit / Hitbox</span>');
     const shieldHeaderIdx = tableHtml.indexOf('<span>Shield Safety</span>');
-    const kdHeaderIdx = tableHtml.indexOf('<span>Knockdown %</span>');
+    const startupHeaderIdx = tableHtml.indexOf('<span>Startup</span>');
+    const activeHeaderIdx = tableHtml.indexOf('<span>Active</span>');
+    const angleHeaderIdx = tableHtml.indexOf('<span>Angle °</span>');
+    const angleSvgHeaderIdx = tableHtml.indexOf('<span>Angle SVG</span>');
     const dmgHeaderIdx = tableHtml.indexOf('<span>Damage</span>');
+    const kdHeaderIdx = tableHtml.indexOf('<span>Knockdown %</span>');
     expect(hitHeaderIdx).toBeLessThan(shieldHeaderIdx);
-    expect(shieldHeaderIdx).toBeLessThan(kdHeaderIdx);
-    expect(kdHeaderIdx).toBeLessThan(dmgHeaderIdx);
+    expect(shieldHeaderIdx).toBeLessThan(startupHeaderIdx);
+    expect(startupHeaderIdx).toBeLessThan(activeHeaderIdx);
+    expect(activeHeaderIdx).toBeLessThan(angleHeaderIdx);
+    expect(angleHeaderIdx).toBeLessThan(angleSvgHeaderIdx);
+    expect(angleSvgHeaderIdx).toBeLessThan(dmgHeaderIdx);
+    expect(dmgHeaderIdx).toBeLessThan(kdHeaderIdx);
 
     const earlyHitIdx = tableHtml.indexOf('>Early<');
     const earlyShieldIdx = tableHtml.indexOf('>-20 to -18<');
-    const earlyKdIdx = tableHtml.indexOf('>0%<');
+    const earlyStartupIdx = tableHtml.indexOf('>23 [18+4]<');
+    const earlyActiveIdx = tableHtml.indexOf('>23-25<');
+    const earlyAngleIdx = tableHtml.indexOf('>45°<');
+    const earlySvgIdx = tableHtml.indexOf('Base 45°');
     const earlyDmgIdx = tableHtml.indexOf('>11%<');
+    const earlyKdIdx = tableHtml.indexOf('>0%<');
     expect(earlyHitIdx).toBeLessThan(earlyShieldIdx);
-    expect(earlyShieldIdx).toBeLessThan(earlyKdIdx);
-    expect(earlyKdIdx).toBeLessThan(earlyDmgIdx);
+    expect(earlyShieldIdx).toBeLessThan(earlyStartupIdx);
+    expect(earlyStartupIdx).toBeLessThan(earlyActiveIdx);
+    expect(earlyActiveIdx).toBeLessThan(earlyAngleIdx);
+    expect(earlyAngleIdx).toBeLessThan(earlySvgIdx);
+    expect(earlySvgIdx).toBeLessThan(earlyDmgIdx);
+    expect(earlyDmgIdx).toBeLessThan(earlyKdIdx);
 
     expect(tableHtml).toContain('F-Strong');
     expect(tableHtml).toContain('Mid');
     expect(tableHtml).toContain('Late');
     expect(tableHtml).toContain('Stun: 6');
+    expect(tableHtml).toContain('Max DI In (pink): Up-Left notch (63°)');
+    expect(tableHtml).toContain('Max DI Out (blue): Down-Right notch (27°)');
+    expect(tableHtml).toContain('Max DI In (pink): Left notch (88°)');
+
+    // Enlarged Angle SVG sheet renders full-size octagonal gate and DI notch breakdown
+    const angleSheetHtml = renderToStaticMarkup(
+      React.createElement(RoA2AngleSheet, {
+        target: {
+          moveCode: 'F-Strong',
+          hit: 'Early',
+          angle: '45',
+          angleNote: 'This hit can reverse.',
+        },
+        rivalName: fleet.name,
+        onClose: () => {},
+        onOpenMoveHitbox: () => {},
+      })
+    );
+    expect(angleSheetHtml).toContain('class="lab-sheet w-full sm:max-w-md"');
+    expect(angleSheetHtml).toContain('45° Launch Angle');
+    expect(angleSheetHtml).toContain('Up-Left');
+    expect(angleSheetHtml).toContain('Down-Right');
+    expect(angleSheetHtml).toContain('135° notch → 63°');
+    expect(angleSheetHtml).toContain('315° notch → 27°');
+    expect(angleSheetHtml).toContain('This hit can reverse.');
+    expect(angleSheetHtml).toContain('Open F-Strong Hitboxes');
+
+    // MoveHitboxDataTable renders compact Shield Safety, Angle °, clickable Angle SVG, Damage, and Knockdown % below hitbox images
+    const hitboxDataHtml = renderToStaticMarkup(
+      React.createElement(MoveHitboxDataTable, {
+        moveCode: 'F-Strong',
+        hits: [
+          {
+            hit: 'Early',
+            active: '23-25',
+            angle: '45',
+            damage: '11%',
+            knockdown: '0%',
+            shieldSafety: '-20 to -18',
+          },
+          {
+            hit: 'Late',
+            active: '31+',
+            angle: '*',
+            angleNote: 'Unique angle mode',
+            damage: '5%',
+            knockdown: '61 - 73%',
+            shieldSafety: 'Stun: 6',
+          },
+        ],
+        onSelectAngle: () => {},
+      })
+    );
+    expect(hitboxDataHtml).toContain('Hitbox Data');
+    expect(hitboxDataHtml).toContain('f23-25');
+    expect(hitboxDataHtml).toContain('-20 to -18');
+    expect(hitboxDataHtml).toContain('45°');
+    expect(hitboxDataHtml).toContain('Enlarge angle diagram for F-Strong Early (45°)');
+    expect(hitboxDataHtml).toContain('Enlarge angle diagram for F-Strong Late (unique angle)');
+    expect(hitboxDataHtml).toContain('11%');
+    expect(hitboxDataHtml).toContain('0%');
+    expect(hitboxDataHtml).toContain('61 - 73%');
+    const hitboxSheetSource = sourceFiles['./components/MoveHitboxSheet.tsx'];
+    expect(hitboxSheetSource).toContain('<MoveHitboxDataTable');
+    expect(hitboxSheetSource).toContain('<RoA2AngleSheet');
   });
 
   it('enforces controller picker first, strict single-button exclusivity, visual diagram, and diffs', () => {

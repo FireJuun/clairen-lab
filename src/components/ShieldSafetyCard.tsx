@@ -7,6 +7,8 @@ import {
 } from '../lib/dragdownHitboxes';
 import {
   buildShieldSafetyGroups,
+  computeRoA2AngleDiagram,
+  parseAngleMetric,
   parseShieldSafetyMetric,
   sortShieldSafetyGroups,
   type ShieldSafetyMoveGroup,
@@ -17,50 +19,104 @@ import { useLabStore } from '../store/useLabStore';
 import type { MoveSectionKey, RivalMatchupDossier, SortDir } from '../types/matchup';
 import { MoveChip } from './MoveChip';
 import { MOVE_SECTION_STYLES } from './MovesCard';
+import {
+  ANGLE_TONE_CLASSES,
+  AngleSvgTrigger,
+  RoA2AngleSheet,
+  RoA2AngleSvg,
+  type AnglePreviewTarget,
+} from './RoA2AngleSvg';
 
-const COLUMNS: Array<{
-  id: ShieldSafetySortKey;
-  label: string;
-  defaultDir: SortDir;
-  stickyCls?: string;
-  headerCls: string;
-}> = [
-    {
-      id: 'move',
-      label: 'Move',
-      defaultDir: 'asc',
-      stickyCls: 'shield-sticky-col w-[1%] whitespace-nowrap',
-      headerCls: 'text-slate-200',
-    },
-    {
-      id: 'hit',
-      label: 'Hit / Hitbox',
-      defaultDir: 'asc',
-      stickyCls: 'shield-sticky-col-2 w-[1%] sm:whitespace-nowrap',
-      headerCls: 'text-slate-300',
-    },
-    {
-      id: 'shieldSafety',
-      label: 'Shield Safety',
-      defaultDir: 'asc',
-      stickyCls: 'sm:whitespace-nowrap',
-      headerCls: 'text-amber-300',
-    },
-    {
-      id: 'knockdown',
-      label: 'Knockdown %',
-      defaultDir: 'asc',
-      stickyCls: 'sm:whitespace-nowrap',
-      headerCls: 'text-sky-300',
-    },
-    {
-      id: 'damage',
-      label: 'Damage',
-      defaultDir: 'desc',
-      stickyCls: 'whitespace-nowrap',
-      headerCls: 'text-emerald-300',
-    },
-  ];
+type ShieldSafetyColumnDef =
+  | {
+      id: ShieldSafetySortKey;
+      label: string;
+      sortable: true;
+      defaultDir: SortDir;
+      stickyCls?: string;
+      headerCls: string;
+    }
+  | {
+      id: 'angleSvg';
+      label: string;
+      sortable: false;
+      stickyCls?: string;
+      headerCls: string;
+    };
+
+const COLUMNS: ShieldSafetyColumnDef[] = [
+  {
+    id: 'move',
+    label: 'Move',
+    sortable: true,
+    defaultDir: 'asc',
+    stickyCls: 'shield-sticky-col w-[1%] whitespace-nowrap',
+    headerCls: 'text-slate-200',
+  },
+  {
+    id: 'hit',
+    label: 'Hit / Hitbox',
+    sortable: true,
+    defaultDir: 'asc',
+    stickyCls: 'shield-sticky-col-2 w-[1%] sm:whitespace-nowrap',
+    headerCls: 'text-slate-300',
+  },
+  {
+    id: 'shieldSafety',
+    label: 'Shield Safety',
+    sortable: true,
+    defaultDir: 'asc',
+    stickyCls: 'sm:whitespace-nowrap',
+    headerCls: 'text-amber-300',
+  },
+  {
+    id: 'startup',
+    label: 'Startup',
+    sortable: true,
+    defaultDir: 'asc',
+    stickyCls: 'whitespace-nowrap',
+    headerCls: 'text-cyan-300',
+  },
+  {
+    id: 'active',
+    label: 'Active',
+    sortable: true,
+    defaultDir: 'asc',
+    stickyCls: 'whitespace-nowrap',
+    headerCls: 'text-teal-300',
+  },
+  {
+    id: 'angle',
+    label: 'Angle °',
+    sortable: true,
+    defaultDir: 'asc',
+    stickyCls: 'whitespace-nowrap',
+    headerCls: 'text-fuchsia-300',
+  },
+  {
+    id: 'angleSvg',
+    label: 'Angle SVG',
+    sortable: false,
+    stickyCls: 'whitespace-nowrap',
+    headerCls: 'text-pink-300',
+  },
+  {
+    id: 'damage',
+    label: 'Damage',
+    sortable: true,
+    defaultDir: 'desc',
+    stickyCls: 'whitespace-nowrap',
+    headerCls: 'text-emerald-300',
+  },
+  {
+    id: 'knockdown',
+    label: 'Knockdown %',
+    sortable: true,
+    defaultDir: 'asc',
+    stickyCls: 'sm:whitespace-nowrap',
+    headerCls: 'text-sky-300',
+  },
+];
 
 export const SHIELD_TONE_CLASSES: Record<ShieldSafetyTone, string> = {
   heavy_punish: 'bg-rose-500/15 text-rose-200 border-rose-500/45',
@@ -90,6 +146,7 @@ export function ShieldSafetyTable({
   activeMoveCode,
   onSort,
   onSelectMove,
+  onSelectAngle,
 }: {
   groups: ShieldSafetyMoveGroup[];
   rivalName: string;
@@ -100,6 +157,7 @@ export function ShieldSafetyTable({
   activeMoveCode: string | null;
   onSort: (col: ShieldSafetySortKey) => void;
   onSelectMove: (code: string) => void;
+  onSelectAngle?: (target: AnglePreviewTarget) => void;
 }) {
   const moveMode = useLabStore((s) => s.moveMode);
   const tableRef = useRef<HTMLTableElement>(null);
@@ -140,12 +198,24 @@ export function ShieldSafetyTable({
       >
         <table ref={tableRef} className="shield-table text-left">
           <caption id={captionId} className="sr-only">
-            {rivalName} move shield safety, hitboxes, damage, and knockdown percents from
-            Dragdown.wiki
+            {rivalName} move shield safety, startup, active frames, launch angles, DI gate
+            diagrams, damage, and knockdown percents from Dragdown.wiki
           </caption>
           <thead>
             <tr className="text-[10px] sm:text-[11px] font-mono uppercase tracking-normal sm:tracking-wider">
               {COLUMNS.map((col) => {
+                if (!col.sortable) {
+                  return (
+                    <th
+                      key={col.id}
+                      scope="col"
+                      className={`${col.stickyCls ?? 'whitespace-nowrap'} font-extrabold ${col.headerCls}`}
+                    >
+                      <span>{col.label}</span>
+                    </th>
+                  );
+                }
+
                 const active = sortBy === col.id;
                 const ariaSort = active
                   ? sortDir === 'asc'
@@ -165,7 +235,7 @@ export function ShieldSafetyTable({
                       type="button"
                       aria-description="Sortable"
                       onClick={() => onSort(col.id)}
-                      className={`font-extrabold transition hover:text-cyan-200 ${active ? 'text-cyan-200' : col.headerCls
+                      className={`font-extrabold transition hover:text-amber-200 ${active ? 'text-amber-200' : col.headerCls
                         }`}
                     >
                       <span>{col.label}</span>
@@ -187,6 +257,20 @@ export function ShieldSafetyTable({
                 {hits.map((row, rowIdx) => {
                   const safetyMetric = parseShieldSafetyMetric(row.shieldSafety);
                   const toneCls = SHIELD_TONE_CLASSES[safetyMetric.tone];
+                  const startupVal = row.startup || '—';
+                  const activeVal = row.active || '—';
+                  const rawAngle = row.angle || '—';
+                  const angleMetric = parseAngleMetric(rawAngle);
+                  const angleInfo =
+                    angleMetric.kind === 0 && angleMetric.value !== null
+                      ? computeRoA2AngleDiagram(angleMetric.value)
+                      : null;
+                  const angleCls = angleInfo
+                    ? ANGLE_TONE_CLASSES[angleInfo.tone]
+                    : rawAngle === '*'
+                      ? 'text-amber-300'
+                      : 'text-slate-500';
+                  const angleDisplay = angleInfo ? `${angleMetric.value}°` : rawAngle;
 
                   return (
                     <tr key={`${move.code}-${rowIdx}`}>
@@ -233,14 +317,59 @@ export function ShieldSafetyTable({
                         </div>
                       </td>
 
-                      <td className="align-middle py-2 px-1 sm:px-2.5 font-mono text-[11px] sm:text-xs leading-tight text-slate-200 sm:whitespace-nowrap tabular-nums">
-                        <div className="max-w-[5.25rem] sm:max-w-none break-words">
-                          {row.knockdown}
-                        </div>
+                      <td className="align-middle py-2 px-1 sm:px-2.5 font-mono text-[11px] sm:text-xs font-semibold text-cyan-200 whitespace-nowrap tabular-nums">
+                        {startupVal === '—' ? (
+                          <span className="text-slate-500 font-normal">—</span>
+                        ) : (
+                          startupVal
+                        )}
+                      </td>
+
+                      <td className="align-middle py-2 px-1 sm:px-2.5 font-mono text-[11px] sm:text-xs text-slate-200 whitespace-nowrap tabular-nums">
+                        {activeVal === '—' ? (
+                          <span className="text-slate-500">—</span>
+                        ) : (
+                          activeVal
+                        )}
+                      </td>
+
+                      <td
+                        title={row.angleNote}
+                        className={`align-middle py-2 px-1 sm:px-2.5 font-mono text-[11px] sm:text-xs font-bold whitespace-nowrap tabular-nums ${angleCls}`}
+                      >
+                        {angleDisplay}
+                      </td>
+
+                      <td className="align-middle py-1.5 px-1 sm:px-2.5">
+                        {(angleInfo || rawAngle === '*') && onSelectAngle ? (
+                          <AngleSvgTrigger
+                            moveCode={move.code}
+                            hit={row.hit}
+                            angle={rawAngle}
+                            angleNote={row.angleNote}
+                            onOpen={() =>
+                              onSelectAngle({
+                                moveCode: move.code,
+                                moveLabel: move.label,
+                                hit: row.hit,
+                                angle: rawAngle,
+                                angleNote: row.angleNote,
+                              })
+                            }
+                          />
+                        ) : (
+                          <RoA2AngleSvg angle={rawAngle} note={row.angleNote} />
+                        )}
                       </td>
 
                       <td className="align-middle py-2 px-1 sm:px-2.5 font-mono text-[11px] sm:text-xs font-semibold text-emerald-200 whitespace-nowrap tabular-nums">
                         {row.damage}
+                      </td>
+
+                      <td className="align-middle py-2 px-1 sm:px-2.5 font-mono text-[11px] sm:text-xs leading-tight text-slate-200 sm:whitespace-nowrap tabular-nums">
+                        <div className="max-w-[5.25rem] sm:max-w-none break-words">
+                          {row.knockdown}
+                        </div>
                       </td>
                     </tr>
                   );
@@ -267,6 +396,11 @@ export function ShieldSafetyCard({ rival }: { rival: RivalMatchupDossier }) {
   const [sortBy, setSortBy] = useState<ShieldSafetySortKey>('shieldSafety');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
   const [sortAnnouncement, setSortAnnouncement] = useState('');
+  const [anglePreview, setAnglePreview] = useState<AnglePreviewTarget | null>(null);
+
+  useEffect(() => {
+    setAnglePreview(null);
+  }, [rival.id]);
 
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -397,9 +531,10 @@ export function ShieldSafetyCard({ rival }: { rival: RivalMatchupDossier }) {
   };
 
   const handleSort = (colId: ShieldSafetySortKey) => {
-    const colMeta = COLUMNS.find((c) => c.id === colId);
+    const colMeta = COLUMNS.find((c) => c.sortable && c.id === colId);
+    const defaultDir = colMeta && colMeta.sortable ? colMeta.defaultDir : 'asc';
     const nextDir: SortDir =
-      sortBy === colId ? (sortDir === 'asc' ? 'desc' : 'asc') : colMeta?.defaultDir ?? 'asc';
+      sortBy === colId ? (sortDir === 'asc' ? 'desc' : 'asc') : defaultDir;
     setSortBy(colId);
     setSortDir(nextDir);
     const label = colMeta?.label ?? colId;
@@ -411,21 +546,22 @@ export function ShieldSafetyCard({ rival }: { rival: RivalMatchupDossier }) {
   if (!rival.moves.length) return null;
 
   return (
+    <>
     <details
-      className="lab-accordion bg-slate-900 border border-slate-700/75 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
+      className="lab-accordion bg-slate-900 border border-amber-500/45 rounded-2xl overflow-hidden shadow-md shadow-slate-950/45"
       open={isOpen}
       onToggle={(e) => setIsOpen((e.currentTarget as HTMLDetailsElement).open)}
     >
-      <summary className="w-full min-h-[50px] px-4 py-2.5 bg-slate-800/45 hover:bg-slate-800/70 flex items-center justify-between gap-2 transition text-left select-none">
+      <summary className="w-full min-h-[50px] px-4 py-2.5 bg-amber-950/35 hover:bg-amber-950/55 flex items-center justify-between gap-2 transition text-left select-none">
         <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <ShieldAlert className="w-4 h-4 text-cyan-300 shrink-0" aria-hidden="true" />
-          <span className="text-sm sm:text-[15px] font-bold tracking-tight text-white">
+          <ShieldAlert className="w-4 h-4 text-amber-300 shrink-0" aria-hidden="true" />
+          <span className="text-sm sm:text-[15px] font-bold tracking-tight text-amber-50">
             Shield Safety
           </span>
-          <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-slate-200 tabular-nums">
+          <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/40 text-amber-200 tabular-nums">
             {rival.moves.length}
           </span>
-          <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-sky-500/10 border border-sky-500/30 text-sky-300">
+          <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-200">
             <Wifi className="w-3 h-3 shrink-0" aria-hidden="true" />
             <span>Dragdown.wiki</span>
           </span>
@@ -437,7 +573,7 @@ export function ShieldSafetyCard({ rival }: { rival: RivalMatchupDossier }) {
         </div>
 
         <svg
-          className="accordion-chevron w-5 h-5 text-slate-400 shrink-0"
+          className="accordion-chevron w-5 h-5 text-amber-300/80 shrink-0"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -448,7 +584,7 @@ export function ShieldSafetyCard({ rival }: { rival: RivalMatchupDossier }) {
         </svg>
       </summary>
 
-      <div className="min-w-0 px-2.5 sm:px-4 pb-4 pt-3 border-t border-slate-700/60 space-y-3">
+      <div className="min-w-0 px-2.5 sm:px-4 pb-4 pt-3 border-t border-amber-500/25 space-y-3">
         {/* Move Category Toggles + Dragdown Source Controls */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div
@@ -462,7 +598,7 @@ export function ShieldSafetyCard({ rival }: { rival: RivalMatchupDossier }) {
               aria-pressed={allEnabled}
               onClick={handleEnableAll}
               className={`min-h-[36px] px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${allEnabled
-                  ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/55'
+                  ? 'bg-amber-500/20 text-amber-200 border-amber-400/65'
                   : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-100'
                 }`}
             >
@@ -583,7 +719,22 @@ export function ShieldSafetyCard({ rival }: { rival: RivalMatchupDossier }) {
           visibleGroups.length > 0 ? (
             <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400 px-0.5">
-                <span>Tap any move chip to open hitboxes · Tap headers to sort</span>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span>Tap move for hitboxes · Tap or hold Angle SVG to enlarge</span>
+                  <span className="inline-flex items-center gap-2 text-[10.5px]">
+                    <span className="inline-flex items-center gap-1 text-slate-300">
+                      <span aria-hidden="true">→</span> Base
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-pink-300">
+                      <span className="w-2 h-2 rounded-full bg-pink-500 inline-block" aria-hidden="true" />
+                      Max DI In
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-blue-300">
+                      <span className="w-2 h-2 rounded-full bg-blue-500 inline-block" aria-hidden="true" />
+                      Max DI Out
+                    </span>
+                  </span>
+                </div>
                 <span className="tabular-nums">
                   Showing {visibleGroups.length} of {allGroups.length} moves
                 </span>
@@ -599,6 +750,7 @@ export function ShieldSafetyCard({ rival }: { rival: RivalMatchupDossier }) {
                 activeMoveCode={activeMoveCode}
                 onSort={handleSort}
                 onSelectMove={openMoveHitbox}
+                onSelectAngle={setAnglePreview}
               />
             </div>
           ) : (
@@ -620,5 +772,13 @@ export function ShieldSafetyCard({ rival }: { rival: RivalMatchupDossier }) {
         )}
       </div>
     </details>
+
+    <RoA2AngleSheet
+      target={anglePreview}
+      rivalName={rival.name}
+      onClose={() => setAnglePreview(null)}
+      onOpenMoveHitbox={openMoveHitbox}
+    />
+    </>
   );
 }

@@ -3,7 +3,10 @@ import { parseDragdownPageTitle } from './dragdownHitboxes';
 import { loadMatchup } from './matchupLoader';
 import {
   buildShieldSafetyGroups,
+  computeRoA2AngleDiagram,
+  parseAngleMetric,
   parseDamageMetric,
+  parseFrameRangeMetric,
   parseKnockdownMetric,
   parseShieldSafetyMetric,
   sortShieldSafetyGroups,
@@ -79,6 +82,39 @@ describe('shieldSafetyUtils', () => {
       max: Number.POSITIVE_INFINITY,
     });
     expect(parseKnockdownMetric('—')).toEqual({ kind: 2, min: null, max: null });
+  });
+
+  it('parses startup/active ranges and computes RoA2 octagonal gate DI angles matching Dragdown layers', () => {
+    expect(parseFrameRangeMetric('11 [8+2]')).toEqual({ kind: 0, min: 11, max: 11 });
+    expect(parseFrameRangeMetric('9-11, 12-14')).toEqual({ kind: 0, min: 9, max: 14 });
+    expect(parseFrameRangeMetric('31+')).toEqual({ kind: 0, min: 31, max: 31 });
+    expect(parseFrameRangeMetric('—')).toEqual({ kind: 2, min: null, max: null });
+
+    expect(parseAngleMetric('45')).toEqual({ kind: 0, value: 45 });
+    expect(parseAngleMetric('*')).toEqual({ kind: 2, value: null });
+
+    // Matches Dragdown RoA2 Layer 4 snapping: 45° -> 45°, 70° -> 90°, 270° -> 270°
+    const ang45 = computeRoA2AngleDiagram(45);
+    expect(ang45.snappedDeg).toBe(45);
+    expect(ang45.diInNotchDeg).toBe(135);
+    expect(ang45.diOutNotchDeg).toBe(315);
+    expect(ang45.diInNotchLabel).toBe('Up-Left');
+    expect(ang45.diOutNotchLabel).toBe('Down-Right');
+    expect(ang45.diInLaunchDeg).toBe(63);
+    expect(ang45.diOutLaunchDeg).toBe(27);
+    expect(ang45.tone).toBe('horizontal');
+
+    const ang70 = computeRoA2AngleDiagram(70);
+    expect(ang70.snappedDeg).toBe(90);
+    expect(ang70.diInNotchDeg).toBe(180);
+    expect(ang70.diOutNotchDeg).toBe(0);
+    expect(ang70.tone).toBe('vertical');
+
+    const ang270 = computeRoA2AngleDiagram(270);
+    expect(ang270.snappedDeg).toBe(270);
+    expect(ang270.diInNotchDeg).toBe(0);
+    expect(ang270.diOutNotchDeg).toBe(180);
+    expect(ang270.tone).toBe('spike');
   });
 
   it('sorts by laggiest shield safety by default and keeps multi-hit moves like Fleet F-Strong grouped together', async () => {

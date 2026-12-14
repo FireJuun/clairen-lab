@@ -19,6 +19,7 @@
   html {
     font-size: 16px;
     scroll-behavior: smooth;
+    scroll-padding-top: 108px;
     -webkit-tap-highlight-color: transparent;
     background-color: #070b14;
     color: #f1f5f9;
@@ -120,29 +121,28 @@
   top: 54px;
 }
 
+/* State-aware sticky styling for permanent top [ Notes | Moves | Stages ] bar — Modern Web Guidance */
+.top-quick-sticky {
+  container-type: scroll-state;
+  container-name: top-quick-nav;
+}
+
+@container top-quick-nav scroll-state(stuck: top) {
+  .top-quick-nav {
+    box-shadow: 0 6px 18px -6px rgb(7 11 20 / 0.85);
+  }
+}
+
 /* Accessible Tab Indicator (WCAG 1.4.1 non-color underline via border-block-end) — Modern Web Guidance */
 .lab-tab {
   position: relative;
-  color: #94a3b8;
-  border: 1px solid transparent;
-}
-
-.lab-tab:hover {
-  color: #f1f5f9;
-  background-color: rgb(15 23 42 / 0.85);
-}
-
-.lab-tab[aria-selected='true'] {
-  color: #a5f3fc;
-  background-color: rgb(6 182 212 / 0.14);
-  border-color: rgb(6 182 212 / 0.45);
 }
 
 .lab-tab[aria-selected='true']::after {
   content: '';
   position: absolute;
   inset: auto 0.75rem 0 0.75rem;
-  border-block-end: 3px solid var(--plasma-cyan);
+  border-block-end: 3px solid var(--tab-accent, var(--plasma-cyan));
   border-radius: 999px;
 }
 
@@ -675,7 +675,7 @@ input[type='checkbox'].lab-switch:disabled {
 .shield-table {
   --shield-move-col-w: 5rem;
   width: 100%;
-  min-inline-size: 25rem;
+  min-inline-size: 46rem;
   border-collapse: separate;
   border-spacing: 0;
 }
@@ -686,6 +686,13 @@ input[type='checkbox'].lab-switch:disabled {
   z-index: 2;
   background: #070b14;
   border-bottom: 1px solid rgb(51 65 85 / 0.85);
+  padding: 0.4rem 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .shield-table thead th {
+    padding: 0.5rem 0.625rem;
+  }
 }
 
 .shield-table thead th.shield-sticky-col {
