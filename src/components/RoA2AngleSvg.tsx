@@ -1,5 +1,5 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import {
   computeRoA2AngleDiagram,
   normalizeAngleDeg,
@@ -314,18 +314,24 @@ export function AngleSvgTrigger({
 
 export function RoA2AngleSheet({
   target,
+  targets,
   rivalName,
+  onSelectTarget,
   onClose,
   onOpenMoveHitbox,
 }: {
   target: AnglePreviewTarget | null;
+  targets?: AnglePreviewTarget[];
   rivalName: string;
+  onSelectTarget?: (next: AnglePreviewTarget) => void;
   onClose: () => void;
   onOpenMoveHitbox?: (code: string) => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const dragStartYRef = useRef<number | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number; onButton: boolean } | null>(null);
+  const gestureLockRef = useRef<'horizontal' | 'vertical' | null>(null);
   const [dragOffsetY, setDragOffsetY] = useState(0);
+  const [swipeOffsetX, setSwipeOffsetX] = useState(0);
 
   const isOpen = Boolean(target);
   const lastTargetRef = useRef<AnglePreviewTarget | null>(null);
@@ -334,16 +340,69 @@ export function RoA2AngleSheet({
   }
   const active = target ?? lastTargetRef.current;
 
+  const activeIdx = useMemo(() => {
+    if (!active || !targets?.length) return -1;
+    const exact = targets.findIndex(
+      (item) =>
+        item.moveCode === active.moveCode &&
+        item.hit === active.hit &&
+        item.angle === active.angle &&
+        (item.angleNote ?? '') === (active.angleNote ?? '')
+    );
+    if (exact >= 0) return exact;
+    return targets.findIndex(
+      (item) =>
+        item.moveCode === active.moveCode &&
+        item.hit === active.hit &&
+        item.angle === active.angle
+    );
+  }, [active, targets]);
+
+  const canStep = Boolean(onSelectTarget && targets && targets.length > 1 && activeIdx >= 0);
+
+  const prevTarget = canStep
+    ? targets![(activeIdx - 1 + targets!.length) % targets!.length]
+    : null;
+  const nextTarget = canStep ? targets![(activeIdx + 1) % targets!.length] : null;
+
+  const stepTarget = useCallback(
+    (delta: number) => {
+      if (!canStep || !targets || !onSelectTarget) return;
+      const nextIdx = (activeIdx + delta + targets.length) % targets.length;
+      onSelectTarget(targets[nextIdx]);
+    },
+    [canStep, targets, activeIdx, onSelectTarget]
+  );
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (isOpen && !dialog.open) {
       setDragOffsetY(0);
+      setSwipeOffsetX(0);
       dialog.showModal();
     } else if (!isOpen && dialog.open) {
       dialog.close();
     }
   }, [isOpen]);
+
+  // ArrowLeft / ArrowRight keyboard stepping while angle modal is open
+  useEffect(() => {
+    if (!isOpen || !canStep) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        e.stopPropagation();
+        stepTarget(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        e.stopPropagation();
+        stepTarget(-1);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown, true);
+    return () => document.removeEventListener('keydown', onKeyDown, true);
+  }, [isOpen, canStep, stepTarget]);
 
   // Light-dismiss fallback for browsers without native closedby="any" (e.g., Safari)
   useEffect(() => {
@@ -378,27 +437,78 @@ export function RoA2AngleSheet({
   }, []);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    const el = e.target as HTMLElement;
-    if (el.closest('button')) return;
+    e.stopPropagation();
     if (e.touches.length !== 1) return;
-    dragStartYRef.current = e.touches[0].clientY;
+    const el = e.target as HTMLElement | null;
+    touchStartRef.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+      onButton: Boolean(el?.closest('button')),
+    };
+    gestureLockRef.current = null;
   };
 
   const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (dragStartYRef.current === null || e.touches.length !== 1) return;
-    const delta = e.touches[0].clientY - dragStartYRef.current;
-    if (delta > 0) setDragOffsetY(Math.min(delta, 220));
+    e.stopPropagation();
+    const start = touchStartRef.current;
+    if (!start || e.touches.length !== 1) return;
+
+    const dx = e.touches[0].clientX - start.x;
+    const dy = e.touches[0].clientY - start.y;
+
+    if (gestureLockRef.current === null && Math.hypot(dx, dy) > 10) {
+      if (canStep && Math.abs(dx) > Math.abs(dy) * 1.15) {
+        gestureLockRef.current = 'horizontal';
+      } else if (!start.onButton && dy > 0 && Math.abs(dy) > Math.abs(dx)) {
+        gestureLockRef.current = 'vertical';
+      }
+    }
+
+    if (gestureLockRef.current === 'horizontal') {
+      setSwipeOffsetX(Math.max(-44, Math.min(44, dx * 0.35)));
+    } else if (gestureLockRef.current === 'vertical') {
+      if (dy > 0) setDragOffsetY(Math.min(dy, 220));
+    }
   };
 
-  const handleTouchEnd = () => {
-    if (dragStartYRef.current === null) return;
-    dragStartYRef.current = null;
-    if (dragOffsetY > 72) {
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    e.stopPropagation();
+    const start = touchStartRef.current;
+    const lock = gestureLockRef.current;
+    touchStartRef.current = null;
+    gestureLockRef.current = null;
+    setSwipeOffsetX(0);
+
+    if (start && e.changedTouches.length) {
+      const dx = e.changedTouches[0].clientX - start.x;
+      const dy = e.changedTouches[0].clientY - start.y;
+      if (
+        canStep &&
+        (lock === 'horizontal' || (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2))
+      ) {
+        setDragOffsetY(0);
+        if (Math.abs(dx) > 42) {
+          if (dx < 0) stepTarget(1);
+          else stepTarget(-1);
+        }
+        return;
+      }
+    }
+
+    if (lock === 'vertical' && dragOffsetY > 72) {
       setDragOffsetY(0);
       onClose();
     } else {
       setDragOffsetY(0);
     }
+  };
+
+  const handleTouchCancel = (e: React.TouchEvent<HTMLDivElement>) => {
+    e.stopPropagation();
+    touchStartRef.current = null;
+    gestureLockRef.current = null;
+    setDragOffsetY(0);
+    setSwipeOffsetX(0);
   };
 
   const parsed = active ? parseAngleMetric(active.angle) : { kind: 2 as const, value: null };
@@ -407,12 +517,22 @@ export function RoA2AngleSheet({
   const oppositeDeg = data ? normalizeAngleDeg(data.baseDeg + 180) : null;
   const toneCls = data ? ANGLE_TONE_CLASSES[data.tone] : 'text-amber-300';
 
+  const formatStepButtonLabel = (item: AnglePreviewTarget): string => {
+    if (active && item.moveCode === active.moveCode) {
+      return item.hit;
+    }
+    const deg = item.angle === '*' ? '*' : `${item.angle}°`;
+    return `${item.moveCode} · ${deg}`;
+  };
+
   return (
     <dialog
       ref={dialogRef}
       aria-labelledby="anglePreviewSheetTitle"
+      data-no-swipe=""
       onClose={() => {
         setDragOffsetY(0);
+        setSwipeOffsetX(0);
         onClose();
       }}
       style={
@@ -428,6 +548,7 @@ export function RoA2AngleSheet({
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchCancel}
           className="flex flex-col max-h-[85dvh]"
         >
           <div
@@ -467,7 +588,49 @@ export function RoA2AngleSheet({
             </button>
           </div>
 
-          <div className="p-4 space-y-3.5 overflow-y-auto thin-scroll">
+          {canStep && prevTarget && nextTarget && (
+            <div className="px-3 py-2 border-b border-slate-800/80 bg-slate-900/95 flex items-center justify-between gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => stepTarget(-1)}
+                aria-label={`Previous angle: ${prevTarget.moveCode} ${prevTarget.hit}`}
+                title={`Previous: ${prevTarget.moveCode} ${prevTarget.hit}`}
+                className="min-h-[34px] px-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-400/55 text-slate-200 hover:text-white text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer shrink-0"
+              >
+                <ChevronLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span className="max-w-[6.5rem] truncate">{formatStepButtonLabel(prevTarget)}</span>
+              </button>
+
+              <div className="flex flex-col items-center min-w-0">
+                <span className="font-mono text-[11px] font-bold text-amber-200 tabular-nums">
+                  {activeIdx + 1} / {targets!.length}
+                </span>
+                <span className="font-mono text-[9.5px] text-slate-400 whitespace-nowrap">
+                  Swipe ← / →
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => stepTarget(1)}
+                aria-label={`Next angle: ${nextTarget.moveCode} ${nextTarget.hit}`}
+                title={`Next: ${nextTarget.moveCode} ${nextTarget.hit}`}
+                className="min-h-[34px] px-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-400/55 text-slate-200 hover:text-white text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer shrink-0"
+              >
+                <span className="max-w-[6.5rem] truncate">{formatStepButtonLabel(nextTarget)}</span>
+                <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
+          <div
+            style={
+              swipeOffsetX !== 0
+                ? { transform: `translateX(${swipeOffsetX}px)`, transition: 'none' }
+                : undefined
+            }
+            className="p-4 space-y-3.5 overflow-y-auto thin-scroll transition-transform duration-150 ease-out"
+          >
             {data ? (
               <>
                 {/* Enlarged Octagonal Control Gate Angle Visualizer */}

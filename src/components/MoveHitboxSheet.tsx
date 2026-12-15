@@ -122,8 +122,8 @@ export function MoveHitboxDataTable({
                   <th scope="row" className="py-1.5 px-2.5 font-medium text-slate-100 align-middle">
                     <div className="leading-tight max-w-[9rem] break-words">{row.hit}</div>
                     {row.active && row.active !== '—' && (
-                      <div className="font-mono text-[9.5px] text-slate-400 tabular-nums mt-0.5">
-                        f{row.active}
+                      <div className="font-mono text-[9.5px] text-slate-400 tabular-nums mt-0.5 max-w-[9rem] break-words leading-tight">
+                        f{row.active.replace(/,\s*/g, ', ')}
                       </div>
                     )}
                   </th>
@@ -451,6 +451,24 @@ export function MoveHitboxSheet({ rival }: { rival: RivalMatchupDossier }) {
   const activeImages =
     mediaTab === 'hitboxes' ? moveData?.hitboxes ?? [] : moveData?.visuals ?? [];
   const activeHits = moveData?.hits ?? [];
+  const moveAngleTargets = useMemo<AnglePreviewTarget[]>(() => {
+    if (!displayMove || !activeHits.length) return [];
+    const list: AnglePreviewTarget[] = [];
+    for (const row of activeHits) {
+      const rawAngle = row.angle || '—';
+      const angleMetric = parseAngleMetric(rawAngle);
+      if ((angleMetric.kind === 0 && angleMetric.value !== null) || rawAngle === '*') {
+        list.push({
+          moveCode: displayMove.code,
+          moveLabel: displayMove.label,
+          hit: row.hit,
+          angle: rawAngle,
+          angleNote: row.angleNote,
+        });
+      }
+    }
+    return list;
+  }, [displayMove, activeHits]);
   const hasHitboxes = (moveData?.hitboxes.length ?? 0) > 0;
   const hasVisuals = (moveData?.visuals.length ?? 0) > 0;
 
@@ -851,7 +869,9 @@ export function MoveHitboxSheet({ rival }: { rival: RivalMatchupDossier }) {
 
     <RoA2AngleSheet
       target={anglePreview}
+      targets={moveAngleTargets}
       rivalName={rival.name}
+      onSelectTarget={setAnglePreview}
       onClose={() => setAnglePreview(null)}
     />
     </>

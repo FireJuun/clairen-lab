@@ -4,6 +4,7 @@ import { loadMatchup } from './matchupLoader';
 import {
   buildShieldSafetyGroups,
   computeRoA2AngleDiagram,
+  extractMoveDiAngles,
   parseAngleMetric,
   parseDamageMetric,
   parseFrameRangeMetric,
@@ -115,6 +116,48 @@ describe('shieldSafetyUtils', () => {
     expect(ang270.diInNotchDeg).toBe(0);
     expect(ang270.diOutNotchDeg).toBe(180);
     expect(ang270.tone).toBe('spike');
+  });
+
+  it('extracts distinct launch angles per move in order while merging duplicate angle hit labels', () => {
+    const angles = extractMoveDiAngles([
+      { hit: 'Jab 1', angle: '45', damage: '3%', knockdown: 'Never', shieldSafety: '-8' },
+      { hit: 'Jab 1 Tip', angle: '45', damage: '4%', knockdown: 'Never', shieldSafety: '-8' },
+      { hit: 'Jab 2', angle: '65', damage: '3%', knockdown: 'Never', shieldSafety: '-9' },
+      {
+        hit: 'Jab 3',
+        angle: '*',
+        angleNote: 'Sends away from center',
+        damage: '6%',
+        knockdown: '20%',
+        shieldSafety: '-14',
+      },
+      { hit: 'Windbox', angle: '—', damage: '0%', knockdown: 'Never', shieldSafety: '—' },
+    ]);
+
+    expect(angles).toEqual([
+      {
+        key: 'deg:45',
+        angle: '45',
+        displayAngle: '45°',
+        hitSummary: 'Jab 1 · Jab 1 Tip',
+        tone: 'horizontal',
+      },
+      {
+        key: 'deg:65',
+        angle: '65',
+        displayAngle: '65°',
+        hitSummary: 'Jab 2',
+        tone: 'vertical',
+      },
+      {
+        key: 'unique:sends away from center',
+        angle: '*',
+        displayAngle: '*',
+        hitSummary: 'Jab 3',
+        angleNote: 'Sends away from center',
+        tone: 'unique',
+      },
+    ]);
   });
 
   it('sorts by laggiest shield safety by default and keeps multi-hit moves like Fleet F-Strong grouped together', async () => {

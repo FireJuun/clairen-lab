@@ -317,20 +317,24 @@ export function ShieldSafetyTable({
                         </div>
                       </td>
 
-                      <td className="align-middle py-2 px-1 sm:px-2.5 font-mono text-[11px] sm:text-xs font-semibold text-cyan-200 whitespace-nowrap tabular-nums">
-                        {startupVal === '—' ? (
-                          <span className="text-slate-500 font-normal">—</span>
-                        ) : (
-                          startupVal
-                        )}
+                      <td className="align-middle py-2 px-1 sm:px-2.5 font-mono text-[11px] sm:text-xs font-semibold text-cyan-200 tabular-nums">
+                        <div className="max-w-[5.25rem] sm:max-w-[7rem] leading-tight break-words">
+                          {startupVal === '—' ? (
+                            <span className="text-slate-500 font-normal">—</span>
+                          ) : (
+                            startupVal
+                          )}
+                        </div>
                       </td>
 
-                      <td className="align-middle py-2 px-1 sm:px-2.5 font-mono text-[11px] sm:text-xs text-slate-200 whitespace-nowrap tabular-nums">
-                        {activeVal === '—' ? (
-                          <span className="text-slate-500">—</span>
-                        ) : (
-                          activeVal
-                        )}
+                      <td className="align-middle py-2 px-1 sm:px-2.5 font-mono text-[11px] sm:text-xs text-slate-200 tabular-nums">
+                        <div className="max-w-[5.5rem] sm:max-w-[7.5rem] leading-tight break-words">
+                          {activeVal === '—' ? (
+                            <span className="text-slate-500">—</span>
+                          ) : (
+                            activeVal.replace(/,\s*/g, ', ')
+                          )}
+                        </div>
                       </td>
 
                       <td
@@ -494,6 +498,26 @@ export function ShieldSafetyCard({ rival }: { rival: RivalMatchupDossier }) {
     const filtered = allGroups.filter((g) => enabledSections[g.move.section]);
     return sortShieldSafetyGroups(filtered, sortBy, sortDir);
   }, [allGroups, enabledSections, sortBy, sortDir]);
+
+  const visibleAngleTargets = useMemo<AnglePreviewTarget[]>(() => {
+    const list: AnglePreviewTarget[] = [];
+    for (const group of visibleGroups) {
+      for (const row of group.hits) {
+        const rawAngle = row.angle || '—';
+        const angleMetric = parseAngleMetric(rawAngle);
+        if ((angleMetric.kind === 0 && angleMetric.value !== null) || rawAngle === '*') {
+          list.push({
+            moveCode: group.move.code,
+            moveLabel: group.move.label,
+            hit: row.hit,
+            angle: rawAngle,
+            angleNote: row.angleNote,
+          });
+        }
+      }
+    }
+    return list;
+  }, [visibleGroups]);
 
   const presentSections = useMemo(
     () => MOVE_SECTION_STYLES.filter((s) => sectionCounts[s.key] > 0),
@@ -775,7 +799,9 @@ export function ShieldSafetyCard({ rival }: { rival: RivalMatchupDossier }) {
 
     <RoA2AngleSheet
       target={anglePreview}
+      targets={visibleAngleTargets}
       rivalName={rival.name}
+      onSelectTarget={setAnglePreview}
       onClose={() => setAnglePreview(null)}
       onOpenMoveHitbox={openMoveHitbox}
     />

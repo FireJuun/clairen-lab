@@ -675,9 +675,15 @@ input[type='checkbox'].lab-switch:disabled {
 .shield-table {
   --shield-move-col-w: 5rem;
   width: 100%;
-  min-inline-size: 46rem;
+  min-inline-size: 38rem;
   border-collapse: separate;
   border-spacing: 0;
+}
+
+@media (min-width: 640px) {
+  .shield-table {
+    min-inline-size: 44rem;
+  }
 }
 
 .shield-table thead th {

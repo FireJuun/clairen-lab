@@ -46,6 +46,7 @@ import type {
 export const STORAGE_KEYS = {
   MOVE_MODE: 'clairen_lab_move_mode_v1',
   SHOW_HEADER_MOVE_MODE: 'clairen_lab_show_header_move_mode_v1',
+  SHOW_MOVES_DI_ANGLES: 'clairen_lab_show_moves_di_angles_v1',
   NOTES: 'clairen_lab_notes_v1',
   STAGE_PREFS: 'clairen_lab_stage_prefs_v1',
   PERSONAL_DI: 'clairen_lab_personal_di_v1',
@@ -113,6 +114,17 @@ function loadInitialShowHeaderMoveMode(): boolean {
     return window.localStorage.getItem(STORAGE_KEYS.SHOW_HEADER_MOVE_MODE) === 'true';
   } catch {
     return false;
+  }
+}
+
+function loadInitialShowMovesDiAngles(): boolean {
+  if (typeof window === 'undefined') return true;
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEYS.SHOW_MOVES_DI_ANGLES);
+    if (saved === 'false') return false;
+    return true;
+  } catch {
+    return true;
   }
 }
 
@@ -383,6 +395,7 @@ interface LabState {
   sortDir: SortDir;
   moveMode: MoveDisplayMode;
   showHeaderMoveMode: boolean;
+  showMovesDiAngles: boolean;
 
   selectedStageId: StageId | null;
   stagesOpen: boolean;
@@ -425,6 +438,7 @@ interface LabState {
   toggleSort: (id: SortKey) => void;
   setMoveMode: (mode: MoveDisplayMode) => void;
   setShowHeaderMoveMode: (visible: boolean) => void;
+  setShowMovesDiAngles: (visible: boolean) => void;
   toggleStage: (stageId: StageId | null) => void;
   setStagesOpen: (open: boolean) => void;
   setMovesOpen: (open: boolean) => void;
@@ -502,6 +516,7 @@ export const useLabStore = create<LabState>((set, get) => ({
   sortDir: 'asc',
   moveMode: loadInitialMoveMode(),
   showHeaderMoveMode: loadInitialShowHeaderMoveMode(),
+  showMovesDiAngles: loadInitialShowMovesDiAngles(),
 
   selectedStageId: null,
   stagesOpen: false,
@@ -637,6 +652,15 @@ export const useLabStore = create<LabState>((set, get) => ({
       // ignore
     }
     set({ showHeaderMoveMode: visible });
+  },
+
+  setShowMovesDiAngles: (visible) => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.SHOW_MOVES_DI_ANGLES, String(visible));
+    } catch {
+      // ignore
+    }
+    set({ showMovesDiAngles: visible });
   },
 
   toggleStage: (stageId) =>

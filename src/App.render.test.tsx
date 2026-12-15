@@ -9,6 +9,7 @@ import { DiChecksTab, PersonalDiCheckCard } from './components/DiChecksTab';
 import { DualStickVisualizer, formatCompactDiBadge } from './components/DualStickVisualizer';
 import { InfoModal } from './components/InfoModal';
 import { MoveHitboxDataTable } from './components/MoveHitboxSheet';
+import { MovesCard } from './components/MovesCard';
 import { OosTab } from './components/OosTab';
 import { RoA2AngleSheet } from './components/RoA2AngleSvg';
 import { ShieldSafetyTable } from './components/ShieldSafetyCard';
@@ -39,6 +40,7 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
       sortDir: 'asc',
       stagesOpen: true,
       movesOpen: true,
+      showMovesDiAngles: true,
       notesOpen: true,
       selectedStageId: null,
       activeMoveCode: null,
@@ -498,21 +500,70 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(tableHtml).toContain('Max DI Out (blue): Down-Right notch (27°)');
     expect(tableHtml).toContain('Max DI In (pink): Left notch (88°)');
 
-    // Enlarged Angle SVG sheet renders full-size octagonal gate and DI notch breakdown
+    // Active column wraps multi-hit frame lists cleanly without whitespace-nowrap horizontal bloat
+    const multiHitTableHtml = renderToStaticMarkup(
+      React.createElement(ShieldSafetyTable, {
+        groups: [
+          {
+            move: fStrong,
+            hits: [
+              {
+                hit: 'Multihit',
+                startup: '10',
+                active: '10-11,14-15,18-19,22-23,26-27,30-31',
+                angle: '55',
+                damage: '2%',
+                knockdown: 'Never',
+                shieldSafety: '-18',
+              },
+            ],
+          },
+        ],
+        rivalName: fleet.name,
+        captionId: 'fleet-multihit-caption',
+        sortBy: 'shieldSafety',
+        sortDir: 'asc',
+        sortAnnouncement: '',
+        activeMoveCode: null,
+        onSort: () => {},
+        onSelectMove: () => {},
+        onSelectAngle: () => {},
+      })
+    );
+    expect(multiHitTableHtml).toContain('10-11, 14-15, 18-19, 22-23, 26-27, 30-31');
+    expect(multiHitTableHtml).toContain('max-w-[5.5rem] sm:max-w-[7.5rem] leading-tight break-words');
+
+    // Enlarged Angle SVG sheet renders full-size octagonal gate, DI notch breakdown, and swipe/button navigation across targets
+    const angleSheetTargets = [
+      {
+        moveCode: 'F-Strong',
+        hit: 'Early',
+        angle: '45',
+        angleNote: 'This hit can reverse.',
+      },
+      {
+        moveCode: 'F-Strong',
+        hit: 'Mid',
+        angle: '70',
+      },
+      {
+        moveCode: 'U-Air',
+        hit: 'Tipper',
+        angle: '85',
+      },
+    ];
     const angleSheetHtml = renderToStaticMarkup(
       React.createElement(RoA2AngleSheet, {
-        target: {
-          moveCode: 'F-Strong',
-          hit: 'Early',
-          angle: '45',
-          angleNote: 'This hit can reverse.',
-        },
+        target: angleSheetTargets[0],
+        targets: angleSheetTargets,
         rivalName: fleet.name,
+        onSelectTarget: () => {},
         onClose: () => {},
         onOpenMoveHitbox: () => {},
       })
     );
     expect(angleSheetHtml).toContain('class="lab-sheet w-full sm:max-w-md"');
+    expect(angleSheetHtml).toContain('data-no-swipe=""');
     expect(angleSheetHtml).toContain('45° Launch Angle');
     expect(angleSheetHtml).toContain('Up-Left');
     expect(angleSheetHtml).toContain('Down-Right');
@@ -520,6 +571,17 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(angleSheetHtml).toContain('315° notch → 27°');
     expect(angleSheetHtml).toContain('This hit can reverse.');
     expect(angleSheetHtml).toContain('Open F-Strong Hitboxes');
+    expect(angleSheetHtml).toContain('1 / 3');
+    expect(angleSheetHtml).toContain('Swipe ← / →');
+    expect(angleSheetHtml).toContain('Previous angle: U-Air Tipper');
+    expect(angleSheetHtml).toContain('Next angle: F-Strong Mid');
+    expect(angleSheetHtml).toContain('U-Air · 85°');
+    expect(angleSheetHtml).toContain('>Mid<');
+
+    const angleSvgSource = sourceFiles['./components/RoA2AngleSvg.tsx'];
+    expect(angleSvgSource).toContain("gestureLockRef.current = 'horizontal'");
+    expect(angleSvgSource).toContain('stepTarget(1)');
+    expect(angleSvgSource).toContain('stepTarget(-1)');
 
     // MoveHitboxDataTable renders compact Shield Safety, Angle °, clickable Angle SVG, Damage, and Knockdown % below hitbox images
     const hitboxDataHtml = renderToStaticMarkup(
@@ -559,6 +621,64 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     const hitboxSheetSource = sourceFiles['./components/MoveHitboxSheet.tsx'];
     expect(hitboxSheetSource).toContain('<MoveHitboxDataTable');
     expect(hitboxSheetSource).toContain('<RoA2AngleSheet');
+  });
+
+  it('renders right-justified DI Angles switch on MovesCard and displays all move angles in a row underneath each move', async () => {
+    const burnette = await loadMatchup('burnette');
+    const mockPageData = {
+      'tabber-Hitboxes_2': {
+        anchor: 'tabber-Hitboxes_2',
+        hitboxes: [],
+        visuals: [],
+        frameStats: [],
+        hits: [
+          { hit: 'Jab 1', angle: '45', damage: '3%', knockdown: 'Never', shieldSafety: '-8' },
+          { hit: 'Jab 2', angle: '50', damage: '3%', knockdown: 'Never', shieldSafety: '-9' },
+          { hit: 'Jab 3', angle: '32', damage: '6%', knockdown: '18%', shieldSafety: '-15' },
+        ],
+      },
+      'tabber-Hitboxes_17': {
+        anchor: 'tabber-Hitboxes_17',
+        hitboxes: [],
+        visuals: [],
+        frameStats: [],
+        hits: [
+          { hit: 'Regular', angle: '70', damage: '7%', knockdown: '9 - 12%', shieldSafety: 'Stun: 5' },
+          { hit: 'Rewind 1', angle: '70', damage: '9%', knockdown: '0 - 1%', shieldSafety: 'Stun: 7' },
+        ],
+      },
+    };
+
+    // Toggle ON: right-justified switch + all distinct Jab angles in a row beneath Jab
+    useLabStore.setState({ movesOpen: true, showMovesDiAngles: true });
+    const onHtml = renderToStaticMarkup(
+      React.createElement(MovesCard, { rival: burnette, initialPageData: mockPageData })
+    );
+    expect(onHtml).toContain('DI Angles');
+    expect(onHtml).toContain('role="switch"');
+    expect(onHtml).toContain('ml-auto');
+    expect(onHtml).toContain('aria-label="Jab DI angles"');
+    expect(onHtml).toContain('Enlarge angle diagram for Jab Jab 1 (45°)');
+    expect(onHtml).toContain('Enlarge angle diagram for Jab Jab 2 (50°)');
+    expect(onHtml).toContain('Enlarge angle diagram for Jab Jab 3 (32°)');
+    expect(onHtml).toContain('aria-label="U-Spec DI angles"');
+    expect(onHtml).toContain('Enlarge angle diagram for U-Spec Regular · Rewind 1 (70°)');
+
+    // Toggle OFF: updates store state and hides angle SVG rows while keeping the toggle switch and move chips
+    useLabStore.getState().setShowMovesDiAngles(false);
+    expect(useLabStore.getState().showMovesDiAngles).toBe(false);
+    const offHtml = renderToStaticMarkup(
+      React.createElement(MovesCard, {
+        rival: burnette,
+        initialPageData: mockPageData,
+        diAnglesOverride: false,
+      })
+    );
+    expect(offHtml).toContain('DI Angles');
+    expect(offHtml).not.toContain('aria-label="Jab DI angles"');
+    expect(offHtml).not.toContain('Enlarge angle diagram for Jab');
+    useLabStore.getState().setShowMovesDiAngles(true);
+    expect(useLabStore.getState().showMovesDiAngles).toBe(true);
   });
 
   it('enforces controller picker first, strict single-button exclusivity, visual diagram, and diffs', () => {

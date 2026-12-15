@@ -67,6 +67,15 @@ export interface ShieldSafetyMoveGroup {
   hits: DragdownHitRow[];
 }
 
+export interface MoveDiAngleItem {
+  key: string;
+  angle: string;
+  displayAngle: string;
+  hitSummary: string;
+  angleNote?: string;
+  tone: RoA2AngleTone | 'unique';
+}
+
 const textCollator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
 const EMPTY_HIT_ROW: DragdownHitRow = {
@@ -154,6 +163,79 @@ export function computeRoA2AngleDiagram(rawDeg: number): RoA2AngleDiagramData {
     diOutNotchLabel: OCTAGON_NOTCH_LABELS[diOutNotchDeg] ?? `${diOutNotchDeg}°`,
     tone,
   };
+}
+
+/**
+ * Extracts all distinct launch angles available for a move (preserving Dragdown hit order),
+ * combining matching hit labels into a concise summary so multi-hit moves render one compact
+ * angle SVG per unique launch angle.
+ */
+export function extractMoveDiAngles(hits: DragdownHitRow[] | undefined): MoveDiAngleItem[] {
+  if (!hits?.length) return [];
+
+  const grouped = new Map<
+    string,
+    {
+      angle: string;
+      displayAngle: string;
+      hitNames: string[];
+      angleNote?: string;
+      tone: RoA2AngleTone | 'unique';
+    }
+  >();
+
+  for (const row of hits) {
+    const raw = (row.angle || '').trim();
+    const parsed = parseAngleMetric(raw);
+    let key: string | null = null;
+    let angle = '';
+    let displayAngle = '';
+    let tone: RoA2AngleTone | 'unique' = 'unique';
+
+    if (parsed.kind === 0 && parsed.value !== null) {
+      const info = computeRoA2AngleDiagram(parsed.value);
+      key = `deg:${info.baseDeg}`;
+      angle = String(info.baseDeg);
+      displayAngle = `${info.baseDeg}°`;
+      tone = info.tone;
+    } else if (raw === '*') {
+      const noteKey = (row.angleNote || '').trim().toLowerCase();
+      key = `unique:${noteKey}`;
+      angle = '*';
+      displayAngle = '*';
+      tone = 'unique';
+    } else {
+      continue;
+    }
+
+    const hitLabel = (row.hit || '').trim();
+    const existing = grouped.get(key);
+    if (existing) {
+      if (hitLabel && hitLabel !== '—' && !existing.hitNames.includes(hitLabel)) {
+        existing.hitNames.push(hitLabel);
+      }
+      if (!existing.angleNote && row.angleNote) {
+        existing.angleNote = row.angleNote;
+      }
+    } else {
+      grouped.set(key, {
+        angle,
+        displayAngle,
+        hitNames: hitLabel && hitLabel !== '—' ? [hitLabel] : [],
+        ...(row.angleNote ? { angleNote: row.angleNote } : {}),
+        tone,
+      });
+    }
+  }
+
+  return Array.from(grouped.entries()).map(([key, item]) => ({
+    key,
+    angle: item.angle,
+    displayAngle: item.displayAngle,
+    hitSummary: item.hitNames.length > 0 ? item.hitNames.join(' · ') : 'Hit',
+    ...(item.angleNote ? { angleNote: item.angleNote } : {}),
+    tone: item.tone,
+  }));
 }
 
 /**
