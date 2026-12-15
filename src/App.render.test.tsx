@@ -564,7 +564,12 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     );
     expect(angleSheetHtml).toContain('class="lab-sheet w-full sm:max-w-md"');
     expect(angleSheetHtml).toContain('data-no-swipe=""');
-    expect(angleSheetHtml).toContain('45° Launch Angle');
+    expect(angleSheetHtml).toContain('45° Launch');
+    expect(angleSheetHtml).not.toContain('45° Launch Angle');
+    expect(angleSheetHtml).toContain(`>${fleet.name}<`);
+    expect(angleSheetHtml.indexOf('>Early<')).toBeLessThan(
+      angleSheetHtml.indexOf('id="anglePreviewSheetTitle"')
+    );
     expect(angleSheetHtml).toContain('Up-Left');
     expect(angleSheetHtml).toContain('Down-Right');
     expect(angleSheetHtml).toContain('135° notch → 63°');
@@ -572,7 +577,7 @@ describe('Clairen Lab UI Render & Store Smoke Tests', () => {
     expect(angleSheetHtml).toContain('This hit can reverse.');
     expect(angleSheetHtml).toContain('Open F-Strong Hitboxes');
     expect(angleSheetHtml).toContain('1 / 3');
-    expect(angleSheetHtml).toContain('Swipe ← / →');
+    expect(angleSheetHtml).not.toContain('Swipe ← / →');
     expect(angleSheetHtml).toContain('Previous angle: U-Air Tipper');
     expect(angleSheetHtml).toContain('Next angle: F-Strong Mid');
     expect(angleSheetHtml).toContain('U-Air · 85°');

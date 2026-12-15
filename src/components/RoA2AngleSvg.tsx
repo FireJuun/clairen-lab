@@ -558,38 +558,42 @@ export function RoA2AngleSheet({
             <span className="w-10 h-1.5 rounded-full bg-slate-700" />
           </div>
 
-          <div className="px-4 py-3 border-b border-amber-500/30 bg-amber-950/20 flex items-center justify-between gap-2 shrink-0">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <MoveChip code={active.moveCode} />
-              <div className="min-w-0">
-                <h1
-                  id="anglePreviewSheetTitle"
-                  className="font-bold text-sm sm:text-base text-white truncate"
-                >
-                  {rivalName} · {active.hit}
-                </h1>
-                <div className="flex items-center gap-1.5 text-[11px] font-mono">
-                  <span className={`font-extrabold tabular-nums ${toneCls}`}>
-                    {data ? `${data.baseDeg}° Launch Angle` : 'Unique Angle (*)'}
-                  </span>
-                  {active.moveLabel && (
-                    <span className="text-slate-400 truncate">· {active.moveLabel}</span>
-                  )}
-                </div>
-              </div>
-            </div>
+          <div className="px-4 py-3 border-b border-amber-500/30 bg-amber-950/20 grid grid-cols-[minmax(0,1fr)_auto_minmax(40px,0.8fr)] items-center gap-2 shrink-0">
+            <span
+              className="text-xs sm:text-sm font-semibold text-slate-300 truncate justify-self-start max-w-full"
+              title={active.hit}
+            >
+              {active.hit}
+            </span>
+
+            <h1
+              id="anglePreviewSheetTitle"
+              className="flex flex-col items-center justify-center min-w-0"
+            >
+              <MoveChip code={active.moveCode} size="lg" />
+              {active.moveLabel && (
+                <span className="mt-0.5 text-[10.5px] font-medium text-slate-400 truncate max-w-[11rem]">
+                  {active.moveLabel}
+                </span>
+              )}
+            </h1>
+
             <button
               type="button"
               onClick={onClose}
               aria-label="Close angle diagram"
-              className="min-w-[40px] min-h-[40px] rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center shrink-0 transition cursor-pointer"
+              className="justify-self-end min-w-[40px] min-h-[40px] rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center shrink-0 transition cursor-pointer"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
 
-          {canStep && prevTarget && nextTarget && (
-            <div className="px-3 py-2 border-b border-slate-800/80 bg-slate-900/95 flex items-center justify-between gap-2 shrink-0">
+          <div
+            className={`px-3 py-2 border-b border-slate-800/80 bg-slate-900/95 flex items-center gap-2 shrink-0 ${
+              canStep && prevTarget && nextTarget ? 'justify-between' : 'justify-center'
+            }`}
+          >
+            {canStep && prevTarget && nextTarget && (
               <button
                 type="button"
                 onClick={() => stepTarget(-1)}
@@ -600,16 +604,30 @@ export function RoA2AngleSheet({
                 <ChevronLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span className="max-w-[6.5rem] truncate">{formatStepButtonLabel(prevTarget)}</span>
               </button>
+            )}
 
-              <div className="flex flex-col items-center min-w-0">
-                <span className="font-mono text-[11px] font-bold text-amber-200 tabular-nums">
-                  {activeIdx + 1} / {targets!.length}
-                </span>
-                <span className="font-mono text-[9.5px] text-slate-400 whitespace-nowrap">
-                  Swipe ← / →
-                </span>
-              </div>
+            <div className="flex flex-col items-center min-w-0 text-center">
+              <span
+                className={`font-mono text-[11px] sm:text-xs font-extrabold tabular-nums whitespace-nowrap ${toneCls}`}
+              >
+                {data ? `${data.baseDeg}° Launch` : 'Unique (*)'}
+              </span>
+              <span className="text-[10px] text-slate-400 max-w-full inline-flex items-center justify-center gap-1 min-w-0">
+                <span className="truncate">{rivalName}</span>
+                {canStep && targets && (
+                  <>
+                    <span aria-hidden="true" className="text-slate-600 shrink-0">
+                      ·
+                    </span>
+                    <span className="font-mono font-semibold text-amber-200/80 tabular-nums shrink-0">
+                      {activeIdx + 1} / {targets.length}
+                    </span>
+                  </>
+                )}
+              </span>
+            </div>
 
+            {canStep && prevTarget && nextTarget && (
               <button
                 type="button"
                 onClick={() => stepTarget(1)}
@@ -620,8 +638,8 @@ export function RoA2AngleSheet({
                 <span className="max-w-[6.5rem] truncate">{formatStepButtonLabel(nextTarget)}</span>
                 <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </button>
-            </div>
-          )}
+            )}
+          </div>
 
           <div
             style={

@@ -398,11 +398,13 @@ function MoveSvg({
 export function MoveChip({
   code,
   inline = false,
+  size = 'default',
   onSelect,
   selected = false,
 }: {
   code: string;
   inline?: boolean;
+  size?: 'default' | 'lg';
   onSelect?: () => void;
   selected?: boolean;
 }) {
@@ -449,9 +451,11 @@ export function MoveChip({
 
   if (mode === 'text') {
     const padCls = inline
-      ? 'px-1.5 py-0 min-h-[22px] text-[11.5px] leading-snug align-middle mx-0.5'
-      : 'px-2.5 py-1 min-h-[34px] text-xs';
-    const cls = `move-chip inline-flex items-center gap-1 rounded-md border font-mono font-bold whitespace-nowrap transition ${padCls} ${colorCls}${tipRing}${selectedRing}${interactiveCls}`;
+      ? 'px-1.5 py-0 min-h-[22px] text-[11.5px] leading-snug align-middle mx-0.5 rounded-md'
+      : size === 'lg'
+        ? 'px-3.5 py-1.5 min-h-[38px] text-sm sm:text-base rounded-xl'
+        : 'px-2.5 py-1 min-h-[34px] text-xs rounded-md';
+    const cls = `move-chip inline-flex items-center gap-1 border font-mono font-bold whitespace-nowrap transition ${padCls} ${colorCls}${tipRing}${selectedRing}${interactiveCls}`;
     if (onSelect) {
       return (
         <button
@@ -477,7 +481,10 @@ export function MoveChip({
   if (mode === 'icon') {
     const padCls = inline
       ? 'min-w-[24px] min-h-[24px] px-1 py-0.5 align-middle mx-0.5 rounded-md'
-      : 'min-w-[38px] min-h-[38px] px-2 rounded-lg';
+      : size === 'lg'
+        ? 'min-w-[42px] min-h-[42px] px-2.5 rounded-xl'
+        : 'min-w-[38px] min-h-[38px] px-2 rounded-lg';
+    const iconSizeCls = inline ? 'w-3.5 h-3.5' : size === 'lg' ? 'w-5 h-5' : 'w-4 h-4';
     return (
       <button
         ref={btnRef}
@@ -500,7 +507,7 @@ export function MoveChip({
         {meta.wdPrefix && (
           <span className="text-[10px] font-mono text-blue-300 font-bold mr-0.5">WD</span>
         )}
-        <MoveSvg meta={meta} isTipper={isTipper} sizeCls={inline ? 'w-3.5 h-3.5' : 'w-4 h-4'} />
+        <MoveSvg meta={meta} isTipper={isTipper} sizeCls={iconSizeCls} />
         {isTipper && <span className="text-cyan-300 font-bold leading-none">✦</span>}
         <span className="move-tip absolute bottom-full left-1/2 mb-1.5 px-2 py-1 rounded-md bg-slate-950 border border-slate-700 text-slate-100 text-[11px] font-sans font-semibold whitespace-nowrap shadow-xl z-50">
           {fullLabel}
@@ -511,7 +518,14 @@ export function MoveChip({
 
   const padCls = inline
     ? 'px-1.5 py-0.5 min-h-[23px] text-[11.5px] leading-none align-middle mx-0.5 rounded-md gap-1'
-    : 'px-2.5 py-1 min-h-[34px] text-xs rounded-lg gap-1.5';
+    : size === 'lg'
+      ? 'px-3.5 py-1.5 min-h-[38px] text-sm sm:text-base rounded-xl gap-2'
+      : 'px-2.5 py-1 min-h-[34px] text-xs rounded-lg gap-1.5';
+  const bothIconSizeCls = inline
+    ? 'w-3.5 h-3.5'
+    : size === 'lg'
+      ? 'w-4 h-4 sm:w-5 sm:h-5'
+      : 'w-4 h-4';
   const bothCls = `move-chip inline-flex items-center border font-mono font-bold whitespace-nowrap transition ${padCls} ${colorCls}${tipRing}${selectedRing}${interactiveCls}`;
   if (onSelect) {
     return (
@@ -522,7 +536,7 @@ export function MoveChip({
         className={bothCls}
         title={fullLabel}
       >
-        <MoveSvg meta={meta} isTipper={isTipper} sizeCls={inline ? 'w-3.5 h-3.5' : 'w-4 h-4'} />
+        <MoveSvg meta={meta} isTipper={isTipper} sizeCls={bothIconSizeCls} />
         {isTipper && <span className="text-cyan-300 font-bold leading-none">✦</span>}
         <span>{cleanCode}</span>
       </button>
@@ -530,7 +544,7 @@ export function MoveChip({
   }
   return (
     <span tabIndex={0} className={bothCls} title={fullLabel}>
-      <MoveSvg meta={meta} isTipper={isTipper} sizeCls={inline ? 'w-3.5 h-3.5' : 'w-4 h-4'} />
+      <MoveSvg meta={meta} isTipper={isTipper} sizeCls={bothIconSizeCls} />
       {isTipper && <span className="text-cyan-300 font-bold leading-none">✦</span>}
       <span>{cleanCode}</span>
     </span>
